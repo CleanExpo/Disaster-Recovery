@@ -205,7 +205,7 @@
     "happy-dom": "^21.0.4",
     "jest-axe": "^10.0.0",
     "ora": "^8.2.0",
-    "p-queue": "^8.1.0",
+    "p-queue": "^10.0.0",
     "picomatch": "^4.0.7",
     "playwright": "^1.55.0",
     "postcss": "^8.5.33",
