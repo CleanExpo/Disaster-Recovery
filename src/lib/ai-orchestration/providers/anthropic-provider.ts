@@ -28,6 +28,10 @@ export class AnthropicProvider {
     model: AIModel = AIModel.CLAUDE_SONNET_LATEST,
     options: {
       maxTokens?: number;
+      /**
+       * Ignored. API version 2026-10-21 (used by @anthropic-ai/sdk 1.x) rejects
+       * temperature, top_p and top_k on every model, so it is no longer sent.
+       */
       temperature?: number;
       systemPrompt?: string;
       streamCallback?: (chunk: string) => void;
@@ -42,12 +46,14 @@ export class AnthropicProvider {
     
     try {
       const modelMapping: Record<AIModel, string> = {
-        [AIModel.CLAUDE_3_OPUS]: 'claude-3-opus-20240229',
-        [AIModel.CLAUDE_3_SONNET]: 'claude-3-5-sonnet-20241022',
-        [AIModel.CLAUDE_3_HAIKU]: 'claude-3-5-haiku-20241022',
-        [AIModel.CLAUDE_SONNET_LATEST]: 'claude-3-5-sonnet-latest',
-        [AIModel.GPT_OSS_120B]: 'claude-3-5-sonnet-latest', // Fallback to latest
-        [AIModel.GPT_4_TURBO]: 'claude-3-5-sonnet-latest', // Fallback to latest
+        // The Claude 3 / 3.5 ids are retired. Each enum member keeps its tier
+        // (Opus, Sonnet, Haiku) on the current model of that tier.
+        [AIModel.CLAUDE_3_OPUS]: 'claude-opus-5-5',
+        [AIModel.CLAUDE_3_SONNET]: 'claude-sonnet-5-5',
+        [AIModel.CLAUDE_3_HAIKU]: 'claude-haiku-5-5',
+        [AIModel.CLAUDE_SONNET_LATEST]: 'claude-sonnet-5-5',
+        [AIModel.GPT_OSS_120B]: 'claude-sonnet-5-5', // Fallback to current Sonnet
+        [AIModel.GPT_4_TURBO]: 'claude-sonnet-5-5', // Fallback to current Sonnet
       };
       
       const messages: Anthropic.MessageParam[] = [{
@@ -59,7 +65,6 @@ export class AnthropicProvider {
         const stream = await this.client.messages.create({
           model: modelMapping[model],
           max_tokens: options.maxTokens || 4000,
-          temperature: options.temperature || 0.7,
           system: options.systemPrompt,
           messages,
           stream: true });
@@ -88,12 +93,16 @@ export class AnthropicProvider {
         const response = await this.client.messages.create({
           model: modelMapping[model],
           max_tokens: options.maxTokens || 4000,
-          temperature: options.temperature || 0.7,
           system: options.systemPrompt,
           messages });
         
         const latency = Date.now() - startTime;
-        const content = response.content[0].type === 'text' ? response.content[0].text : '';
+        // Current models think by default, so the first block can be a thinking
+        // block; collect the text blocks instead of reading content[0].
+        const content = response.content
+          .filter((block): block is Anthropic.TextBlock => block.type === 'text')
+          .map((block) => block.text)
+          .join('');
         
         return {
           response: content,
