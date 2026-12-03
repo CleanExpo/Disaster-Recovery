@@ -5,7 +5,7 @@ import { getCostSections } from '@/lib/content-sections';
 
 export const metadata: Metadata = {
   title: 'GoldCoast storm damage Cost | Pricing Guide 2024',
-  description: 'How much does storm damage cost in GoldCoast? Average restoration prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
+  description: 'How much does storm damage cost on the Gold Coast? Average restoration prices, insurance coverage, payment plans. Try our instant cost estimator.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/cost/gold-coast-storm-damage',
   },

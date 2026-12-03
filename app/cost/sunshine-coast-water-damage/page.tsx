@@ -5,7 +5,7 @@ import { getCostSections } from '@/lib/content-sections';
 
 export const metadata: Metadata = {
   title: 'SunshineCoast water damage Cost | Pricing Guide 2024',
-  description: 'How much does water damage cost in SunshineCoast? Average restoration prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
+  description: 'How much does water damage cost on the Sunshine Coast? Average restoration prices, insurance coverage, payment plans. Try our instant cost estimator.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/cost/sunshine-coast-water-damage',
   },
