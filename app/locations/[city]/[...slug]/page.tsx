@@ -141,13 +141,15 @@ function withoutEmergency(serviceTitle: string): string {
 }
 
 // The first title that fits, most descriptive first. places runs from the
-// most specific (suburb) to the widest (city).
+// most specific (suburb) to the widest (city). The full service name is kept
+// in preference to the city: the short service name is the last resort.
 function buildLocationTitle(service: string, serviceTitle: string, places: string[]): string {
   const shortTitle = shortServiceTitles[service] ?? serviceTitle;
   const where = places.join(' ');
   const candidates = [
     `Emergency ${withoutEmergency(serviceTitle)} ${where}`,
     `${serviceTitle} ${where}`,
+    `${serviceTitle} ${places[0]}`,
     `${shortTitle} ${where}`,
     `${shortTitle} ${places[0]}`,
   ];

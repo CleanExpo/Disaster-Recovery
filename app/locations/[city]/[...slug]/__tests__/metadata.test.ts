@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateMetadata, generateStaticParams } from '../page';
-import { getSuburbSlugs, suburbCities, validServices } from '@/lib/suburb-utils';
+import { getSuburb, getSuburbSlugs, suburbCities, validServices } from '@/lib/suburb-utils';
 
 // app/layout.tsx wraps every page title in this template.
 const TEMPLATE_SUFFIX = ' | Disaster Recovery';
@@ -64,6 +64,29 @@ describe('location page metadata', () => {
       }
     }
     expect(pages).toBeGreaterThanOrEqual(1000);
+    expect(found).toEqual([]);
+  });
+
+  it('keeps the suburb and the full service name whenever they fit', async () => {
+    const found: string[] = [];
+    for (const city of suburbCities) {
+      for (const suburb of getSuburbSlugs(city)) {
+        const suburbName = getSuburb(city, suburb)?.name ?? '';
+        for (const service of validServices) {
+          const serviceTitle = service
+            .split('-')
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' ');
+          const { title } = await metaFor(city, [suburb, service]);
+          const path = `/locations/${city}/${suburb}/${service}`;
+          if (!title.includes(suburbName)) found.push(`${path}: no suburb in "${title}"`);
+          const fits = `${serviceTitle} ${suburbName}`.length + TEMPLATE_SUFFIX.length;
+          if (fits <= MAX_RENDERED_TITLE && !title.includes(serviceTitle)) {
+            found.push(`${path}: "${serviceTitle}" fits but was dropped: "${title}"`);
+          }
+        }
+      }
+    }
     expect(found).toEqual([]);
   });
 
