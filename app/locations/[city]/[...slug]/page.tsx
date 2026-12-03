@@ -123,6 +123,37 @@ export async function generateStaticParams() {
   return params;
 }
 
+// app/layout.tsx adds ' | Disaster Recovery' (20 characters) to every title.
+// Keep this page's part to 40 so the full title stays at 60 or fewer.
+const MAX_PAGE_TITLE = 40;
+
+const shortServiceTitles: Record<string, string> = {
+  'water-damage-restoration': 'Water Damage',
+  'fire-damage-restoration': 'Fire Damage',
+  'storm-damage-repairs': 'Storm Damage',
+  'emergency-restoration': 'Restoration',
+};
+
+// "Emergency Restoration" already starts with the word: strip it so callers
+// can add "Emergency" once without doubling it.
+function withoutEmergency(serviceTitle: string): string {
+  return serviceTitle.replace(/^emergency\s+/i, '');
+}
+
+// The first title that fits, most descriptive first. places runs from the
+// most specific (suburb) to the widest (city).
+function buildLocationTitle(service: string, serviceTitle: string, places: string[]): string {
+  const shortTitle = shortServiceTitles[service] ?? serviceTitle;
+  const where = places.join(' ');
+  const candidates = [
+    `Emergency ${withoutEmergency(serviceTitle)} ${where}`,
+    `${serviceTitle} ${where}`,
+    `${shortTitle} ${where}`,
+    `${shortTitle} ${places[0]}`,
+  ];
+  return candidates.find((t) => t.length <= MAX_PAGE_TITLE) ?? candidates[candidates.length - 1];
+}
+
 // Generate metadata for SEO
 export async function generateMetadata({
   params,
@@ -157,24 +188,26 @@ function generateCityServiceMetadata(city: string, service: string) {
     .split('-')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
+  const title = buildLocationTitle(service, serviceTitle, [cityTitle]);
+  const coreService = withoutEmergency(serviceTitle);
 
   return {
-    title: `Emergency ${serviceTitle} ${cityTitle} | NRPG 24/7`,
-    description: `Emergency ${serviceTitle.toLowerCase()} in ${cityTitle}. IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
+    title,
+    description: `Emergency ${coreService.toLowerCase()} in ${cityTitle}. IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
     keywords: `${service}, ${city}, emergency restoration, disaster recovery, 24 hour service`,
     alternates: {
       canonical: `https://disasterrecovery.com.au/locations/${city}/${service}`,
     },
     openGraph: {
-      title: `Emergency ${serviceTitle} ${cityTitle} | NRPG 24/7`,
-      description: `Emergency ${serviceTitle.toLowerCase()} in ${cityTitle} — IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
+      title,
+      description: `Emergency ${coreService.toLowerCase()} in ${cityTitle} — IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
       type: 'website',
       images: [
         {
-          url: `https://disasterrecovery.com.au/api/og?title=${encodeURIComponent(`Emergency ${serviceTitle}`)}&city=${encodeURIComponent(cityTitle)}&service=${encodeURIComponent(service)}`,
+          url: `https://disasterrecovery.com.au/api/og?title=${encodeURIComponent(`Emergency ${coreService}`)}&city=${encodeURIComponent(cityTitle)}&service=${encodeURIComponent(service)}`,
           width: 1200,
           height: 630,
-          alt: `Emergency ${serviceTitle} in ${cityTitle} - Disaster Recovery`,
+          alt: `Emergency ${coreService} in ${cityTitle} - Disaster Recovery`,
         },
       ],
     },
@@ -203,24 +236,26 @@ function generateSuburbServiceMetadata(city: string, suburbSlug: string, service
           .map((r) => r.replace(/-/g, ' '))
           .join(' and ')}.`
       : '';
+  const title = buildLocationTitle(service, serviceTitle, [suburbName, cityTitle]);
+  const coreService = withoutEmergency(serviceTitle);
 
   return {
-    title: `Emergency ${serviceTitle} ${suburbName} ${cityTitle} | NRPG 24/7`,
-    description: `Emergency ${serviceTitle.toLowerCase()} in ${suburbName}, ${cityTitle}. IICRC-certified contractors respond as quickly as possible.${riskPhrase}`,
+    title,
+    description: `Emergency ${coreService.toLowerCase()} in ${suburbName}, ${cityTitle}. IICRC-certified contractors respond as quickly as possible.${riskPhrase}`,
     keywords: `${service}, ${suburbName}, ${cityTitle}, ${state}, emergency restoration, disaster recovery, 24 hour service`,
     alternates: {
       canonical: `https://disasterrecovery.com.au/locations/${city}/${suburbSlug}/${service}`,
     },
     openGraph: {
-      title: `Emergency ${serviceTitle} ${suburbName} ${cityTitle} | NRPG 24/7`,
-      description: `Emergency ${serviceTitle.toLowerCase()} in ${suburbName}, ${cityTitle} — IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
+      title,
+      description: `Emergency ${coreService.toLowerCase()} in ${suburbName}, ${cityTitle} — IICRC-certified contractors respond as quickly as possible. Available 24/7.`,
       type: 'website',
       images: [
         {
-          url: `https://disasterrecovery.com.au/api/og?title=${encodeURIComponent(`Emergency ${serviceTitle}`)}&city=${encodeURIComponent(`${suburbName}, ${cityTitle}`)}&service=${encodeURIComponent(service)}`,
+          url: `https://disasterrecovery.com.au/api/og?title=${encodeURIComponent(`Emergency ${coreService}`)}&city=${encodeURIComponent(`${suburbName}, ${cityTitle}`)}&service=${encodeURIComponent(service)}`,
           width: 1200,
           height: 630,
-          alt: `Emergency ${serviceTitle} in ${suburbName}, ${cityTitle} - Disaster Recovery`,
+          alt: `Emergency ${coreService} in ${suburbName}, ${cityTitle} - Disaster Recovery`,
         },
       ],
     },
