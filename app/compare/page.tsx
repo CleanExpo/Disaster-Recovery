@@ -9,14 +9,14 @@ const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Compare Restoration Options',
-  description: 'Compare disaster recovery options side by side. DIY vs professional, insurance vs cash, local vs national, and more.',
+  description: 'Compare disaster restoration options side by side. DIY vs professional, insurance vs cash, local vs national, and more.',
   url: 'https://disasterrecovery.com.au/compare',
   isPartOf: { '@type': 'WebSite', '@id': 'https://disasterrecovery.com.au/#website' },
 };
 
 export const metadata: Metadata = {
   title: 'Compare Restoration Options | Informed Choices',
-  description: 'Compare disaster recovery options side by side. DIY vs professional, insurance vs cash, local vs national, and more. Make the right choice for your situation.',
+  description: 'Compare disaster restoration options side by side. DIY vs professional, insurance vs cash, local vs national, and more. Make the right choice for your situation.',
   alternates: { canonical: 'https://disasterrecovery.com.au/compare' },
 };
 

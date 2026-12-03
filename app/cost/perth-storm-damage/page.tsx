@@ -5,7 +5,7 @@ import { getCostSections } from '@/lib/content-sections';
 
 export const metadata: Metadata = {
   title: 'Perth storm damage Cost | Pricing Guide 2024',
-  description: 'How much does storm damage cost in Perth? Average prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
+  description: 'How much does storm damage cost in Perth? Average restoration prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/cost/perth-storm-damage',
   },

@@ -6,7 +6,7 @@ import { getCostSections } from '@/lib/content-sections';
 
 export const metadata: Metadata = {
   title: 'Melbourne mould removal Cost | Pricing Guide 2024',
-  description: 'How much does mould removal cost in Melbourne? Average prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
+  description: 'How much does mould removal cost in Melbourne? Average restoration prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/cost/melbourne-mould-removal',
   },

@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency vs Scheduled Service | Comparison Guide',
-  description: 'Compare emergency vs scheduled service. Pros, cons, costs, and expert recommendations to help you decide.',
+  description: 'Compare emergency vs scheduled restoration service. Pros, cons, costs, and expert recommendations to help you decide.',
   alternates: { canonical: 'https://disasterrecovery.com.au/compare/emergency-vs-scheduled' },
 };
 

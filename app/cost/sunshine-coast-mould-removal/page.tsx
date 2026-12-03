@@ -5,7 +5,7 @@ import { getCostSections } from '@/lib/content-sections';
 
 export const metadata: Metadata = {
   title: 'SunshineCoast mould removal Cost | Pricing Guide 2024',
-  description: 'How much does mould removal cost in SunshineCoast? Average prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
+  description: 'How much does mould removal cost in SunshineCoast? Average restoration prices, insurance coverage, payment plans. Use our cost estimator for an instant estimate.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/cost/sunshine-coast-mould-removal',
   },
