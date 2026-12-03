@@ -16,7 +16,7 @@ const pageSchema = {
 
 export const metadata: Metadata = {
   title: 'Compare Restoration Options | Informed Choices',
-  description: 'Compare disaster restoration options side by side. DIY vs professional, insurance vs cash, local vs national, and more. Make the right choice for your situation.',
+  description: 'Compare disaster restoration options side by side. DIY vs professional, insurance vs cash, local vs national, and more. Make the right choice.',
   alternates: { canonical: 'https://disasterrecovery.com.au/compare' },
 };
 
