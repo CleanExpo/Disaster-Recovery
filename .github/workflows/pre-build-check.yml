@@ -41,6 +41,10 @@ jobs:
     - name: Test build
       run: npm run build
       env:
+        # Without this, next build gets the V8 default heap (about 2 GB on the
+        # 8 GB private-repo runner) and dies with "JavaScript heap out of memory".
+        # 4096 MB leaves room for the OS and the build workers on that runner.
+        NODE_OPTIONS: '--max-old-space-size=4096'
         SKIP_ENV_VALIDATION: true
         NEXT_TELEMETRY_DISABLED: '1'
         DATABASE_URL: 'postgresql://ci:ci@localhost:5432/ci'
