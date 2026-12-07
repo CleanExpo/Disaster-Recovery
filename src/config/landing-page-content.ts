@@ -383,7 +383,7 @@ export const FOOTER_CONTENT = {
       { label: 'Fire Restoration', href: '/services/fire-damage' },
       { label: 'Mould Remediation', href: '/services/mould-remediation' },
       { label: 'Storm Damage', href: '/services/storm-damage' },
-      { label: 'Biohazard Cleanup', href: '/services/biohazard' }
+      { label: 'Biohazard Cleanup', href: '/services/biohazard-cleaning' }
     ],
     company: [
       { label: 'About', href: '/about' },

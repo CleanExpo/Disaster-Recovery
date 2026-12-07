@@ -1,4 +1,5 @@
 import type { ContentSection } from '@/components/antigravity';
+import { typicalPriceSentence } from '@/config/bio-forensic-pricing';
 import { CitationTooltip } from '@/components/knowledge/CitationTooltip';
 import { ProTip } from '@/components/knowledge/ProTip';
 import { VettedComparison } from '@/components/knowledge/VettedComparison';
@@ -813,7 +814,7 @@ const ENTRIES: Record<string, KnowledgeEntry> = {
     },
     faqs: [
       { question: 'What is biohazard cleaning?', answer: 'Biohazard cleaning is the professional decontamination of spaces contaminated with biological hazards including blood, bodily fluids, infectious materials, chemical residue, and decomposition matter. It requires specialised training, equipment, and disposal protocols that exceed standard commercial cleaning.' },
-      { question: 'How much does trauma cleaning cost in Australia?', answer: 'Costs vary significantly by scope and contamination level. Small, contained biohazard cleanups start at $1,500–$3,000. Moderate trauma scenes typically cost $3,000–$8,000. Large-scale contamination, advanced decomposition, or meth lab remediation can cost $10,000–$50,000+. Insurance or victim support services may cover some costs.' },
+      { question: 'How much does trauma cleaning cost in Australia?', answer: `${typicalPriceSentence()} Insurance or victim support services may cover some costs.` },
       { question: 'Is trauma cleaning covered by insurance?', answer: 'It depends on the circumstances. Biohazard cleanup from insured events (fire, storm, pipe burst) is typically covered. Trauma scene cleaning may be covered under home insurance or funded through victim support services and government programs. Meth lab decontamination for property purchasers is typically at the buyer\'s expense.' },
       { question: 'Who is responsible for crime scene cleanup?', answer: 'In Australia, police are responsible for evidence collection and scene release, but not cleanup. Once the scene is released, cleanup responsibility falls to the property owner (or their insurer). Many states have victim support services that can fund or subsidise trauma cleaning costs for affected families.' },
       { question: 'How long does biohazard cleanup take?', answer: 'Small biohazard cleanups (Level 1) can be completed in 2–6 hours. Moderate contamination (Level 2) typically takes 1–3 days. Extensive contamination, decomposition, or meth lab remediation (Level 3) can take 3–14 days including verification testing and clearance.' },
@@ -1142,7 +1143,7 @@ const ENTRIES: Record<string, KnowledgeEntry> = {
       <>
         <p>
           <strong>The NRPG Make Safe &amp; Forensic Assessment</strong> is a $2,750 (AUD) scientific
-          risk mitigation and liability transfer service. It includes{' '}
+          risk mitigation and liability transfer service, separate from bio-forensic cleaning, which has its own price indication. It includes{' '}
           <CitationTooltip source="IICRC Standards" credibility={10} url="https://www.iicrc.org">
             IICRC-compliant forensic inspection
           </CitationTooltip>

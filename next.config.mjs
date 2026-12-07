@@ -11,6 +11,9 @@ const nextConfig = {
       // disasterrecovery.com.au cookies reach it. Temporary so the target can change later.
       { source: '/trade-hall', destination: 'https://cleanexpo247-hall.vercel.app/trade-hall', permanent: false },
       { source: '/for/:path*', destination: '/for-business/:path*', permanent: true },
+      // Biohazard hub canonicalisation: one canonical URL, /services/biohazard-cleaning
+      { source: '/services/biohazard', destination: '/services/biohazard-cleaning', permanent: true },
+      { source: '/services/biohazard-cleanup', destination: '/services/biohazard-cleaning', permanent: true },
       { source: '/contractors/join', destination: '/contractors/apply', permanent: true },
       { source: '/help-center', destination: '/contact', permanent: true },
       { source: '/help', destination: '/contact', permanent: true },

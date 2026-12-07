@@ -4,6 +4,8 @@ import { AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 import { getRelatedPages } from '@/lib/internal-links';
 import ServiceChildLinks from '@/components/seo/ServiceChildLinks';
+import BioForensicPriceCalculator from '@/components/services/BioForensicPriceCalculator';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Biohazard Cleaning Services | IICRC Certified',
@@ -105,6 +107,22 @@ export default function BiohazardCleaningPage() {
         {
           heading: 'Biohazard Cleanup Services',
           body: <ServiceChildLinks category="biohazard-cleaning" />,
+        },
+        {
+          heading: 'Bio-forensic cleaning by region',
+          background: 'light' as const,
+          body: (
+            <ul>
+              <li><Link href="/services/biohazard-cleaning/brisbane">Brisbane</Link></li>
+              <li><Link href="/services/biohazard-cleaning/sunshine-coast">Sunshine Coast</Link></li>
+              <li><Link href="/services/biohazard-cleaning/toowoomba">Toowoomba</Link></li>
+              <li><Link href="/services/biohazard-cleaning/gold-coast">Gold Coast</Link></li>
+            </ul>
+          ),
+        },
+        {
+          heading: 'Price indication',
+          body: <BioForensicPriceCalculator />,
         },
       ]}
       relatedPages={getRelatedPages('biohazard')}
