@@ -29,7 +29,8 @@ describe('bio-forensic price indication', () => {
   });
 
   it('gives no number for three or more areas', () => {
-    expect(getPriceIndication(3)).toEqual({ kind: 'assessment', minimumIncGst: 2750 });
+    expect(getPriceIndication(3)).toEqual({ kind: 'assessment' });
+    expect(JSON.stringify(getPriceIndication(3))).not.toMatch(/\d/);
   });
 
   it('keeps the two bands inside the owner range of $3,850 to $6,050 inc GST', () => {

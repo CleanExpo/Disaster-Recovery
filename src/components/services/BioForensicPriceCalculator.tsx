@@ -76,9 +76,6 @@ export default function BioForensicPriceCalculator() {
         ) : (
           <>
             <p className="text-2xl font-bold text-gray-900">{ASSESSMENT_MESSAGE}</p>
-            <p className="mt-1 text-gray-700">
-              Minimum charge {formatAud(indication.minimumIncGst)} including GST.
-            </p>
           </>
         )}
       </div>

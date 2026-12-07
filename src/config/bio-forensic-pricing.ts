@@ -34,12 +34,12 @@ export type AreaChoice = 1 | 2 | 3;
 
 export type PriceIndication =
   | { kind: 'range'; lowIncGst: number; highIncGst: number; minimumIncGst: number }
-  | { kind: 'assessment'; minimumIncGst: number };
+  | { kind: 'assessment' };
 
 export function getPriceIndication(areas: AreaChoice): PriceIndication {
   const minimumIncGst = addGst(BIO_FORENSIC_PRICING.minimumExGst);
   if (areas >= BIO_FORENSIC_PRICING.assessmentFromAreas) {
-    return { kind: 'assessment', minimumIncGst };
+    return { kind: 'assessment' };
   }
   const band = areas === 1 ? BIO_FORENSIC_PRICING.oneArea : BIO_FORENSIC_PRICING.twoAreas;
   return {
