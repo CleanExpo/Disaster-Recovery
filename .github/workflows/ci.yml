@@ -1,5 +1,10 @@
 name: ci
 
+# 10 Dec 2026 (Phill's approval: "Cut DR-NRPG and Disaster-Recovery tests to nightly,
+# no extra spend"): the full unit-test suite (ci / test) and the build (ci / build) run
+# nightly at 02:00 AEST and on manual dispatch only, to save Actions minutes. Every PR and
+# push still runs the cheap checks: ci / lint, ci / typecheck and ci / format.
+# Security scans (gitleaks.yml, codeql.yml) keep their own triggers unchanged.
 on:
   pull_request:
     branches: [main]
@@ -8,6 +13,13 @@ on:
   # Lets the PR release gate run these checks on a feature branch before the PR exists
   # (declared in .github/pr-release-gate-dispatch; DR-974).
   workflow_dispatch:
+  # Nightly full suite at 02:00 AEST (16:00 UTC).
+  schedule:
+    - cron: '0 16 * * *'
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   lint:
@@ -54,6 +66,8 @@ jobs:
 
   test:
     name: ci / test
+    # Full test suite and build run nightly and on manual dispatch only (10 Dec 2026, Phill's approval, saves Actions minutes).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,6 +107,8 @@ jobs:
 
   build:
     name: ci / build
+    # Full test suite and build run nightly and on manual dispatch only (10 Dec 2026, Phill's approval, saves Actions minutes).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
