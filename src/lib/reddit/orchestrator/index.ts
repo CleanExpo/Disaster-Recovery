@@ -10,7 +10,6 @@ export { runSafetyPipeline } from './safety-gates';
 export { postToReddit } from './poster';
 export { checkRecentPostPerformance } from './performance-tracker';
 export { getActiveSystemPrompt } from './system-prompt';
-export { contentModel, safetyModel } from './ai-provider';
 
 export type {
   TopicSelection,

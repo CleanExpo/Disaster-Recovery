@@ -8,6 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { runDailyOrchestrator } from '@/lib/reddit/orchestrator';
 import { requestLogger, captureException } from '@/lib/observability';
+import { aiDisabledResponseBody, isAIDisabledError } from '@/lib/ai/anthropic-disabled';
 
 export const maxDuration = 120;
 
@@ -41,6 +42,12 @@ export async function GET(request: NextRequest) {
       run: result,
     });
   } catch (error: unknown) {
+    // Anthropic is disabled by owner policy (10/12/2026). Answer like the
+    // kill switch above (200, skipped) so the daily cron does not alert.
+    if (isAIDisabledError(error)) {
+      log.info('ai_disabled', { feature: error.feature });
+      return NextResponse.json({ success: true, skipped: true, ...aiDisabledResponseBody() });
+    }
     captureException(error, {
       tags: { route: '/api/cron/reddit-orchestrator' },
       extra: { requestId: log.requestId },

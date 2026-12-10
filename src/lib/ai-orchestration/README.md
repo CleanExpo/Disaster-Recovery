@@ -254,8 +254,8 @@ const service = await createOrchestrationService(aiService, config);
 # OpenRouter Configuration
 OPENROUTER_API_KEY=your_openrouter_key_here
 
-# Anthropic Configuration  
-ANTHROPIC_API_KEY=your_anthropic_key_here
+# Anthropic: removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery.
+# Claude routes return AIDisabledError (src/lib/ai/anthropic-disabled.ts).
 
 # Orchestration Settings
 ORCHESTRATION_DEFAULT_APPROACH=sequential-thinking

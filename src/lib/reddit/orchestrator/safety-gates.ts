@@ -1,18 +1,18 @@
 /**
  * Safety Gates — 4-gate parallel safety pipeline
  *
- * Runs all 4 gates concurrently via Promise.all using Claude Haiku:
+ * Disabled by owner policy (10/12/2026): no Anthropic API key in
+ * Disaster-Recovery. The gates below ran concurrently on Claude Haiku:
  * 1. Claim Type Labelling — verifies factual claims are tagged
  * 2. Hallucination Audit — cross-checks stats against FACT_BANK
  * 3. Spam Pattern Audit — checks brand density and promotional language
  * 4. Mod Safety Audit — checks for medical/legal advice and mod triggers
  */
 
-import { generateText } from 'ai';
-import { safetyModel } from './ai-provider';
+import { AIDisabledError } from '@/lib/ai/anthropic-disabled';
 import { FACT_BANK } from '../content/fact-bank';
 import { BRAND_REGISTRY } from '../content/brand-cross-links';
-import type { SafetyGateName, SafetyGateResult, SafetyPipelineResult } from './types';
+import type { SafetyGateName, SafetyPipelineResult } from './types';
 import type { PostCategory } from '../reddit-types';
 
 // ---------------------------------------------------------------------------
@@ -153,95 +153,16 @@ Return ONLY the JSON object.`,
 
 /**
  * Run all 4 safety gates in parallel.
- * Returns the combined result — if ANY gate fails, the pipeline fails.
+ *
+ * Disabled by owner policy (10/12/2026): the gates ran on Claude Haiku through
+ * the Anthropic provider, and there is no Anthropic API key in
+ * Disaster-Recovery. It now always rejects with AIDisabledError and makes no
+ * network call. GATES above keeps the gate prompts; the runner is in git history.
  */
 export async function runSafetyPipeline(
-  title: string,
-  body: string,
-  category: PostCategory,
+  _title: string,
+  _body: string,
+  _category: PostCategory,
 ): Promise<SafetyPipelineResult> {
-  const startTime = Date.now();
-
-  const gateResults = await Promise.all(
-    GATES.map((gate) => runSingleGate(gate, title, body, category)),
-  );
-
-  const totalDurationMs = Date.now() - startTime;
-  const totalTokens = gateResults.reduce((sum, g) => sum + g.tokensUsed, 0);
-  const allPassed = gateResults.every((g) => g.passed);
-
-  return {
-    allPassed,
-    gates: gateResults,
-    totalTokens,
-    totalDurationMs,
-  };
-}
-
-// ---------------------------------------------------------------------------
-// Internal
-// ---------------------------------------------------------------------------
-
-async function runSingleGate(
-  gate: GateConfig,
-  title: string,
-  body: string,
-  category: PostCategory,
-): Promise<SafetyGateResult> {
-  const startTime = Date.now();
-
-  try {
-    const prompt = gate.buildPrompt(title, body, category);
-
-    const result = await generateText({
-      model: safetyModel,
-      prompt,
-      maxOutputTokens: 1024,
-      temperature: 0.1,
-    });
-
-    const durationMs = Date.now() - startTime;
-    const parsed = parseGateResponse(result.text);
-
-    return {
-      gateName: gate.name,
-      gateModel: 'claude-haiku-4-5-20251001',
-      passed: parsed.passed,
-      confidence: parsed.confidence,
-      findings: parsed.findings,
-      tokensUsed: result.usage?.totalTokens ?? 0,
-      durationMs,
-    };
-  } catch (error) {
-    const durationMs = Date.now() - startTime;
-    return {
-      gateName: gate.name,
-      gateModel: 'claude-haiku-4-5-20251001',
-      passed: false,
-      confidence: 0,
-      findings: [`Gate error: ${error instanceof Error ? error.message : String(error)}`],
-      tokensUsed: 0,
-      durationMs,
-    };
-  }
-}
-
-function parseGateResponse(text: string): { passed: boolean; confidence: number; findings: string[] } {
-  const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/) || [null, text];
-  const jsonStr = (jsonMatch[1] || text).trim();
-
-  try {
-    const parsed = JSON.parse(jsonStr);
-    return {
-      passed: Boolean(parsed.passed),
-      confidence: typeof parsed.confidence === 'number' ? parsed.confidence : 0.5,
-      findings: Array.isArray(parsed.findings) ? parsed.findings : [],
-    };
-  } catch {
-    return {
-      passed: false,
-      confidence: 0,
-      findings: ['Failed to parse safety gate response'],
-    };
-  }
+  throw new AIDisabledError('reddit-safety-gates');
 }

@@ -16,6 +16,7 @@ import { checkRecentPostPerformance } from './performance-tracker';
 import type { OrchestratorOptions, OrchestratorRunResult, VisualAsset } from './types';
 import type { PostCategory } from '../reddit-types';
 import { clientLogger } from '@/lib/observability/client-logger';
+import { ANTHROPIC_DISABLED, AIDisabledError } from '@/lib/ai/anthropic-disabled';
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -38,6 +39,12 @@ import { clientLogger } from '@/lib/observability/client-logger';
 export async function runDailyOrchestrator(
   options?: OrchestratorOptions,
 ): Promise<OrchestratorRunResult> {
+  // Content generation and safety gates ran on Anthropic, which is disabled by
+  // owner policy (10/12/2026). Refuse before creating any run or post record.
+  if (ANTHROPIC_DISABLED) {
+    throw new AIDisabledError('reddit-orchestrator');
+  }
+
   const startTime = Date.now();
   const triggerType = options?.triggerType ?? 'MANUAL';
   const command = options?.command ?? 'DAILY-AUTO';

@@ -43,7 +43,7 @@
 | Env var | Used in | In `.env.example`? | Severity |
 |---|---|---|---|
 | `OPENAI_API_KEY` | `src/lib/ai/fraud-detection.ts:6,8`, `src/lib/config/elysia-config.ts:53`, `src/lib/services/mock/index.ts:20` | Yes | HIGH |
-| `ANTHROPIC_API_KEY` | `src/lib/ai-orchestration/providers/anthropic-provider.ts:13`, `src/lib/config/elysia-config.ts:54`, `src/lib/services/mock/index.ts:22` | Yes | HIGH |
+| ~~`ANTHROPIC_API_KEY`~~ | Retired: removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery. No code reads it; delete it from every Vercel environment and GitHub Actions secret. | No | n/a |
 | `OPENROUTER_API_KEY` | `src/lib/ai-orchestration/providers/openrouter-provider.ts:15`, `src/lib/services/mock/index.ts:21` | Yes | HIGH |
 | `GOOGLE_GENAI_API_KEY` | `src/lib/visual-generator.ts:34`, `app/api/translate/route.ts:35` | Yes | HIGH |
 | `GOOGLE_AI_API_KEY` | `src/lib/visual-generator.ts:34` (fallback) | Yes | HIGH |

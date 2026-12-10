@@ -99,12 +99,9 @@ This runbook rotates every production secret referenced by the Disaster Recovery
 - **Notes:** **This key was leaked in commit `8c7bf154` — treat as compromised, rotate first of the AI keys.**
 - **Estimated time:** 10 min.
 
-### 10. `ANTHROPIC_API_KEY`
-- **Purpose:** AI orchestration (`src/lib/ai-orchestration/providers/anthropic-provider.ts`).
-- **Dashboard:** https://console.anthropic.com/settings/keys → Create + revoke.
-- **Vercel env var:** `ANTHROPIC_API_KEY`.
-- **Verification:** Any Elysia / orchestration route that calls Anthropic.
-- **Estimated time:** 5 min.
+### 10. ~~`ANTHROPIC_API_KEY`~~ (retired)
+- **Status:** removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery.
+- **Action:** Do not rotate. Revoke the key and delete the env var from Vercel and the GitHub Actions secrets instead; no code reads it.
 
 ### 11. `OPENROUTER_API_KEY`
 - **Purpose:** Multi-model orchestration (`src/lib/ai-orchestration/providers/openrouter-provider.ts`).

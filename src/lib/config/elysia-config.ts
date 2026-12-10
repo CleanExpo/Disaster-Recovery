@@ -14,7 +14,7 @@ export const ElysiaConfig = t.Object({
   }),
   ai: t.Object({
     openaiApiKey: t.String(),
-    anthropicApiKey: t.String(),
+    // No Anthropic key: removed 10/12/2026, no Anthropic API key in Disaster-Recovery.
     defaultModel: t.String({ default: 'gpt-4-turbo-preview' }),
     maxTokens: t.Number({ default: 4096 }),
     temperature: t.Number({ default: 0.1, minimum: 0, maximum: 2 }),
@@ -51,7 +51,6 @@ export const getElysiaConfig = (): ElysiaConfigType => ({
   },
   ai: {
     openaiApiKey: process.env.OPENAI_API_KEY || '',
-    anthropicApiKey: process.env.ANTHROPIC_API_KEY || '',
     defaultModel: process.env.AI_DEFAULT_MODEL || 'gpt-4-turbo-preview',
     maxTokens: Number(process.env.AI_MAX_TOKENS) || 4096,
     temperature: Number(process.env.AI_TEMPERATURE) || 0.1,

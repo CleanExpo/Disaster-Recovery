@@ -15,6 +15,7 @@ export type DisasterRecoveryConnectionState =
   | 'ready'
   | 'mock'
   | 'blocked'
+  | 'disabled'
   | 'unknown';
 
 export type DisasterRecoveryConnection = {
@@ -53,6 +54,7 @@ function connectionSummary(
     ready: connections.filter((c) => c.state === 'ready').length,
     mock: connections.filter((c) => c.state === 'mock').length,
     blocked: connections.filter((c) => c.state === 'blocked').length,
+    disabled: connections.filter((c) => c.state === 'disabled').length,
     unknown: connections.filter((c) => c.state === 'unknown').length,
   };
 }
@@ -74,7 +76,6 @@ export function buildDisasterRecoveryConnectionStatus(
   const authReady = envSet('NEXTAUTH_SECRET', env) && envSet('NEXTAUTH_URL', env);
   const supabaseReady =
     envSet('NEXT_PUBLIC_SUPABASE_URL', env) && envSet('NEXT_PUBLIC_SUPABASE_ANON_KEY', env);
-  const anthropicReady = envSet('ANTHROPIC_API_KEY', env);
   const openaiReady = envSet('OPENAI_API_KEY', env);
   const elevenLabsReady = envSet('ELEVENLABS_API_KEY', env);
   const stripeReady = envSet('STRIPE_SECRET_KEY', env);
@@ -116,12 +117,12 @@ export function buildDisasterRecoveryConnectionStatus(
     {
       id: 'ai_anthropic',
       label: 'Anthropic AI',
-      state: anthropicReady ? 'ready' : 'blocked',
+      // Disabled by policy (10/12/2026): there is no Anthropic API key in
+      // Disaster-Recovery, so no env var is read and no action is suggested.
+      state: 'disabled',
       safeForMissionControl: true,
-      detail: anthropicReady
-        ? 'Anthropic key present; AI features can run (billing applies on use).'
-        : 'ANTHROPIC_API_KEY is not set — AI features degrade.',
-      nextAction: anthropicReady ? undefined : 'Set ANTHROPIC_API_KEY.',
+      detail:
+        'Disabled by policy: no Anthropic API key in Disaster-Recovery. Anthropic-backed AI features return an ai_disabled result.',
     },
     {
       id: 'ai_openai',

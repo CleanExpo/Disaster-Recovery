@@ -218,7 +218,7 @@ DATABASE_URL=postgresql://...
 
 # Content Generation
 OPENAI_API_KEY=sk-...
-ANTHROPIC_API_KEY=sk-ant-...
+# Anthropic: removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery
 
 # Monitoring
 GOOGLE_SEARCH_CONSOLE_KEY=...
@@ -228,7 +228,7 @@ GOOGLE_ANALYTICS_ID=...
 ### Dependencies
 - Next.js 14+
 - Prisma ORM
-- OpenAI/Anthropic APIs
+- OpenAI API (Anthropic removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery)
 - Tailwind CSS
 - TypeScript
 

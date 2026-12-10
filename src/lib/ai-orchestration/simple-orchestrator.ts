@@ -1,6 +1,11 @@
 /**
  * Simple Orchestrator - Main coordination service
- * Integrates GPT-OSS-120B and Claude for optimal task handling
+ * Integrates GPT-OSS-120B via OpenRouter.
+ *
+ * Claude models are disabled by owner policy (10/12/2026: no Anthropic API key
+ * in Disaster-Recovery). A request routed to a Claude model fails with
+ * AIDisabledError unless one of the router's existing OpenRouter fallbacks
+ * succeeds.
  */
 
 import { 
@@ -13,18 +18,19 @@ import {
 } from './core/types';
 import { IntelligentRouter } from './core/intelligent-router';
 import { OpenRouterProvider } from './providers/openrouter-provider';
-import { AnthropicProvider } from './providers/anthropic-provider';
+import { AIDisabledError, isAIDisabledError } from '@/lib/ai/anthropic-disabled';
+
+/** Models served through OpenRouter. Every other model was an Anthropic model. */
+const OPENROUTER_MODELS: ReadonlyArray<AIModel> = [AIModel.GPT_OSS_120B, AIModel.GPT_4_TURBO];
 
 export class SimpleOrchestrator {
   private router: IntelligentRouter;
   private openrouter: OpenRouterProvider;
-  private anthropic: AnthropicProvider;
   private requestCount = 0;
   
   constructor() {
     this.router = new IntelligentRouter();
     this.openrouter = new OpenRouterProvider();
-    this.anthropic = new AnthropicProvider();
   }
   
   /**
@@ -86,6 +92,7 @@ export class SimpleOrchestrator {
       
     } catch (error) {
       clientLogger.error('Primary execution failed, attempting fallback:', { source: 'ai-orchestration/simple-orchestrator' }, error);
+      let disabledByPolicy = isAIDisabledError(error);
       
       // Try fallback models
       for (const fallbackModel of decision.fallbackModels) {
@@ -101,11 +108,16 @@ export class SimpleOrchestrator {
           
           return fallbackResponse;
         } catch (fallbackError) {
+          disabledByPolicy = disabledByPolicy || isAIDisabledError(fallbackError);
           clientLogger.error(`Fallback ${fallbackModel} failed:`, { source: 'ai-orchestration/simple-orchestrator' }, fallbackError);
         }
       }
       
-      // All attempts failed
+      // All attempts failed. If a disabled model was part of the chain, say so
+      // plainly rather than suggesting a retry could help.
+      if (disabledByPolicy) {
+        throw new AIDisabledError('simple-orchestrator');
+      }
       throw new Error('All AI providers failed. Please try again later.');
     }
   }
@@ -179,9 +191,11 @@ export class SimpleOrchestrator {
   ): Promise<AIResponse> {
     const startTime = Date.now();
     
-    // Determine which provider to use
-    const useOpenRouter = [AIModel.GPT_OSS_120B, AIModel.GPT_4_TURBO].includes(model);
-    const provider = useOpenRouter ? this.openrouter : this.anthropic;
+    // Only OpenRouter models can run; Claude models are disabled by policy.
+    if (!OPENROUTER_MODELS.includes(model)) {
+      throw new AIDisabledError('simple-orchestrator');
+    }
+    const provider = this.openrouter;
     
     // Create system prompt based on context
     const systemPrompt = this.createSystemPrompt(request);
@@ -200,7 +214,7 @@ export class SimpleOrchestrator {
       id: `RESP-${Date.now()}`,
       requestId: request.id,
       model,
-      provider: useOpenRouter ? AIProvider.OPENROUTER : AIProvider.ANTHROPIC,
+      provider: AIProvider.OPENROUTER,
       response: result.response,
       confidence: 0.85, // Default confidence for direct responses
       metadata: {
@@ -235,20 +249,18 @@ export class SimpleOrchestrator {
   }
   
   /**
-   * Test provider connections
+   * Test provider connections. Anthropic is always reported false: it is
+   * disabled by policy and is never contacted.
    */
   async testConnections(): Promise<{
     openrouter: boolean;
-    anthropic: boolean;
+    anthropic: false;
   }> {
-    const [openrouterOk, anthropicOk] = await Promise.all([
-      this.openrouter.testConnection(),
-      this.anthropic.testConnection(),
-    ]);
+    const openrouterOk = await this.openrouter.testConnection();
     
     return {
       openrouter: openrouterOk,
-      anthropic: anthropicOk };
+      anthropic: false };
   }
   
   /**
@@ -260,11 +272,9 @@ export class SimpleOrchestrator {
     requestsProcessed: number;
   }> {
     const connections = await this.testConnections();
-    const allHealthy = connections.openrouter && connections.anthropic;
-    const someHealthy = connections.openrouter || connections.anthropic;
-    
+    // Anthropic is disabled by policy, so it does not count against health.
     return {
-      status: allHealthy ? 'healthy' : someHealthy ? 'degraded' : 'unhealthy',
+      status: connections.openrouter ? 'healthy' : 'unhealthy',
       providers: connections,
       requestsProcessed: this.requestCount };
   }

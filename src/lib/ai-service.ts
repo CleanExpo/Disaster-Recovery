@@ -17,6 +17,17 @@ import {
   AICacheEntry,
 } from '@/types/ai-service';
 import logger from '@/lib/logger';
+import { AIDisabledError } from '@/lib/ai/anthropic-disabled';
+
+/**
+ * Providers switched off by owner policy (10/12/2026: no Anthropic API key in
+ * Disaster-Recovery). They are never selected and never called.
+ */
+const POLICY_DISABLED_PROVIDERS: ReadonlySet<AIProvider> = new Set([AIProvider.ANTHROPIC_CLAUDE]);
+
+function isPolicyDisabled(provider: AIProvider): boolean {
+  return POLICY_DISABLED_PROVIDERS.has(provider);
+}
 
 // Define AIServiceError class since it's not exported from types
 class AIServiceError extends Error {
@@ -158,7 +169,26 @@ export class AIService implements IAIService {
     }
   }
 
-  private selectProvider(context: AITaskContext, preferredProvider?: AIProvider): AIProvider[] {
+  /**
+   * Candidate providers for a request, with policy-disabled providers removed.
+   * `droppedByPolicy` is true when a disabled provider would otherwise have
+   * been tried, so the caller can report "AI disabled" instead of a generic
+   * failure when nothing else is left.
+   */
+  private selectProvider(
+    context: AITaskContext,
+    preferredProvider?: AIProvider,
+  ): { providers: AIProvider[]; droppedByPolicy: boolean } {
+    const candidates = this.selectCandidateProviders(context, preferredProvider);
+    const providers = candidates.filter((p) => !isPolicyDisabled(p));
+    const droppedByPolicy = providers.length < candidates.length;
+    return { providers, droppedByPolicy };
+  }
+
+  private selectCandidateProviders(
+    context: AITaskContext,
+    preferredProvider?: AIProvider,
+  ): AIProvider[] {
     const routing = this.config.routing.find((r) => r.taskType === context.type);
     if (!routing) {
       // Default routing based on task characteristics
@@ -213,6 +243,8 @@ export class AIService implements IAIService {
     }
   }
 
+  // Policy-disabled providers are removed in selectProvider(), the single
+  // place that applies the policy; this check covers config and breakers only.
   private isProviderAvailable(provider: AIProvider): boolean {
     const config = this.config.providers.find((p) => p.provider === provider);
     if (!config || !config.enabled) return false;
@@ -241,6 +273,11 @@ export class AIService implements IAIService {
     messages: AIMessage[],
     context: AITaskContext,
   ): Promise<AIResponse> {
+    // Refuse before any metrics, circuit-breaker or network work.
+    if (isPolicyDisabled(provider)) {
+      throw new AIDisabledError('ai-service');
+    }
+
     const startTime = Date.now();
     const config = this.config.providers.find((p) => p.provider === provider);
 
@@ -258,10 +295,6 @@ export class AIService implements IAIService {
       switch (provider) {
         case AIProvider.OPENROUTER_GPT_OSS_120B:
           response = await this.callOpenRouter(config, messages, context);
-          break;
-
-        case AIProvider.ANTHROPIC_CLAUDE:
-          response = await this.callAnthropic(config, messages, context);
           break;
 
         default:
@@ -343,60 +376,6 @@ export class AIService implements IAIService {
       },
       model: data.model || config.model,
       provider: AIProvider.OPENROUTER_GPT_OSS_120B,
-      responseTime: 0, // Will be set by caller
-    };
-  }
-
-  private async callAnthropic(
-    config: AIProviderConfig,
-    messages: AIMessage[],
-    context: AITaskContext,
-  ): Promise<AIResponse> {
-    const systemMessage = messages.find((m) => m.role === 'system');
-    const conversationMessages = messages.filter((m) => m.role !== 'system');
-
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'x-api-key': config.apiKey,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: config.model,
-        max_tokens: config.maxTokens,
-        temperature: config.temperature,
-        system: systemMessage?.content,
-        messages: conversationMessages.map((m) => ({
-          role: m.role,
-          content: m.content,
-        })),
-      }),
-    });
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new AIServiceError(
-        error.error?.message || `HTTP ${response.status}`,
-        'ANTHROPIC_API_ERROR',
-        response.status >= 500,
-      );
-    }
-
-    const data = await response.json();
-
-    return {
-      content: data.content[0]?.text || '',
-      usage: {
-        promptTokens: data.usage?.input_tokens || 0,
-        completionTokens: data.usage?.output_tokens || 0,
-        totalTokens: (data.usage?.input_tokens || 0) + (data.usage?.output_tokens || 0),
-        cost:
-          ((data.usage?.input_tokens || 0) + (data.usage?.output_tokens || 0)) *
-          config.costPerToken,
-      },
-      model: data.model || config.model,
-      provider: AIProvider.ANTHROPIC_CLAUDE,
       responseTime: 0, // Will be set by caller
     };
   }
@@ -486,7 +465,17 @@ export class AIService implements IAIService {
       }
     }
 
-    const providers = this.selectProvider(context, options?.preferredProvider);
+    const { providers, droppedByPolicy } = this.selectProvider(context, options?.preferredProvider);
+
+    // Every candidate was a policy-disabled provider (Anthropic): report a
+    // clear "AI disabled" result instead of retrying or a generic failure.
+    if (providers.length === 0 && droppedByPolicy) {
+      logger.warn('system', 'AI request refused: provider disabled by policy', {
+        taskType: context.type,
+      });
+      throw new AIDisabledError('ai-service');
+    }
+
     let lastError: AIServiceError | null = null;
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {

@@ -75,7 +75,6 @@
         "security_priority": "MAXIMUM - Site must remain secure",
         "api_keys_available": [
           "ELEVENLABS_API_KEY - Voice narration",
-          "ANTHROPIC_API_KEY - Content generation",
           "OPENROUTER_API_KEY - Model access",
           "SUPABASE credentials - Database",
           "NEXTAUTH_SECRET - Authentication"

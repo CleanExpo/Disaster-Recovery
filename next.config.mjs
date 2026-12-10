@@ -78,7 +78,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https://res.cloudinary.com https://lh3.googleusercontent.com https://*.stripe.com https://www.google-analytics.com https://www.googletagmanager.com",
               "font-src 'self' https://fonts.gstatic.com",
-              "connect-src 'self' https://*.supabase.co https://*.stripe.com https://api.anthropic.com https://api.deepseek.com https://generativelanguage.googleapis.com https://*.firebaseapp.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://go.servicem8.com https://api.servicem8.com https://login.xero.com https://identity.xero.com https://api.xero.com https://appcenter.intuit.com https://oauth.platform.intuit.com https://quickbooks.api.intuit.com https://secure.myob.com https://api.myob.com https://api.ascora.com.au https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
+              "connect-src 'self' https://*.supabase.co https://*.stripe.com https://api.deepseek.com https://generativelanguage.googleapis.com https://*.firebaseapp.com https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://go.servicem8.com https://api.servicem8.com https://login.xero.com https://identity.xero.com https://api.xero.com https://appcenter.intuit.com https://oauth.platform.intuit.com https://quickbooks.api.intuit.com https://secure.myob.com https://api.myob.com https://api.ascora.com.au https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
               "frame-src 'self' https://*.firebaseapp.com https://*.stripe.com https://accounts.google.com https://www.googletagmanager.com",
               "object-src 'none'",
               "base-uri 'self'",
@@ -95,7 +95,8 @@ const nextConfig = {
     // Health-check audit C2 (P1, 2026-04-26): trimmed 5 server-only / unused
     // packages from this list. optimizePackageImports has overhead per entry
     // and is only beneficial for packages that are bundled into client code.
-    // Server-only imports (@anthropic-ai/sdk, used solely in API routes) and
+    // A server-only SDK (the Anthropic SDK, since removed on 10/12/2026: no
+    // Anthropic API key in Disaster-Recovery) and
     // unused packages (@google/generative-ai, exceljs, pdfjs-dist, cmdk —
     // verified zero or near-zero client imports) added build memory pressure
     // for no client-bundle benefit.

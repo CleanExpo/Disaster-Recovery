@@ -13,6 +13,7 @@ import { runDailyOrchestrator } from '@/lib/reddit/orchestrator';
 import type { PostCategory } from '@/lib/reddit/reddit-types';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
+import { aiDisabledResponseBody, isAIDisabledError } from '@/lib/ai/anthropic-disabled';
 
 export const maxDuration = 120;
 
@@ -63,6 +64,12 @@ export async function POST(request: NextRequest) {
       run: result,
     });
   } catch (error: unknown) {
+    // Anthropic is disabled by owner policy (10/12/2026). This is an expected
+    // refusal, not a fault: answer 503 with a stable code and do not report it.
+    if (isAIDisabledError(error)) {
+      log.info('ai_disabled', { feature: error.feature });
+      return NextResponse.json({ success: false, ...aiDisabledResponseBody() }, { status: 503 });
+    }
     captureException(error, {
       tags: { route: '/api/reddit/orchestrator' },
       extra: { requestId: log.requestId },

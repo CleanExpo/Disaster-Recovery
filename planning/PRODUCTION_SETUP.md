@@ -34,10 +34,8 @@ You'll need to obtain the following API keys:
 - Get your API key from Account Settings
 - Required: `OPENROUTER_API_KEY`
 
-#### 3. **Anthropic** (Claude AI)
-- Sign up at https://console.anthropic.com
-- Get your API key from API Keys section
-- Required: `ANTHROPIC_API_KEY`
+#### 3. ~~**Anthropic** (Claude AI)~~ (retired)
+- removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery. Do not set an Anthropic key.
 
 #### 4. **Email Service** (SMTP)
 - Use any SMTP service (SendGrid, Mailgun, AWS SES, etc.)
@@ -71,7 +69,7 @@ STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
 
 # AI Services
 OPENROUTER_API_KEY=sk-or-v1-your_key_here
-ANTHROPIC_API_KEY=sk-ant-api03-your_key_here
+# Anthropic: removed 10 Dec 2026, no Anthropic API key in Disaster-Recovery
 
 # Email
 EMAIL_SERVER_HOST=smtp.sendgrid.net
@@ -131,7 +129,7 @@ When properly configured, you'll see:
 1. Demo Mode banner will disappear
 2. Console will show: "✅ Production Mode Active"
 3. Real payments will process through Stripe
-4. AI responses will use OpenRouter/Anthropic
+4. AI responses will use OpenRouter (Anthropic is disabled)
 5. Emails will send via SMTP
 6. All mock services will be replaced with live integrations
 
@@ -168,7 +166,6 @@ When properly configured, you'll see:
 - Vercel Support: https://vercel.com/support
 - Stripe Support: https://support.stripe.com
 - OpenRouter: support@openrouter.ai
-- Anthropic: support@anthropic.com
 
 ### Platform Support:
 - Email: tech@disasterrecovery.com.au

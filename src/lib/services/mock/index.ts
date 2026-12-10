@@ -34,7 +34,6 @@ export const isProductionMode = () => {
   return !!(
     process.env.STRIPE_SECRET_KEY &&
     process.env.OPENROUTER_API_KEY &&
-    process.env.ANTHROPIC_API_KEY &&
     process.env.EMAIL_SERVER_HOST
   );
 };
@@ -84,7 +83,7 @@ export const getDemoModeStatus = () => {
     message: '✅ Production Mode Active',
     features: {
       payments: 'Live Stripe processing',
-      ai: 'OpenRouter + Anthropic active',
+      ai: 'OpenRouter active (Anthropic disabled by policy)',
       email: 'SMTP active',
       sms: 'Twilio active',
       insurance: 'Live verification',
