@@ -41,6 +41,10 @@ jobs:
     - name: Test build
       run: npm run build
       env:
+        # DR-1027: next build ran out of Node heap on 6 of the 18 failed runs between
+        # 29/11 and 10/12/2026 (every Test build failure). The runner has 16 GB; Node's
+        # default heap is far below that. The build workers inherit this setting.
+        NODE_OPTIONS: '--max-old-space-size=6144'
         SKIP_ENV_VALIDATION: true
         NEXT_TELEMETRY_DISABLED: '1'
         DATABASE_URL: 'postgresql://ci:ci@localhost:5432/ci'
