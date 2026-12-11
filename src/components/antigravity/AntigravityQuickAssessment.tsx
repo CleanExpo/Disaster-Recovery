@@ -60,7 +60,7 @@ const cards: AssessmentCard[] = [
     description: 'Discreet, compliant decontamination and trauma scene recovery operations.',
     icon: '/images/antigravity/logo_3d_trauma.webp',
     iconAlt: 'Biohazard Emergency',
-    href: '/services/biohazard-cleanup',
+    href: '/services/biohazard-cleaning',
   },
   {
     id: 'sewage',

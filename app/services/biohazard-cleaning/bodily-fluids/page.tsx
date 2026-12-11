@@ -2,12 +2,15 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
-import { getServiceChildSections } from '@/lib/content-sections';
+import { getSceneContent } from '@/lib/bio-forensic/scene-content';
+import { getBioSceneSections } from '@/lib/bio-forensic/scene-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
+const scene = getSceneContent('bodily-fluids');
+
 export const metadata: Metadata = {
-  title: 'Bodily Fluid Cleanup',
-  description: 'Professional bodily fluid cleanup services across Australia. 24/7 emergency response for vomit cleanup, human waste.',
+  title: scene.title,
+  description: scene.description,
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/biohazard-cleaning/bodily-fluids',
   },
@@ -54,8 +57,8 @@ export default function BodilyFluidCleanupPage() {
         gradient: 'linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%)',
         heroImage: '/images/generated/disaster-recovery/hero-biohazard.webp',
         icon: <AlertTriangle className="h-12 w-12" />,
-        title: 'Bodily Fluid Cleanup',
-        subtitle: 'Professional bodily fluid cleanup services across Australia. 24/7 emergency response for vomit cleanup, human waste.',
+        title: scene.serviceName,
+        subtitle: scene.heroSubtitle,
       }}
       cta={{ text: 'Get Emergency Help', href: '/claim' }}
       ctaImage="/images/generated/disaster-recovery/cta-biohazard.webp"
@@ -65,7 +68,7 @@ export default function BodilyFluidCleanupPage() {
         { label: 'Biohazard Cleaning', href: '/services/biohazard-cleaning' },
         { label: 'Bodily Fluid Cleanup' },
       ]}
-      sections={getServiceChildSections({ serviceName: 'Bodily Fluid Cleanup', parentCategory: 'Biohazard Cleaning', context: 'vomit and human waste sanitisation' })}
+      sections={getBioSceneSections('bodily-fluids')}
       relatedPages={getRelatedPages('biohazard')}
     />
     </>

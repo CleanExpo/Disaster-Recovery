@@ -48,7 +48,7 @@ const navigation: NavItem[] = [
       { title: 'Fire & Smoke', href: '/services/fire-damage', icon: Flame },
       { title: 'Mould Remediation', href: '/services/mould-remediation', icon: Shield },
       { title: 'Storm Damage', href: '/services/storm-damage', icon: Wind },
-      { title: 'Biohazard Cleaning', href: '/services/biohazard', icon: AlertTriangle },
+      { title: 'Biohazard Cleaning', href: '/services/biohazard-cleaning', icon: AlertTriangle },
       { title: 'Commercial Services', href: '/services/commercial', icon: Building2 },
     ],
   },
