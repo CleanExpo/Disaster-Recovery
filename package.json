@@ -121,7 +121,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "file-type": "^21.0.0",
-    "framer-motion": "^12.23.12",
+    "framer-motion": "^15.0.2",
     "franc": "^6.2.0",
     "googleapis": "^189.0.0",
     "gsap": "^3.15.1",
