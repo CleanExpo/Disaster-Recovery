@@ -140,6 +140,10 @@
   min-height: 28px !important;
   width: auto !important;
   padding: 0 0.25rem 0 0 !important;
+  /* Size to the chosen language, not the longest option; max-width is the fallback */
+  field-sizing: content;
+  max-width: 7.5rem;
+  text-overflow: ellipsis;
 }
 
 /* mobile-fixes.css lets every .flex row wrap on phones, which stacks the globe above the picker */
