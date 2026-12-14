@@ -3,6 +3,13 @@ import Script from 'next/script';
 import { Waves } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
+import {
+  CODE_AFCA,
+  CODE_ALTERNATIVE_TIMETABLE,
+  CODE_CLAIM_DECISION,
+  CODE_CLAIM_INFORMATION,
+  CODE_COMPLAINT_DECISION,
+} from '@/lib/guide-insurance-code';
 
 export const metadata: Metadata = {
   title: 'What to Do After a Flood in Australia — Step-by-Step Guide 2025',
@@ -37,60 +44,59 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'What to Do After a Flood in Australia',
   description: 'Step-by-step flood recovery process for Australian homeowners and tenants.',
-  totalTime: 'P7D',
   supply: [
     { '@type': 'HowToSupply', name: 'Smartphone with camera' },
     { '@type': 'HowToSupply', name: 'Insurance policy documents' },
-    { '@type': 'HowToSupply', name: 'Rubber gloves and boots (for Category 2–3 water)' },
+    { '@type': 'HowToSupply', name: 'Rubber gloves and boots (for contaminated water)' },
   ],
   step: [
     {
       '@type': 'HowToStep',
       position: 1,
       name: 'Confirm safety before entering',
-      text: 'Do not re-enter a flooded property until electricity has been isolated at the mains. Check with your energy provider or an electrician if in doubt. Floodwater (Category 3) is highly contaminated — wear waterproof gloves and boots minimum. Check for structural damage, gas leaks, and unstable ceilings before entering.',
+      text: 'Do not re-enter a flooded property until electricity has been isolated at the mains. Check with your energy provider or an electrician if in doubt. Floodwater can carry sewage, bacteria and chemicals, so treat it as contaminated and wear waterproof gloves and boots. Check for structural damage, gas leaks, and unstable ceilings before entering.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-1',
     },
     {
       '@type': 'HowToStep',
       position: 2,
       name: 'Document all damage before touching anything',
-      text: 'Photograph every room, ceiling, floor, wall, and affected item before removing water or cleaning up. Video walkthroughs are valuable. Your insurer will ask for evidence of the damage, and it cannot be recreated once cleanup begins.',
+      text: 'Photograph every room, ceiling, floor, wall, and affected item before removing water or cleaning up. A video walkthrough can help too. If your insurer asks for evidence of the damage, records made before cleanup show its full extent.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-2',
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Notify your insurer immediately',
-      text: 'Contact your insurer as soon as possible after discovering flood damage, and check whether your policy requires prompt notification. Tell them you need emergency make-safe work to stop further damage, and ask whether they need to approve it first. If your insurer needs more information, the General Insurance Code of Practice says it must tell you what it needs within 10 business days of receiving your claim.',
+      text: `Contact your insurer as soon as possible after discovering flood damage, and check whether your policy requires prompt notification. Tell them you need emergency make-safe work to stop further damage, and ask whether they need to approve it first. ${CODE_CLAIM_INFORMATION}`,
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-3',
     },
     {
       '@type': 'HowToStep',
       position: 4,
       name: 'Begin emergency water extraction',
-      text: 'Lodge an emergency claim with an IICRC-certified restoration contractor as soon as it is safe. Professional extraction equipment removes water from carpet backing and subfloors that household pumps and wet vacuums miss. The US Environmental Protection Agency advises drying water-damaged areas within 24–48 hours to prevent mould growth.',
+      text: 'Lodge an emergency claim with an IICRC-certified restoration contractor as soon as it is safe. Water can remain in carpet backing and subfloors after surfaces look dry. The US Environmental Protection Agency advises drying water-damaged areas within 24–48 hours to prevent mould growth.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-4',
     },
     {
       '@type': 'HowToStep',
       position: 5,
       name: 'Deploy structural drying equipment',
-      text: 'After bulk water extraction, LGR dehumidifiers and air movers are installed throughout the affected area. Thermal imaging is used to locate hidden moisture pockets in walls and ceilings. How long drying takes depends on the water category, the building materials and the size of the affected area. Do not replace flooring, repaint, or close up walls until moisture readings confirm drying is complete.',
+      text: 'After water extraction, drying usually involves dehumidifiers and air movers. Your contractor may use moisture meters and thermal imaging to find hidden moisture in walls and ceilings. How long drying takes depends on the water category, the building materials and the size of the affected area. Do not replace flooring, repaint, or close up walls until moisture readings confirm drying is complete.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-5',
     },
     {
       '@type': 'HowToStep',
       position: 6,
       name: 'Apply antimicrobial treatment',
-      text: 'Surfaces that contacted floodwater should be cleaned and treated with a suitable antimicrobial product, especially after Category 2 or 3 water. Building materials that cannot be dried should be removed and replaced.',
+      text: 'Your contractor will assess whether surfaces that contacted floodwater need cleaning and antimicrobial treatment, and which building materials cannot be dried and need to be removed and replaced.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-6',
     },
     {
       '@type': 'HowToStep',
       position: 7,
       name: 'Monitor for mould and manage your insurance claim',
-      text: 'Monitor for visible mould, musty odours, and elevated humidity in the weeks following the event. Give your insurer the drying records and scope of works from your contractor. If you are unhappy with how your claim is handled, make a complaint to your insurer. Under the General Insurance Code of Practice it must decide your complaint within 30 calendar days, and you can take it to the Australian Financial Complaints Authority (AFCA) if it is not resolved in that time.',
+      text: `Monitor for visible mould, musty odours, and elevated humidity in the weeks following the event. Give your insurer the drying records and scope of works from your contractor. If you are unhappy with how your claim is handled, make a complaint to your insurer. ${CODE_COMPLAINT_DECISION} ${CODE_AFCA}`,
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-7',
     },
   ],
@@ -105,7 +111,7 @@ const faqSchema = {
       name: 'Is it safe to enter my house after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Not until the electricity supply has been isolated at the mains. Floodwater is Category 3 (black water) — highly contaminated with sewage, bacteria, and chemicals. Wear waterproof boots and gloves minimum. Check for structural damage, gas leaks, and unstable ceilings before entering. Contact your energy provider if you are unsure whether power has been safely isolated.',
+        text: 'Not until the electricity supply has been isolated at the mains. Floodwater can carry sewage, bacteria and chemicals, so treat it as contaminated and wear waterproof boots and gloves. Check for structural damage, gas leaks, and unstable ceilings before entering. Contact your energy provider if you are unsure whether power has been safely isolated.',
       },
     },
     {
@@ -121,15 +127,15 @@ const faqSchema = {
       name: 'How quickly does mould grow after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. That is why water extraction and drying should start as soon as it is safe. Mould that takes hold inside wall cavities is harder and more costly to remove.',
+        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. That is why water extraction and drying should start as soon as it is safe.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What is a Category 3 flood event?',
+      name: 'What does the water category mean?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Category 3 (Black Water) is the highest contamination classification in the IICRC S500 water damage standard. It includes floodwater from rivers, creeks and stormwater systems, and sewage backup. Category 3 water poses serious health risks and requires specialist containment, protective equipment, and antimicrobial treatment — not just extraction.',
+        text: 'Restoration contractors assess the category of water damage under the IICRC S500 water damage standard. Your contractor assesses it on site and decides what containment, protective equipment and antimicrobial treatment the job needs.',
       },
     },
     {
@@ -137,7 +143,7 @@ const faqSchema = {
       name: 'Can I clean up flood damage myself?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can safely remove undamaged contents and open windows for ventilation. Do not use consumer wet vacuums as a substitute for professional extraction — they remove surface water only and miss moisture in walls, subfloors, and insulation. DIY cleanup of Category 2–3 flood water is hazardous without protective equipment. Your insurer may also ask for records of the drying work, such as moisture readings.',
+        text: 'You can remove undamaged contents and open windows for ventilation once it is safe to enter. Moisture can stay in walls, subfloors and insulation after surfaces look dry, so ask a restoration contractor to check with moisture meters. Floodwater can be contaminated, so wear protective equipment if you handle anything it touched. Your insurer may also ask for records of the drying work, such as moisture readings.',
       },
     },
     {
@@ -145,7 +151,7 @@ const faqSchema = {
       name: 'What should I do if my insurer is slow to respond after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Under the General Insurance Code of Practice, if your insurer needs more information it must tell you what it needs within 10 business days of receiving your claim. Once it has all the information it needs, it must tell you its decision within 10 business days. If these timeframes are not met, make a complaint to your insurer. It must decide your complaint within 30 calendar days. If the complaint is not resolved in that time, you can take it to the Australian Financial Complaints Authority (AFCA) at afca.org.au.',
+        text: `${CODE_CLAIM_INFORMATION} ${CODE_CLAIM_DECISION} ${CODE_ALTERNATIVE_TIMETABLE} If your insurer is not meeting these timeframes, make a complaint to your insurer. ${CODE_COMPLAINT_DECISION} ${CODE_AFCA}`,
       },
     },
   ],
@@ -180,15 +186,14 @@ export default function WhatToDoAfterFloodPage() {
               <div id="step-1" className="space-y-3 text-gray-300">
                 <p>
                   Do not re-enter a flooded property until electricity has been isolated at the
-                  mains. Water and electricity are an immediately lethal combination. Contact your
-                  energy provider or a licensed electrician if you are uncertain.
+                  mains. Water and electricity together can be lethal. Contact your energy provider
+                  or a licensed electrician if you are uncertain.
                 </p>
                 <p>
-                  Floodwater from overflowing waterways, stormwater systems, or backed-up sewage is
-                  classified as Category 3 (Black Water) in the IICRC S500 water damage standard. It
-                  contains sewage, bacteria, chemicals, and biological hazards. Minimum protective
-                  equipment: waterproof boots and gloves. Full protective equipment should be worn
-                  in heavily affected areas.
+                  Floodwater from overflowing waterways, stormwater systems, or backed-up sewage can
+                  carry sewage, bacteria and chemicals. Treat it as contaminated: wear waterproof
+                  boots and gloves at a minimum. Your restoration contractor will assess the water
+                  category under the IICRC S500 water damage standard.
                 </p>
                 <ul className="text-sm space-y-1 list-disc list-inside text-gray-400">
                   <li>
@@ -214,9 +219,8 @@ export default function WhatToDoAfterFloodPage() {
                   destroyed item.
                 </p>
                 <p>
-                  Your insurer will ask for evidence of the damage, and it cannot be recreated after
-                  cleanup begins. Without it, it can be harder to show the full extent of the
-                  original damage.
+                  If your insurer asks for evidence of the damage, records made before cleanup show
+                  its full extent. Once cleanup starts, that original state is gone.
                 </p>
                 <div
                   style={{
@@ -252,11 +256,7 @@ export default function WhatToDoAfterFloodPage() {
                   emergency make-safe work first, and do not delay that call.
                 </p>
                 <p>
-                  Under the General Insurance Code of Practice, if your insurer needs more
-                  information it must tell you what it needs within{' '}
-                  <strong className="text-white">10 business days</strong> of receiving your claim.
-                  Once it has all the information it needs, it must tell you its decision within 10
-                  business days.
+                  {CODE_CLAIM_INFORMATION} {CODE_CLAIM_DECISION} {CODE_ALTERNATIVE_TIMETABLE}
                 </p>
                 <p>
                   Tell your insurer you need emergency make-safe — including water extraction and
@@ -276,14 +276,16 @@ export default function WhatToDoAfterFloodPage() {
                   restoration contractor as soon as it is safe.
                 </p>
                 <p>
-                  Professional extraction equipment removes water that household pumps and wet
-                  vacuums miss, such as water in carpet backing and subfloor cavities. Moisture left
-                  in these places can lead to mould behind walls and under flooring.
+                  Water can remain in carpet backing and subfloor cavities after surfaces look dry.
+                  Moisture left in these places can lead to mould behind walls and under flooring.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                   {[
                     { label: '24–48 hrs', note: 'Dry within this window to help prevent mould' },
-                    { label: 'Cat 3', note: 'Floodwater classification — highly contaminated' },
+                    {
+                      label: 'Power off',
+                      note: 'Isolate electricity at the mains before you re-enter',
+                    },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -312,9 +314,9 @@ export default function WhatToDoAfterFloodPage() {
             body: (
               <div id="step-5" className="space-y-3 text-gray-300">
                 <p>
-                  After bulk water extraction, LGR (Low Grain Refrigerant) dehumidifiers and
-                  high-velocity air movers are installed throughout all affected areas. Thermal
-                  imaging cameras locate hidden moisture pockets inside walls and under flooring.
+                  After water extraction, drying usually involves dehumidifiers and air movers. Your
+                  contractor may use moisture meters and thermal imaging to find hidden moisture
+                  inside walls and under flooring.
                 </p>
                 <p>
                   Do not repaint, re-carpet, or close up walls until your restoration contractor
@@ -334,14 +336,12 @@ export default function WhatToDoAfterFloodPage() {
             body: (
               <div id="step-6" className="space-y-3 text-gray-300">
                 <p>
-                  Surfaces that contacted floodwater should be cleaned and treated with a suitable
-                  antimicrobial product after the drying phase, especially after Category 2 or 3
-                  water.
+                  Your contractor will assess whether surfaces that contacted floodwater need
+                  cleaning and antimicrobial treatment.
                 </p>
                 <p>
-                  Building materials that cannot be dried to pre-loss moisture baselines —
-                  insulation batts, certain types of particleboard, and saturated plasterboard — are
-                  usually removed and replaced rather than treated.
+                  Building materials that cannot be dried, which can include insulation batts, some
+                  particleboard and saturated plasterboard, are usually removed and replaced.
                 </p>
               </div>
             ),
@@ -352,8 +352,8 @@ export default function WhatToDoAfterFloodPage() {
               <div id="step-7" className="space-y-3 text-gray-300">
                 <p>
                   In the weeks following restoration, monitor for visible mould, musty odours, or
-                  elevated indoor humidity. These are signs that residual moisture was missed during
-                  drying or that new moisture is entering through damaged building fabric.
+                  elevated indoor humidity. These can be signs that moisture was missed during
+                  drying or that new moisture is getting in.
                 </p>
                 <p>
                   Give your insurer the drying records, moisture readings, and scope of works from
@@ -361,10 +361,7 @@ export default function WhatToDoAfterFloodPage() {
                 </p>
                 <p>
                   If your insurer is not meeting the Code of Practice timeframes, make a complaint
-                  in writing. Your insurer must decide it within 30 calendar days. If it is not
-                  resolved in that time, you can take it to the Australian Financial Complaints
-                  Authority (AFCA), whose decisions are binding on the insurer in the way set out in
-                  AFCA&apos;s rules.
+                  in writing. {CODE_COMPLAINT_DECISION} {CODE_AFCA}
                 </p>
               </div>
             ),
@@ -394,7 +391,8 @@ export default function WhatToDoAfterFloodPage() {
           {
             title: 'When Your Insurer Delays Your Claim',
             href: '/guides/insurance/insurer-delays-your-claim',
-            description: 'GICP timeframes and escalation steps if your insurer is slow.',
+            description:
+              'Code of Practice timeframes and escalation steps if your insurer is slow.',
           },
           {
             title: 'What to Do After a Burst Pipe',

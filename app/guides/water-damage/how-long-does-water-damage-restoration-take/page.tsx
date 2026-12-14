@@ -2,6 +2,11 @@ import { Metadata } from 'next';
 import { Clock } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
+import {
+  CODE_ALTERNATIVE_TIMETABLE,
+  CODE_CLAIM_DECISION,
+  CODE_CLAIM_INFORMATION,
+} from '@/lib/guide-insurance-code';
 
 export const metadata: Metadata = {
   title: 'How Long Does Water Damage Restoration Take? — 2025 Guide',
@@ -47,7 +52,7 @@ const faqSchema = {
       name: 'How long does it take to dry out a flooded house?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Drying out a flooded house typically takes 3–5 days with professional drying equipment (LGR dehumidifiers and air movers). Severe flooding or Category 3 (black water) events may take 5–7 days. Household fans and dehumidifiers are not designed to dry wall cavities, subfloors and structural materials, where hidden moisture can lead to mould.',
+        text: 'Drying out a flooded house typically takes 3–5 days with drying equipment such as dehumidifiers and air movers. Severe flooding or Category 3 events may take 5–7 days. Moisture can stay hidden in wall cavities, subfloors and structural materials after surfaces look dry, and hidden moisture can lead to mould.',
       },
     },
     {
@@ -55,7 +60,7 @@ const faqSchema = {
       name: 'Can water damage be fixed quickly?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency make-safe (extraction, containment, drying equipment deployment) happens on Day 1 within hours of dispatch. However, structural drying cannot be rushed — it typically takes 3–5 days to return building materials to pre-loss moisture levels. Closing up walls or repainting before drying is complete can trap moisture and lead to mould.',
+        text: 'Emergency make-safe work, such as extraction and setting up drying equipment, usually starts when the contractor first attends. Structural drying takes longer — it typically takes 3–5 days to dry building materials. Closing up walls or repainting before drying is complete can trap moisture and lead to mould.',
       },
     },
     {
@@ -63,7 +68,7 @@ const faqSchema = {
       name: 'Does Category 3 water damage take longer to restore?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Category 3 (black water from sewage, floodwater, or heavily contaminated sources) requires full containment, PPE protocols, antimicrobial treatment of all affected surfaces, and in many cases removal of porous building materials that cannot be decontaminated. Total restoration time for Category 3 events is typically 2–6 weeks depending on scope.',
+        text: 'It often does. For Category 3 water damage, your contractor assesses what containment, protective equipment and antimicrobial treatment are needed, and porous materials that cannot be cleaned may have to be removed. That extra work can add time; total restoration time for Category 3 events is typically 2–6 weeks depending on scope.',
       },
     },
     {
@@ -71,7 +76,7 @@ const faqSchema = {
       name: 'What happens if water damage is not dried quickly enough?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. Clean (Category 1) water can also become more contaminated the longer it sits. Delays usually mean more materials need to be removed and a larger repair.',
+        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. That is why extraction and drying should start as soon as it is safe.',
       },
     },
     {
@@ -79,7 +84,7 @@ const faqSchema = {
       name: 'How does an insurer know when restoration is complete?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Your contractor's drying records show daily moisture readings. Drying is complete when readings return to the dry standard for each material, which the contractor sets from unaffected areas of the same property. Your insurer may ask for these records together with photographs and the scope of works.",
+        text: "Your contractor's drying records can show the moisture readings taken during drying. Ask your contractor to record the drying goal for each material and the readings that show each goal was met. Your insurer may ask for these records together with photographs and the scope of works.",
       },
     },
   ],
@@ -98,12 +103,12 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Day 1 — Hours 1–6',
     colour: '#EF4444',
     steps: [
-      'Technician dispatch as soon as a certified contractor is confirmed for your area of claim lodgement',
-      'Hazard assessment — electrical isolation, category classification',
-      'Thermal imaging survey to map moisture penetration',
-      'Bulk water extraction — truck-mounted and weighted rover units',
-      'Carpet and pad lifted in severely affected zones',
-      'LGR dehumidifiers and air movers installed immediately after extraction',
+      'Contractor attends once one is confirmed for your area',
+      'Hazard check, including electrical safety and the water category',
+      'Moisture mapping, which may include thermal imaging',
+      'Water extraction',
+      'Carpet and underlay lifted where needed',
+      'Drying equipment set up after extraction',
     ],
   },
   {
@@ -111,24 +116,22 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Days 1–5',
     colour: '#F97316',
     steps: [
-      'Daily moisture readings with moisture meters',
-      'Thermal imaging confirms moisture maps match readings',
-      'Equipment adjusted daily based on readings and psychrometric calculations',
-      'Wall cavity injection ports installed where readings remain elevated',
-      'Subfloor access opened if subfloor readings not declining',
-      'Drying records updated daily',
+      'Moisture readings taken regularly',
+      'Equipment adjusted as readings change',
+      'Wall cavities or subfloors opened where readings stay high',
+      'Drying records kept',
     ],
   },
   {
-    phase: 'Antimicrobial Clearance',
+    phase: 'Clearance',
     duration: 'Day 4–6 (after drying confirmed)',
     colour: '#EAB308',
     steps: [
-      'Final moisture readings confirm all areas at pre-loss baseline',
+      'Final moisture readings checked against the drying goals',
       'Antimicrobial treatment of affected surfaces where needed',
-      'Air quality testing where Category 2–3 contamination was present',
-      'Final photographic documentation of cleared moisture readings',
-      'Equipment removed after final sign-off',
+      'Further testing where the contractor considers it necessary',
+      'Final readings photographed',
+      'Equipment removed',
     ],
   },
   {
@@ -151,7 +154,7 @@ export default function HowLongWaterDamagePage() {
       <AgGuidePageTemplate
         category="Water Damage"
         title="How Long Does Water Damage Restoration Take?"
-        subtitle="3–5 days for structural drying. 1–4 weeks for repairs. Total project time 1–3 weeks for standard events. Here is what happens at each stage and why the timeline cannot be shortened."
+        subtitle="3–5 days for structural drying. 1–4 weeks for repairs. Total project time 1–3 weeks for standard events. Here is what usually happens at each stage."
         author={WATER_DAMAGE_AUTHOR}
         gradient="linear-gradient(135deg, #0C2340 0%, #0369A1 100%)"
         icon={<Clock className="h-10 w-10" />}
@@ -237,21 +240,19 @@ export default function HowLongWaterDamagePage() {
             ),
           },
           {
-            heading: 'Why the Timeline Cannot Be Shortened',
+            heading: 'Why Drying Takes Time',
             body: (
               <div className="space-y-4 text-gray-300">
                 <p>
-                  Structural drying is governed by physics, not speed of work. Water molecules
-                  bonded into timber, concrete, and gypsum must be drawn out by maintaining a
-                  precise vapour pressure differential between the building material and the
-                  surrounding air. This is achieved by running LGR dehumidifiers and air movers
-                  continuously for 3–5 days.
+                  Drying draws moisture out of timber, concrete and plasterboard into the air, where
+                  dehumidifiers remove it. This takes time, and the equipment usually runs
+                  continuously until readings show the materials are dry.
                 </p>
                 <p>
                   Attempting to accelerate by closing up walls, repainting, or relaying flooring
-                  before readings confirm drying is complete will trap residual moisture. That
-                  trapped moisture can lead to mould, requiring the restoration to be reopened — at
-                  greater cost.
+                  before readings confirm drying is complete can trap moisture. That trapped
+                  moisture can lead to mould, requiring the restoration to be reopened — at greater
+                  cost.
                 </p>
                 <div
                   style={{
@@ -351,7 +352,7 @@ export default function HowLongWaterDamagePage() {
                     {
                       factor: 'Water category',
                       detail:
-                        'Category 1 (clean) dries fastest. Category 3 (black water) requires full containment and antimicrobial treatment, which adds time.',
+                        'More contaminated water can need extra work, such as containment, cleaning and removing affected materials, which can add time.',
                     },
                     {
                       factor: 'Time before extraction starts',
@@ -360,18 +361,17 @@ export default function HowLongWaterDamagePage() {
                     },
                     {
                       factor: 'Affected area size',
-                      detail:
-                        'A single bathroom may dry in 3 days. A whole-house flood may take 5–7 days even with full equipment deployment.',
+                      detail: 'Larger affected areas usually take longer to dry.',
                     },
                     {
                       factor: 'Building materials',
                       detail:
-                        'Hardwood subfloors, thick concrete slabs, and dense wall insulation retain moisture longer than carpet, plasterboard, and softwood framing.',
+                        'Some materials, such as concrete slabs and timber subfloors, can hold moisture longer than others.',
                     },
                     {
                       factor: 'Climate and humidity',
                       detail:
-                        "Queensland's tropical humidity extends drying times. Arid SA/WA conditions accelerate them. Equipment output is calibrated accordingly.",
+                        'Local humidity and temperature affect how quickly materials dry. Your contractor sets up the equipment for the conditions.',
                     },
                     {
                       factor: 'Insurer access requirements',
@@ -413,15 +413,14 @@ export default function HowLongWaterDamagePage() {
               <div className="space-y-3 text-gray-300">
                 <p>
                   Ask your insurer whether emergency make-safe — including water extraction and
-                  drying equipment — needs their approval first, and do not delay that call.
-                  Starting early limits mould and escalating damage.
+                  drying equipment — needs their approval first, and do not delay that call. The US
+                  Environmental Protection Agency advises drying water-damaged areas within 24–48
+                  hours to prevent mould growth.
                 </p>
                 <p>
-                  Under the General Insurance Code of Practice, if your insurer needs more
-                  information it must tell you what it needs within 10 business days of receiving
-                  your claim. Once it has all the information it needs, it must tell you its
-                  decision within 10 business days. If these timeframes are not met, you can make a
-                  complaint to your insurer.
+                  {CODE_CLAIM_INFORMATION} {CODE_CLAIM_DECISION} {CODE_ALTERNATIVE_TIMETABLE} If
+                  your insurer is not meeting these timeframes, you can make a complaint to your
+                  insurer.
                 </p>
               </div>
             ),

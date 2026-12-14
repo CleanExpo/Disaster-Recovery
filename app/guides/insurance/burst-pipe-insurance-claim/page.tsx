@@ -2,6 +2,11 @@ import { Metadata } from 'next';
 import { PipetteIcon } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { INSURANCE_GUIDE_AUTHOR } from '@/lib/guide-authors';
+import {
+  CODE_AFCA,
+  CODE_COMPLAINT_DECISION,
+  CODE_DENIAL_REPORTS,
+} from '@/lib/guide-insurance-code';
 
 export const metadata: Metadata = {
   title: 'Burst Pipe Insurance Claim Australia — What Is Covered & What to Do',
@@ -39,7 +44,7 @@ const faqSchema = {
       name: 'Does home insurance cover burst pipe water damage in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Many Australian home and contents policies cover sudden and accidental water damage from burst pipes, including damage to flooring, walls, ceilings, and contents. The key distinction is "sudden" versus "gradual" damage. A slow leak that caused damage over weeks or months may be denied as gradual deterioration. Check your Product Disclosure Statement under "Defined Events" or "Water Damage" inclusions.',
+        text: 'It depends on your policy. Where a policy covers water damage from a burst pipe, cover may include damage to flooring, walls, ceilings and contents. Policies can treat "sudden" and "gradual" damage differently. A slow leak that caused damage over weeks or months may be denied as gradual deterioration. Check your Product Disclosure Statement under "Defined Events" or "Water Damage" inclusions.',
       },
     },
     {
@@ -47,7 +52,7 @@ const faqSchema = {
       name: 'What is the difference between sudden and gradual water damage for insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sudden damage is an unexpected, single event — a pipe that bursts due to pressure, freezing, or a fitting failure. Gradual damage is water that has been seeping slowly over time, often showing signs of staining, mould, or rot that the homeowner should have noticed. If you believe the damage was sudden and the gradual leak characterisation is wrong, dispute it. Under the General Insurance Code of Practice you can ask for the information the insurer relied on in handling your claim.',
+        text: 'Sudden damage is an unexpected, single event — a pipe that bursts due to pressure, freezing, or a fitting failure. Gradual damage is water that has seeped slowly over time, which can show as staining, mould or rot. Your PDS sets out how your policy defines and treats each. If you believe the damage was sudden and the gradual leak characterisation is wrong, you can dispute it. Under the General Insurance Code of Practice you can ask for the information the insurer relied on in handling your claim.',
       },
     },
     {
@@ -63,7 +68,7 @@ const faqSchema = {
       name: 'Will insurance cover the cost of the plumber to fix the burst pipe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Many policies cover the resulting water damage but not the cost of repairing the pipe itself. Check your PDS carefully. A restoration contractor handles the water damage; you will need a separate licensed plumber for the pipe repair.',
+        text: 'Check your PDS. Some policies treat the cost of repairing the pipe itself differently from the water damage it caused. A restoration contractor handles the water damage; you will need a separate licensed plumber for the pipe repair.',
       },
     },
     {
@@ -71,7 +76,7 @@ const faqSchema = {
       name: 'My insurer says the pipe damage was gradual — how do I dispute this?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Request a full written explanation of the insurer's decision including the specific evidence (e.g., assessor report, photographs, moisture readings) used to classify the damage as gradual. If the damage was genuinely sudden, your licensed plumber's report and your restoration contractor's moisture records may contradict the insurer's assessment. Make a complaint to your insurer in writing; under the General Insurance Code of Practice it must decide your complaint within 30 calendar days. If the complaint is not resolved in that time, you can take it to the Australian Financial Complaints Authority (AFCA), whose decisions are binding on the insurer in the way set out in AFCA's rules.",
+        text: `Ask your insurer for its reasons in writing and for the evidence it relied on, such as an assessor report, photographs or moisture readings. ${CODE_DENIAL_REPORTS} If the damage was genuinely sudden, your licensed plumber's report and your restoration contractor's moisture records may support your case. Make a complaint to your insurer in writing. ${CODE_COMPLAINT_DECISION} ${CODE_AFCA}`,
       },
     },
     {
@@ -79,7 +84,7 @@ const faqSchema = {
       name: 'How do I maximise a burst pipe insurance payout?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Document all damage thoroughly before any cleanup. Use an IICRC-certified restoration contractor and keep their drying records and moisture readings. Create a detailed contents inventory with photographs, purchase receipts, and replacement cost quotes. Do not accept a settlement before the full scope of structural damage is confirmed by drying logs and moisture readings — hidden damage inside walls can show up later. If offered a cash settlement, check whether your policy offers repairs instead, and ask your insurer to explain both options.',
+        text: 'Document all damage thoroughly before any cleanup. Use an IICRC-certified restoration contractor and keep their drying records and moisture readings. Create a detailed contents inventory with photographs, purchase receipts, and replacement cost quotes. Consider waiting to accept a settlement until drying records and moisture readings show the full scope of the damage — hidden damage inside walls can show up later. If offered a cash settlement, check whether your policy offers repairs instead, and ask your insurer to explain both options.',
       },
     },
   ],
@@ -108,12 +113,12 @@ export default function BurstPipeInsuranceClaimPage() {
             body: (
               <div className="space-y-4 text-gray-300">
                 <p>
-                  Many Australian home and contents policies cover water damage caused by a burst
-                  pipe as a "defined event" under the policy. Cover can include damage to flooring,
-                  walls, ceilings, built-in cabinetry, and contents.
+                  Whether burst pipe damage is covered depends on your policy. Some home and
+                  contents policies list it as a "defined event". Where it is covered, cover may
+                  include damage to flooring, walls, ceilings, built-in cabinetry, and contents.
                 </p>
                 <p>
-                  The critical distinction insurers draw is between{' '}
+                  Policies can distinguish between{' '}
                   <strong className="text-white">sudden and accidental</strong> damage versus{' '}
                   <strong className="text-white">gradual deterioration</strong>. A pipe that fails
                   without warning is sudden. A pipe that has been slowly seeping behind a wall for
@@ -139,7 +144,7 @@ export default function BurstPipeInsuranceClaimPage() {
                     <li>Emergency make-safe including water extraction and drying</li>
                     <li>Temporary accommodation if the property is uninhabitable</li>
                   </ul>
-                  <strong className="text-white block mt-3 mb-2">What is often excluded:</strong>
+                  <strong className="text-white block mt-3 mb-2">What a policy may exclude:</strong>
                   <ul className="text-sm space-y-1 list-disc list-inside text-gray-300">
                     <li>The cost of repairing or replacing the burst pipe itself</li>
                     <li>Gradual or slow leaks that built up over time</li>
@@ -162,7 +167,7 @@ export default function BurstPipeInsuranceClaimPage() {
                   {
                     n: '2',
                     title: 'Document all damage before touching anything',
-                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or begin any cleanup. This photographic record is essential for your insurance claim and cannot be recreated.',
+                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or begin any cleanup. These photos can help support your insurance claim, and the original state cannot be photographed again once cleanup starts.',
                   },
                   {
                     n: '3',
@@ -177,7 +182,7 @@ export default function BurstPipeInsuranceClaimPage() {
                   {
                     n: '5',
                     title: 'Get the plumber to inspect and document the failure point',
-                    body: "Your licensed plumber's written report identifying the cause of the pipe failure (age of pipe, pressure failure, corrosion, physical damage) is valuable evidence if the insurer attempts to classify the damage as gradual.",
+                    body: "Your licensed plumber's written report identifying the cause of the pipe failure (age of pipe, pressure failure, corrosion, physical damage) can be useful evidence if the insurer considers the damage gradual.",
                   },
                 ].map((step) => (
                   <li
@@ -221,7 +226,7 @@ export default function BurstPipeInsuranceClaimPage() {
             ),
           },
           {
-            heading: '"Gradual Damage" Denials — How to Fight Back',
+            heading: '"Gradual Damage" Denials — How to Respond',
             body: (
               <div className="space-y-4 text-gray-300">
                 <p>
@@ -231,33 +236,27 @@ export default function BurstPipeInsuranceClaimPage() {
                 <p>
                   <strong className="text-white">Request the evidence in writing.</strong> Ask for
                   the specific assessor report, photographs, moisture readings, or engineering
-                  opinion the insurer relied on to reach the gradual damage conclusion. Under the
-                  General Insurance Code of Practice, your insurer must give you access to the
-                  information it relied on in handling your claim, free of charge, generally within
-                  30 calendar days.
+                  opinion the insurer relied on to reach the gradual damage conclusion.{' '}
+                  {CODE_DENIAL_REPORTS}
                 </p>
-                <p>Counter-evidence that helps your case:</p>
+                <p>Evidence that may help your case:</p>
                 <ul className="text-sm space-y-2 list-disc list-inside text-gray-400">
                   <li>
                     Licensed plumber&apos;s report identifying a specific failure point (e.g.,
                     failed O-ring, corrosion fracture, joint failure).
                   </li>
                   <li>
-                    Your restoration contractor&apos;s moisture readings showing a pattern
-                    consistent with a sudden event rather than slow saturation.
+                    Your restoration contractor&apos;s moisture readings, which may help show
+                    whether the damage is consistent with a sudden event.
                   </li>
                   <li>
                     Property inspection records, recent renovation photographs, or maintenance
                     records showing no prior evidence of a leak.
                   </li>
-                  <li>
-                    Water bill records — a gradual leak significant enough to cause building damage
-                    would typically show elevated water consumption over time.
-                  </li>
+                  <li>Water bill records, which may show whether water use rose over time.</li>
                 </ul>
                 <p>
-                  If your complaint to the insurer is not resolved within 30 calendar days, you can
-                  take it to the Australian Financial Complaints Authority (AFCA).
+                  {CODE_COMPLAINT_DECISION} {CODE_AFCA}
                 </p>
               </div>
             ),
@@ -272,9 +271,9 @@ export default function BurstPipeInsuranceClaimPage() {
                 </p>
                 <ul className="space-y-2 text-sm list-disc list-inside text-gray-400">
                   <li>
-                    Do not accept a cash settlement before the full scope of structural damage is
-                    confirmed. Hidden moisture inside walls, under flooring, and in insulation often
-                    becomes visible only after drying is complete.
+                    Consider waiting to accept a cash settlement until the full scope of the damage
+                    is known. Hidden moisture inside walls, under flooring, and in insulation can
+                    become visible only after drying is complete.
                   </li>
                   <li>
                     Ask your IICRC-certified contractor for drying records and moisture readings to
@@ -289,8 +288,8 @@ export default function BurstPipeInsuranceClaimPage() {
                     whether your policy covers replacement cost or indemnity (depreciated) value.
                   </li>
                   <li>
-                    You have the right to seek a second opinion on the scope of damage if you
-                    disagree with the insurer&apos;s assessor.
+                    If you disagree with the insurer&apos;s assessor, you can get your own report on
+                    the scope of damage and give it to your insurer.
                   </li>
                 </ul>
               </div>
