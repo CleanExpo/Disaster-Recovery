@@ -40,7 +40,7 @@ export interface GuideAuthor {
   /** Full name of the person or team */
   name: string;
   /** Job title or role */
-  jobTitle: string;
+  jobTitle?: string;
   /** Professional credentials or certifications */
   credentials?: string[];
   /** Profile or bio URL */
@@ -180,29 +180,38 @@ export function AgGuidePageTemplate({
 
   // Article schema for GEO citation and rich results
   // Enhanced with AI citation signals: dateModified, speakableSpecification, mainEntityOfPage
-  const reviewDate = lastReviewed || '2026-02-26';
+  // DR-1034: a review date is shown only when the page supplies one. There is
+  // no fallback date: a made-up date contradicted pages that record their own.
+  const reviewDate = lastReviewed;
 
-  // Explicit author prop takes priority; fall back to category-derived default
+  // Explicit author prop takes priority; fall back to the category's editorial
+  // team, credited as an organisation with no job title or credentials (DR-1034).
   const resolvedAuthor = author ?? resolveDefaultAuthor(category);
-  const schemaAuthor = {
-    '@type': 'Person',
-    name: resolvedAuthor.name,
-    jobTitle: resolvedAuthor.jobTitle,
-    ...(resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0
-      ? {
-          hasCredential: resolvedAuthor.credentials.map((c) => ({
-            '@type': 'EducationalOccupationalCredential',
-            name: c,
-          })),
-        }
-      : {}),
-    ...(resolvedAuthor.url ? { url: resolvedAuthor.url } : {}),
-    memberOf: {
-      '@type': 'Organization',
-      name: 'Disaster Recovery',
-      url: 'https://disasterrecovery.com.au',
-    },
-  };
+  const schemaAuthor = author
+    ? {
+        '@type': 'Person',
+        name: author.name,
+        ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}),
+        ...(author.credentials && author.credentials.length > 0
+          ? {
+              hasCredential: author.credentials.map((c) => ({
+                '@type': 'EducationalOccupationalCredential',
+                name: c,
+              })),
+            }
+          : {}),
+        ...(author.url ? { url: author.url } : {}),
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Disaster Recovery',
+          url: 'https://disasterrecovery.com.au',
+        },
+      }
+    : {
+        '@type': 'Organization',
+        name: resolvedAuthor.name,
+        ...(resolvedAuthor.url ? { url: resolvedAuthor.url } : {}),
+      };
 
   const articleSchema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -222,7 +231,7 @@ export function AgGuidePageTemplate({
     articleSection: category,
     inLanguage: 'en-AU',
     isAccessibleForFree: true,
-    dateModified: reviewDate,
+    ...(reviewDate ? { dateModified: reviewDate } : {}),
     mainEntityOfPage: {
       '@type': 'WebPage',
     },
@@ -301,12 +310,14 @@ export function AgGuidePageTemplate({
             </div>
           )}
 
-          {/* Last-reviewed badge — freshness signal for users and AI crawlers */}
-          <div className="ag-slide-up-3 ag-guide-reviewed">
-            <span className="ag-guide-reviewed-dot" aria-hidden="true" />
-            Last reviewed{' '}
-            {new Date(reviewDate).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}
-          </div>
+          {/* Last-reviewed badge — only when the page supplies a review date */}
+          {reviewDate && (
+            <div className="ag-slide-up-3 ag-guide-reviewed">
+              <span className="ag-guide-reviewed-dot" aria-hidden="true" />
+              Last reviewed{' '}
+              {new Date(reviewDate).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}
+            </div>
+          )}
         </div>
       </header>
 
@@ -412,16 +423,18 @@ export function AgGuidePageTemplate({
                 </span>
               )}
             </div>
-            <div>
-              <strong>Last reviewed:</strong>{' '}
-              <time dateTime={reviewDate}>
-                {new Date(reviewDate).toLocaleDateString('en-AU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </time>
-            </div>
+            {reviewDate && (
+              <div>
+                <strong>Last reviewed:</strong>{' '}
+                <time dateTime={reviewDate}>
+                  {new Date(reviewDate).toLocaleDateString('en-AU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </time>
+              </div>
+            )}
           </div>
         </div>
       </section>

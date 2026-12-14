@@ -1,43 +1,35 @@
 import type { GuideAuthor } from '@/components/antigravity/AgGuidePageTemplate';
 
 /**
- * Default author for water damage and general restoration guides.
- * IICRC WRT (Water Damage Restoration Technician) + ASD (Applied Structural Drying).
+ * Guide author records, surfaced in the visible citation block and the
+ * Article + Person JSON-LD of every guide page.
+ *
+ * DR-1028 (founder ruling, 14/12/2026): credential lists and "IICRC-Certified"
+ * job titles were removed because nothing on record shows the editorial team
+ * holds them. Add a credential back only with evidence behind it
+ * (src/lib/__tests__/guide-authors.test.ts guards this).
  */
+
+/** Default author for water damage and general restoration guides. */
 export const WATER_DAMAGE_AUTHOR: GuideAuthor = {
   name: 'NRPG Technical Editorial Team',
-  jobTitle: 'IICRC-Certified Water Damage Restoration Specialist',
-  credentials: ['IICRC WRT', 'IICRC ASD'],
   url: 'https://disasterrecovery.com.au/about',
 };
 
-/**
- * Author for insurance and claims-related guides.
- * Highlights IICRC certification and insurance process expertise.
- */
+/** Author for insurance and claims-related guides. */
 export const INSURANCE_GUIDE_AUTHOR: GuideAuthor = {
   name: 'NRPG Technical Editorial Team',
-  jobTitle: 'IICRC-Certified Restoration Specialist & Insurance Claims Adviser',
-  credentials: ['IICRC WRT', 'IICRC ASD', 'IICRC FSRT'],
   url: 'https://disasterrecovery.com.au/about',
 };
 
-/**
- * Author for fire and smoke damage guides.
- */
+/** Author for fire and smoke damage guides. */
 export const FIRE_DAMAGE_AUTHOR: GuideAuthor = {
   name: 'NRPG Technical Editorial Team',
-  jobTitle: 'IICRC-Certified Fire & Smoke Restoration Technician',
-  credentials: ['IICRC FSRT', 'IICRC OCT'],
   url: 'https://disasterrecovery.com.au/about',
 };
 
-/**
- * Author for mould remediation guides.
- */
+/** Author for mould remediation guides. */
 export const MOULD_AUTHOR: GuideAuthor = {
   name: 'NRPG Technical Editorial Team',
-  jobTitle: 'IICRC-Certified Mould Remediation Specialist',
-  credentials: ['IICRC AMRT', 'IICRC WRT'],
   url: 'https://disasterrecovery.com.au/about',
 };
