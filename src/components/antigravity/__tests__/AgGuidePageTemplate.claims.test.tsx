@@ -77,3 +77,18 @@ describe('AgGuidePageTemplate author', () => {
     expect(article.author.jobTitle).toBe('Editor');
   });
 });
+
+describe('AgGuidePageTemplate section anchors', () => {
+  it('gives every section its own id when two headings slug the same', () => {
+    const { html } = render({
+      sections: [
+        { heading: 'Drying & Dehumidifying', body: 'one' },
+        { heading: 'Drying / Dehumidifying', body: 'two' },
+      ],
+    });
+    const ids = [...html.matchAll(/<section id="(section-[^"]+)"/g)].map((m) => m[1]);
+    expect(ids).toEqual(['section-drying-dehumidifying', 'section-drying-dehumidifying-2']);
+    const hrefs = [...html.matchAll(/href="#(section-[^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(ids);
+  });
+});

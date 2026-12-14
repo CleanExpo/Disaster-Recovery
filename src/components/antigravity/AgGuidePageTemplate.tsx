@@ -127,7 +127,7 @@ export function guideHeroImage(category: string, title = ''): string {
   return `${GUIDE_IMAGE_DIR}/cta-water-damage.webp`;
 }
 
-/** Stable anchor id for a section heading. */
+/** Anchor id for a section heading (may repeat; see guideSectionIds). */
 export function guideSectionId(heading: string, index: number): string {
   const slug = heading
     .toLowerCase()
@@ -135,6 +135,23 @@ export function guideSectionId(heading: string, index: number): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 60);
   return slug ? `section-${slug}` : `section-${index + 1}`;
+}
+
+/**
+ * Unique anchor ids for a page's sections, in order. Headings that slug the
+ * same (for example "A & B" and "A / B") get a numeric suffix, so every rail
+ * link points at its own section. Sections without a heading get undefined.
+ */
+export function guideSectionIds(sections: { heading?: string }[]): (string | undefined)[] {
+  const seen = new Set<string>();
+  return sections.map((section, i) => {
+    if (!section.heading) return undefined;
+    const base = guideSectionId(section.heading, i);
+    let id = base;
+    for (let n = 2; seen.has(id); n += 1) id = `${base}-${n}`;
+    seen.add(id);
+    return id;
+  });
 }
 
 /* -------------------------------------------------------------------------- */
@@ -244,9 +261,11 @@ export function AgGuidePageTemplate({
   const heroSrc = heroImage || guideHeroImage(category, title);
 
   // "On this page" entries for the side rail (computer screens only).
+  const sectionIds = guideSectionIds(sections || []);
   const railLinks: { id: string; label: string }[] = [];
   (sections || []).forEach((section, i) => {
-    if (section.heading) railLinks.push({ id: guideSectionId(section.heading, i), label: section.heading });
+    const id = sectionIds[i];
+    if (section.heading && id) railLinks.push({ id, label: section.heading });
   });
   if (faqs && faqs.length > 0) railLinks.push({ id: 'guide-faq', label: 'Frequently asked questions' });
   if (relatedGuides && relatedGuides.length > 0) railLinks.push({ id: 'guide-related', label: 'Related guides' });
@@ -335,7 +354,7 @@ export function AgGuidePageTemplate({
               return (
                 <section
                   key={i}
-                  id={section.heading ? guideSectionId(section.heading, i) : undefined}
+                  id={sectionIds[i]}
                   className={`ag-guide-section${tone}`}
                 >
                   {section.heading && <h2 className="ag-guide-section-heading">{section.heading}</h2>}
