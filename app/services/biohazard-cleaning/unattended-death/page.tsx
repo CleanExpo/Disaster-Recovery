@@ -2,12 +2,15 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
-import { getServiceChildSections } from '@/lib/content-sections';
+import { getSceneContent } from '@/lib/bio-forensic/scene-content';
+import { getBioSceneSections } from '@/lib/bio-forensic/scene-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
+const scene = getSceneContent('unattended-death');
+
 export const metadata: Metadata = {
-  title: 'Unattended Death Cleanup',
-  description: 'Professional unattended death cleanup services across Australia. 24/7 emergency response for decomposition cleanup, deceased estate.',
+  title: scene.title,
+  description: scene.description,
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/biohazard-cleaning/unattended-death',
   },
@@ -61,8 +64,8 @@ export default function UnattendedDeathCleanupPage() {
           gradient: 'linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%)',
           heroImage: '/images/generated/disaster-recovery/hero-biohazard.webp',
           icon: <AlertTriangle className="h-12 w-12" />,
-          title: 'Unattended Death Cleanup',
-          subtitle: 'Professional unattended death cleanup services across Australia. 24/7 emergency response for decomposition cleanup, deceased estate.',
+          title: scene.serviceName,
+          subtitle: scene.heroSubtitle,
         }}
         cta={{ text: 'Get Emergency Help', href: '/claim' }}
         ctaImage="/images/generated/disaster-recovery/cta-biohazard.webp"
@@ -72,7 +75,7 @@ export default function UnattendedDeathCleanupPage() {
           { label: 'Biohazard Cleaning', href: '/services/biohazard-cleaning' },
           { label: 'Unattended Death Cleanup' },
         ]}
-        sections={getServiceChildSections({ serviceName: 'Unattended Death Cleanup', parentCategory: 'Biohazard Cleaning', context: 'decomposition cleanup and deceased estate remediation' })}
+        sections={getBioSceneSections('unattended-death')}
         relatedPages={getRelatedPages('biohazard')}
       />
     </>

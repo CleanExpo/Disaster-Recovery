@@ -6,6 +6,7 @@
  * replaces at build time.
  */
 
+import { typicalPriceSentence } from '@/config/bio-forensic-pricing';
 import type { RedditPostConfig, PostCategory, BrandId, ImageType, GEOSignal } from '../reddit-types';
 
 // ---------------------------------------------------------------------------
@@ -1686,9 +1687,8 @@ Biohazard cleaning in Australia is governed by multiple regulatory bodies:
 - Once released, remediation should begin immediately to prevent secondary contamination
 
 ### Cost
-- Typical unattended death remediation: $5,000–$25,000
-- Trauma scene: $3,000–$15,000
-- Hoarding with biohazard: $8,000–$40,000
+- ${typicalPriceSentence()}
+- Unattended death and hoarding scenes vary widely and are priced after an on-site assessment
 - Costs depend on: extent of contamination, affected materials, property size, disposal requirements
 
 ### Insurance

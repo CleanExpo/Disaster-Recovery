@@ -136,7 +136,7 @@ export default function ProfessionalResponsePricingBreakdownPage() {
                   <strong>Storm damage restoration</strong> — $2,000 to $30,000+ depending on structural damage, water ingress, and whether temporary make-safe (board-up, tarping) was required. Cyclone and severe storm events can push costs well beyond these ranges.
                 </li>
                 <li>
-                  <strong>Sewage and biohazard cleanup</strong> — $3,000 to $25,000+ due to the strict decontamination protocols required for Category 3 contamination. All porous materials contacted by contaminated water must be removed and replaced, and the affected area must pass clearance testing.
+                  <strong>Sewage and Category 3 water cleanup</strong> — $3,000 to $25,000+ due to the strict decontamination protocols required for Category 3 contamination. All porous materials contacted by contaminated water must be removed and replaced, and the affected area must pass clearance testing.
                 </li>
               </ul>
               <p>
