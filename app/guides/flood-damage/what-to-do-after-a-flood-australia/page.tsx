@@ -97,7 +97,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 6,
       name: 'Ask whether anything needs cleaning, treatment or removal',
-      text: 'Ask your contractor whether surfaces that contacted floodwater need cleaning or antimicrobial treatment, and which materials can be dried and which need to be removed.',
+      text: 'Ask your contractor whether surfaces that contacted floodwater need cleaning or antimicrobial treatment, and whether any materials need to be removed rather than dried.',
     },
     {
       '@type': 'HowToStep',
@@ -141,7 +141,7 @@ const faqSchema = {
       name: 'What does the water category mean?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Restoration contractors assess the category of water damage under the IICRC S500 water damage standard. Ask your contractor which category they have assessed and what that means for the work.',
+        text: 'Restoration contractors assess the category of water damage under the IICRC S500 water damage standard. Ask your contractor which category they have assessed and whether it changes the work needed.',
       },
     },
     {
@@ -285,8 +285,8 @@ export default function WhatToDoAfterFloodPage() {
               <div className="space-y-3 text-gray-300">
                 <p>
                   Ask your contractor whether surfaces that contacted floodwater need cleaning or
-                  antimicrobial treatment, and which materials can be dried and which need to be
-                  removed.
+                  antimicrobial treatment, and whether any materials need to be removed rather than
+                  dried.
                 </p>
               </div>
             ),

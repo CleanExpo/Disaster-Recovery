@@ -116,8 +116,8 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Days 1–5',
     colour: '#F97316',
     questions: [
-      'How often will you take moisture readings?',
-      'What is the drying goal for each material?',
+      'Will you take moisture readings, and how often?',
+      'Will you set a drying goal for each material?',
       'Will any wall cavities or subfloors need to be opened?',
       'Will you give me copies of the drying records?',
     ],
@@ -127,10 +127,10 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Day 4–6 (after drying confirmed)',
     colour: '#EAB308',
     questions: [
-      'How will you confirm each material has reached its drying goal?',
+      'How will you confirm that drying is complete?',
       'Do any surfaces need antimicrobial treatment?',
       'Is any further testing needed?',
-      'When will the equipment be removed?',
+      'If drying equipment is used, when will it be removed?',
     ],
   },
   {
@@ -140,7 +140,7 @@ const timelinePhases: TimelinePhase[] = [
     questions: [
       'Do any materials need to be replaced?',
       'If repairs are needed, who will carry them out, and when will they start?',
-      'Who signs off the work at handover?',
+      'Will anyone sign off the work at handover, and if so, who?',
     ],
   },
 ];

@@ -70,7 +70,7 @@ const faqSchema = {
       name: 'Will insurance cover the cost of the plumber to fix the burst pipe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Check your PDS for how it treats the cost of repairing the pipe itself, and ask who will carry out the licensed plumbing work.',
+        text: 'Check your PDS for how it treats the cost of repairing the pipe itself, and ask whether a licensed plumber will carry out the repair.',
       },
     },
     {
@@ -264,8 +264,8 @@ export default function BurstPipeInsuranceClaimPage() {
                 <p>Before you accept a settlement:</p>
                 <ul className="space-y-2 text-sm list-disc list-inside">
                   <li>
-                    Ask your IICRC-certified contractor for the drying records and moisture readings
-                    for your claim.
+                    Ask your restoration contractor for the drying records and moisture readings for
+                    your claim.
                   </li>
                   <li>
                     Record contents losses with photographs, purchase receipts, serial numbers, and
