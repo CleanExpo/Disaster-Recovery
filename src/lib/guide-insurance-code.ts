@@ -5,7 +5,7 @@
  * than the Code leaves out some of its conditions and exceptions (wholesale
  * policies and co-insurance, paragraph 84, proceedings under paragraph 85),
  * so a guide page points the reader to their insurer and to the Code instead
- * of restating a deadline. Do not add "business days" or "calendar days" here.
+ * of restating a deadline. Do not add a Code deadline here.
  *
  * Source: General Insurance Code of Practice (takes effect 5 October 2021,
  * updated October 2023), https://insurancecouncil.com.au/cop/ , read on
