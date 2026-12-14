@@ -8,7 +8,7 @@ import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 export const metadata: Metadata = {
   title: 'How Long Does Water Damage Restoration Take? — 2025 Guide',
   description:
-    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Your contractor will give you a timeline after inspecting the damage. The restoration stages explained.',
+    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Ask your contractor for a timeline after they inspect the damage. The restoration stages explained.',
   keywords: [
     'how long does water damage restoration take',
     'water damage restoration timeline',
@@ -49,7 +49,7 @@ const faqSchema = {
       name: 'How long does it take to dry out a flooded house?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Drying out a flooded house typically takes 3–5 days. Severe flooding or Category 3 events may take 5–7 days. Your contractor will give you a timeline after inspecting the damage.',
+        text: 'Drying out a flooded house typically takes 3–5 days. Severe flooding or Category 3 events may take 5–7 days. Ask your contractor for a timeline after they inspect the damage.',
       },
     },
     {
@@ -78,7 +78,7 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'How does an insurer know when restoration is complete?',
+      name: 'What records should I keep to show drying is complete?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Ask your contractor to record the drying goal for each material and the readings that show each goal was met. Keep these records with your photographs and the scope of works in case your insurer asks for them.',
@@ -241,8 +241,8 @@ export default function HowLongWaterDamagePage() {
                   ))}
                 </div>
                 <p style={{ fontSize: '0.8rem', color: 'var(--ag-text-muted)', marginTop: '1rem' }}>
-                  These are typical ranges, not a commitment for your property. Your contractor will
-                  give you a timeline after inspecting the damage.
+                  These are typical ranges, not a commitment for your property. Ask your contractor
+                  for a timeline after they inspect the damage.
                 </p>
               </div>
             ),

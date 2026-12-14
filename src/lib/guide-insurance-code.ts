@@ -14,8 +14,7 @@
 
 export const GENERAL_INSURANCE_CODE_URL = 'https://insurancecouncil.com.au/cop/';
 
-const APPLIES =
-  'The General Insurance Code of Practice applies if your insurer has adopted it; the Insurance Council of Australia publishes a list of insurers that have.';
+const APPLIES = 'The General Insurance Code of Practice applies if your insurer has adopted it.';
 
 const CLAIM_INFORMATION =
   'Under the Code, if your insurer needs further information or an assessment, it will tell you what information it needs within 10 business days of receiving your claim.';

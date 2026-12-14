@@ -236,10 +236,7 @@ export default function BurstPipeInsuranceClaimPage() {
                 </p>
                 <p>Evidence you can give your insurer:</p>
                 <ul className="text-sm space-y-2 list-disc list-inside">
-                  <li>
-                    Your licensed plumber&apos;s report on the failure point (for example, a failed
-                    O-ring, a corrosion fracture or a joint failure).
-                  </li>
+                  <li>Your licensed plumber&apos;s report on the cause of the failure.</li>
                   <li>Your restoration contractor&apos;s moisture readings and drying records.</li>
                   <li>Inspection, renovation or maintenance records for the property.</li>
                   <li>Your water bills.</li>
@@ -300,7 +297,7 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             title: 'Insurance Depreciation on Water Damage',
             href: '/guides/insurance/insurance-depreciation-water-damage',
-            description: 'How depreciation can affect a water damage claim.',
+            description: 'What to ask about depreciation on a water damage claim.',
           },
           {
             title: 'When Your Insurer Delays Your Claim',
