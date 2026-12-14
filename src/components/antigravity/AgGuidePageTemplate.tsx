@@ -37,6 +37,14 @@ export interface RelatedGuide {
 }
 
 export interface GuideAuthor {
+  /**
+   * What the record describes. Only a record that says 'Person' is published
+   * as a person, with its job title and credentials. Anything else, including
+   * the editorial-team records, is credited as an organisation by name and url
+   * only, so the template never asserts personhood or qualifications the record
+   * does not state (DR-1034).
+   */
+  type?: 'Person' | 'Organization';
   /** Full name of the person or team */
   name: string;
   /** Job title or role */
@@ -86,8 +94,8 @@ export interface AgGuidePageTemplateProps {
   /** Optional stats for the guide hero (e.g. [{ label: 'Updated', value: '2026' }]) */
   stats?: { label: string; value: string }[];
   /**
-   * Named author for E-E-A-T and GEO signals.
-   * When provided, Article schema author becomes a Person; otherwise falls back to Organization.
+   * Author credit. Defaults to the category's editorial team. The Article schema
+   * names a Person only when the record has type 'Person'; otherwise an Organization.
    */
   author?: GuideAuthor;
 }
@@ -202,33 +210,34 @@ export function AgGuidePageTemplate({
   const reviewDate = lastReviewed;
 
   // Explicit author prop takes priority; fall back to the category's editorial
-  // team, credited as an organisation with no job title or credentials (DR-1034).
+  // team. The schema states only what the record states (DR-1034): a person
+  // only when the record says so, and no affiliation the record does not give.
   const resolvedAuthor = author ?? resolveDefaultAuthor(category);
-  const schemaAuthor = author
+  const authorIsPerson = resolvedAuthor.type === 'Person';
+  const schemaAuthor = authorIsPerson
     ? {
         '@type': 'Person',
-        name: author.name,
-        ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}),
-        ...(author.credentials && author.credentials.length > 0
+        name: resolvedAuthor.name,
+        ...(resolvedAuthor.jobTitle ? { jobTitle: resolvedAuthor.jobTitle } : {}),
+        ...(resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0
           ? {
-              hasCredential: author.credentials.map((c) => ({
+              hasCredential: resolvedAuthor.credentials.map((c) => ({
                 '@type': 'EducationalOccupationalCredential',
                 name: c,
               })),
             }
           : {}),
-        ...(author.url ? { url: author.url } : {}),
-        memberOf: {
-          '@type': 'Organization',
-          name: 'Disaster Recovery',
-          url: 'https://disasterrecovery.com.au',
-        },
+        ...(resolvedAuthor.url ? { url: resolvedAuthor.url } : {}),
       }
     : {
         '@type': 'Organization',
         name: resolvedAuthor.name,
         ...(resolvedAuthor.url ? { url: resolvedAuthor.url } : {}),
       };
+
+  // The approved claim-form sentence belongs only beside a link to the claim form.
+  const ctaIsClaim = !!cta && /^\/claim(?:[/?#]|$)/.test(cta.href);
+  const CLAIM_SENTENCE = 'Lodge a claim and a qualified local NRPG contractor will contact you.';
 
   const articleSchema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -389,9 +398,7 @@ export function AgGuidePageTemplate({
               )}
               {cta && (
                 <div className="ag-guide-rail-card">
-                  <p className="ag-guide-rail-card-text">
-                    Lodge a claim and a qualified local NRPG contractor will contact you.
-                  </p>
+                  {ctaIsClaim && <p className="ag-guide-rail-card-text">{CLAIM_SENTENCE}</p>}
                   <Link href={cta.href} className="ag-guide-rail-button">
                     {cta.text}
                   </Link>
@@ -434,8 +441,8 @@ export function AgGuidePageTemplate({
             </div>
             <div>
               <strong>Author:</strong> {resolvedAuthor.name}
-              {resolvedAuthor.jobTitle && ` — ${resolvedAuthor.jobTitle}`}
-              {resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0 && (
+              {authorIsPerson && resolvedAuthor.jobTitle && ` — ${resolvedAuthor.jobTitle}`}
+              {authorIsPerson && resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0 && (
                 <span className="ag-guide-citation-muted">
                   {' '}
                   ({resolvedAuthor.credentials.join(', ')})
@@ -464,7 +471,7 @@ export function AgGuidePageTemplate({
           <div className="ag-cta-background" />
           <div className="ag-container ag-guide-cta-inner">
             <h2>Need help with damage to your property?</h2>
-            <p>Lodge a claim and a qualified local NRPG contractor will contact you.</p>
+            {ctaIsClaim && <p>{CLAIM_SENTENCE}</p>}
             <Link href={cta.href} className="ag-btn-primary-glow">
               {cta.text}
             </Link>

@@ -27,6 +27,12 @@ vi.mock('next/image', () => ({
 }));
 
 import { AgGuidePageTemplate } from '../AgGuidePageTemplate';
+import {
+  WATER_DAMAGE_AUTHOR,
+  INSURANCE_GUIDE_AUTHOR,
+  FIRE_DAMAGE_AUTHOR,
+  MOULD_AUTHOR,
+} from '@/lib/guide-authors';
 
 function render(props: Partial<Parameters<typeof AgGuidePageTemplate>[0]> = {}) {
   const html = renderToStaticMarkup(
@@ -68,13 +74,52 @@ describe('AgGuidePageTemplate author', () => {
     expect(authorRow).not.toMatch(/IICRC|certified|adviser|specialist|technician/i);
   });
 
-  it('uses the author a page passes, as a Person, with what the page supplies', () => {
+  it('credits every editorial-team record as an organisation even when a page passes it', () => {
+    for (const record of [WATER_DAMAGE_AUTHOR, INSURANCE_GUIDE_AUTHOR, FIRE_DAMAGE_AUTHOR, MOULD_AUTHOR]) {
+      const { article } = render({ author: record });
+      expect(article.author).toEqual({
+        '@type': 'Organization',
+        name: record.name,
+        url: record.url,
+      });
+    }
+  });
+
+  it('publishes a person only when the record says Person, with only what it supplies', () => {
     const { article } = render({
-      author: { name: 'Jane Citizen', jobTitle: 'Editor', url: 'https://disasterrecovery.com.au/about' },
+      author: { type: 'Person', name: 'Jane Citizen', jobTitle: 'Editor', url: 'https://disasterrecovery.com.au/about' },
     });
-    expect(article.author['@type']).toBe('Person');
-    expect(article.author.name).toBe('Jane Citizen');
-    expect(article.author.jobTitle).toBe('Editor');
+    expect(article.author).toEqual({
+      '@type': 'Person',
+      name: 'Jane Citizen',
+      jobTitle: 'Editor',
+      url: 'https://disasterrecovery.com.au/about',
+    });
+  });
+
+  it('never shows a job title or credentials for a record that is not a person', () => {
+    const { html, article } = render({
+      author: { name: 'Some Team', jobTitle: 'Certified Specialist', credentials: ['IICRC WRT'] },
+    });
+    expect(article.author).toEqual({ '@type': 'Organization', name: 'Some Team' });
+    const authorRow = html.match(/<strong>Author:<\/strong>([\s\S]*?)<\/div>/)?.[1] ?? '';
+    expect(authorRow).not.toMatch(/Certified|IICRC/);
+  });
+});
+
+describe('AgGuidePageTemplate claim sentence', () => {
+  const SENTENCE = 'Lodge a claim and a qualified local NRPG contractor will contact you.';
+
+  it('shows the claim-form sentence beside a link to the claim form', () => {
+    const { html } = render({ cta: { text: 'Lodge a claim', href: '/claim' } });
+    expect(html.split(SENTENCE).length - 1).toBe(2);
+  });
+
+  it('does not show it beside a link that goes anywhere else', () => {
+    for (const href of ['/contractor', '/contact', '/claims-guide']) {
+      const { html } = render({ cta: { text: 'Go', href } });
+      expect(html).not.toContain(SENTENCE);
+    }
   });
 });
 
