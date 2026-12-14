@@ -3,7 +3,12 @@ import Script from 'next/script';
 import { Waves } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
-import { CODE_CLAIM_TIMEFRAMES, CODE_COMPLAINTS } from '@/lib/guide-insurance-code';
+import {
+  CODE_CLAIMS,
+  CODE_COMPLAINTS,
+  CODE_READ,
+  GENERAL_INSURANCE_CODE_URL,
+} from '@/lib/guide-insurance-code';
 import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 
 export const metadata: Metadata = {
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
 const SAFE_TO_RETURN =
   'If you were evacuated, do not return until emergency services say it is safe. In NSW, the State Emergency Service advises residents when it is safe to return to a flood-affected area.';
 const STRUCTURE_AND_ASBESTOS =
-  'The NSW State Emergency Service advises making sure your property is structurally stable before you enter, checking windows, walls and the roof for damage, and being cautious of poisons, including asbestos.';
+  'After flash flooding, the NSW State Emergency Service advises making sure your property is structurally stable before you enter, checking windows, walls and the roof for damage, and being cautious of poisons, including asbestos.';
 const FLOODWATER_CONTENTS =
   "Victoria's State Emergency Service warns that floodwater may contain sewage and debris, so avoid contact with it.";
 const GENERATOR =
@@ -68,13 +73,13 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 2,
       name: 'Photograph the damage before cleaning up',
-      text: 'Photograph every room, ceiling, floor, wall, and affected item before removing water or cleaning up. A video walkthrough can help too. Photographs and video record the visible condition before clean-up.',
+      text: 'Photograph and video every room, ceiling, floor, wall, and affected item before removing water or cleaning up.',
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Notify your insurer',
-      text: `Contact your insurer as soon as possible after discovering flood damage, and check whether your policy requires prompt notification. Ask whether they need to approve emergency make-safe work first. ${CODE_CLAIM_TIMEFRAMES}`,
+      text: `Contact your insurer as soon as possible after discovering flood damage, and check whether your policy requires prompt notification. Ask whether they need to approve emergency make-safe work first. ${CODE_CLAIMS}`,
     },
     {
       '@type': 'HowToStep',
@@ -152,7 +157,7 @@ const faqSchema = {
       name: 'What should I do if my insurer is slow to respond after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `${CODE_CLAIM_TIMEFRAMES} If your insurer is not meeting these timeframes, make a complaint to your insurer. ${CODE_COMPLAINTS}`,
+        text: `${CODE_CLAIMS} If you are unhappy with how your claim is handled, make a complaint to your insurer. ${CODE_COMPLAINTS} ${CODE_READ}`,
       },
     },
   ],
@@ -202,8 +207,7 @@ export default function WhatToDoAfterFloodPage() {
                 <p>
                   Before removing water, lifting carpet, or cleaning up, photograph and video every
                   affected room. Walk through the whole property, and capture ceilings, walls,
-                  flooring, and every damaged item. Photographs and video record the visible
-                  condition before clean-up.
+                  flooring, and every damaged item.
                 </p>
                 <div
                   style={{
@@ -238,7 +242,13 @@ export default function WhatToDoAfterFloodPage() {
                   check whether your policy requires prompt notification. Ask whether the insurer
                   needs to approve emergency make-safe work first, and do not delay that call.
                 </p>
-                <p>{CODE_CLAIM_TIMEFRAMES}</p>
+                <p>
+                  {CODE_CLAIMS}{' '}
+                  <a href={GENERAL_INSURANCE_CODE_URL}>
+                    Read the General Insurance Code of Practice
+                  </a>
+                  .
+                </p>
                 <p>Send your insurer the photographs you took before cleaning up.</p>
               </div>
             ),
@@ -294,8 +304,12 @@ export default function WhatToDoAfterFloodPage() {
                   your contractor.
                 </p>
                 <p>
-                  If your insurer is not meeting the Code of Practice timeframes, make a complaint
-                  in writing. {CODE_COMPLAINTS}
+                  If you are unhappy with how your claim is handled, make a complaint to your
+                  insurer in writing. {CODE_COMPLAINTS}{' '}
+                  <a href={GENERAL_INSURANCE_CODE_URL}>
+                    Read the General Insurance Code of Practice
+                  </a>
+                  .
                 </p>
               </div>
             ),

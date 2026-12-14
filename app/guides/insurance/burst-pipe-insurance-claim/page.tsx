@@ -2,7 +2,12 @@ import { Metadata } from 'next';
 import { PipetteIcon } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { INSURANCE_GUIDE_AUTHOR } from '@/lib/guide-authors';
-import { CODE_COMPLAINTS, CODE_DENIAL } from '@/lib/guide-insurance-code';
+import {
+  CODE_COMPLAINTS,
+  CODE_DENIAL,
+  CODE_READ,
+  GENERAL_INSURANCE_CODE_URL,
+} from '@/lib/guide-insurance-code';
 import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 
 export const metadata: Metadata = {
@@ -73,7 +78,7 @@ const faqSchema = {
       name: 'My insurer says the pipe damage was gradual — how do I dispute this?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Ask your insurer for its reasons in writing and for the information it relied on. ${CODE_DENIAL} You can give your insurer your licensed plumber's report and your restoration contractor's moisture records. If you disagree with the outcome, make a complaint to your insurer in writing. ${CODE_COMPLAINTS}`,
+        text: `Ask your insurer for its reasons in writing and for the information it relied on. ${CODE_DENIAL} You can give your insurer your licensed plumber's report and your restoration contractor's moisture records. If you disagree with the outcome, make a complaint to your insurer in writing. ${CODE_COMPLAINTS} ${CODE_READ}`,
       },
     },
     {
@@ -243,7 +248,11 @@ export default function BurstPipeInsuranceClaimPage() {
                 </ul>
                 <p>
                   If you disagree with the outcome, make a complaint to your insurer in writing.{' '}
-                  {CODE_COMPLAINTS}
+                  {CODE_COMPLAINTS}{' '}
+                  <a href={GENERAL_INSURANCE_CODE_URL}>
+                    Read the General Insurance Code of Practice
+                  </a>
+                  .
                 </p>
               </div>
             ),
@@ -263,8 +272,8 @@ export default function BurstPipeInsuranceClaimPage() {
                     replacement cost quotes.
                   </li>
                   <li>
-                    Ask whether your policy covers replacement cost or indemnity (depreciated)
-                    value.
+                    Ask your insurer how it calculates a settlement and whether depreciation
+                    applies.
                   </li>
                   <li>
                     If you are offered a cash settlement, ask whether your policy offers repairs

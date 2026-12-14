@@ -2,7 +2,11 @@ import { Metadata } from 'next';
 import { Clock } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
-import { CODE_CLAIM_TIMEFRAMES } from '@/lib/guide-insurance-code';
+import {
+  CODE_CLAIMS,
+  CODE_COMPLAINTS,
+  GENERAL_INSURANCE_CODE_URL,
+} from '@/lib/guide-insurance-code';
 import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 
 export const metadata: Metadata = {
@@ -356,8 +360,12 @@ export default function HowLongWaterDamagePage() {
                   {EPA_DRY_WITHIN}
                 </p>
                 <p>
-                  {CODE_CLAIM_TIMEFRAMES} If your insurer is not meeting these timeframes, you can
-                  make a complaint to your insurer.
+                  {CODE_CLAIMS} If you are unhappy with how your claim is handled, make a complaint
+                  to your insurer. {CODE_COMPLAINTS}{' '}
+                  <a href={GENERAL_INSURANCE_CODE_URL}>
+                    Read the General Insurance Code of Practice
+                  </a>
+                  .
                 </p>
               </div>
             ),
