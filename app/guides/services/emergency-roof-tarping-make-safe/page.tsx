@@ -22,7 +22,7 @@ const faqSchema = {
       name: 'Is emergency roof tarping covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Emergency roof tarping is covered as an emergency make-safe measure under most Australian home insurance policies. Your policy requires you to take reasonable steps to prevent further damage after an insured event — roof tarping fulfils this obligation and is reimbursable. Through the Disaster Recovery platform, we bill you directly so tarping begins immediately without waiting for insurer approval. Your contractor provides full documentation for reimbursement.',
+        text: 'Emergency roof tarping is usually treated as an emergency make-safe measure under most Australian home insurance policies, but check your policy or ask your insurer. Most policies require you to take reasonable steps to prevent further damage after an insured event, and roof tarping is a common example. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -129,11 +129,9 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     unsafe to access until the situation is assessed.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>NRPG dispatch timing:</strong> NRPG emergency contractors are
-                    dispatched as soon as a certified contractor is confirmed for your area of storm clearance for roof tarping and
-                    emergency board-up. Submit your claim through the Disaster Recovery
-                    platform before the storm has fully passed to secure your place in
-                    the dispatch queue.
+                    <strong>Timing:</strong> The contractor confirms timing for your area.
+                    Lodge your claim through the Disaster Recovery platform as early as
+                    possible.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
@@ -173,8 +171,8 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     <strong>You do not need insurer approval first:</strong> Emergency make-safe
                     works — including roof tarping — do not require insurer pre-approval. You
                     have the right to engage a contractor immediately to fulfil your duty to
-                    mitigate. Through the Disaster Recovery platform, we bill you directly so
-                    work begins without delay.
+                    mitigate. Your IICRC-certified contractor bills you directly, not your
+                    insurer.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Documentation is critical:</strong> Your contractor photographs all
@@ -264,7 +262,7 @@ export default function EmergencyRoofTarpingMakeSafePage() {
           {
             question: 'Is emergency roof tarping covered by insurance?',
             answer:
-              'Yes. Emergency roof tarping is covered as an emergency make-safe measure under most Australian home insurance policies. Your policy requires you to take reasonable steps to prevent further damage after an insured event — roof tarping fulfils this obligation and is reimbursable. Through the Disaster Recovery platform, we bill you directly so tarping begins immediately without waiting for insurer approval. Your contractor provides full documentation for reimbursement.',
+              'Emergency roof tarping is usually treated as an emergency make-safe measure under most Australian home insurance policies, but check your policy or ask your insurer. Most policies require you to take reasonable steps to prevent further damage after an insured event, and roof tarping is a common example. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
           },
           {
             question: 'How quickly should I get my roof tarped after storm damage?',

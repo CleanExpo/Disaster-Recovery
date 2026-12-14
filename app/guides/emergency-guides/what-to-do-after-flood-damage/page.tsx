@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'Does my insurance cover flood damage restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. We bill you directly so work can begin immediately \u2014 no waiting for insurer approval. We provide full documentation including photos, moisture readings, and itemised invoices to support your reimbursement claim.',
+        text: 'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -143,7 +143,7 @@ export default function WhatToDoAfterFloodDamagePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Professional restoration teams work around the clock during this critical window. The
+                Drying during this critical window matters. The
                 faster drying begins, the more materials can be saved and the lower the overall
                 restoration cost.
               </p>
@@ -198,7 +198,7 @@ export default function WhatToDoAfterFloodDamagePage() {
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>DIY may be appropriate for:</strong> Small spills on hard surfaces (less than
-                  2 square metres), minor appliance leaks caught within minutes, surface water on tiles
+                  2 square metres), minor appliance leaks caught early, surface water on tiles
                   that has not reached walls or underlay. Use fans, towels, and a household dehumidifier.
                   Monitor for 48 hours for any signs of lingering moisture or odour.
                 </li>
@@ -244,7 +244,7 @@ export default function WhatToDoAfterFloodDamagePage() {
         {
           question: 'Does my insurance cover flood damage restoration?',
           answer:
-            'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. We bill you directly so work can begin immediately — no waiting for insurer approval. We provide full documentation including photos, moisture readings, and itemised invoices to support your reimbursement claim.',
+            'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I stay in my home during flood damage restoration?',

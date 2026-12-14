@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { BookOpen } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Best Restoration Companies in Australia: How to Choose',
@@ -44,7 +45,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         name: 'How much does disaster restoration typically cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. We bill you directly with a transparent, written scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided to support your insurance reimbursement claim.',
+          text: 'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. Your IICRC-certified contractor bills you directly, not your insurer, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -96,10 +97,9 @@ export default function BestRestorationCompanyAustraliaPage() {
                   certification numbers and verify them on the IICRC website.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>24/7 availability:</strong> Disasters do not wait for business hours.
-                  A credible restoration company offers genuine round-the-clock emergency response
-                  — not just an answering service. Ask what their average response time is and
-                  whether they guarantee on-site arrival within a specific window.
+                  <strong>After-hours availability:</strong> Disasters do not wait for business hours.
+                  Ask how the company handles after-hours emergencies and what response time it
+                  can confirm for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Insurance claims experience:</strong> Your restoration company should
@@ -173,7 +173,7 @@ export default function BestRestorationCompanyAustraliaPage() {
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Submit your claim online:</strong> Complete the online claim form with
-                  details of the damage, your location and any photos you have. The form takes
+                  details of the damage and your location. Keep any photos on your phone; your contractor will collect them when they contact you. The form takes
                   approximately 5 minutes.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
@@ -183,15 +183,7 @@ export default function BestRestorationCompanyAustraliaPage() {
                   for certification, insurance and track record.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> A one-time platform fee covers claim
-                  processing, contractor matching and documentation support. This is clearly
-                  disclosed before you proceed.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 held for contractor mobilisation:</strong> An initial amount is
-                  held to secure your contractor&apos;s mobilisation to site. After the make-safe
-                  is complete, your contractor provides a formal contract with full terms and
-                  conditions.
+                  <strong>Call-out fee:</strong> {CALLOUT_FEE_EXPLAINER}
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Full documentation provided:</strong> Throughout the restoration, your
@@ -201,9 +193,8 @@ export default function BestRestorationCompanyAustraliaPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, which means work begins immediately with no waiting for
-                insurer approval. You control the process and there are no scope disputes with
-                third parties. Payment plans are available through{' '}
+                Your IICRC-certified contractor bills you directly, not your insurer. Payment plans
+                are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
                   Equipped Commercial Finance
                 </a>
@@ -275,7 +266,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         {
           question: 'How much does disaster restoration typically cost in Australia?',
           answer:
-            'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. We bill you directly with a transparent, written scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided to support your insurance reimbursement claim.',
+            'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. Your IICRC-certified contractor bills you directly, not your insurer, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I choose my own restoration company or do I have to use my insurer\'s preferred supplier?',

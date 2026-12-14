@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'Who pays for the restoration \u2014 us or the building owner?',
-      acceptedAnswer: { '@type': 'Answer', text: "This depends on the cause of the water damage and the lease terms. Generally, structural and building services (pipes, roof, common areas) are the building owner\u2019s responsibility, while tenant fitout damage is the tenant\u2019s responsibility. Our contractors bill you directly so work begins immediately without waiting for liability determinations. We provide full claims documentation to support whoever ultimately lodges the insurance claim." },
+      acceptedAnswer: { '@type': 'Answer', text: "This depends on the cause of the water damage and the lease terms. Generally, structural and building services (pipes, roof, common areas) are the building owner\u2019s responsibility, while tenant fitout damage is the tenant\u2019s responsibility. The contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to support whoever ultimately lodges the insurance claim." },
     },
     {
       '@type': 'Question',
@@ -76,7 +76,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
                 <strong>Multi-tenancy complications</strong> are common in Australian office buildings. A water event on one floor frequently affects tenants on the floors below. Liability, access, and coordination between multiple tenants, the building manager, and separate insurance policies add layers of complexity that do not exist in single-occupancy properties.
               </p>
               <p>
-                <strong>Staff displacement</strong> begins immediately. Electrical safety requirements may force power isolation to entire floors. Wet carpet and ceiling tile debris create slip hazards. Depending on the water source, contamination concerns (sewage from failed sanitary plumbing, grey water from HVAC) may require evacuation until the space is assessed and cleared.
+                <strong>Staff displacement</strong> starts straight away. Electrical safety requirements may force power isolation to entire floors. Wet carpet and ceiling tile debris create slip hazards. Depending on the water source, contamination concerns (sewage from failed sanitary plumbing, grey water from HVAC) may require evacuation until the space is assessed and cleared.
               </p>
             </div>
           ),
@@ -119,7 +119,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Serviced offices</strong> &mdash; Available at short notice in most Australian CBDs and major regional centres. Providers like Regus, WeWork, and local operators can accommodate teams from 2 to 200+ with desks, internet, and meeting rooms operational within 24&ndash;48 hours.</li>
-                <li><strong>Remote work activation</strong> &mdash; If your IT infrastructure supports it (cloud-based systems, VPN access, laptops), mobilising staff to work from home can begin within hours. Document the additional costs (IT support, communication tools, productivity impacts) for your BI claim.</li>
+                <li><strong>Remote work activation</strong> &mdash; If your IT infrastructure supports it (cloud-based systems, VPN access, laptops), mobilising staff to work from home can often be arranged quickly. Document the additional costs (IT support, communication tools, productivity impacts) for your BI claim.</li>
                 <li><strong>Alternative premises</strong> &mdash; For longer disruptions, negotiating a short-term lease on nearby vacant office space may be more cost-effective than serviced offices. Your BI policy&apos;s &ldquo;increased cost of working&rdquo; provision typically covers this.</li>
               </ul>
               <p>
@@ -180,13 +180,13 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
                   <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the water event, affected areas, and number of floors or tenancies impacted. NRPG instantly matches you with contractors experienced in commercial office restoration within your selected radius.
                 </li>
                 <li>
-                  <strong>priority emergency response</strong> &mdash; Matched contractors respond as soon as a certified contractor is confirmed for your area, 24/7. For office environments, the initial focus is always on water extraction, power safety assessment, and protecting unaffected areas from secondary damage.
+                  <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. For office environments, the initial focus is typically on water extraction, power safety assessment, and protecting unaffected areas from secondary damage.
                 </li>
                 <li>
                   <strong>Make-safe and containment</strong> &mdash; Emergency water extraction, containment barriers to protect unaffected zones, and removal of collapsed ceiling tiles and debris. The goal is to stabilise the environment and prevent the damage from spreading further.
                 </li>
                 <li>
-                  <strong>Formal contract and restoration plan</strong> &mdash; After make-safe, your contractor provides a formal contract with full terms and conditions, including a detailed scope of works and restoration timeline. We bill you directly so work begins immediately without waiting for insurer approval. You control the process and claim reimbursement from your insurer using the full claims documentation we provide.
+                  <strong>Formal contract and restoration plan</strong> &mdash; After make-safe, your contractor provides a formal contract with full terms and conditions, including a detailed scope of works and restoration timeline. Your contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Phased restoration</strong> &mdash; The contractor works floor by floor or zone by zone, returning restored areas to your team as they are completed rather than waiting until the entire project is finished. This phased approach can reduce your total downtime by 40&ndash;60% compared to a whole-building approach.
@@ -214,7 +214,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
         },
         {
           question: 'Who pays for the restoration — us or the building owner?',
-          answer: 'This depends on the cause of the water damage and the lease terms. Generally, structural and building services (pipes, roof, common areas) are the building owner\'s responsibility, while tenant fitout damage is the tenant\'s responsibility. Our contractors bill you directly so work begins immediately without waiting for liability determinations. We provide full claims documentation to support whoever ultimately lodges the insurance claim.',
+          answer: 'This depends on the cause of the water damage and the lease terms. Generally, structural and building services (pipes, roof, common areas) are the building owner\'s responsibility, while tenant fitout damage is the tenant\'s responsibility. The contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to support whoever ultimately lodges the insurance claim.',
         },
         {
           question: 'What happens in a multi-tenancy building where multiple floors are affected?',
@@ -235,7 +235,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
         {
           title: 'Find 24-Hour Emergency Restoration Services',
           href: '/guides/emergency/find-24-hour-emergency-restoration',
-          description: 'How to access emergency restoration services around the clock across Australia.',
+          description: 'How to find emergency restoration services across Australia.',
         },
       ]}
     />

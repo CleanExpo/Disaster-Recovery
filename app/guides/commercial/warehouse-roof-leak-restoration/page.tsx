@@ -17,7 +17,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How quickly can emergency tarping be done on a warehouse roof?',
-      acceptedAnswer: { '@type': 'Answer', text: "Emergency tarping can typically begin as soon as a certified contractor is confirmed for your area of the contractor arriving on site, with the affected area secured within 2\u20134 hours depending on the size and accessibility of the damage. However, tarping may be delayed if conditions are unsafe \u2014 active severe storms, high winds, or darkness require the contractor to assess working-at-height risks before proceeding. In these cases, internal water diversion protects stock until roof access is safe." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor confirms timing for your area. How long tarping takes depends on the size and accessibility of the damage. Tarping may be delayed if conditions are unsafe \u2014 active severe storms, high winds, or darkness require the contractor to assess working-at-height risks before proceeding. In these cases, internal water diversion protects stock until roof access is safe." },
     },
     {
       '@type': 'Question',
@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for warehouse restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "We bill you directly \u2014 the warehouse owner or tenant \u2014 so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, stock losses, equipment damage, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the warehouse owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage, stock losses and equipment damage to send to your insurer. Payment plans are available through Equipped Commercial Finance." },
     },
     {
       '@type': 'Question',
@@ -192,10 +192,10 @@ export default function WarehouseRoofLeakRestorationPage() {
                   <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the roof damage, approximate affected area, and whether stock or equipment is at risk. NRPG instantly matches you with contractors experienced in warehouse and industrial restoration.
                 </li>
                 <li>
-                  <strong>Emergency response and make-safe</strong> &mdash; Contractors respond as soon as a certified contractor is confirmed for your area, 24/7. Emergency tarping, water extraction, stock protection, and containment begin immediately to limit the damage.
+                  <strong>Emergency response and make-safe</strong> &mdash; The contractor confirms timing for your area. Emergency tarping, water extraction, stock protection, and containment come first to limit the damage.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works covering roof repair, structural drying, stock damage documentation, and a restoration timeline. We bill you directly so work begins immediately without waiting for insurer approval.
+                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works covering roof repair, structural drying, stock damage documentation, and a restoration timeline. The contractor bills you (the warehouse owner or tenant) directly, not your insurer.
                 </li>
                 <li>
                   <strong>Restoration and drying</strong> &mdash; Industrial-scale drying operations, structural repairs, and fitout restoration are completed with ongoing monitoring and documentation. The contractor works around your operational requirements to minimise disruption.
@@ -214,7 +214,7 @@ export default function WarehouseRoofLeakRestorationPage() {
       faqs={[
         {
           question: 'How quickly can emergency tarping be done on a warehouse roof?',
-          answer: 'Emergency tarping can typically begin as soon as a certified contractor is confirmed for your area of the contractor arriving on site, with the affected area secured within 2–4 hours depending on the size and accessibility of the damage. However, tarping may be delayed if conditions are unsafe — active severe storms, high winds, or darkness require the contractor to assess working-at-height risks before proceeding. In these cases, internal water diversion protects stock until roof access is safe.',
+          answer: 'The contractor confirms timing for your area. How long tarping takes depends on the size and accessibility of the damage. Tarping may be delayed if conditions are unsafe — active severe storms, high winds, or darkness require the contractor to assess working-at-height risks before proceeding. In these cases, internal water diversion protects stock until roof access is safe.',
         },
         {
           question: 'How long does it take to dry a water-damaged warehouse?',
@@ -226,7 +226,7 @@ export default function WarehouseRoofLeakRestorationPage() {
         },
         {
           question: 'How is billing handled for warehouse restoration?',
-          answer: 'We bill you directly — the warehouse owner or tenant — so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, stock losses, equipment damage, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The contractor bills you (the warehouse owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage, stock losses and equipment damage to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
         },
         {
           question: 'What if we discover more damage after the roof is repaired?',

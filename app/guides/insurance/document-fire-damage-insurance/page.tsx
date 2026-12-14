@@ -101,7 +101,7 @@ export default function DocumentFireDamageInsurancePage() {
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   Fire damage also evolves rapidly after the event. Soot settles into surfaces
-                  and contents within hours. Water from fire suppression causes secondary
+                  and contents quickly. Water from fire suppression causes secondary
                   damage — soaking into floors, walls, and ceilings. Structural movement from
                   heat and moisture changes the shape and condition of the building. What you
                   document in the first 24 hours will be materially different from what exists

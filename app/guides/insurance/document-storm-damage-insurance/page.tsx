@@ -256,10 +256,10 @@ export default function DocumentStormDamageInsurancePage() {
                     what you can see and let the assessor determine the rest.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Upload your evidence immediately:</strong> Attach timestamped
-                    photos and video to your claim lodgement. Do not wait for a physical
-                    assessor visit to submit your documentation — the more evidence on file
-                    at lodgement, the faster the claim moves.
+                    <strong>Send your evidence to your insurer early:</strong> Attach timestamped
+                    photos and video to your insurance claim. Do not wait for a physical
+                    assessor visit to submit your documentation — the more evidence your
+                    insurer has on file at lodgement, the better.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Request weather event confirmation:</strong> Ask your insurer
@@ -289,12 +289,9 @@ export default function DocumentStormDamageInsurancePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Through the Disaster Recovery platform, we bill you directly so emergency
-                  make-safe work — including roof tarping and board-up — begins immediately
-                  without waiting for insurer approval. Your IICRC-certified contractor
-                  provides a full documentation package including pre-work photographs,
-                  scope of works, and a contractor assessment report, giving your insurer
-                  everything they need to process your reimbursement efficiently.
+                  Your IICRC-certified contractor bills you directly, not your insurer. Ask
+                  your contractor for a written scope of works and an itemised invoice to
+                  send to your insurer.
                 </p>
               </>
             ),

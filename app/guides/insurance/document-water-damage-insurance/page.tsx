@@ -36,7 +36,7 @@ export default function DocumentWaterDamageInsurancePage() {
         name: 'Can I start water damage restoration before my insurance claim is approved?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, and in many cases you should. Make-safe works such as water extraction, removing saturated materials and starting dehumidification prevent secondary damage like mould growth. Most insurance policies expect you to take reasonable steps to mitigate further damage. Through the Disaster Recovery platform, we bill you directly so work begins immediately \u2014 your contractor provides full documentation for your reimbursement claim.',
+          text: 'Yes, and in many cases you should. Make-safe works such as water extraction, removing saturated materials and starting dehumidification prevent secondary damage like mould growth. Most insurance policies expect you to take reasonable steps to mitigate further damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -207,8 +207,9 @@ export default function DocumentWaterDamageInsurancePage() {
               </ul>
               <p style={{ marginTop: '1rem' }}>
                 You do not have to wait for insurer approval before beginning make-safe works.
-                We bill you directly so that emergency work begins immediately, and your
-                contractor provides full documentation to support your reimbursement claim.
+                Your IICRC-certified contractor bills you directly, not your insurer. Ask your
+                contractor for a written scope of works and an itemised invoice to send to
+                your insurer.
               </p>
             </>
           ),
@@ -280,7 +281,7 @@ export default function DocumentWaterDamageInsurancePage() {
         {
           question: 'Can I start water damage restoration before my insurance claim is approved?',
           answer:
-            'Yes, and in many cases you should. Make-safe works such as water extraction, removing saturated materials and starting dehumidification prevent secondary damage like mould growth. Most insurance policies expect you to take reasonable steps to mitigate further damage. Through the Disaster Recovery platform, we bill you directly so work begins immediately — your contractor provides full documentation for your reimbursement claim.',
+            'Yes, and in many cases you should. Make-safe works such as water extraction, removing saturated materials and starting dehumidification prevent secondary damage like mould growth. Most insurance policies expect you to take reasonable steps to mitigate further damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'What documentation does my insurer need for a water damage claim?',

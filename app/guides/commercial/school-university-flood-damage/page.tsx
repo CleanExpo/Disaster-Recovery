@@ -124,7 +124,7 @@ export default function SchoolUniversityFloodDamagePage() {
                   Every school day lost to flood damage has a direct educational impact and, for private and independent schools, a financial cost. Fast-track restoration requires advance planning, experienced contractors, and a zone-by-zone approach that keeps as much of the facility operational as possible throughout the process.
                 </p>
                 <p>
-                  <strong>Modular drying equipment</strong> allows a high volume of dehumidifiers, air movers, and desiccant systems to be deployed quickly across large floor areas. Commercial-grade drying equipment operates 24 hours a day, accelerating drying timelines compared to residential-scale equipment. Daily moisture logging documents drying progress and informs the restoration timeline.
+                  <strong>Modular drying equipment</strong> allows a high volume of dehumidifiers, air movers, and desiccant systems to be deployed quickly across large floor areas. Commercial-grade drying equipment runs continuously, accelerating drying timelines compared to residential-scale equipment. Daily moisture logging documents drying progress and informs the restoration timeline.
                 </p>
                 <p>
                   <strong>Zone-by-zone restoration</strong> sequences works so that classrooms and learning spaces are restored progressively, with completed rooms returned to the school as each zone is cleared. This approach allows teaching to resume in restored areas while works continue in others, reducing total days of educational disruption compared to a whole-building shutdown approach.
@@ -133,7 +133,7 @@ export default function SchoolUniversityFloodDamagePage() {
                   <strong>Temporary classroom setups</strong> can be arranged for situations where a significant number of classrooms are unavailable for an extended period. Demountable or modular classroom units are available at short notice in most states and can be positioned in school grounds to maintain teaching capacity while permanent restoration proceeds. The cost of temporary classrooms is typically covered under insurance business interruption provisions.
                 </p>
                 <p>
-                  <strong>Weekend and school holiday scheduling</strong> is standard practice for education sector restoration. Structural drying continues 24/7 by necessity, but disruptive works (demolition of wet linings, noisy drying equipment, chemical treatments) are concentrated in periods outside school hours. Holiday periods are used for the most intensive phases of the restoration to maximise the return of spaces before the next school term.
+                  <strong>Weekend and school holiday scheduling</strong> is standard practice for education sector restoration. Structural drying runs continuously by necessity, but disruptive works (demolition of wet linings, noisy drying equipment, chemical treatments) are concentrated in periods outside school hours. Holiday periods are used for the most intensive phases of the restoration to maximise the return of spaces before the next school term.
                 </p>
               </div>
             ),
@@ -149,13 +149,13 @@ export default function SchoolUniversityFloodDamagePage() {
                   <strong>Government schools</strong> in each state operate under state government property insurance programs. The relevant Department of Education (variously styled as DET, DOE, or the department&apos;s current name) manages the facilities and insurance arrangements for government school buildings. Approved contractor panels may apply. The principal&apos;s first call after a flood event should be to the department&apos;s facilities maintenance or emergency line.
                 </p>
                 <p>
-                  <strong>Independent and Catholic schools</strong> hold commercial property insurance policies, similar to other commercial property owners. The school&apos;s bursar or business manager is typically responsible for lodging the insurance claim. Disaster Recovery contractors bill the school directly so restoration begins immediately while the insurance claim is progressed in parallel.
+                  <strong>Independent and Catholic schools</strong> hold commercial property insurance policies, similar to other commercial property owners. The school&apos;s bursar or business manager is typically responsible for lodging the insurance claim. The IICRC-certified contractor bills the school directly, not its insurer, while the insurance claim is progressed in parallel.
                 </p>
                 <p>
                   <strong>Universities and TAFEs</strong> typically hold institutional insurance policies negotiated at the entity level, often with specialist education sector coverage provisions. Facilities and estates departments manage the claims process. Large-scale flood events at a university may trigger business interruption provisions covering lost tuition revenue, research continuity costs, and student accommodation loss.
                 </p>
                 <p>
-                  All education sector operators &mdash; regardless of sector &mdash; benefit from the same fundamental principle: restoration begins immediately, billed directly to the operator, so that learning continuity is not held hostage to insurer approval timelines. Full documentation is provided for claim reimbursement.
+                  All education sector operators &mdash; regardless of sector &mdash; benefit from the same fundamental principle: the IICRC-certified contractor bills the operator directly, not the insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </p>
               </div>
             ),

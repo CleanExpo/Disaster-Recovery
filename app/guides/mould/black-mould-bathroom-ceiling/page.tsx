@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'How much does professional bathroom mould removal cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). We bill you directly \u2014 not your insurer \u2014 so work begins immediately without waiting for approval. We provide full claims documentation including photos, scope of works, and reports so you can submit your insurance claim. Payment plans are available through Equipped Commercial Finance.',
+        text: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
       },
     },
     {
@@ -59,7 +59,7 @@ const faqSchema = {
       name: 'How quickly can a professional respond to bathroom mould?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Our IICRC-certified contractor network operates 24/7 across Australia. For mould affecting a single bathroom, a scheduled assessment is typically arranged within 24 to 48 hours. If mould is associated with an active water leak or a larger contamination event, emergency response is available. Submit your claim online and a contractor in your area will be assigned promptly.',
+        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. If the mould is linked to an active water leak or a larger contamination event, say so when you lodge your claim.',
       },
     },
   ],
@@ -148,8 +148,8 @@ export default function BlackMouldBathroomCeilingPage() {
                 <li><strong>Restoration</strong> — the ceiling is repaired, sealed, and repainted with mould-resistant paint.</li>
               </ul>
               <p>
-                We bill you directly for all remediation work. Full claims documentation — including photos, scope of
-                works, and lab reports — is provided so you can submit your insurance claim with confidence. Payment
+                Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written
+                scope of works and an itemised invoice to send to your insurer. Payment
                 plans are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
               </p>
@@ -201,8 +201,8 @@ export default function BlackMouldBathroomCeilingPage() {
               </ul>
               <p>
                 If in doubt, submit a claim through our platform. Our IICRC-certified contractors can assess the
-                situation and provide a clear scope of works. We bill you directly — work begins immediately without
-                waiting for insurer approval.
+                situation and provide a clear scope of works. Your IICRC-certified contractor bills you directly, not
+                your insurer.
               </p>
             </>
           ),
@@ -223,7 +223,7 @@ export default function BlackMouldBathroomCeilingPage() {
         },
         {
           question: 'How much does professional bathroom mould removal cost?',
-          answer: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). We bill you directly — not your insurer — so work begins immediately without waiting for approval. We provide full claims documentation including photos, scope of works, and reports so you can submit your insurance claim. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
         },
         {
           question: 'Will my exhaust fan prevent mould on the bathroom ceiling?',
@@ -231,7 +231,7 @@ export default function BlackMouldBathroomCeilingPage() {
         },
         {
           question: 'How quickly can a professional respond to bathroom mould?',
-          answer: 'Our IICRC-certified contractor network operates 24/7 across Australia. For mould affecting a single bathroom, a scheduled assessment is typically arranged within 24 to 48 hours. If mould is associated with an active water leak or a larger contamination event, emergency response is available. Submit your claim online and a contractor in your area will be assigned promptly.',
+          answer: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. If the mould is linked to an active water leak or a larger contamination event, say so when you lodge your claim.',
         },
       ]}
       cta={{ text: 'Get Emergency Help', href: '/claim' }}

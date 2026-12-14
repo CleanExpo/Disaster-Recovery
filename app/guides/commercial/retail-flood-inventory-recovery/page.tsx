@@ -37,7 +37,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for commercial retail restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "We bill you directly \u2014 the store owner or tenant \u2014 so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. We provide comprehensive claims documentation covering building damage, contents (stock) losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the store owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Payment plans are available through Equipped Commercial Finance." },
     },
   ],
 };
@@ -191,13 +191,13 @@ export default function RetailFloodInventoryRecoveryPage() {
                   <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the flooding, affected stock and floor area, and whether the store is currently trading. NRPG instantly matches you with contractors experienced in retail restoration.
                 </li>
                 <li>
-                  <strong>priority emergency response</strong> &mdash; Matched contractors respond as soon as a certified contractor is confirmed for your area, 24/7. The initial focus is water extraction, stock triage and protection of salvageable inventory, and containment to limit the spread of damage.
+                  <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. The initial focus is water extraction, stock triage and protection of salvageable inventory, and containment to limit the spread of damage.
                 </li>
                 <li>
                   <strong>Make-safe and stock documentation</strong> &mdash; The contractor documents all damaged stock and fitout with photographs, video, and detailed inventories before any cleanup or disposal begins. This documentation is provided as part of your claims package.
                 </li>
                 <li>
-                  <strong>Formal contract and restoration</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including scope of works and target reopening date. We bill you directly so work begins immediately without waiting for insurer approval. You control the process and claim reimbursement from your insurer using the full claims documentation we provide.
+                  <strong>Formal contract and restoration</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including scope of works and target reopening date. The contractor bills you (the store owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Fitout restoration and reopening</strong> &mdash; Structural drying, fitout restoration, and customer-facing finishes are completed to a standard that is indistinguishable from pre-loss condition. The contractor provides all documentation needed for your building, contents, and business interruption claims.
@@ -229,7 +229,7 @@ export default function RetailFloodInventoryRecoveryPage() {
         },
         {
           question: 'How is billing handled for commercial retail restoration?',
-          answer: 'We bill you directly — the store owner or tenant — so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. We provide comprehensive claims documentation covering building damage, contents (stock) losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The contractor bills you (the store owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
         },
       ]}
       relatedGuides={[

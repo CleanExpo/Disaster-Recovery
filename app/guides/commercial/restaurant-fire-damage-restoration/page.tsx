@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for restaurant fire restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "We bill you directly \u2014 the restaurant owner or tenant \u2014 so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. We provide full claims documentation (photos, scope of works, equipment inventory, progress reports) to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the restaurant owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance." },
     },
     {
       '@type': 'Question',
@@ -186,7 +186,7 @@ export default function RestaurantFireDamageRestorationPage() {
                   <strong>Emergency make-safe</strong> &mdash; Board-up, securing the premises, removing fire debris, and assessing structural safety. The contractor determines whether the dining room can be separated from the kitchen to allow partial trading (takeaway, front-of-house service from a temporary kitchen) during the restoration.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works, equipment assessment, and a restoration timeline that identifies your target reopening date. We bill you directly so work begins immediately without waiting for insurer approval.
+                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works, equipment assessment, and a restoration timeline that identifies your target reopening date. The contractor bills you (the restaurant owner or tenant) directly, not your insurer.
                 </li>
                 <li>
                   <strong>Parallel workstreams</strong> &mdash; Experienced restaurant restoration contractors run multiple workstreams simultaneously: structural restoration, equipment assessment and ordering, exhaust system remediation, electrical and plumbing certification, and health authority liaison. Running these in parallel rather than sequentially can cut weeks off the restoration timeline.
@@ -196,7 +196,7 @@ export default function RestaurantFireDamageRestorationPage() {
                 </li>
               </ol>
               <p className="mt-4">
-                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for commercial restorations. You control the process and claim reimbursement from your insurer using the comprehensive documentation we provide.
+                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for commercial restorations. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
               </p>
             </div>
           ),
@@ -217,7 +217,7 @@ export default function RestaurantFireDamageRestorationPage() {
         },
         {
           question: 'How is billing handled for restaurant fire restoration?',
-          answer: 'We bill you directly — the restaurant owner or tenant — so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. We provide full claims documentation (photos, scope of works, equipment inventory, progress reports) to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The contractor bills you (the restaurant owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
         },
         {
           question: 'What about lost food stock — is that covered by insurance?',
