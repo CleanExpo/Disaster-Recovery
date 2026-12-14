@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import { Clock } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
@@ -7,7 +6,7 @@ import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
 export const metadata: Metadata = {
   title: 'How Long Does Water Damage Restoration Take? — 2025 Guide',
   description:
-    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Exact timeline depends on water category, affected area, and structural scope. IICRC-certified process explained.',
+    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Exact timeline depends on water category, affected area, and structural scope. The restoration process explained.',
   keywords: [
     'how long does water damage restoration take',
     'water damage restoration timeline',
@@ -31,51 +30,6 @@ export const metadata: Metadata = {
   },
 };
 
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'How Long Does Water Damage Restoration Take? — 2025 Guide',
-  description:
-    'A complete timeline for water damage restoration in Australia — from emergency extraction through structural drying to final repairs.',
-  author: {
-    '@type': 'Person',
-    name: WATER_DAMAGE_AUTHOR.name,
-    jobTitle: WATER_DAMAGE_AUTHOR.jobTitle,
-    hasCredential: WATER_DAMAGE_AUTHOR.credentials?.map((c: string) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: c,
-    })),
-    memberOf: {
-      '@type': 'Organization',
-      name: 'Disaster Recovery',
-      url: 'https://disasterrecovery.com.au',
-    },
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Disaster Recovery',
-    url: 'https://disasterrecovery.com.au',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://disasterrecovery.com.au/images/antigravity/dr-logo.webp',
-    },
-  },
-  datePublished: '2025-08-01',
-  dateModified: '2026-04-10',
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id':
-      'https://disasterrecovery.com.au/guides/water-damage/how-long-does-water-damage-restoration-take',
-  },
-  articleSection: 'Water Damage',
-  inLanguage: 'en-AU',
-  isAccessibleForFree: true,
-  speakable: {
-    '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '.ag-hero-subtext', '.ag-prose h2'],
-  },
-};
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -93,7 +47,7 @@ const faqSchema = {
       name: 'How long does it take to dry out a flooded house?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Drying out a flooded house takes 3–5 days with professional IICRC-certified drying equipment (LGR dehumidifiers and air movers). Severe flooding or Category 3 (black water) events may take 5–7 days. Consumer fans and dehumidifiers are not effective — they cannot remove moisture from wall cavities, subfloors, and structural materials where secondary mould develops.',
+        text: 'Drying out a flooded house typically takes 3–5 days with professional drying equipment (LGR dehumidifiers and air movers). Severe flooding or Category 3 (black water) events may take 5–7 days. Household fans and dehumidifiers are not designed to dry wall cavities, subfloors and structural materials, where hidden moisture can lead to mould.',
       },
     },
     {
@@ -101,7 +55,7 @@ const faqSchema = {
       name: 'Can water damage be fixed quickly?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency make-safe (extraction, containment, drying equipment deployment) happens on Day 1 within hours of dispatch. However, structural drying cannot be rushed — it takes 3–5 days minimum to return building materials to pre-loss moisture levels. Attempting to speed up by closing up walls or repainting before drying is complete will trap moisture and cause mould within 2–4 weeks.',
+        text: 'Emergency make-safe (extraction, containment, drying equipment deployment) happens on Day 1 within hours of dispatch. However, structural drying cannot be rushed — it typically takes 3–5 days to return building materials to pre-loss moisture levels. Closing up walls or repainting before drying is complete can trap moisture and lead to mould.',
       },
     },
     {
@@ -117,7 +71,7 @@ const faqSchema = {
       name: 'What happens if water damage is not dried quickly enough?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Mould amplification begins within 24–48 hours if moisture is not extracted and drying commenced. After 48 hours, clean Category 1 water degrades to Category 2. After 72+ hours, widespread mould and structural degradation become likely. Delayed restoration significantly increases total restoration costs and the scope of structural repairs required.',
+        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. Clean (Category 1) water can also become more contaminated the longer it sits. Delays usually mean more materials need to be removed and a larger repair.',
       },
     },
     {
@@ -125,7 +79,7 @@ const faqSchema = {
       name: 'How does an insurer know when restoration is complete?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Restoration is confirmed complete via IICRC-certified drying logs showing daily moisture readings that have returned to pre-loss baseline values (typically <16% moisture content for timber substrates). These logs, combined with photographic evidence and a signed scope of works, are the standard documentation required for insurer claim sign-off.',
+        text: "Your contractor's drying records show daily moisture readings. Drying is complete when readings return to the dry standard for each material, which the contractor sets from unaffected areas of the same property. Your insurer may ask for these records together with photographs and the scope of works.",
       },
     },
   ],
@@ -157,12 +111,12 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Days 1–5',
     colour: '#F97316',
     steps: [
-      'Daily moisture readings via penetrometer (target: <16% for timber)',
+      'Daily moisture readings with moisture meters',
       'Thermal imaging confirms moisture maps match readings',
       'Equipment adjusted daily based on readings and psychrometric calculations',
       'Wall cavity injection ports installed where readings remain elevated',
       'Subfloor access opened if subfloor readings not declining',
-      'Drying logs updated daily — required for insurer documentation',
+      'Drying records updated daily',
     ],
   },
   {
@@ -171,7 +125,7 @@ const timelinePhases: TimelinePhase[] = [
     colour: '#EAB308',
     steps: [
       'Final moisture readings confirm all areas at pre-loss baseline',
-      'EPA-registered botanical disinfectants applied to all affected surfaces',
+      'Antimicrobial treatment of affected surfaces where needed',
       'Air quality testing where Category 2–3 contamination was present',
       'Final photographic documentation of cleared moisture readings',
       'Equipment removed after final sign-off',
@@ -194,16 +148,6 @@ const timelinePhases: TimelinePhase[] = [
 export default function HowLongWaterDamagePage() {
   return (
     <>
-      <Script
-        id="wdt-article-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <Script
-        id="wdt-faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <AgGuidePageTemplate
         category="Water Damage"
         title="How Long Does Water Damage Restoration Take?"
@@ -285,6 +229,10 @@ export default function HowLongWaterDamagePage() {
                     </div>
                   ))}
                 </div>
+                <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '1rem' }}>
+                  These are typical ranges, not a commitment for your property. Your contractor will
+                  give you a timeline after inspecting the damage.
+                </p>
               </div>
             ),
           },
@@ -302,8 +250,8 @@ export default function HowLongWaterDamagePage() {
                 <p>
                   Attempting to accelerate by closing up walls, repainting, or relaying flooring
                   before readings confirm drying is complete will trap residual moisture. That
-                  trapped moisture generates mould within 2–4 weeks, requiring the restoration to be
-                  reopened — at significantly greater cost.
+                  trapped moisture can lead to mould, requiring the restoration to be reopened — at
+                  greater cost.
                 </p>
                 <div
                   style={{
@@ -403,12 +351,12 @@ export default function HowLongWaterDamagePage() {
                     {
                       factor: 'Water category',
                       detail:
-                        'Category 1 (clean) dries fastest. Category 3 (black water) requires full containment and antimicrobial treatment — adds 2–4 days minimum.',
+                        'Category 1 (clean) dries fastest. Category 3 (black water) requires full containment and antimicrobial treatment, which adds time.',
                     },
                     {
                       factor: 'Time before extraction starts',
                       detail:
-                        'Every hour of delay allows moisture to penetrate deeper into structural materials. 18+ hours undetected adds 1–2 days to drying.',
+                        'The longer water sits, the deeper it moves into structural materials, and the longer drying usually takes.',
                     },
                     {
                       factor: 'Affected area size',
@@ -428,7 +376,7 @@ export default function HowLongWaterDamagePage() {
                     {
                       factor: 'Insurer access requirements',
                       detail:
-                        'If the insurer requires their own assessor visit before repairs begin, this can add 5–15 business days to the repair phase — not the drying phase.',
+                        'If the insurer requires their own assessor visit before repairs begin, this can extend the repair phase — not the drying phase.',
                     },
                   ].map((item) => (
                     <div
@@ -464,16 +412,16 @@ export default function HowLongWaterDamagePage() {
             body: (
               <div className="space-y-3 text-gray-300">
                 <p>
-                  Emergency make-safe — including water extraction and drying equipment deployment —
-                  does not require insurer pre-approval. Begin immediately to prevent mould and
-                  escalating damage.
+                  Ask your insurer whether emergency make-safe — including water extraction and
+                  drying equipment — needs their approval first, and do not delay that call.
+                  Starting early limits mould and escalating damage.
                 </p>
                 <p>
-                  Under the General Insurance Code of Practice, your insurer must acknowledge your
-                  claim within 10 business days and provide a decision within 10 business days of
-                  receiving all required information. If your insurer delays the repair phase by
-                  failing to provide assessor access or approval within reasonable timeframes, this
-                  is a GICP compliance issue.
+                  Under the General Insurance Code of Practice, if your insurer needs more
+                  information it must tell you what it needs within 10 business days of receiving
+                  your claim. Once it has all the information it needs, it must tell you its
+                  decision within 10 business days. If these timeframes are not met, you can make a
+                  complaint to your insurer.
                 </p>
               </div>
             ),

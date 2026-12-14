@@ -32,50 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'What to Do After a Flood in Australia — Step-by-Step Guide 2025',
-  description:
-    'A complete step-by-step guide on what to do after a flood in Australia, covering safety, insurance, water extraction, and mould prevention.',
-  author: {
-    '@type': 'Person',
-    name: WATER_DAMAGE_AUTHOR.name,
-    jobTitle: WATER_DAMAGE_AUTHOR.jobTitle,
-    hasCredential: WATER_DAMAGE_AUTHOR.credentials?.map((c) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: c,
-    })),
-    memberOf: {
-      '@type': 'Organization',
-      name: 'Disaster Recovery',
-      url: 'https://disasterrecovery.com.au',
-    },
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Disaster Recovery',
-    url: 'https://disasterrecovery.com.au',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://disasterrecovery.com.au/images/antigravity/dr-logo.webp',
-    },
-  },
-  datePublished: '2025-08-01',
-  dateModified: '2026-04-10',
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia',
-  },
-  articleSection: 'Flood Damage',
-  inLanguage: 'en-AU',
-  isAccessibleForFree: true,
-  speakable: {
-    '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '.ag-hero-subtext', '.ag-prose h2'],
-  },
-};
-
 const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
@@ -99,42 +55,42 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 2,
       name: 'Document all damage before touching anything',
-      text: 'Photograph every room, ceiling, floor, wall, and affected item before removing water or cleaning up. Video walkthroughs are valuable. This documentation is essential for your insurance claim — insurers can deny claims or reduce payouts when damage evidence is not preserved.',
+      text: 'Photograph every room, ceiling, floor, wall, and affected item before removing water or cleaning up. Video walkthroughs are valuable. Your insurer will ask for evidence of the damage, and it cannot be recreated once cleanup begins.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-2',
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Notify your insurer immediately',
-      text: 'Contact your insurer as soon as possible after discovering flood damage. Most policies require prompt notification. Emergency make-safe does not require pre-approval — you can and should begin extraction immediately. Under the General Insurance Code of Practice, your insurer must acknowledge your claim within 10 business days.',
+      text: 'Contact your insurer as soon as possible after discovering flood damage, and check whether your policy requires prompt notification. Tell them you need emergency make-safe work to stop further damage, and ask whether they need to approve it first. If your insurer needs more information, the General Insurance Code of Practice says it must tell you what it needs within 10 business days of receiving your claim.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-3',
     },
     {
       '@type': 'HowToStep',
       position: 4,
       name: 'Begin emergency water extraction',
-      text: 'Lodge an emergency claim with an IICRC-certified restoration contractor immediately. Professional truck-mounted extraction removes water from carpet backing, subfloors, and wall cavities that consumer pumps cannot reach. Every hour of delay increases structural damage and mould risk. Mould can begin amplifying within 24 hours.',
+      text: 'Lodge an emergency claim with an IICRC-certified restoration contractor as soon as it is safe. Professional extraction equipment removes water from carpet backing and subfloors that household pumps and wet vacuums miss. The US Environmental Protection Agency advises drying water-damaged areas within 24–48 hours to prevent mould growth.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-4',
     },
     {
       '@type': 'HowToStep',
       position: 5,
       name: 'Deploy structural drying equipment',
-      text: 'After bulk water extraction, LGR dehumidifiers and air movers are installed throughout the affected area. Thermal imaging is used to locate hidden moisture pockets in walls and ceilings. Drying typically takes 3–5 days for standard structures. Do not replace flooring, repaint, or close up walls until moisture readings confirm drying is complete.',
+      text: 'After bulk water extraction, LGR dehumidifiers and air movers are installed throughout the affected area. Thermal imaging is used to locate hidden moisture pockets in walls and ceilings. How long drying takes depends on the water category, the building materials and the size of the affected area. Do not replace flooring, repaint, or close up walls until moisture readings confirm drying is complete.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-5',
     },
     {
       '@type': 'HowToStep',
       position: 6,
       name: 'Apply antimicrobial treatment',
-      text: 'All surfaces that contacted floodwater should be treated with EPA-registered antimicrobial disinfectants after drying. This is especially critical for Category 2 and 3 flood events. Flood-affected cavities and building materials that cannot be dried to baseline should be removed and replaced.',
+      text: 'Surfaces that contacted floodwater should be cleaned and treated with a suitable antimicrobial product, especially after Category 2 or 3 water. Building materials that cannot be dried should be removed and replaced.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-6',
     },
     {
       '@type': 'HowToStep',
       position: 7,
       name: 'Monitor for mould and manage your insurance claim',
-      text: 'Monitor for visible mould, musty odours, and elevated humidity in the weeks following the event. Provide your insurer with the IICRC-certified drying logs and scope of works from your contractor. If your insurer is delaying, lodge an IDR (Internal Dispute Resolution) complaint and escalate to AFCA if unresolved within 30 days.',
+      text: 'Monitor for visible mould, musty odours, and elevated humidity in the weeks following the event. Give your insurer the drying records and scope of works from your contractor. If you are unhappy with how your claim is handled, make a complaint to your insurer. Under the General Insurance Code of Practice it must decide your complaint within 30 calendar days, and you can take it to the Australian Financial Complaints Authority (AFCA) if it is not resolved in that time.',
       url: 'https://disasterrecovery.com.au/guides/flood-damage/what-to-do-after-a-flood-australia#step-7',
     },
   ],
@@ -157,7 +113,7 @@ const faqSchema = {
       name: 'Does my home insurance cover flood damage in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Standard home insurance policies in Australia were required to include flood cover (defined as inundation from an overflowing water body) from 2012 after changes to the Insurance Contracts Act. However, storm surge, rainwater runoff, and rising groundwater are treated differently by different policies. Read your Product Disclosure Statement carefully or contact your insurer to confirm exactly what is covered.',
+        text: 'It depends on your policy. Flood, storm, rainwater runoff and rising groundwater can be treated differently from one policy to the next. Read your Product Disclosure Statement carefully or contact your insurer to confirm exactly what is covered.',
       },
     },
     {
@@ -165,7 +121,7 @@ const faqSchema = {
       name: 'How quickly does mould grow after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Mould amplification can begin within 24–48 hours of a flood event in Australian climate conditions, particularly in warm and humid areas. This is why emergency water extraction must begin immediately — not after insurance approval is received. Once mould is established in building cavities, remediation costs increase significantly.',
+        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. That is why water extraction and drying should start as soon as it is safe. Mould that takes hold inside wall cavities is harder and more costly to remove.',
       },
     },
     {
@@ -173,7 +129,7 @@ const faqSchema = {
       name: 'What is a Category 3 flood event?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Category 3 (Black Water) is the highest contamination classification under IICRC S500:2025. It includes overflow from rivers, creeks, and stormwater systems, sewage backup, and any standing water that has been stationary for more than 48 hours. Category 3 water poses serious health risks and requires specialist containment, protective equipment, and antimicrobial treatment — not just extraction.',
+        text: 'Category 3 (Black Water) is the highest contamination classification in the IICRC S500 water damage standard. It includes floodwater from rivers, creeks and stormwater systems, and sewage backup. Category 3 water poses serious health risks and requires specialist containment, protective equipment, and antimicrobial treatment — not just extraction.',
       },
     },
     {
@@ -181,7 +137,7 @@ const faqSchema = {
       name: 'Can I clean up flood damage myself?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can safely remove undamaged contents and open windows for ventilation. Do not use consumer wet vacuums as a substitute for professional extraction — they remove surface water only and miss moisture in walls, subfloors, and insulation. DIY cleanup of Category 2–3 flood water is hazardous without protective equipment. More importantly, insurers require IICRC-certified documentation of professional restoration work for claim sign-off.',
+        text: 'You can safely remove undamaged contents and open windows for ventilation. Do not use consumer wet vacuums as a substitute for professional extraction — they remove surface water only and miss moisture in walls, subfloors, and insulation. DIY cleanup of Category 2–3 flood water is hazardous without protective equipment. Your insurer may also ask for records of the drying work, such as moisture readings.',
       },
     },
     {
@@ -189,7 +145,7 @@ const faqSchema = {
       name: 'What should I do if my insurer is slow to respond after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Under the General Insurance Code of Practice (GICP), your insurer must acknowledge your claim within 10 business days and provide a decision within 10 business days of receiving all requested information. If these timeframes are breached, lodge an Internal Dispute Resolution (IDR) complaint with your insurer. If unresolved within 30 days, escalate to the Australian Financial Complaints Authority (AFCA) at afca.org.au — free for consumers.',
+        text: 'Under the General Insurance Code of Practice, if your insurer needs more information it must tell you what it needs within 10 business days of receiving your claim. Once it has all the information it needs, it must tell you its decision within 10 business days. If these timeframes are not met, make a complaint to your insurer. It must decide your complaint within 30 calendar days. If the complaint is not resolved in that time, you can take it to the Australian Financial Complaints Authority (AFCA) at afca.org.au.',
       },
     },
   ],
@@ -199,19 +155,9 @@ export default function WhatToDoAfterFloodPage() {
   return (
     <>
       <Script
-        id="flood-guide-article-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <Script
         id="flood-guide-howto-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
-      <Script
-        id="flood-guide-faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <AgGuidePageTemplate
         category="Flood Damage"
@@ -239,10 +185,10 @@ export default function WhatToDoAfterFloodPage() {
                 </p>
                 <p>
                   Floodwater from overflowing waterways, stormwater systems, or backed-up sewage is
-                  classified as Category 3 (Black Water) under IICRC S500:2025. It contains sewage,
-                  bacteria, chemicals, and biological hazards. Minimum protective equipment:
-                  waterproof boots and gloves. Full PPE is required for anyone entering heavily
-                  affected areas.
+                  classified as Category 3 (Black Water) in the IICRC S500 water damage standard. It
+                  contains sewage, bacteria, chemicals, and biological hazards. Minimum protective
+                  equipment: waterproof boots and gloves. Full protective equipment should be worn
+                  in heavily affected areas.
                 </p>
                 <ul className="text-sm space-y-1 list-disc list-inside text-gray-400">
                   <li>
@@ -268,9 +214,9 @@ export default function WhatToDoAfterFloodPage() {
                   destroyed item.
                 </p>
                 <p>
-                  This evidence is required by your insurer and cannot be recreated after cleanup
-                  begins. Insurers can reduce or deny claims when there is insufficient photographic
-                  evidence of the original damage scope.
+                  Your insurer will ask for evidence of the damage, and it cannot be recreated after
+                  cleanup begins. Without it, it can be harder to show the full extent of the
+                  original damage.
                 </p>
                 <div
                   style={{
@@ -301,44 +247,43 @@ export default function WhatToDoAfterFloodPage() {
             body: (
               <div id="step-3" className="space-y-3 text-gray-300">
                 <p>
-                  Contact your insurer as soon as practicable after discovering flood damage. Most
-                  policies require prompt notification as a condition of coverage. This does not
-                  mean you must wait for insurer approval before beginning emergency make-safe work
-                  — you should not wait.
+                  Contact your insurer as soon as practicable after discovering flood damage. Your
+                  policy may require prompt notification. Ask whether the insurer needs to approve
+                  emergency make-safe work first, and do not delay that call.
                 </p>
                 <p>
-                  Under the General Insurance Code of Practice (GICP), your insurer must acknowledge
-                  your claim within <strong className="text-white">10 business days</strong> and
-                  provide a decision within 10 business days of receiving all required information.
+                  Under the General Insurance Code of Practice, if your insurer needs more
+                  information it must tell you what it needs within{' '}
+                  <strong className="text-white">10 business days</strong> of receiving your claim.
+                  Once it has all the information it needs, it must tell you its decision within 10
+                  business days.
                 </p>
                 <p>
-                  Inform your insurer that you are commencing emergency make-safe — including water
-                  extraction and structural drying — to prevent escalating damage. Provide
-                  photographs as evidence of the pre-cleanup state.
+                  Tell your insurer you need emergency make-safe — including water extraction and
+                  structural drying — to prevent escalating damage. Provide photographs as evidence
+                  of the pre-cleanup state.
                 </p>
               </div>
             ),
           },
           {
-            heading: 'Step 4 — Begin Emergency Water Extraction Immediately',
+            heading: 'Step 4 — Begin Emergency Water Extraction',
             body: (
               <div id="step-4" className="space-y-3 text-gray-300">
                 <p>
-                  Mould amplification can begin within 24–48 hours in Australian conditions.
-                  Emergency water extraction must not wait for insurance approval. Lodge your claim
-                  with an IICRC-certified restoration contractor immediately.
+                  The US Environmental Protection Agency advises drying water-damaged areas within
+                  24–48 hours to prevent mould growth. Lodge your claim with an IICRC-certified
+                  restoration contractor as soon as it is safe.
                 </p>
                 <p>
-                  Professional truck-mounted extraction units remove water from sources consumer
-                  pumps cannot reach: carpet backing, subfloor cavities, wall insulation, and
-                  structural voids. These are the moisture sources that cause secondary mould growth
-                  behind walls and under flooring — the most expensive flood damage outcome.
+                  Professional extraction equipment removes water that household pumps and wet
+                  vacuums miss, such as water in carpet backing and subfloor cavities. Moisture left
+                  in these places can lead to mould behind walls and under flooring.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                   {[
-                    { label: '24–48 hrs', note: 'Mould can start within this window' },
+                    { label: '24–48 hrs', note: 'Dry within this window to help prevent mould' },
                     { label: 'Cat 3', note: 'Floodwater classification — highly contaminated' },
-                    { label: '60 min', note: 'NRPG dispatch time in metro areas' },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -363,7 +308,7 @@ export default function WhatToDoAfterFloodPage() {
             ),
           },
           {
-            heading: 'Step 5 — Structural Drying (3–5 Days)',
+            heading: 'Step 5 — Structural Drying',
             body: (
               <div id="step-5" className="space-y-3 text-gray-300">
                 <p>
@@ -374,13 +319,12 @@ export default function WhatToDoAfterFloodPage() {
                 <p>
                   Do not repaint, re-carpet, or close up walls until your restoration contractor
                   confirms via moisture readings that drying is complete. Sealing over wet building
-                  materials traps moisture and guarantees a mould problem within weeks.
+                  materials traps moisture and can lead to mould.
                 </p>
                 <p>
-                  Standard structural drying for residential flood damage takes{' '}
-                  <strong className="text-white">3–5 days</strong>. Severe events with Category 3
-                  water, deep subfloor saturation, or widespread structural damage may require
-                  longer.
+                  How long drying takes depends on the water category, the building materials and
+                  the size of the affected area. Your contractor will tell you the expected
+                  timeframe after inspecting the damage.
                 </p>
               </div>
             ),
@@ -390,14 +334,14 @@ export default function WhatToDoAfterFloodPage() {
             body: (
               <div id="step-6" className="space-y-3 text-gray-300">
                 <p>
-                  All surfaces that contacted floodwater should be treated with EPA-registered
-                  botanical disinfectants after the drying phase. This step is critical for Category
-                  2 and 3 flood events and is required for IICRC S500:2025 compliant restoration.
+                  Surfaces that contacted floodwater should be cleaned and treated with a suitable
+                  antimicrobial product after the drying phase, especially after Category 2 or 3
+                  water.
                 </p>
                 <p>
                   Building materials that cannot be dried to pre-loss moisture baselines —
-                  insulation batts, certain types of particleboard, and saturated plasterboard —
-                  must be removed and replaced rather than treated.
+                  insulation batts, certain types of particleboard, and saturated plasterboard — are
+                  usually removed and replaced rather than treated.
                 </p>
               </div>
             ),
@@ -412,14 +356,15 @@ export default function WhatToDoAfterFloodPage() {
                   drying or that new moisture is entering through damaged building fabric.
                 </p>
                 <p>
-                  Provide your insurer with the IICRC-certified drying logs, moisture readings, and
-                  scope of works from your contractor. These documents are the standard evidence set
-                  required for claim finalisation.
+                  Give your insurer the drying records, moisture readings, and scope of works from
+                  your contractor.
                 </p>
                 <p>
-                  If your insurer is delaying beyond GICP timeframes, lodge an IDR complaint in
-                  writing. If unresolved within 30 days, escalate to the Australian Financial
-                  Complaints Authority (AFCA) — free for consumers and legally binding for insurers.
+                  If your insurer is not meeting the Code of Practice timeframes, make a complaint
+                  in writing. Your insurer must decide it within 30 calendar days. If it is not
+                  resolved in that time, you can take it to the Australian Financial Complaints
+                  Authority (AFCA), whose decisions are binding on the insurer in the way set out in
+                  AFCA&apos;s rules.
                 </p>
               </div>
             ),
