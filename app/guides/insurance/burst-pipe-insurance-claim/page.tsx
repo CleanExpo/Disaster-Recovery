@@ -280,8 +280,9 @@ export default function BurstPipeInsuranceClaimPage() {
                     instead, and ask your insurer to explain both options.
                   </li>
                   <li>
-                    If you disagree with the insurer&apos;s assessor, you can get your own report on
-                    the scope of damage and give it to your insurer.
+                    If you disagree with the insurer&apos;s assessor, ask your insurer whether it will
+                    consider an independent report on the scope of damage, and what that report would
+                    need to include.
                   </li>
                 </ul>
               </div>
