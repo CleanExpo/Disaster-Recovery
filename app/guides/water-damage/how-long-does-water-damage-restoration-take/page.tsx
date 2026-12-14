@@ -2,16 +2,13 @@ import { Metadata } from 'next';
 import { Clock } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { WATER_DAMAGE_AUTHOR } from '@/lib/guide-authors';
-import {
-  CODE_ALTERNATIVE_TIMETABLE,
-  CODE_CLAIM_DECISION,
-  CODE_CLAIM_INFORMATION,
-} from '@/lib/guide-insurance-code';
+import { CODE_CLAIM_TIMEFRAMES } from '@/lib/guide-insurance-code';
+import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 
 export const metadata: Metadata = {
   title: 'How Long Does Water Damage Restoration Take? — 2025 Guide',
   description:
-    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Exact timeline depends on water category, affected area, and structural scope. The restoration process explained.',
+    'Water damage restoration typically takes 3–5 days for drying, plus 1–4 weeks for repairs. Your contractor will give you a timeline after inspecting the damage. The restoration stages explained.',
   keywords: [
     'how long does water damage restoration take',
     'water damage restoration timeline',
@@ -30,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'How Long Does Water Damage Restoration Take?',
     description:
-      '3–5 days drying, 1–4 weeks repairs. Complete timeline guide for water damage restoration in Australia.',
+      '3–5 days drying, 1–4 weeks repairs. Timeline guide for water damage restoration in Australia.',
     type: 'article',
   },
 };
@@ -52,7 +49,7 @@ const faqSchema = {
       name: 'How long does it take to dry out a flooded house?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Drying out a flooded house typically takes 3–5 days with drying equipment such as dehumidifiers and air movers. Severe flooding or Category 3 events may take 5–7 days. Moisture can stay hidden in wall cavities, subfloors and structural materials after surfaces look dry, and hidden moisture can lead to mould.',
+        text: 'Drying out a flooded house typically takes 3–5 days. Severe flooding or Category 3 events may take 5–7 days. Your contractor will give you a timeline after inspecting the damage.',
       },
     },
     {
@@ -60,7 +57,7 @@ const faqSchema = {
       name: 'Can water damage be fixed quickly?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency make-safe work, such as extraction and setting up drying equipment, usually starts when the contractor first attends. Structural drying takes longer — it typically takes 3–5 days to dry building materials. Closing up walls or repainting before drying is complete can trap moisture and lead to mould.',
+        text: 'Ask your contractor what make-safe work they can do on their first visit. Structural drying typically takes 3–5 days. Do not close up walls or repaint until your contractor confirms drying is complete.',
       },
     },
     {
@@ -68,7 +65,7 @@ const faqSchema = {
       name: 'Does Category 3 water damage take longer to restore?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'It often does. For Category 3 water damage, your contractor assesses what containment, protective equipment and antimicrobial treatment are needed, and porous materials that cannot be cleaned may have to be removed. That extra work can add time; total restoration time for Category 3 events is typically 2–6 weeks depending on scope.',
+        text: 'Ask your contractor what extra work Category 3 water damage needs on your property, such as containment, protective equipment, antimicrobial treatment or removing materials. The typical ranges on this page put severe or Category 3 projects at 4–8 weeks.',
       },
     },
     {
@@ -76,7 +73,7 @@ const faqSchema = {
       name: 'What happens if water damage is not dried quickly enough?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The US Environmental Protection Agency advises drying water-damaged areas and items within 24–48 hours to prevent mould growth. That is why extraction and drying should start as soon as it is safe.',
+        text: `${EPA_DRY_WITHIN} That is why extraction and drying should start as soon as it is safe.`,
       },
     },
     {
@@ -84,7 +81,7 @@ const faqSchema = {
       name: 'How does an insurer know when restoration is complete?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Your contractor's drying records can show the moisture readings taken during drying. Ask your contractor to record the drying goal for each material and the readings that show each goal was met. Your insurer may ask for these records together with photographs and the scope of works.",
+        text: 'Ask your contractor to record the drying goal for each material and the readings that show each goal was met. Keep these records with your photographs and the scope of works in case your insurer asks for them.',
       },
     },
   ],
@@ -94,7 +91,7 @@ interface TimelinePhase {
   phase: string;
   duration: string;
   colour: string;
-  steps: string[];
+  questions: string[];
 }
 
 const timelinePhases: TimelinePhase[] = [
@@ -102,50 +99,55 @@ const timelinePhases: TimelinePhase[] = [
     phase: 'Emergency Response',
     duration: 'Day 1 — Hours 1–6',
     colour: '#EF4444',
-    steps: [
-      'Contractor attends once one is confirmed for your area',
-      'Hazard check, including electrical safety and the water category',
-      'Moisture mapping, which may include thermal imaging',
-      'Water extraction',
-      'Carpet and underlay lifted where needed',
-      'Drying equipment set up after extraction',
+    questions: [
+      'When can a contractor attend?',
+      'What hazards, including electrical safety, need checking first?',
+      'What category of water damage have you assessed?',
+      'How will you find moisture that cannot be seen?',
+      'Does carpet or underlay need to be lifted?',
     ],
   },
   {
     phase: 'Structural Drying',
     duration: 'Days 1–5',
     colour: '#F97316',
-    steps: [
-      'Moisture readings taken regularly',
-      'Equipment adjusted as readings change',
-      'Wall cavities or subfloors opened where readings stay high',
-      'Drying records kept',
+    questions: [
+      'How often will you take moisture readings?',
+      'What is the drying goal for each material?',
+      'Will any wall cavities or subfloors need to be opened?',
+      'Will you give me copies of the drying records?',
     ],
   },
   {
     phase: 'Clearance',
     duration: 'Day 4–6 (after drying confirmed)',
     colour: '#EAB308',
-    steps: [
-      'Final moisture readings checked against the drying goals',
-      'Antimicrobial treatment of affected surfaces where needed',
-      'Further testing where the contractor considers it necessary',
-      'Final readings photographed',
-      'Equipment removed',
+    questions: [
+      'How will you confirm each material has reached its drying goal?',
+      'Do any surfaces need antimicrobial treatment?',
+      'Is any further testing needed?',
+      'When will the equipment be removed?',
     ],
   },
   {
     phase: 'Structural Repairs',
     duration: 'Week 2–4 (after drying complete)',
     colour: '#22C55E',
-    steps: [
-      'Replacement of non-restorable materials (plasterboard, insulation, carpet)',
-      'Repainting of affected walls and ceilings',
-      'Flooring replacement where required',
-      'Cabinetry and fixtures reinstated',
-      'Final trades sign-off and property handover',
+    questions: [
+      'Which materials need to be replaced?',
+      'Who will carry out the repairs, and when will they start?',
+      'Who signs off the work at handover?',
     ],
   },
+];
+
+const timelineFactors = [
+  'The category of water damage',
+  'How long the water sat before extraction started',
+  'The size of the affected area',
+  'The building materials affected',
+  'Local humidity and temperature',
+  'Whether your insurer needs an assessor visit or approval before work starts',
 ];
 
 export default function HowLongWaterDamagePage() {
@@ -154,7 +156,7 @@ export default function HowLongWaterDamagePage() {
       <AgGuidePageTemplate
         category="Water Damage"
         title="How Long Does Water Damage Restoration Take?"
-        subtitle="3–5 days for structural drying. 1–4 weeks for repairs. Total project time 1–3 weeks for standard events. Here is what usually happens at each stage."
+        subtitle="3–5 days for structural drying. 1–4 weeks for repairs. Total project time 1–3 weeks for standard events. Here are the stages and the questions to ask at each one."
         author={WATER_DAMAGE_AUTHOR}
         gradient="linear-gradient(135deg, #0C2340 0%, #0369A1 100%)"
         icon={<Clock className="h-10 w-10" />}
@@ -213,26 +215,32 @@ export default function HowLongWaterDamagePage() {
                         textAlign: 'center',
                       }}
                     >
-                      <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#38BDF8' }}>
+                      <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0369A1' }}>
                         {item.value}
                       </div>
                       <div
                         style={{
                           fontSize: '0.75rem',
-                          color: '#fff',
+                          color: 'var(--ag-primary-blue)',
                           fontWeight: 600,
                           marginTop: '0.25rem',
                         }}
                       >
                         {item.label}
                       </div>
-                      <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '0.1rem' }}>
+                      <div
+                        style={{
+                          fontSize: '0.7rem',
+                          color: 'var(--ag-text-muted)',
+                          marginTop: '0.1rem',
+                        }}
+                      >
                         {item.sub}
                       </div>
                     </div>
                   ))}
                 </div>
-                <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '1rem' }}>
+                <p style={{ fontSize: '0.8rem', color: 'var(--ag-text-muted)', marginTop: '1rem' }}>
                   These are typical ranges, not a commitment for your property. Your contractor will
                   give you a timeline after inspecting the damage.
                 </p>
@@ -240,44 +248,31 @@ export default function HowLongWaterDamagePage() {
             ),
           },
           {
-            heading: 'Why Drying Takes Time',
+            heading: 'Before Drying Is Confirmed',
             body: (
-              <div className="space-y-4 text-gray-300">
-                <p>
-                  Drying draws moisture out of timber, concrete and plasterboard into the air, where
-                  dehumidifiers remove it. This takes time, and the equipment usually runs
-                  continuously until readings show the materials are dry.
-                </p>
-                <p>
-                  Attempting to accelerate by closing up walls, repainting, or relaying flooring
-                  before readings confirm drying is complete can trap moisture. That trapped
-                  moisture can lead to mould, requiring the restoration to be reopened — at greater
-                  cost.
-                </p>
-                <div
-                  style={{
-                    background: 'rgba(239,68,68,0.1)',
-                    border: '1px solid rgba(239,68,68,0.25)',
-                    borderRadius: '0.5rem',
-                    padding: '1rem',
-                    fontSize: '0.875rem',
-                  }}
-                >
-                  <strong style={{ color: '#fca5a5', display: 'block', marginBottom: '0.5rem' }}>
-                    Do not do this before drying is confirmed complete:
-                  </strong>
-                  <ul className="space-y-1 list-disc list-inside text-gray-400">
-                    <li>Close up wall cavities or install new plasterboard</li>
-                    <li>Repaint walls or ceilings</li>
-                    <li>Install new flooring or carpet</li>
-                    <li>Replace insulation batts in cavities</li>
-                  </ul>
-                </div>
+              <div
+                style={{
+                  background: 'rgba(239,68,68,0.1)',
+                  border: '1px solid rgba(239,68,68,0.25)',
+                  borderRadius: '0.5rem',
+                  padding: '1rem',
+                  fontSize: '0.875rem',
+                }}
+              >
+                <strong style={{ color: '#B91C1C', display: 'block', marginBottom: '0.5rem' }}>
+                  Do not do this until your contractor confirms drying is complete:
+                </strong>
+                <ul className="space-y-1 list-disc list-inside">
+                  <li>Close up wall cavities or install new plasterboard</li>
+                  <li>Repaint walls or ceilings</li>
+                  <li>Install new flooring or carpet</li>
+                  <li>Replace insulation batts in cavities</li>
+                </ul>
               </div>
             ),
           },
           {
-            heading: 'Full Restoration Timeline — Phase by Phase',
+            heading: 'Restoration Stages — Questions to Ask',
             body: (
               <div className="space-y-4">
                 {timelinePhases.map((phase) => (
@@ -301,11 +296,13 @@ export default function HowLongWaterDamagePage() {
                         gap: '0.5rem',
                       }}
                     >
-                      <strong style={{ color: '#fff', fontSize: '1rem' }}>{phase.phase}</strong>
+                      <strong style={{ color: 'var(--ag-primary-blue)', fontSize: '1rem' }}>
+                        {phase.phase}
+                      </strong>
                       <span
                         style={{
                           background: `${phase.colour}22`,
-                          color: phase.colour,
+                          color: 'var(--ag-primary-blue)',
                           padding: '0.2rem 0.75rem',
                           borderRadius: '999px',
                           fontSize: '0.75rem',
@@ -316,18 +313,18 @@ export default function HowLongWaterDamagePage() {
                       </span>
                     </div>
                     <ul className="space-y-1">
-                      {phase.steps.map((step) => (
+                      {phase.questions.map((question) => (
                         <li
-                          key={step}
+                          key={question}
                           style={{
                             display: 'flex',
                             gap: '0.5rem',
                             fontSize: '0.875rem',
-                            color: '#94a3b8',
+                            color: 'var(--ag-text-muted)',
                           }}
                         >
                           <span style={{ color: phase.colour, flexShrink: 0 }}>→</span>
-                          {step}
+                          {question}
                         </li>
                       ))}
                     </ul>
@@ -339,88 +336,28 @@ export default function HowLongWaterDamagePage() {
           {
             heading: 'What Affects the Timeline',
             body: (
-              <div className="space-y-3 text-gray-300">
-                <p>Several factors can extend or compress total restoration time:</p>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                    gap: '0.75rem',
-                  }}
-                >
-                  {[
-                    {
-                      factor: 'Water category',
-                      detail:
-                        'More contaminated water can need extra work, such as containment, cleaning and removing affected materials, which can add time.',
-                    },
-                    {
-                      factor: 'Time before extraction starts',
-                      detail:
-                        'The longer water sits, the deeper it moves into structural materials, and the longer drying usually takes.',
-                    },
-                    {
-                      factor: 'Affected area size',
-                      detail: 'Larger affected areas usually take longer to dry.',
-                    },
-                    {
-                      factor: 'Building materials',
-                      detail:
-                        'Some materials, such as concrete slabs and timber subfloors, can hold moisture longer than others.',
-                    },
-                    {
-                      factor: 'Climate and humidity',
-                      detail:
-                        'Local humidity and temperature affect how quickly materials dry. Your contractor sets up the equipment for the conditions.',
-                    },
-                    {
-                      factor: 'Insurer access requirements',
-                      detail:
-                        'If the insurer requires their own assessor visit before repairs begin, this can extend the repair phase — not the drying phase.',
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.factor}
-                      style={{
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid rgba(255,255,255,0.07)',
-                        borderRadius: '0.5rem',
-                        padding: '0.875rem',
-                      }}
-                    >
-                      <strong
-                        style={{
-                          color: '#38BDF8',
-                          display: 'block',
-                          fontSize: '0.875rem',
-                          marginBottom: '0.35rem',
-                        }}
-                      >
-                        {item.factor}
-                      </strong>
-                      <span style={{ color: '#94a3b8', fontSize: '0.8rem', lineHeight: 1.6 }}>
-                        {item.detail}
-                      </span>
-                    </div>
+              <div className="space-y-3">
+                <p>Ask your contractor how each of these affects the timeline for your property:</p>
+                <ul className="space-y-1 list-disc list-inside">
+                  {timelineFactors.map((factor) => (
+                    <li key={factor}>{factor}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             ),
           },
           {
             heading: 'Insurance and Timing — What to Know',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3">
                 <p>
                   Ask your insurer whether emergency make-safe — including water extraction and
-                  drying equipment — needs their approval first, and do not delay that call. The US
-                  Environmental Protection Agency advises drying water-damaged areas within 24–48
-                  hours to prevent mould growth.
+                  drying equipment — needs their approval first, and do not delay that call.{' '}
+                  {EPA_DRY_WITHIN}
                 </p>
                 <p>
-                  {CODE_CLAIM_INFORMATION} {CODE_CLAIM_DECISION} {CODE_ALTERNATIVE_TIMETABLE} If
-                  your insurer is not meeting these timeframes, you can make a complaint to your
-                  insurer.
+                  {CODE_CLAIM_TIMEFRAMES} If your insurer is not meeting these timeframes, you can
+                  make a complaint to your insurer.
                 </p>
               </div>
             ),
@@ -434,7 +371,7 @@ export default function HowLongWaterDamagePage() {
           {
             title: 'Emergency Water Extraction',
             href: '/services/emergency-water-extraction',
-            description: 'Lodge an emergency claim — priority dispatch.',
+            description: 'Request emergency water extraction from a restoration contractor.',
           },
           {
             title: 'What to Do After a Flood',
@@ -444,12 +381,12 @@ export default function HowLongWaterDamagePage() {
           {
             title: 'When Your Insurer Delays Your Claim',
             href: '/guides/insurance/insurer-delays-your-claim',
-            description: 'GICP timeframes and how to escalate.',
+            description: 'What to do if your insurer is slow to handle your claim.',
           },
           {
             title: 'Water Damage Restoration',
             href: '/services/water-damage-restoration',
-            description: 'Full water damage restoration service.',
+            description: 'Our water damage restoration service page.',
           },
         ]}
         cta={{ text: 'Lodge Emergency Claim', href: '/claim?service=water-damage' }}

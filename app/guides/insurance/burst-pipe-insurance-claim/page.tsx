@@ -2,16 +2,13 @@ import { Metadata } from 'next';
 import { PipetteIcon } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { INSURANCE_GUIDE_AUTHOR } from '@/lib/guide-authors';
-import {
-  CODE_AFCA,
-  CODE_COMPLAINT_DECISION,
-  CODE_DENIAL_REPORTS,
-} from '@/lib/guide-insurance-code';
+import { CODE_COMPLAINTS, CODE_DENIAL } from '@/lib/guide-insurance-code';
+import { EPA_DRY_WITHIN } from '@/lib/guide-sources';
 
 export const metadata: Metadata = {
   title: 'Burst Pipe Insurance Claim Australia — What Is Covered & What to Do',
   description:
-    'Understand what Australian insurance policies cover for burst pipe water damage, how to document your claim, and how to maximise your settlement. Includes steps for sudden vs gradual leak disputes.',
+    'What to check in your policy after a burst pipe, how to document your claim, and how to respond if your insurer says a leak was gradual.',
   keywords: [
     'burst pipe insurance claim Australia',
     'burst pipe water damage insurance',
@@ -30,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Burst Pipe Insurance Claim Australia — What Is Covered & What to Do',
     description:
-      'Step-by-step guide to lodging a burst pipe insurance claim in Australia. What is covered, how to document damage, and how to dispute a denial.',
+      'Step-by-step guide to a burst pipe insurance claim in Australia: what to check in your policy, how to document damage, and how to respond to a denial.',
     type: 'article',
   },
 };
@@ -44,7 +41,7 @@ const faqSchema = {
       name: 'Does home insurance cover burst pipe water damage in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'It depends on your policy. Where a policy covers water damage from a burst pipe, cover may include damage to flooring, walls, ceilings and contents. Policies can treat "sudden" and "gradual" damage differently. A slow leak that caused damage over weeks or months may be denied as gradual deterioration. Check your Product Disclosure Statement under "Defined Events" or "Water Damage" inclusions.',
+        text: 'It depends on your policy. Check your Product Disclosure Statement for what it covers and excludes for water damage from a burst pipe, including how it treats damage from a slow leak, and ask your insurer to confirm.',
       },
     },
     {
@@ -52,7 +49,7 @@ const faqSchema = {
       name: 'What is the difference between sudden and gradual water damage for insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sudden damage is an unexpected, single event — a pipe that bursts due to pressure, freezing, or a fitting failure. Gradual damage is water that has seeped slowly over time, which can show as staining, mould or rot. Your PDS sets out how your policy defines and treats each. If you believe the damage was sudden and the gradual leak characterisation is wrong, you can dispute it. Under the General Insurance Code of Practice you can ask for the information the insurer relied on in handling your claim.',
+        text: `Check how your PDS defines and treats these terms, if it uses them, and any exclusions for slow leaks or lack of maintenance. If your insurer says the damage was gradual and you disagree, ask for its reasons in writing and for the information it relied on. ${CODE_DENIAL}`,
       },
     },
     {
@@ -60,7 +57,7 @@ const faqSchema = {
       name: 'What should I do first when a pipe bursts?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'First, shut off the main water supply valve immediately to stop ongoing water flow. Then photograph all damage thoroughly before moving anything or cleaning up. Next, contact an IICRC-certified water damage restoration contractor — the US Environmental Protection Agency advises drying water-damaged areas within 24–48 hours to prevent mould growth. Notify your insurer as soon as practicable. Do not attempt major repairs before lodging a claim and having the damage inspected.',
+        text: `Close the main water shut-off valve. Photograph the damage before moving anything or cleaning up. Request emergency water extraction and drying from an IICRC-certified restoration contractor. ${EPA_DRY_WITHIN} Notify your insurer as soon as practicable, and do not start major repairs until the damage has been inspected.`,
       },
     },
     {
@@ -68,7 +65,7 @@ const faqSchema = {
       name: 'Will insurance cover the cost of the plumber to fix the burst pipe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Check your PDS. Some policies treat the cost of repairing the pipe itself differently from the water damage it caused. A restoration contractor handles the water damage; you will need a separate licensed plumber for the pipe repair.',
+        text: 'Check your PDS for how it treats the cost of repairing the pipe itself, and ask who will carry out the licensed plumbing work.',
       },
     },
     {
@@ -76,7 +73,7 @@ const faqSchema = {
       name: 'My insurer says the pipe damage was gradual — how do I dispute this?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Ask your insurer for its reasons in writing and for the evidence it relied on, such as an assessor report, photographs or moisture readings. ${CODE_DENIAL_REPORTS} If the damage was genuinely sudden, your licensed plumber's report and your restoration contractor's moisture records may support your case. Make a complaint to your insurer in writing. ${CODE_COMPLAINT_DECISION} ${CODE_AFCA}`,
+        text: `Ask your insurer for its reasons in writing and for the information it relied on. ${CODE_DENIAL} You can give your insurer your licensed plumber's report and your restoration contractor's moisture records. If you disagree with the outcome, make a complaint to your insurer in writing. ${CODE_COMPLAINTS}`,
       },
     },
     {
@@ -84,11 +81,17 @@ const faqSchema = {
       name: 'How do I maximise a burst pipe insurance payout?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Document all damage thoroughly before any cleanup. Use an IICRC-certified restoration contractor and keep their drying records and moisture readings. Create a detailed contents inventory with photographs, purchase receipts, and replacement cost quotes. Consider waiting to accept a settlement until drying records and moisture readings show the full scope of the damage — hidden damage inside walls can show up later. If offered a cash settlement, check whether your policy offers repairs instead, and ask your insurer to explain both options.',
+        text: 'Photograph all damage before cleanup. Keep your restoration contractor’s drying records and moisture readings. Make a contents inventory with photographs, purchase receipts and replacement cost quotes. If you are offered a cash settlement, ask whether your policy offers repairs instead, and ask your insurer to explain both options.',
       },
     },
   ],
 };
+
+const headingStyle = {
+  color: 'var(--ag-primary-blue)',
+  display: 'block',
+  marginBottom: '0.5rem',
+} as const;
 
 export default function BurstPipeInsuranceClaimPage() {
   return (
@@ -96,7 +99,7 @@ export default function BurstPipeInsuranceClaimPage() {
       <AgGuidePageTemplate
         category="Insurance"
         title="Burst Pipe Insurance Claim — What Is Covered & What to Do"
-        subtitle="Understand what Australian home insurance covers for burst pipe water damage, how to document your claim, and how to dispute a gradual leak denial."
+        subtitle="What to check in your policy after a burst pipe, how to document your claim, and how to respond if your insurer says a leak was gradual."
         gradient="linear-gradient(135deg, #1E3A5F 0%, #0EA5E9 100%)"
         icon={<PipetteIcon className="h-10 w-10" />}
         lastReviewed="2026-04-10"
@@ -111,19 +114,11 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             heading: 'Is Burst Pipe Damage Covered by Australian Home Insurance?',
             body: (
-              <div className="space-y-4 text-gray-300">
+              <div className="space-y-4">
                 <p>
-                  Whether burst pipe damage is covered depends on your policy. Some home and
-                  contents policies list it as a "defined event". Where it is covered, cover may
-                  include damage to flooring, walls, ceilings, built-in cabinetry, and contents.
-                </p>
-                <p>
-                  Policies can distinguish between{' '}
-                  <strong className="text-white">sudden and accidental</strong> damage versus{' '}
-                  <strong className="text-white">gradual deterioration</strong>. A pipe that fails
-                  without warning is sudden. A pipe that has been slowly seeping behind a wall for
-                  months — causing damage that built up gradually — may be denied as gradual damage
-                  or poor maintenance.
+                  Whether burst pipe damage is covered depends on your policy. Check your Product
+                  Disclosure Statement (PDS) for what it covers and excludes, and ask your insurer
+                  to confirm.
                 </p>
                 <div
                   style={{
@@ -133,22 +128,19 @@ export default function BurstPipeInsuranceClaimPage() {
                     padding: '1rem',
                   }}
                 >
-                  <strong className="text-white block mb-2">
-                    What a policy may cover (check your PDS):
-                  </strong>
-                  <ul className="text-sm space-y-1 list-disc list-inside text-gray-300">
-                    <li>Water damage to flooring (carpet, timber, tiles)</li>
-                    <li>Water damage to walls and ceilings (plasterboard, plaster, paint)</li>
-                    <li>Damaged or destroyed contents</li>
-                    <li>Mould remediation resulting from the burst pipe event</li>
-                    <li>Emergency make-safe including water extraction and drying</li>
-                    <li>Temporary accommodation if the property is uninhabitable</li>
-                  </ul>
-                  <strong className="text-white block mt-3 mb-2">What a policy may exclude:</strong>
-                  <ul className="text-sm space-y-1 list-disc list-inside text-gray-300">
-                    <li>The cost of repairing or replacing the burst pipe itself</li>
-                    <li>Gradual or slow leaks that built up over time</li>
-                    <li>Damage resulting from lack of maintenance</li>
+                  <strong style={headingStyle}>Questions to check in your PDS:</strong>
+                  <ul className="text-sm space-y-1 list-disc list-inside">
+                    <li>Does it cover water damage to flooring, walls and ceilings?</li>
+                    <li>Does it cover damaged contents?</li>
+                    <li>Does it cover mould remediation after a burst pipe?</li>
+                    <li>Does it cover emergency make-safe, water extraction and drying?</li>
+                    <li>
+                      Does it cover temporary accommodation if you cannot live in the property?
+                    </li>
+                    <li>Does it cover repairing or replacing the pipe itself?</li>
+                    <li>
+                      How does it treat damage from a slow leak, or from a lack of maintenance?
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -161,28 +153,28 @@ export default function BurstPipeInsuranceClaimPage() {
                 {[
                   {
                     n: '1',
-                    title: 'Shut off the main water supply immediately',
-                    body: 'Locate the main water shut-off valve (usually in the meter box, under the sink, or near the hot water system) and close it. This stops ongoing water flow and limits the spread of damage.',
+                    title: 'Shut off the water supply',
+                    body: 'Close the main water shut-off valve. If you do not know where it is, ask your water provider or a licensed plumber.',
                   },
                   {
                     n: '2',
-                    title: 'Document all damage before touching anything',
-                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or begin any cleanup. These photos can help support your insurance claim, and the original state cannot be photographed again once cleanup starts.',
+                    title: 'Photograph the damage before cleaning up',
+                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or begin any cleanup.',
                   },
                   {
                     n: '3',
-                    title: 'Lodge an emergency claim with a certified contractor',
-                    body: 'Contact an IICRC-certified water damage restoration contractor as soon as possible. The US Environmental Protection Agency advises drying water-damaged areas within 24–48 hours to prevent mould growth. Ask your insurer whether emergency work needs their approval first, and do not delay that call.',
+                    title: 'Arrange emergency restoration',
+                    body: `Request emergency water extraction and drying from an IICRC-certified restoration contractor as soon as possible. ${EPA_DRY_WITHIN} Ask your insurer whether emergency work needs their approval first, and do not delay that call.`,
                   },
                   {
                     n: '4',
-                    title: 'Notify your insurer as soon as practicable',
-                    body: "Call your insurer's claims line. Tell them you need emergency make-safe to prevent escalating damage. Provide photographs of the undisturbed damage state.",
+                    title: 'Lodge your claim with your insurer',
+                    body: "Call your insurer's claims line as soon as practicable to lodge your claim. Tell them you need emergency make-safe work, and send the photographs you took before cleaning up.",
                   },
                   {
                     n: '5',
-                    title: 'Get the plumber to inspect and document the failure point',
-                    body: "Your licensed plumber's written report identifying the cause of the pipe failure (age of pipe, pressure failure, corrosion, physical damage) can be useful evidence if the insurer considers the damage gradual.",
+                    title: 'Ask your plumber for a written report',
+                    body: 'Ask your licensed plumber for a written report on the cause of the pipe failure. You can give it to your insurer if it says the damage was gradual.',
                   },
                 ].map((step) => (
                   <li
@@ -215,10 +207,12 @@ export default function BurstPipeInsuranceClaimPage() {
                       {step.n}
                     </span>
                     <div>
-                      <strong style={{ color: '#fff', display: 'block', marginBottom: '0.25rem' }}>
+                      <strong style={{ ...headingStyle, marginBottom: '0.25rem' }}>
                         {step.title}
                       </strong>
-                      <span style={{ color: '#94a3b8', fontSize: '0.875rem' }}>{step.body}</span>
+                      <span style={{ color: 'var(--ag-text-muted)', fontSize: '0.875rem' }}>
+                        {step.body}
+                      </span>
                     </div>
                   </li>
                 ))}
@@ -228,35 +222,31 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             heading: '"Gradual Damage" Denials — How to Respond',
             body: (
-              <div className="space-y-4 text-gray-300">
+              <div className="space-y-4">
                 <p>
-                  Insurers may deny water damage claims as "gradual damage". If your insurer asserts
-                  the damage was gradual rather than sudden, you can dispute this.
+                  If your insurer says the damage was gradual rather than sudden, you can dispute
+                  it.
                 </p>
                 <p>
-                  <strong className="text-white">Request the evidence in writing.</strong> Ask for
-                  the specific assessor report, photographs, moisture readings, or engineering
-                  opinion the insurer relied on to reach the gradual damage conclusion.{' '}
-                  {CODE_DENIAL_REPORTS}
+                  <strong style={{ color: 'var(--ag-primary-blue)' }}>
+                    Request the evidence in writing.
+                  </strong>{' '}
+                  Ask for the assessor report, photographs, moisture readings, or engineering
+                  opinion the insurer relied on. {CODE_DENIAL}
                 </p>
-                <p>Evidence that may help your case:</p>
-                <ul className="text-sm space-y-2 list-disc list-inside text-gray-400">
+                <p>Evidence you can give your insurer:</p>
+                <ul className="text-sm space-y-2 list-disc list-inside">
                   <li>
-                    Licensed plumber&apos;s report identifying a specific failure point (e.g.,
-                    failed O-ring, corrosion fracture, joint failure).
+                    Your licensed plumber&apos;s report on the failure point (for example, a failed
+                    O-ring, a corrosion fracture or a joint failure).
                   </li>
-                  <li>
-                    Your restoration contractor&apos;s moisture readings, which may help show
-                    whether the damage is consistent with a sudden event.
-                  </li>
-                  <li>
-                    Property inspection records, recent renovation photographs, or maintenance
-                    records showing no prior evidence of a leak.
-                  </li>
-                  <li>Water bill records, which may show whether water use rose over time.</li>
+                  <li>Your restoration contractor&apos;s moisture readings and drying records.</li>
+                  <li>Inspection, renovation or maintenance records for the property.</li>
+                  <li>Your water bills.</li>
                 </ul>
                 <p>
-                  {CODE_COMPLAINT_DECISION} {CODE_AFCA}
+                  If you disagree with the outcome, make a complaint to your insurer in writing.{' '}
+                  {CODE_COMPLAINTS}
                 </p>
               </div>
             ),
@@ -264,28 +254,24 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             heading: 'Maximising Your Burst Pipe Payout',
             body: (
-              <div className="space-y-3 text-gray-300">
-                <p>
-                  The settlement offered by your insurer may not reflect the true cost of
-                  restoration. To maximise your claim outcome:
-                </p>
-                <ul className="space-y-2 text-sm list-disc list-inside text-gray-400">
+              <div className="space-y-3">
+                <p>Before you accept a settlement:</p>
+                <ul className="space-y-2 text-sm list-disc list-inside">
                   <li>
-                    Consider waiting to accept a cash settlement until the full scope of the damage
-                    is known. Hidden moisture inside walls, under flooring, and in insulation can
-                    become visible only after drying is complete.
+                    Ask your IICRC-certified contractor for the drying records and moisture readings
+                    for your claim.
                   </li>
                   <li>
-                    Ask your IICRC-certified contractor for drying records and moisture readings to
-                    support your scope of works.
+                    Record contents losses with photographs, purchase receipts, serial numbers, and
+                    replacement cost quotes.
                   </li>
                   <li>
-                    Document all contents losses with photographs, purchase receipts, serial
-                    numbers, and replacement cost quotes — not just the original purchase price.
+                    Ask whether your policy covers replacement cost or indemnity (depreciated)
+                    value.
                   </li>
                   <li>
-                    Understand depreciation — policies may apply depreciation to older contents. Ask
-                    whether your policy covers replacement cost or indemnity (depreciated) value.
+                    If you are offered a cash settlement, ask whether your policy offers repairs
+                    instead, and ask your insurer to explain both options.
                   </li>
                   <li>
                     If you disagree with the insurer&apos;s assessor, you can get your own report on
@@ -304,30 +290,27 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             title: 'Document Water Damage for Insurance',
             href: '/guides/insurance/document-water-damage-insurance',
-            description:
-              'Step-by-step guide to photographing and documenting water damage for your claim.',
+            description: 'How to photograph and record water damage for your claim.',
           },
           {
             title: 'Should I Take a Payout?',
             href: '/guides/insurance/should-i-take-a-payout',
-            description:
-              'Cash settlement vs managed repairs — which option is better for your situation?',
+            description: 'Cash settlement or managed repairs: what to ask before you decide.',
           },
           {
             title: 'Insurance Depreciation on Water Damage',
             href: '/guides/insurance/insurance-depreciation-water-damage',
-            description:
-              'How depreciation affects your payout and strategies to maximise your settlement.',
+            description: 'How depreciation can affect a water damage claim.',
           },
           {
             title: 'When Your Insurer Delays Your Claim',
             href: '/guides/insurance/insurer-delays-your-claim',
-            description: 'GICP timeframes and how to escalate delays to AFCA.',
+            description: 'What to do if your insurer is slow to handle your claim.',
           },
           {
             title: 'Emergency Water Extraction',
             href: '/services/emergency-water-extraction',
-            description: 'Lodge an emergency claim for immediate professional water extraction.',
+            description: 'Request emergency water extraction from a restoration contractor.',
           },
         ]}
         cta={{ text: 'Start Your Claim', href: '/claim' }}
