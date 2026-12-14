@@ -236,8 +236,8 @@ export default function BurstPipeInsuranceClaimPage() {
                   <strong style={{ color: 'var(--ag-primary-blue)' }}>
                     Request the evidence in writing.
                   </strong>{' '}
-                  Ask for the assessor report, photographs, moisture readings, or engineering
-                  opinion the insurer relied on. {CODE_DENIAL}
+                  Ask for any assessor report, photographs, moisture readings or engineering opinion
+                  the insurer relied on. {CODE_DENIAL}
                 </p>
                 <p>Evidence you can give your insurer:</p>
                 <ul className="text-sm space-y-2 list-disc list-inside">
@@ -301,7 +301,7 @@ export default function BurstPipeInsuranceClaimPage() {
           {
             title: 'Should I Take a Payout?',
             href: '/guides/insurance/should-i-take-a-payout',
-            description: 'Cash settlement or managed repairs: what to ask before you decide.',
+            description: 'Cash settlement or repairs: what to ask before you decide.',
           },
           {
             title: 'Insurance Depreciation on Water Damage',

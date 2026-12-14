@@ -96,7 +96,7 @@ const howToSchema = {
     {
       '@type': 'HowToStep',
       position: 6,
-      name: 'Ask what needs cleaning, treatment or removal',
+      name: 'Ask whether anything needs cleaning, treatment or removal',
       text: 'Ask your contractor whether surfaces that contacted floodwater need cleaning or antimicrobial treatment, and which materials can be dried and which need to be removed.',
     },
     {

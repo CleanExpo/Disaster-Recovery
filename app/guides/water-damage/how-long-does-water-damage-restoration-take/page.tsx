@@ -61,7 +61,7 @@ const faqSchema = {
       name: 'Can water damage be fixed quickly?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ask your contractor what make-safe work they can do on their first visit. Structural drying typically takes 3–5 days. Do not close up walls or repaint until your contractor confirms drying is complete.',
+        text: 'Ask your contractor whether they can do any make-safe work on their first visit. Structural drying typically takes 3–5 days. Do not close up walls or repaint until your contractor confirms drying is complete.',
       },
     },
     {
@@ -69,7 +69,7 @@ const faqSchema = {
       name: 'Does Category 3 water damage take longer to restore?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ask your contractor what extra work Category 3 water damage needs on your property, such as containment, protective equipment, antimicrobial treatment or removing materials. The typical ranges on this page put severe or Category 3 projects at 4–8 weeks.',
+        text: 'Ask your contractor whether the assessed category changes the work needed on your property, and if so, how. The typical ranges on this page put severe or Category 3 projects at 4–8 weeks.',
       },
     },
     {
@@ -85,7 +85,7 @@ const faqSchema = {
       name: 'What records should I keep to show drying is complete?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ask your contractor to record the drying goal for each material and the readings that show each goal was met. Keep these records with your photographs and the scope of works in case your insurer asks for them.',
+        text: 'Ask your contractor to record the drying goal for each material and the readings taken against it. Keep these records with your photographs and the scope of works in case your insurer asks for them.',
       },
     },
   ],
@@ -105,9 +105,9 @@ const timelinePhases: TimelinePhase[] = [
     colour: '#EF4444',
     questions: [
       'When can a contractor attend?',
-      'What hazards, including electrical safety, need checking first?',
+      'Are there any hazards, including electrical safety, that need checking first?',
       'What category of water damage have you assessed?',
-      'How will you find moisture that cannot be seen?',
+      'How will you check for moisture that cannot be seen?',
       'Does carpet or underlay need to be lifted?',
     ],
   },
@@ -138,8 +138,8 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Week 2–4 (after drying complete)',
     colour: '#22C55E',
     questions: [
-      'Which materials need to be replaced?',
-      'Who will carry out the repairs, and when will they start?',
+      'Do any materials need to be replaced?',
+      'If repairs are needed, who will carry them out, and when will they start?',
       'Who signs off the work at handover?',
     ],
   },
@@ -341,7 +341,9 @@ export default function HowLongWaterDamagePage() {
             heading: 'What Affects the Timeline',
             body: (
               <div className="space-y-3">
-                <p>Ask your contractor how each of these affects the timeline for your property:</p>
+                <p>
+                  Ask your contractor which of these, if any, affect the timeline for your property:
+                </p>
                 <ul className="space-y-1 list-disc list-inside">
                   {timelineFactors.map((factor) => (
                     <li key={factor}>{factor}</li>
