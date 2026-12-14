@@ -143,9 +143,7 @@ export default function WhatToDoAfterFloodDamagePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Drying during this critical window matters. The
-                faster drying begins, the more materials can be saved and the lower the overall
-                restoration cost.
+                Starting drying sooner can limit the damage.
               </p>
             </>
           ),

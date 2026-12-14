@@ -20,7 +20,7 @@ const faqSchema = {
       name: 'How do I find a genuine 24-hour emergency restoration service in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Look for companies with IICRC-certified technicians, genuine after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
+        text: 'Look for companies with IICRC-certified technicians, after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
       },
     },
     {
@@ -108,8 +108,8 @@ export default function Find24HourEmergencyRestorationPage() {
           body: (
             <>
               <p>
-                Not every company advertising after-hours emergency service actually delivers it.
-                When you are searching online at midnight in a crisis, watch for these warning signs:
+                Ask what a company can do outside business hours before you book. When you are
+                searching online at midnight in a crisis, watch for these warning signs:
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
@@ -166,9 +166,8 @@ export default function Find24HourEmergencyRestorationPage() {
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Genuine after-hours response:</strong> Ask directly: &quot;If I call at
-                  midnight, will a crew be dispatched tonight or tomorrow?&quot; The answer tells you
-                  everything. Genuine after-hours operators have on-call crews rostered specifically for
-                  out-of-hours response.
+                  midnight, will a crew be dispatched tonight or tomorrow?&quot; Ask who is available
+                  and when they can attend.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Documented make-safe process:</strong> A professional make-safe includes
@@ -195,8 +194,7 @@ export default function Find24HourEmergencyRestorationPage() {
           body: (
             <>
               <p>
-                Understanding the typical steps helps set realistic expectations and reduces
-                anxiety during an already stressful event.
+                Here is what to expect after you lodge a claim.
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
@@ -262,7 +260,7 @@ export default function Find24HourEmergencyRestorationPage() {
         {
           question: 'How do I find a genuine 24-hour emergency restoration service in Australia?',
           answer:
-            'Look for companies with IICRC-certified technicians, genuine after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
+            'Look for companies with IICRC-certified technicians, after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
         },
         {
           question: 'Why is it important to start water extraction within the first few hours?',

@@ -36,7 +36,7 @@ const faqSchema = {
       name: 'How quickly can a restoration company respond to water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying as soon as possible reduces the risk of mould growth.',
+        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying sooner can help limit the risk of mould growth.',
       },
     },
     {
@@ -220,7 +220,7 @@ export default function WhoToCallWaterDamageEmergencyPage() {
         {
           question: 'How quickly can a restoration company respond to water damage?',
           answer:
-            'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying as soon as possible reduces the risk of mould growth.',
+            'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying sooner can help limit the risk of mould growth.',
         },
         {
           question: 'What does emergency make-safe include for water damage?',
