@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Script from 'next/script';
 import { AntigravityNavbar } from './AntigravityNavbar';
 import { AntigravityFooter } from './AntigravityFooter';
 import { AgAccordion } from './AgAccordion';
@@ -122,6 +121,59 @@ function resolveDefaultAuthor(category: string): GuideAuthor {
 
 const GUIDE_IMAGE_DIR = '/images/generated/disaster-recovery';
 
+const MONTHS = [
+  'january', 'february', 'march', 'april', 'may', 'june',
+  'july', 'august', 'september', 'october', 'november', 'december',
+];
+
+/**
+ * A review date is a calendar day, not an instant. Accepts an ISO day
+ * (2026-04-09) or a written day (9 April 2026), checks it is a real day, and
+ * returns the ISO day plus labels formatted in UTC so every reader sees the day
+ * the page records. Anything else returns null and no date is shown (DR-1034).
+ */
+export function parseReviewDate(
+  value?: string,
+): { iso: string; monthYear: string; full: string } | null {
+  if (!value) return null;
+  const v = value.trim();
+  let y: number;
+  let m: number;
+  let d: number;
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  const written = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(v);
+  if (iso) {
+    y = Number(iso[1]);
+    m = Number(iso[2]);
+    d = Number(iso[3]);
+  } else if (written) {
+    d = Number(written[1]);
+    m = MONTHS.indexOf(written[2].toLowerCase()) + 1;
+    y = Number(written[3]);
+  } else {
+    return null;
+  }
+  if (m < 1 || m > 12 || d < 1) return null;
+  const at = new Date(Date.UTC(y, m - 1, d));
+  if (at.getUTCFullYear() !== y || at.getUTCMonth() !== m - 1 || at.getUTCDate() !== d) return null;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return {
+    iso: `${y}-${pad(m)}-${pad(d)}`,
+    monthYear: at.toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    full: at.toLocaleDateString('en-AU', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }),
+  };
+}
+
+/** JSON for a script tag: a closing tag in the data must not end the tag early. */
+function jsonLd(json: string): string {
+  return json.replace(/</g, '\\u003c');
+}
+
 /**
  * Hero photo for a guide, chosen from the category and title. Only site images
  * with no lettering in the picture are used. Water is the default because most
@@ -129,9 +181,10 @@ const GUIDE_IMAGE_DIR = '/images/generated/disaster-recovery';
  */
 export function guideHeroImage(category: string, title = ''): string {
   const text = `${category} ${title}`.toLowerCase();
-  if (/mould|mold/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-mould-remediation.webp`;
-  if (/fire|smoke|bushfire/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-fire-damage.webp`;
-  if (/storm|cyclone|hail|wind|tc /.test(text)) return `${GUIDE_IMAGE_DIR}/hero-storm-damage.webp`;
+  // Whole words only, so "window" does not read as "wind" (DR-1034).
+  if (/\b(mould|mold)/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-mould-remediation.webp`;
+  if (/\b(fire|smoke|bushfire)/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-fire-damage.webp`;
+  if (/\b(storms?|cyclones?|hail|winds?|windstorms?|tc)\b/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-storm-damage.webp`;
   return `${GUIDE_IMAGE_DIR}/cta-water-damage.webp`;
 }
 
@@ -207,7 +260,7 @@ export function AgGuidePageTemplate({
   // Enhanced with AI citation signals: dateModified, speakableSpecification, mainEntityOfPage
   // DR-1034: a review date is shown only when the page supplies one. There is
   // no fallback date: a made-up date contradicted pages that record their own.
-  const reviewDate = lastReviewed;
+  const review = parseReviewDate(lastReviewed);
 
   // Explicit author prop takes priority; fall back to the category's editorial
   // team. The schema states only what the record states (DR-1034): a person
@@ -236,7 +289,9 @@ export function AgGuidePageTemplate({
       };
 
   // The approved claim-form sentence belongs only beside a link to the claim form.
-  const ctaIsClaim = !!cta && /^\/claim(?:[/?#]|$)/.test(cta.href);
+  // The claim form itself (/claim, /claim/start), with an optional trailing
+  // slash, query or fragment. Other pages under /claim are not the form.
+  const ctaIsClaim = !!cta && /^\/claim(?:\/start)?\/?(?:[?#].*)?$/.test(cta.href);
   const CLAIM_SENTENCE = 'Lodge a claim and a qualified local NRPG contractor will contact you.';
 
   const articleSchema = JSON.stringify({
@@ -257,7 +312,7 @@ export function AgGuidePageTemplate({
     articleSection: category,
     inLanguage: 'en-AU',
     isAccessibleForFree: true,
-    ...(reviewDate ? { dateModified: reviewDate } : {}),
+    ...(review ? { dateModified: review.iso } : {}),
     mainEntityOfPage: {
       '@type': 'WebPage',
     },
@@ -267,7 +322,9 @@ export function AgGuidePageTemplate({
     },
   });
 
-  const heroSrc = heroImage || guideHeroImage(category, title);
+  // An override must be a site path; anything else falls back to the category photo.
+  const heroSrc =
+    heroImage && /^\/[^/]/.test(heroImage) ? heroImage : guideHeroImage(category, title);
 
   // "On this page" entries for the side rail (computer screens only).
   const sectionIds = guideSectionIds(sections || []);
@@ -279,22 +336,28 @@ export function AgGuidePageTemplate({
   if (faqs && faqs.length > 0) railLinks.push({ id: 'guide-faq', label: 'Frequently asked questions' });
   if (relatedGuides && relatedGuides.length > 0) railLinks.push({ id: 'guide-related', label: 'Related guides' });
 
-  const relatedCount = relatedGuides ? relatedGuides.length : 0;
+  // Up to six cards: the grid lays out 1 to 6 without leaving a card alone on its row.
+  const shownRelated = (relatedGuides || []).slice(0, 6);
+  const relatedCount = shownRelated.length;
 
   return (
     <>
       <AntigravityNavbar />
 
       {/* Article structured data — all data is trusted static content */}
-      <Script id="guide-article-schema" type="application/ld+json" strategy="afterInteractive">
-        {articleSchema}
-      </Script>
+      <script
+        type="application/ld+json"
+        id="guide-article-schema"
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
+      />
 
       {/* FAQPage structured data */}
       {faqSchema && (
-        <Script id="guide-faq-schema" type="application/ld+json" strategy="afterInteractive">
-          {faqSchema}
-        </Script>
+        <script
+          type="application/ld+json"
+          id="guide-faq-schema"
+          dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
+        />
       )}
 
       {/* Hero */}
@@ -339,11 +402,11 @@ export function AgGuidePageTemplate({
           )}
 
           {/* Last-reviewed badge — only when the page supplies a review date */}
-          {reviewDate && (
+          {review && (
             <div className="ag-slide-up-3 ag-guide-reviewed">
               <span className="ag-guide-reviewed-dot" aria-hidden="true" />
               Last reviewed{' '}
-              {new Date(reviewDate).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}
+              {review.monthYear}
             </div>
           )}
         </div>
@@ -414,8 +477,8 @@ export function AgGuidePageTemplate({
         <section id="guide-related" className="ag-guide-related">
           <div className="ag-container">
             <h2 className="ag-guide-related-heading">Related Guides</h2>
-            <div className="ag-guide-related-grid" data-count={Math.min(relatedCount, 6)}>
-              {relatedGuides.map((guide, i) => (
+            <div className="ag-guide-related-grid" data-count={relatedCount}>
+              {shownRelated.map((guide, i) => (
                 <Link key={i} href={guide.href} className="ag-guide-related-card">
                   <h3>{guide.title}</h3>
                   {guide.description && <p>{guide.description}</p>}
@@ -449,16 +512,9 @@ export function AgGuidePageTemplate({
                 </span>
               )}
             </div>
-            {reviewDate && (
+            {review && (
               <div>
-                <strong>Last reviewed:</strong>{' '}
-                <time dateTime={reviewDate}>
-                  {new Date(reviewDate).toLocaleDateString('en-AU', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </time>
+                <strong>Last reviewed:</strong> <time dateTime={review.iso}>{review.full}</time>
               </div>
             )}
           </div>

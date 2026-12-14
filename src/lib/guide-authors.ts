@@ -2,7 +2,8 @@ import type { GuideAuthor } from '@/components/antigravity/AgGuidePageTemplate';
 
 /**
  * Guide author records, surfaced in the visible citation block and the
- * Article + Person JSON-LD of every guide page.
+ * Article JSON-LD of every guide page. A record is published as an
+ * Organization unless it has type 'Person' (DR-1034).
  *
  * DR-1028 (founder ruling, 14/12/2026): credential lists and "IICRC-Certified"
  * job titles were removed because nothing on record shows the editorial team

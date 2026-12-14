@@ -4009,8 +4009,19 @@ details.ag-accordion-item > summary::marker {
 }
 
 .ag-guide-section--dark .ag-guide-section-heading,
-.ag-guide-section--dark .ag-prose {
+.ag-guide-section--dark .ag-prose,
+.ag-guide-section--dark .ag-prose h2,
+.ag-guide-section--dark .ag-prose h3,
+.ag-guide-section--dark .ag-prose h4,
+.ag-guide-section--dark .ag-prose p,
+.ag-guide-section--dark .ag-prose li,
+.ag-guide-section--dark .ag-prose strong {
   color: var(--ag-surface-white);
+}
+
+.ag-guide-section--dark .ag-prose a {
+  color: var(--ag-surface-white);
+  text-decoration: underline;
 }
 
 .ag-guide-rail {
@@ -4112,6 +4123,7 @@ details.ag-accordion-item > summary::marker {
 /* Related guides: column count follows the number of cards, so no card sits alone */
 .ag-guide-related {
   padding: 4rem 0;
+  scroll-margin-top: 140px;
   border-top: 1px solid var(--ag-border-grey);
   background: var(--ag-surface-white);
 }

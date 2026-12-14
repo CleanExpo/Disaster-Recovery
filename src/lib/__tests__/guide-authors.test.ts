@@ -1,7 +1,8 @@
 /**
  * Unit tests for src/lib/guide-authors.ts and the guide template's citation block.
  *
- * The author records are surfaced into Article + Person JSON-LD on every guide page.
+ * The author records are surfaced into Article JSON-LD on every guide page, as an
+ * Organization unless a record has type 'Person' (DR-1034).
  *
  * DR-1028 (founder ruling, 14/12/2026): nothing on record shows that the
  * editorial team holds IICRC credentials, or that every guide's practices are
