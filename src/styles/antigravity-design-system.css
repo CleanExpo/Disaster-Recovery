@@ -3897,6 +3897,12 @@ details.ag-accordion-item > summary::marker {
   z-index: 0;
 }
 
+/* mobile-responsive.css sets img { height: auto !important }, which would
+   shrink the filled hero photo to its aspect-ratio height on tablets and phones. */
+.ag-guide-hero-media img {
+  height: 100% !important;
+}
+
 .ag-header-overlay.ag-guide-hero-overlay {
   opacity: 0.8;
 }
