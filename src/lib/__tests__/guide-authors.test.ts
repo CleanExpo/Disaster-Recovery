@@ -1,12 +1,16 @@
 /**
- * Unit tests for src/lib/guide-authors.ts
+ * Unit tests for src/lib/guide-authors.ts and the guide template's citation block.
  *
- * The author records are surfaced into Article + Person JSON-LD on
- * every guide page. Drift here means malformed schema and a measurable
- * SEO regression, so we keep this thin file pinned with assertions on
- * shape + IICRC credential format.
+ * The author records are surfaced into Article + Person JSON-LD on every guide page.
+ *
+ * DR-1028 (founder ruling, 14/12/2026): nothing on record shows that the
+ * editorial team holds IICRC credentials, or that every guide's practices are
+ * certified against S500:2025/S520:2025. Those claims were removed site-wide.
+ * These tests stop them coming back without evidence.
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   WATER_DAMAGE_AUTHOR,
@@ -23,24 +27,10 @@ const ALL_AUTHORS = [
 ] as const;
 
 describe('guide-authors', () => {
-  it('every author has the four required fields populated', () => {
+  it('every author has a name and an on-site url', () => {
     for (const author of ALL_AUTHORS) {
-      expect(typeof author.name).toBe('string');
       expect(author.name.length).toBeGreaterThan(0);
-      expect(typeof author.jobTitle).toBe('string');
-      expect(author.jobTitle.length).toBeGreaterThan(0);
-      expect(Array.isArray(author.credentials)).toBe(true);
-      expect(author.credentials!.length).toBeGreaterThan(0);
-      expect(typeof author.url).toBe('string');
       expect(author.url).toMatch(/^https:\/\/disasterrecovery\.com\.au\//);
-    }
-  });
-
-  it('every credential is in IICRC <token> form', () => {
-    for (const author of ALL_AUTHORS) {
-      for (const credential of author.credentials ?? []) {
-        expect(credential).toMatch(/^IICRC [A-Z]+$/);
-      }
     }
   });
 
@@ -50,23 +40,20 @@ describe('guide-authors', () => {
     }
   });
 
-  it('every jobTitle starts with "IICRC-Certified"', () => {
+  it('no author record claims a credential the business has not evidenced', () => {
     for (const author of ALL_AUTHORS) {
-      expect(author.jobTitle.startsWith('IICRC-Certified')).toBe(true);
+      expect(author.credentials ?? []).toEqual([]);
+      expect(author.jobTitle ?? '').not.toMatch(/IICRC|certified|adviser|advisor/i);
     }
   });
+});
 
-  it('insurance author advertises IICRC FSRT alongside WRT + ASD', () => {
-    expect(INSURANCE_GUIDE_AUTHOR.credentials).toContain('IICRC FSRT');
-    expect(INSURANCE_GUIDE_AUTHOR.credentials).toContain('IICRC WRT');
-    expect(INSURANCE_GUIDE_AUTHOR.credentials).toContain('IICRC ASD');
-  });
-
-  it('mould author carries the IICRC AMRT (mould remediation) credential', () => {
-    expect(MOULD_AUTHOR.credentials).toContain('IICRC AMRT');
-  });
-
-  it('fire author carries the IICRC FSRT (fire & smoke) credential', () => {
-    expect(FIRE_DAMAGE_AUTHOR.credentials).toContain('IICRC FSRT');
+describe('AgGuidePageTemplate citation block', () => {
+  it('does not print a hard-coded standards certification line', () => {
+    const src = readFileSync(
+      join(process.cwd(), 'src/components/antigravity/AgGuidePageTemplate.tsx'),
+      'utf8',
+    );
+    expect(src).not.toMatch(/certified practices/i);
   });
 });

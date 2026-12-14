@@ -39,7 +39,7 @@ export interface GuideAuthor {
   /** Full name of the person or team */
   name: string;
   /** Job title or role */
-  jobTitle: string;
+  jobTitle?: string;
   /** Professional credentials or certifications */
   credentials?: string[];
   /** Profile or bio URL */
@@ -152,7 +152,7 @@ export function AgGuidePageTemplate({
   const schemaAuthor = {
     '@type': 'Person',
     name: resolvedAuthor.name,
-    jobTitle: resolvedAuthor.jobTitle,
+    ...(resolvedAuthor.jobTitle ? { jobTitle: resolvedAuthor.jobTitle } : {}),
     ...(resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0
       ? {
           hasCredential: resolvedAuthor.credentials.map((c) => ({
@@ -173,7 +173,7 @@ export function AgGuidePageTemplate({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
-    description: subtitle || `Expert guide on ${title.toLowerCase()} from Disaster Recovery`,
+    description: subtitle || `Guide on ${title.toLowerCase()} from Disaster Recovery`,
     author: schemaAuthor,
     publisher: {
       '@type': 'Organization',
@@ -440,10 +440,6 @@ export function AgGuidePageTemplate({
                 })}
               </time>
             </div>
-            <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Standard:</strong> IICRC
-              S500:2025/S520:2025 certified practices
-            </div>
           </div>
         </div>
       </section>
@@ -469,7 +465,7 @@ export function AgGuidePageTemplate({
             <p
               style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '2rem', fontSize: '1.125rem' }}
             >
-              Get connected with IICRC certified contractors in your area
+              Lodge a claim and a qualified local NRPG contractor will contact you.
             </p>
             <Link href={cta.href} className="ag-btn-primary-glow">
               {cta.text}
