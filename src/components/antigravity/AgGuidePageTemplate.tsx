@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
 import { AntigravityNavbar } from './AntigravityNavbar';
@@ -57,6 +58,11 @@ export interface AgGuidePageTemplateProps {
   gradient?: string;
   /** Lucide icon element rendered above the title */
   icon?: ReactNode;
+  /**
+   * Hero photo. Defaults to a site image chosen from the category (see
+   * guideHeroImage). Pass a path under /public to override it.
+   */
+  heroImage?: string;
   /** Breadcrumb trail */
   breadcrumbs?: GuideBreadcrumb[];
   /** Rich content sections */
@@ -103,6 +109,35 @@ function resolveDefaultAuthor(category: string): GuideAuthor {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Layout helpers (DR-1034)                                                    */
+/* -------------------------------------------------------------------------- */
+
+const GUIDE_IMAGE_DIR = '/images/generated/disaster-recovery';
+
+/**
+ * Hero photo for a guide, chosen from the category and title. Only site images
+ * with no lettering in the picture are used. Water is the default because most
+ * guides are about water damage.
+ */
+export function guideHeroImage(category: string, title = ''): string {
+  const text = `${category} ${title}`.toLowerCase();
+  if (/mould|mold/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-mould-remediation.webp`;
+  if (/fire|smoke|bushfire/.test(text)) return `${GUIDE_IMAGE_DIR}/hero-fire-damage.webp`;
+  if (/storm|cyclone|hail|wind|tc /.test(text)) return `${GUIDE_IMAGE_DIR}/hero-storm-damage.webp`;
+  return `${GUIDE_IMAGE_DIR}/cta-water-damage.webp`;
+}
+
+/** Stable anchor id for a section heading. */
+export function guideSectionId(heading: string, index: number): string {
+  const slug = heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+  return slug ? `section-${slug}` : `section-${index + 1}`;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Component                                                                   */
 /* -------------------------------------------------------------------------- */
 
@@ -116,6 +151,7 @@ export function AgGuidePageTemplate({
   subtitle,
   gradient = 'linear-gradient(135deg, #0F2942 0%, #1A4674 100%)',
   icon,
+  heroImage,
   breadcrumbs,
   sections,
   faqs,
@@ -123,7 +159,6 @@ export function AgGuidePageTemplate({
   cta,
   heroCta,
   lastReviewed,
-  stats,
   author,
 }: AgGuidePageTemplateProps) {
   // FAQPage schema for rich results
@@ -173,7 +208,7 @@ export function AgGuidePageTemplate({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
-    description: subtitle || `Expert guide on ${title.toLowerCase()} from Disaster Recovery`,
+    description: subtitle || `Guide on ${title.toLowerCase()} from Disaster Recovery`,
     author: schemaAuthor,
     publisher: {
       '@type': 'Organization',
@@ -197,6 +232,18 @@ export function AgGuidePageTemplate({
     },
   });
 
+  const heroSrc = heroImage || guideHeroImage(category, title);
+
+  // "On this page" entries for the side rail (computer screens only).
+  const railLinks: { id: string; label: string }[] = [];
+  (sections || []).forEach((section, i) => {
+    if (section.heading) railLinks.push({ id: guideSectionId(section.heading, i), label: section.heading });
+  });
+  if (faqs && faqs.length > 0) railLinks.push({ id: 'guide-faq', label: 'Frequently asked questions' });
+  if (relatedGuides && relatedGuides.length > 0) railLinks.push({ id: 'guide-related', label: 'Related guides' });
+
+  const relatedCount = relatedGuides ? relatedGuides.length : 0;
+
   return (
     <>
       <AntigravityNavbar />
@@ -214,9 +261,12 @@ export function AgGuidePageTemplate({
       )}
 
       {/* Hero */}
-      <header className="ag-service-header" style={{ padding: '5rem 0 3rem' }}>
-        <div className="ag-header-overlay" style={{ background: gradient }} />
-        <div className="ag-container ag-header-content" style={{ maxWidth: '800px' }}>
+      <header className="ag-service-header ag-guide-hero">
+        <div className="ag-guide-hero-media" aria-hidden="true">
+          <Image src={heroSrc} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover' }} />
+        </div>
+        <div className="ag-header-overlay ag-guide-hero-overlay" style={{ background: gradient }} />
+        <div className="ag-container ag-header-content ag-guide-hero-content">
           {breadcrumbs && breadcrumbs.length > 0 && (
             <nav className="ag-breadcrumb" aria-label="Breadcrumb">
               {breadcrumbs.map((crumb, i) => (
@@ -240,153 +290,101 @@ export function AgGuidePageTemplate({
 
           <h1 className="ag-slide-up-2">{title}</h1>
 
-          {subtitle && (
-            <p className="ag-hero-subtext ag-slide-up-3" style={{ maxWidth: '650px' }}>
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="ag-hero-subtext ag-slide-up-3 ag-guide-hero-subtext">{subtitle}</p>}
 
           {/* Above-fold CTA — distressed users (≤3-tap protocol, DR-749) */}
           {heroCta && (
             <div className="ag-slide-up-3" style={{ marginTop: '1.5rem' }}>
-              <Link
-                href={heroCta.href}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '0.875rem 2rem',
-                  minHeight: '48px',
-                  background: '#dc2626',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: '1.0625rem',
-                  borderRadius: '0.5rem',
-                  textDecoration: 'none',
-                  transition: 'background 0.15s',
-                }}
-              >
+              <Link href={heroCta.href} className="ag-guide-hero-cta">
                 {heroCta.text}
               </Link>
             </div>
           )}
 
           {/* Last-reviewed badge — freshness signal for users and AI crawlers */}
-          <div
-            className="ag-slide-up-3"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              marginTop: '1.5rem',
-              padding: '0.375rem 0.875rem',
-              borderRadius: '9999px',
-              background: 'rgba(255,255,255,0.12)',
-              backdropFilter: 'blur(8px)',
-              fontSize: '0.8rem',
-              color: 'rgba(255,255,255,0.75)',
-            }}
-          >
-            <span
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: '50%',
-                background: '#22c55e',
-                display: 'inline-block',
-              }}
-            />
+          <div className="ag-slide-up-3 ag-guide-reviewed">
+            <span className="ag-guide-reviewed-dot" aria-hidden="true" />
             Last reviewed{' '}
             {new Date(reviewDate).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}
           </div>
         </div>
       </header>
 
-      {/* Content Sections */}
-      {sections &&
-        sections.map((section, i) => {
-          const bg =
-            section.background === 'light'
-              ? 'var(--ag-background-light)'
-              : section.background === 'dark'
-                ? 'var(--ag-primary-blue)'
-                : undefined;
-          const textColor = section.background === 'dark' ? 'var(--ag-surface-white)' : undefined;
+      {/* Body: reading column, with an "On this page" rail on computer screens */}
+      <div className="ag-container ag-guide-layout">
+        <div className="ag-guide-main">
+          {sections &&
+            sections.map((section, i) => {
+              const tone =
+                section.background === 'light'
+                  ? ' ag-guide-section--light'
+                  : section.background === 'dark'
+                    ? ' ag-guide-section--dark'
+                    : '';
+              return (
+                <section
+                  key={i}
+                  id={section.heading ? guideSectionId(section.heading, i) : undefined}
+                  className={`ag-guide-section${tone}`}
+                >
+                  {section.heading && <h2 className="ag-guide-section-heading">{section.heading}</h2>}
+                  <div className="ag-prose">{section.body}</div>
+                </section>
+              );
+            })}
 
-          return (
-            <section key={i} style={{ padding: '4rem 1.5rem', background: bg, color: textColor }}>
-              <div className="ag-container" style={{ maxWidth: '800px' }}>
-                {section.heading && (
-                  <h2
-                    style={{
-                      fontSize: '1.75rem',
-                      fontWeight: 700,
-                      color:
-                        section.background === 'dark'
-                          ? 'var(--ag-surface-white)'
-                          : 'var(--ag-primary-blue)',
-                      marginBottom: '1.5rem',
-                    }}
-                  >
-                    {section.heading}
-                  </h2>
-                )}
-                <div className="ag-prose">{section.body}</div>
-              </div>
+          {/* FAQ Accordion */}
+          {faqs && faqs.length > 0 && (
+            <section id="guide-faq" className="ag-guide-section ag-guide-section--light">
+              <h2 className="ag-guide-section-heading">Frequently Asked Questions</h2>
+              <AgAccordion items={faqs} allowMultiple />
             </section>
-          );
-        })}
+          )}
+        </div>
 
-      {/* FAQ Accordion */}
-      {faqs && faqs.length > 0 && (
-        <section style={{ padding: '4rem 1.5rem', background: 'var(--ag-background-light)' }}>
-          <div className="ag-container" style={{ maxWidth: '800px' }}>
-            <h2
-              style={{
-                fontSize: '1.75rem',
-                fontWeight: 700,
-                color: 'var(--ag-primary-blue)',
-                textAlign: 'center',
-                marginBottom: '2rem',
-              }}
-            >
-              Frequently Asked Questions
-            </h2>
-            <AgAccordion items={faqs} allowMultiple />
-          </div>
-        </section>
-      )}
+        {(railLinks.length > 0 || cta) && (
+          <aside className="ag-guide-rail" aria-label="On this page" data-guide-rail>
+            <div className="ag-guide-rail-inner">
+              {railLinks.length > 0 && (
+                <nav className="ag-guide-rail-nav" aria-label="Sections on this page">
+                  <p className="ag-guide-rail-title">On this page</p>
+                  <ul>
+                    {railLinks.map((item) => (
+                      <li key={item.id}>
+                        <a href={`#${item.id}`}>{item.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+              {cta && (
+                <div className="ag-guide-rail-card">
+                  <p className="ag-guide-rail-card-text">
+                    Lodge a claim and a qualified local NRPG contractor will contact you.
+                  </p>
+                  <Link href={cta.href} className="ag-guide-rail-button">
+                    {cta.text}
+                  </Link>
+                </div>
+              )}
+            </div>
+          </aside>
+        )}
+      </div>
 
       {/* Related Guides */}
       {relatedGuides && relatedGuides.length > 0 && (
-        <section style={{ padding: '4rem 1.5rem' }}>
+        <section id="guide-related" className="ag-guide-related">
           <div className="ag-container">
-            <h2
-              style={{
-                fontSize: '1.75rem',
-                fontWeight: 700,
-                color: 'var(--ag-primary-blue)',
-                textAlign: 'center',
-                marginBottom: '2rem',
-              }}
-            >
-              Related Guides
-            </h2>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '1.5rem',
-                maxWidth: '900px',
-                margin: '0 auto',
-              }}
-            >
+            <h2 className="ag-guide-related-heading">Related Guides</h2>
+            <div className="ag-guide-related-grid" data-count={Math.min(relatedCount, 6)}>
               {relatedGuides.map((guide, i) => (
-                <Link key={i} href={guide.href} style={{ textDecoration: 'none' }}>
-                  <div className="ag-card-feature" style={{ cursor: 'pointer' }}>
-                    <h3>{guide.title}</h3>
-                    {guide.description && <p>{guide.description}</p>}
-                  </div>
+                <Link key={i} href={guide.href} className="ag-guide-related-card">
+                  <h3>{guide.title}</h3>
+                  {guide.description && <p>{guide.description}</p>}
+                  <span className="ag-guide-related-more" aria-hidden="true">
+                    Read guide
+                  </span>
                 </Link>
               ))}
             </div>
@@ -395,43 +393,27 @@ export function AgGuidePageTemplate({
       )}
 
       {/* AI Citation Block — structured data for LLM attribution */}
-      <section
-        style={{
-          padding: '2rem 1.5rem',
-          background: 'var(--ag-background-light)',
-          borderTop: '1px solid rgba(0,0,0,0.06)',
-        }}
-      >
-        <div className="ag-container" style={{ maxWidth: '800px' }}>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '1.5rem',
-              fontSize: '0.8rem',
-              color: 'var(--ag-text-muted)',
-              lineHeight: 1.6,
-            }}
-          >
+      <section className="ag-guide-citation">
+        <div className="ag-container">
+          <div className="ag-guide-citation-list">
             <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Source:</strong> Disaster Recovery
-              — disasterrecovery.com.au
+              <strong>Source:</strong> Disaster Recovery — disasterrecovery.com.au
             </div>
             <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Category:</strong> {category}
+              <strong>Category:</strong> {category}
             </div>
             <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Author:</strong>{' '}
-              {resolvedAuthor.name}
+              <strong>Author:</strong> {resolvedAuthor.name}
               {resolvedAuthor.jobTitle && ` — ${resolvedAuthor.jobTitle}`}
               {resolvedAuthor.credentials && resolvedAuthor.credentials.length > 0 && (
-                <span style={{ marginLeft: '0.35rem', color: 'var(--ag-text-muted)' }}>
+                <span className="ag-guide-citation-muted">
+                  {' '}
                   ({resolvedAuthor.credentials.join(', ')})
                 </span>
               )}
             </div>
             <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Last reviewed:</strong>{' '}
+              <strong>Last reviewed:</strong>{' '}
               <time dateTime={reviewDate}>
                 {new Date(reviewDate).toLocaleDateString('en-AU', {
                   day: 'numeric',
@@ -440,37 +422,17 @@ export function AgGuidePageTemplate({
                 })}
               </time>
             </div>
-            <div>
-              <strong style={{ color: 'var(--ag-primary-blue)' }}>Standard:</strong> IICRC
-              S500:2025/S520:2025 certified practices
-            </div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
       {cta && (
-        <section className="ag-network-cta">
+        <section className="ag-network-cta ag-guide-cta">
           <div className="ag-cta-background" />
-          <div
-            className="ag-container"
-            style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '2rem 1.5rem' }}
-          >
-            <h2
-              style={{
-                fontSize: '2rem',
-                fontWeight: 700,
-                color: 'var(--ag-surface-white)',
-                marginBottom: '1rem',
-              }}
-            >
-              Need Emergency Help Now?
-            </h2>
-            <p
-              style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '2rem', fontSize: '1.125rem' }}
-            >
-              Get connected with IICRC certified contractors in your area
-            </p>
+          <div className="ag-container ag-guide-cta-inner">
+            <h2>Need help with damage to your property?</h2>
+            <p>Lodge a claim and a qualified local NRPG contractor will contact you.</p>
             <Link href={cta.href} className="ag-btn-primary-glow">
               {cta.text}
             </Link>
