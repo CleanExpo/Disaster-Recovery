@@ -73,7 +73,6 @@ export default function HowMuchMouldRemediationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Mould Remediation Cost Guide Australia 2026"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)"
         icon={<Shield className="h-10 w-10" />}
         lastReviewed="2026-04-09"

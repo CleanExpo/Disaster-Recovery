@@ -92,7 +92,6 @@ export default function HowMuchFloodDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Flood Damage Restoration Cost Guide Australia 2026"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #0C2340 0%, #0D47A1 100%)"
         icon={<Droplets className="h-10 w-10" />}
         breadcrumbs={[

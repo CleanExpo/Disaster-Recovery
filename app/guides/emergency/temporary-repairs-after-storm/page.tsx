@@ -78,7 +78,6 @@ export default function TemporaryRepairsAfterStormPage() {
       <AgGuidePageTemplate
         category="Emergency"
         title="Temporary Repairs After a Storm — What Your Insurance Covers"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)"
         icon={<AlertTriangle className="h-10 w-10" />}
         breadcrumbs={[

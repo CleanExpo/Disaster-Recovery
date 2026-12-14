@@ -79,7 +79,6 @@ export default function SchoolUniversityFloodDamagePage() {
       <AgGuidePageTemplate
         category="Commercial Restoration"
         title="School and University Flood Damage Restoration — Education Sector Guide"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #0C2340 0%, #1565C0 100%)"
         icon={<Building2 className="h-10 w-10" />}
         lastReviewed={lastReviewed}

@@ -69,7 +69,6 @@ export default function HowMuchStormDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Storm Damage Restoration Cost Guide Australia 2026"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%)"
       icon={<DollarSign className="h-10 w-10" />}
       breadcrumbs={[
