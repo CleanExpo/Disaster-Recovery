@@ -60,7 +60,6 @@ export default function CycloneInsuranceClaimProcessPage() {
       <AgGuidePageTemplate
         category="Insurance"
         title="Cyclone Insurance Claim Process"
-        subtitle="ARPC pool, two-peril lodgement, and dispute rights for"
         gradient="linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%)"
         icon={<Shield className="h-10 w-10" />}
         breadcrumbs={[

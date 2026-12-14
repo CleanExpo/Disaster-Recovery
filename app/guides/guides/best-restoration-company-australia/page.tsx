@@ -68,7 +68,6 @@ export default function BestRestorationCompanyAustraliaPage() {
       <AgGuidePageTemplate
       category="Guides"
       title="Best Restoration Companies in Australia: How to Choose"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #0F2942 0%, #1A4674 100%)"
       icon={<BookOpen className="h-10 w-10" />}
       breadcrumbs={[

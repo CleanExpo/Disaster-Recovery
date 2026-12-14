@@ -69,7 +69,6 @@ export default function HowMuchFireDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Fire Damage Restoration Cost Guide Australia 2026"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7c1d1d 0%, #dc2626 100%)"
       icon={<DollarSign className="h-10 w-10" />}
       breadcrumbs={[

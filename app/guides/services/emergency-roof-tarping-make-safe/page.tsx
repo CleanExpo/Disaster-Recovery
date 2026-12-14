@@ -78,7 +78,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
       <AgGuidePageTemplate
         category="Services"
         title="Emergency Roof Tarping and Make-Safe After Storm Damage"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #0C2340 0%, #1565C0 100%)"
         icon={<Wrench className="h-10 w-10" />}
         breadcrumbs={[

@@ -68,7 +68,6 @@ export default function DocumentWaterDamageInsurancePage() {
       <AgGuidePageTemplate
       category="Insurance"
       title="Documenting Water Damage for Insurance Claims"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%)"
       icon={<Shield className="h-10 w-10" />}
       breadcrumbs={[

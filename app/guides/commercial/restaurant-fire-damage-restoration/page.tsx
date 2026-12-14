@@ -49,7 +49,6 @@ export default function RestaurantFireDamageRestorationPage() {
       <AgGuidePageTemplate
       category="Commercial"
       title="Restaurant Kitchen Fire Damage Restoration"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1E293B 0%, #334155 100%)"
       icon={<Building2 className="h-10 w-10" />}
       breadcrumbs={[

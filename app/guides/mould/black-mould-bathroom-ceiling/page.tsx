@@ -76,7 +76,6 @@ export default function BlackMouldBathroomCeilingPage() {
       <AgGuidePageTemplate
       category="Mould"
       title="Black Mould on Bathroom Ceiling: Removal Guide"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #14532D 0%, #15803D 100%)"
       icon={<Bug className="h-10 w-10" />}
       breadcrumbs={[

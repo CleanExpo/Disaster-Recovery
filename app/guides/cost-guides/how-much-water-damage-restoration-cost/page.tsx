@@ -64,7 +64,6 @@ export default function HowMuchWaterDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Water Damage Restoration Cost Guide Australia 2026"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #14532D 0%, #15803D 100%)"
       icon={<DollarSign className="h-10 w-10" />}
       breadcrumbs={[

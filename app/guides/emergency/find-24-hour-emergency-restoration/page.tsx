@@ -68,7 +68,6 @@ export default function Find24HourEmergencyRestorationPage() {
       <AgGuidePageTemplate
       category="Emergency"
       title="24 Hour Emergency Restoration Services Near You"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Siren className="h-10 w-10" />}
       breadcrumbs={[

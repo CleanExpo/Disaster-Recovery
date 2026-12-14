@@ -78,7 +78,6 @@ export default function DocumentStormDamageInsurancePage() {
       <AgGuidePageTemplate
         category="Insurance"
         title="How to Document Storm Damage for an Insurance Claim"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%)"
         icon={<Shield className="h-10 w-10" />}
         breadcrumbs={[

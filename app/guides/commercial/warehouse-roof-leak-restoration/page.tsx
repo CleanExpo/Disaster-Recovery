@@ -49,7 +49,6 @@ export default function WarehouseRoofLeakRestorationPage() {
       <AgGuidePageTemplate
       category="Commercial"
       title="Warehouse Roof Leak Damage Restoration"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1E293B 0%, #334155 100%)"
       icon={<Building2 className="h-10 w-10" />}
       breadcrumbs={[
