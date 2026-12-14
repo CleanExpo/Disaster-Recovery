@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'Does my insurance cover flood damage restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -197,8 +197,8 @@ export default function WhatToDoAfterFloodDamagePage() {
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>DIY may be appropriate for:</strong> Small spills on hard surfaces (less than
-                  2 square metres), minor appliance leaks caught early, surface water on tiles
+                  <strong>DIY may be appropriate for:</strong> Small spills on a small area of hard
+                  surface, minor appliance leaks caught early, surface water on tiles
                   that has not reached walls or underlay. Use fans, towels, and a household dehumidifier.
                   Monitor for 48 hours for any signs of lingering moisture or odour.
                 </li>
@@ -244,7 +244,7 @@ export default function WhatToDoAfterFloodDamagePage() {
         {
           question: 'Does my insurance cover flood damage restoration?',
           answer:
-            'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I stay in my home during flood damage restoration?',

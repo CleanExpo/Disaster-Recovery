@@ -44,7 +44,7 @@ export default function SmokeDamageCleaningGuidePage() {
         name: 'How much does smoke damage cleaning cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs vary depending on the extent of damage, residue type and property size. Minor kitchen fire cleanup may start from a few thousand dollars, while whole-house restoration after a structural fire can run to tens of thousands. Your IICRC-certified contractor bills you directly, not your insurer, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+          text: 'Costs vary depending on the extent of damage, residue type and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -251,12 +251,7 @@ export default function SmokeDamageCleaningGuidePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Your IICRC-certified contractor bills you directly, not your insurer. Payment
-                plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>
-                .
+                Your IICRC-certified contractor bills you directly, not your insurer.
               </p>
             </>
           ),
@@ -281,7 +276,7 @@ export default function SmokeDamageCleaningGuidePage() {
         {
           question: 'How much does smoke damage cleaning cost in Australia?',
           answer:
-            'Costs vary depending on the extent of damage, residue type and property size. Minor kitchen fire cleanup may start from a few thousand dollars, while whole-house restoration after a structural fire can run to tens of thousands. Your IICRC-certified contractor bills you directly, not your insurer, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Costs vary depending on the extent of damage, residue type and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Should I try to clean smoke damage myself before the professionals arrive?',

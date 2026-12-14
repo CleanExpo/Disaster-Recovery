@@ -28,7 +28,7 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before starting cleanup?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage. Delaying extraction and drying can significantly increase damage and costs. Lodge your claim with your insurer as soon as practical, but do not delay emergency make-safe works. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Lodge your claim with your insurer as soon as practical. Starting extraction and drying sooner can limit the damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -44,7 +44,7 @@ const faqSchema = {
       name: 'What does emergency make-safe include for water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency make-safe includes water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and comprehensive photo and written documentation.',
+        text: 'Emergency make-safe can include water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and photo and written documentation. Your contractor confirms the scope for your property.',
       },
     },
     {
@@ -161,18 +161,11 @@ export default function WhoToCallWaterDamageEmergencyPage() {
               </p>
               <p style={{ marginTop: '1rem' }}>{CALLOUT_FEE_EXPLAINER}</p>
               <p style={{ marginTop: '1rem' }}>
-                During make-safe, your IICRC-certified contractor will extract standing water, deploy
+                During make-safe, your IICRC-certified contractor can extract standing water, deploy
                 drying equipment (air movers and dehumidifiers), take moisture readings to map the
-                extent of damage, apply antimicrobial treatment where required, and document everything
-                with photos and reports. After the make-safe, they will provide a formal contract with
-                full terms and conditions for the remaining restoration scope.
-              </p>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance reimbursement.
+                extent of damage and apply antimicrobial treatment where required. Your contractor
+                confirms the scope for your property. Ask your contractor for a written scope of works
+                and an itemised invoice to send to your insurer.
               </p>
             </>
           ),
@@ -222,7 +215,7 @@ export default function WhoToCallWaterDamageEmergencyPage() {
         {
           question: 'Do I need to wait for my insurer before starting cleanup?',
           answer:
-            'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage. Delaying extraction and drying can significantly increase damage and costs. Lodge your claim with your insurer as soon as practical, but do not delay emergency make-safe works. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Lodge your claim with your insurer as soon as practical. Starting extraction and drying sooner can limit the damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'How quickly can a restoration company respond to water damage?',
@@ -232,7 +225,7 @@ export default function WhoToCallWaterDamageEmergencyPage() {
         {
           question: 'What does emergency make-safe include for water damage?',
           answer:
-            'Emergency make-safe includes water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and comprehensive photo and written documentation.',
+            'Emergency make-safe can include water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and photo and written documentation. Your contractor confirms the scope for your property.',
         },
         {
           question: 'What information do I need when calling about water damage?',

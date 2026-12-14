@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'How much does professional bathroom mould removal cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+        text: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -149,9 +149,7 @@ export default function BlackMouldBathroomCeilingPage() {
               </ul>
               <p>
                 Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written
-                scope of works and an itemised invoice to send to your insurer. Payment
-                plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+                scope of works and an itemised invoice to send to your insurer.
               </p>
             </>
           ),
@@ -223,7 +221,7 @@ export default function BlackMouldBathroomCeilingPage() {
         },
         {
           question: 'How much does professional bathroom mould removal cost?',
-          answer: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The cost depends on the size of the affected area, the extent of substrate damage, and whether the moisture source requires structural repairs (such as fixing a roof leak or installing ventilation). Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Will my exhaust fan prevent mould on the bathroom ceiling?',

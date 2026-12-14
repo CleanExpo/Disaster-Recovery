@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for restaurant fire restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the restaurant owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the restaurant owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender." },
     },
     {
       '@type': 'Question',
@@ -180,13 +180,13 @@ export default function RestaurantFireDamageRestorationPage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the fire event, affected areas, and whether the fire suppression system activated. NRPG instantly matches you with contractors experienced in commercial kitchen restoration.
+                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the fire event, affected areas, and whether the fire suppression system activated.
                 </li>
                 <li>
                   <strong>Emergency make-safe</strong> &mdash; Board-up, securing the premises, removing fire debris, and assessing structural safety. The contractor determines whether the dining room can be separated from the kitchen to allow partial trading (takeaway, front-of-house service from a temporary kitchen) during the restoration.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works, equipment assessment, and a restoration timeline that identifies your target reopening date. The contractor bills you (the restaurant owner or tenant) directly, not your insurer.
+                  <strong>Written scope of works</strong> &mdash; The contractor bills you (the restaurant owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Parallel workstreams</strong> &mdash; Experienced restaurant restoration contractors run multiple workstreams simultaneously: structural restoration, equipment assessment and ordering, exhaust system remediation, electrical and plumbing certification, and health authority liaison. Running these in parallel rather than sequentially can cut weeks off the restoration timeline.
@@ -196,7 +196,7 @@ export default function RestaurantFireDamageRestorationPage() {
                 </li>
               </ol>
               <p className="mt-4">
-                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for commercial restorations. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
+                Businesses may be able to apply for finance through a referral to <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>. Disaster Recovery is a referrer, not the lender.
               </p>
             </div>
           ),
@@ -217,7 +217,7 @@ export default function RestaurantFireDamageRestorationPage() {
         },
         {
           question: 'How is billing handled for restaurant fire restoration?',
-          answer: 'The contractor bills you (the restaurant owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The contractor bills you (the restaurant owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender.',
         },
         {
           question: 'What about lost food stock — is that covered by insurance?',

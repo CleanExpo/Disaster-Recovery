@@ -28,7 +28,7 @@ const faqSchema = {
       name: 'Does insurance cover water damage restoration costs?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Gradual damage from slow leaks or lack of maintenance is typically excluded. Check your Product Disclosure Statement (PDS) for specifics. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -49,10 +49,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Are payment plans available for water damage restoration?',
+      name: 'Is finance available for water damage restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) to help manage the cost of restoration while you await your insurance reimbursement. Your contractor quotes the full scope of restoration separately.',
+        text: 'The Disaster Recovery finance referral currently serves Australian businesses only. Ask your contractor about payment options.',
       },
     },
   ],
@@ -159,13 +159,6 @@ export default function HowMuchWaterDamageRestorationCostPage() {
           body: (
             <>
               <p>{CALLOUT_FEE_EXPLAINER}</p>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you wait for your insurance reimbursement.
-              </p>
             </>
           ),
         },
@@ -205,7 +198,7 @@ export default function HowMuchWaterDamageRestorationCostPage() {
         {
           question: 'Does insurance cover water damage restoration costs?',
           answer:
-            'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Gradual damage from slow leaks or lack of maintenance is typically excluded. Check your Product Disclosure Statement (PDS) for specifics. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Why does water damage restoration cost so much?',
@@ -218,9 +211,9 @@ export default function HowMuchWaterDamageRestorationCostPage() {
             'Drying time depends on the damage class. Class 1 damage typically dries in 2–3 days. Class 2 takes 3–5 days. Class 3 requires 5–7 days. Class 4 specialty drying can take 7–14 days or longer. These timeframes assume professional equipment is deployed promptly. Delays in starting restoration increase both drying time and total cost, as water continues to migrate and degrade materials.',
         },
         {
-          question: 'Are payment plans available for water damage restoration?',
+          question: 'Is finance available for water damage restoration?',
           answer:
-            'Yes. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) to help manage the cost of restoration while you await your insurance reimbursement. Your contractor quotes the full scope of restoration separately.',
+            'The Disaster Recovery finance referral currently serves Australian businesses only. Ask your contractor about payment options.',
         },
       ]}
       relatedGuides={[

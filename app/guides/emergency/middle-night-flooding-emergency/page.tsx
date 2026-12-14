@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before starting overnight flood cleanup?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Australian insurance policies generally require you to take reasonable steps to mitigate further damage \u2014 delaying extraction can worsen damage and potentially jeopardise your claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
   ],
@@ -205,35 +205,27 @@ export default function MiddleNightFloodingEmergencyPage() {
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Matching:</strong> The system identifies IICRC-certified contractors in
-                  your area. Matching is based on location, damage type, and availability.
+                  <strong>Matching:</strong> Your claim is matched with an IICRC-certified
+                  contractor based on location, damage type and urgency.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Contractor contact:</strong> Your matched contractor is notified and
-                  contacts you directly to confirm arrival time and access details. The contractor
-                  confirms timing for your area.
+                  <strong>Contractor contact:</strong> Your matched contractor contacts you to
+                  arrange access. The contractor confirms timing for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Emergency make-safe begins:</strong> On arrival, the crew begins water
-                  extraction, deploys drying equipment, takes moisture readings, and starts
-                  documenting the damage — all while you try to get some rest.
+                  <strong>Emergency make-safe:</strong> The crew can begin water extraction, deploy
+                  drying equipment, take moisture readings, and document the damage. Your contractor
+                  confirms the scope for your property.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Full documentation:</strong> Your contractor produces a comprehensive
-                  documentation pack including photos, moisture maps, and scope of works. This is
-                  provided to you to support your insurance claim.
+                  <strong>Documentation:</strong> Ask your contractor for photos and moisture
+                  readings to support your insurance claim.
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
                 Your IICRC-certified contractor bills you directly, not your insurer. Ask your
                 contractor for a written scope of works and an itemised invoice to send to your
-                insurer. After the make-safe is
-                complete, your contractor provides a formal contract with terms and conditions for
-                the full restoration scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance reimbursement.
+                insurer.
               </p>
             </>
           ),
@@ -313,7 +305,7 @@ export default function MiddleNightFloodingEmergencyPage() {
         {
           question: 'Do I need to wait for my insurer before starting overnight flood cleanup?',
           answer:
-            'No. Australian insurance policies generally require you to take reasonable steps to mitigate further damage — delaying extraction can worsen damage and potentially jeopardise your claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       ]}
       relatedGuides={[

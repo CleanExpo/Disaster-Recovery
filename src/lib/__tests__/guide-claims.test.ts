@@ -25,7 +25,16 @@
 
 import { describe, it, expect } from 'vitest';
 import baseline from './guide-claims-baseline.json';
-import { CONTROLS, KINDS, guideFiles, hits, type Kind } from './guide-claims-scan';
+import {
+  CONTROLS,
+  KINDS,
+  VARIANTS,
+  claimText,
+  guideFiles,
+  hits,
+  toPosix,
+  type Kind,
+} from './guide-claims-scan';
 
 const BASELINE = baseline as Record<Kind, string[]>;
 const files = guideFiles();
@@ -35,11 +44,35 @@ describe('guide page claims (DR-1041)', () => {
     expect(files.length).toBeGreaterThan(100);
   });
 
+  it('page paths use forward slashes on every platform', () => {
+    expect(toPosix('app\\guides\\mould\\page.tsx', '\\')).toBe('app/guides/mould/page.tsx');
+    expect(files.filter((f) => f.path.includes('\\'))).toEqual([]);
+  });
+
+  it('strips only the metadata export, however it is indented', () => {
+    const src = [
+      "export const metadata = { description: 'Available 24/7 { nationwide }' ,",
+      '  openGraph: { title: "x" }',
+      '  };',
+      "const faq = { text: 'Contractors respond 24/7.' };",
+    ].join('\n');
+    const text = claimText(src);
+    expect(text).not.toContain('nationwide');
+    expect(hits('response', text)).toBe(true);
+  });
+
+  it('the baseline lists each page once per kind', () => {
+    for (const kind of KINDS) {
+      expect(new Set(BASELINE[kind]).size).toBe(BASELINE[kind].length);
+    }
+  });
+
   for (const kind of KINDS) {
     describe(kind, () => {
       it('recognises a bad line and passes a clean one', () => {
         expect(hits(kind, CONTROLS[kind].bad)).toBe(true);
         expect(hits(kind, CONTROLS[kind].good)).toBe(false);
+        for (const variant of VARIANTS[kind] ?? []) expect(hits(kind, variant)).toBe(true);
       });
 
       it('no guide page outside the shrinking baseline carries the claim', () => {

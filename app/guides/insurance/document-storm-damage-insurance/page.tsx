@@ -22,7 +22,7 @@ const faqSchema = {
       name: 'How long do I have to lodge a storm damage insurance claim?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most home and contents policies require you to notify your insurer as soon as reasonably practicable after the event — ideally within 72 hours. Check your Product Disclosure Statement (PDS) for your policy\u2019s specific notification window. Delayed lodgement does not automatically void a claim, but it can complicate evidence collection and give insurers grounds to question whether damage occurred during the storm event. Lodge early, even if your full documentation is not yet complete.',
+        text: 'Notify your insurer as soon as you can after the event. Check your policy or Product Disclosure Statement (PDS), or ask your insurer, about your policy\'s notification requirements. Lodge early, even if your full documentation is not yet complete.',
       },
     },
     {
@@ -301,7 +301,7 @@ export default function DocumentStormDamageInsurancePage() {
           {
             question: 'How long do I have to lodge a storm damage insurance claim?',
             answer:
-              'Most home and contents policies require you to notify your insurer as soon as reasonably practicable after the event — ideally within 72 hours. Check your Product Disclosure Statement (PDS) for your policy\'s specific notification window. Delayed lodgement does not automatically void a claim, but it can complicate evidence collection and give insurers grounds to question whether damage occurred during the storm event. Lodge early, even if your full documentation is not yet complete.',
+              'Notify your insurer as soon as you can after the event. Check your policy or Product Disclosure Statement (PDS), or ask your insurer, about your policy\'s notification requirements. Lodge early, even if your full documentation is not yet complete.',
           },
           {
             question: 'Can I clean up before photographing storm damage?',

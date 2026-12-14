@@ -28,7 +28,7 @@ const faqSchema = {
       name: 'Why is it important to start water extraction within the first few hours?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Water damage escalates rapidly. In the first few hours, plasterboard absorbs moisture and carpet underlay saturates. Within 24 to 48 hours, mould can begin growing on damp organic materials. Every hour of delay increases restoration costs and extends drying timelines. Starting extraction and drying as soon as possible reduces total damage.',
+        text: 'Water damage can spread quickly: plasterboard absorbs moisture and carpet underlay saturates. Starting extraction and drying sooner can limit the damage.',
       },
     },
     {
@@ -36,7 +36,7 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before calling a restorer?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage \u2014 this is your duty to mitigate. Delaying make-safe works while waiting for insurer approval can actually jeopardise your claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -52,7 +52,7 @@ const faqSchema = {
       name: 'What areas does Disaster Recovery cover for emergency restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and more. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
+        text: 'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and other damage types. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
       },
     },
   ],
@@ -205,30 +205,25 @@ export default function Find24HourEmergencyRestorationPage() {
                   will contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Contractor contact:</strong> Your contractor will contact you to confirm
-                  arrival time and access details. The contractor confirms timing for your area.
+                  <strong>Contractor contact:</strong> Your contractor contacts you to arrange
+                  access. The contractor confirms timing for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Emergency make-safe:</strong> On arrival, the crew performs
-                  water extraction, deploys drying equipment (air movers and dehumidifiers), takes
-                  initial moisture readings, applies antimicrobial treatment if needed, and begins
-                  comprehensive documentation.
+                  <strong>Emergency make-safe:</strong> The crew can extract water, deploy drying
+                  equipment (air movers and dehumidifiers), take initial moisture readings, apply
+                  antimicrobial treatment if needed, and document the damage. Your contractor
+                  confirms the scope for your property.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Monitoring and assessment:</strong> The contractor returns
-                  to check moisture levels, adjust equipment placement, and finalise the damage
-                  assessment. After make-safe, they provide a formal contract with full terms and
-                  conditions for the remaining restoration works.
+                  <strong>Monitoring and assessment:</strong> Ask your contractor whether return
+                  visits are needed to check moisture levels, adjust equipment placement, and
+                  finalise the damage assessment.
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
                 Your IICRC-certified contractor bills you directly, not your insurer. Ask your
                 contractor for a written scope of works and an itemised invoice to send to your
-                insurer. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance outcome.
+                insurer.
               </p>
             </>
           ),
@@ -246,30 +241,17 @@ export default function Find24HourEmergencyRestorationPage() {
                   <strong>Online claim platform:</strong> Lodge a claim online at
                   disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor
                   will contact you. Take photos and videos of the damage and keep them on your
-                  phone. Your contractor will collect them when they contact you.
+                  phone. Your contractor may ask for them when they contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Contractor network:</strong> The network covers water, fire, storm,
-                  mould, biohazard and other disaster types. The contractor confirms timing for
+                  mould, biohazard and other damage types. The contractor confirms timing for
                   your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Who bills you:</strong> Your IICRC-certified contractor bills you
                   directly, not your insurer. Ask your contractor for a written scope of works and
                   an itemised invoice to send to your insurer.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Payment flexibility:</strong> Payment plans through{' '}
-                  <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                    Equipped Commercial Finance
-                  </a>{' '}
-                  are available for those who need to spread costs while awaiting insurance
-                  reimbursement.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Formal contract after make-safe:</strong> Once the emergency is stabilised,
-                  your NRPG contractor provides a formal contract with clear terms and conditions
-                  for the full restoration scope.
                 </li>
               </ul>
             </>
@@ -285,12 +267,12 @@ export default function Find24HourEmergencyRestorationPage() {
         {
           question: 'Why is it important to start water extraction within the first few hours?',
           answer:
-            'Water damage escalates rapidly. In the first few hours, plasterboard absorbs moisture and carpet underlay saturates. Within 24 to 48 hours, mould can begin growing on damp organic materials. Every hour of delay increases restoration costs and extends drying timelines. Starting extraction and drying as soon as possible reduces total damage.',
+            'Water damage can spread quickly: plasterboard absorbs moisture and carpet underlay saturates. Starting extraction and drying sooner can limit the damage.',
         },
         {
           question: 'Do I need to wait for my insurer before calling a restorer?',
           answer:
-            'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage — this is your duty to mitigate. Delaying make-safe works while waiting for insurer approval can actually jeopardise your claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Is there a call-out fee?',
@@ -299,7 +281,7 @@ export default function Find24HourEmergencyRestorationPage() {
         {
           question: 'What areas does Disaster Recovery cover for emergency restoration?',
           answer:
-            'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and more. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
+            'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and other damage types. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
         },
       ]}
       relatedGuides={[

@@ -22,7 +22,7 @@ const faqSchema = {
       name: 'Is emergency roof tarping covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency roof tarping is usually treated as an emergency make-safe measure under most Australian home insurance policies, but check your policy or ask your insurer. Most policies require you to take reasonable steps to prevent further damage after an insured event, and roof tarping is a common example. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -243,17 +243,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     penetration.
                   </li>
                 </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  Payment plans are available through{' '}
-                  <a
-                    href="https://equippedcf.com.au"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Equipped Commercial Finance
-                  </a>{' '}
-                  to help manage costs while you await your insurance outcome.
-                </p>
               </>
             ),
           },
@@ -262,7 +251,7 @@ export default function EmergencyRoofTarpingMakeSafePage() {
           {
             question: 'Is emergency roof tarping covered by insurance?',
             answer:
-              'Emergency roof tarping is usually treated as an emergency make-safe measure under most Australian home insurance policies, but check your policy or ask your insurer. Most policies require you to take reasonable steps to prevent further damage after an insured event, and roof tarping is a common example. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+              'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
           },
           {
             question: 'How quickly should I get my roof tarped after storm damage?',

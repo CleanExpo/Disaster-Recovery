@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'Does insurance cover fire damage restoration costs in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home building and contents insurance policies cover fire, but check your policy or ask your insurer. Cover can include structural repair, smoke and soot cleaning, contents restoration, and temporary accommodation (ALE) while the property is uninhabitable. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -284,13 +284,6 @@ export default function HowMuchFireDamageRestorationCostPage() {
           body: (
             <>
               <p>{CALLOUT_FEE_EXPLAINER}</p>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you await your insurance reimbursement.
-              </p>
             </>
           ),
         },
@@ -304,7 +297,7 @@ export default function HowMuchFireDamageRestorationCostPage() {
         {
           question: 'Does insurance cover fire damage restoration costs in Australia?',
           answer:
-            'Most Australian home building and contents insurance policies cover fire, but check your policy or ask your insurer. Cover can include structural repair, smoke and soot cleaning, contents restoration, and temporary accommodation (ALE) while the property is uninhabitable. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'What does smoke damage restoration involve?',

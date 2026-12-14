@@ -27,7 +27,7 @@ const faqSchema = {
       name: 'Do I need my insurer\u2019s approval before getting emergency board-up?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Usually not. Most Australian home insurance policies require you to take reasonable steps to mitigate further damage, and emergency board-up is a common example. Check your policy or ask your insurer. Your IICRC-certified contractor bills you directly, not your insurer. Your contractor photographs the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor to photograph the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -171,18 +171,9 @@ export default function EmergencyBoardUpStormDamagePage() {
               </p>
               <p style={{ marginTop: '1rem' }}>
                 This is why acting quickly matters. Your IICRC-certified contractor bills you
-                directly, not your insurer. Your contractor photographs the storm damage before
-                boarding up. Ask your contractor for a written scope of works and an itemised
-                invoice to send to your insurer.
-              </p>
-              <p style={{ marginTop: '1rem' }}>
-                After the emergency make-safe (including board-up), your contractor provides a
-                formal contract with terms and conditions for the full repair and restoration
-                scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance outcome.
+                directly, not your insurer. Ask your contractor to photograph the damage before
+                and during board-up. Ask your contractor for a written scope of works and an
+                itemised invoice to send to your insurer.
               </p>
             </>
           ),
@@ -282,7 +273,7 @@ export default function EmergencyBoardUpStormDamagePage() {
         {
           question: 'Do I need my insurer\'s approval before getting emergency board-up?',
           answer:
-            'Usually not. Most Australian home insurance policies require you to take reasonable steps to mitigate further damage, and emergency board-up is a common example. Check your policy or ask your insurer. Your IICRC-certified contractor bills you directly, not your insurer. Your contractor photographs the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor to photograph the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'How quickly can a board-up crew be dispatched after a storm?',

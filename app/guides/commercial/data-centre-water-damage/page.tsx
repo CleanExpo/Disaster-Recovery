@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for commercial data centre restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the data centre operator or property owner) directly, not your insurer. You control the process and the timeline. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance for high-value restorations." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender." },
     },
     {
       '@type': 'Question',
@@ -64,7 +64,7 @@ export default function DataCentreWaterDamagePage() {
           body: (
             <div className="space-y-4">
               <p>
-                Data centres are among the most vulnerable commercial environments when it comes to water damage. The combination of precision cooling systems, raised access floors, dense cable trays, and high-value electronic equipment creates a scenario where even a minor water event can cause catastrophic losses very quickly.
+                Data centres face particular water damage risks. The combination of precision cooling systems, raised access floors, dense cable trays, and high-value electronic equipment means that even a minor water event can affect critical equipment.
               </p>
               <p>
                 <strong>Cooling system failures</strong> are the leading cause of data centre water damage in Australia. Computer Room Air Conditioning (CRAC) units, chilled water loops, and in-row cooling systems all rely on water or refrigerant circulation. A failed fitting, corroded pipe, or condensate overflow can release hundreds of litres of water directly onto or beneath server racks. In facilities with overhead chilled water distribution, a single joint failure can cascade water across an entire server hall.
@@ -163,7 +163,7 @@ export default function DataCentreWaterDamagePage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with the location, nature of the water event, and any known details about affected equipment. NRPG matches you with contractors experienced in data centre restoration within your selected radius.
+                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with the location, nature of the water event, and any known details about affected equipment.
                 </li>
                 <li>
                   <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Ask them what containment actions your team can safely take before they arrive on site.
@@ -172,14 +172,14 @@ export default function DataCentreWaterDamagePage() {
                   <strong>Make-safe and containment</strong> &mdash; The contractor performs emergency make-safe &mdash; water extraction, power isolation guidance, equipment protection, and containment of the affected zone. This phase focuses on stopping the damage from spreading.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works and timeline. The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
+                  <strong>Written scope of works</strong> &mdash; The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Specialist restoration and verification</strong> &mdash; The full drying and restoration programme is executed with ongoing monitoring and documentation. Final verification confirms the environment meets operational standards before equipment is re-energised or replaced.
                 </li>
               </ol>
               <p className="mt-4">
-                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for high-value commercial restorations.
+                Businesses may be able to apply for finance through a referral to <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>. Disaster Recovery is a referrer, not the lender.
               </p>
             </div>
           ),
@@ -200,7 +200,7 @@ export default function DataCentreWaterDamagePage() {
         },
         {
           question: 'How is billing handled for commercial data centre restoration?',
-          answer: 'The contractor bills you (the data centre operator or property owner) directly, not your insurer. You control the process and the timeline. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Payment plans are available through Equipped Commercial Finance for high-value restorations.',
+          answer: 'The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender.',
         },
         {
           question: 'Will the restoration team work around our operational requirements?',

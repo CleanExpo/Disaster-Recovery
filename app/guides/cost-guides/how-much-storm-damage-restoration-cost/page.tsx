@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'Does insurance cover storm damage restoration costs in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home building insurance policies cover damage caused by storm wind, hail, lightning, and falling trees, but check your policy or ask your insurer. Flood damage (rising water from external sources) typically requires a separate flood extension. Emergency make-safe costs are typically included in the initial claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -272,13 +272,6 @@ export default function HowMuchStormDamageRestorationCostPage() {
           body: (
             <>
               <p>{CALLOUT_FEE_EXPLAINER}</p>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you wait for your insurance reimbursement.
-              </p>
             </>
           ),
         },
@@ -292,7 +285,7 @@ export default function HowMuchStormDamageRestorationCostPage() {
         {
           question: 'Does insurance cover storm damage restoration costs in Australia?',
           answer:
-            'Most Australian home building insurance policies cover damage caused by storm wind, hail, lightning, and falling trees, but check your policy or ask your insurer. Flood damage (rising water from external sources) typically requires a separate flood extension. Emergency make-safe costs are typically included in the initial claim. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'What is the difference between storm damage and flood damage for insurance purposes?',

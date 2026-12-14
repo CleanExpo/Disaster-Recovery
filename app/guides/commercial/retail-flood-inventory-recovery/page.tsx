@@ -37,7 +37,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for commercial retail restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the store owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Payment plans are available through Equipped Commercial Finance." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the store owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender." },
     },
   ],
 };
@@ -188,23 +188,23 @@ export default function RetailFloodInventoryRecoveryPage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the flooding, affected stock and floor area, and whether the store is currently trading. NRPG instantly matches you with contractors experienced in retail restoration.
+                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with details of the flooding, affected stock and floor area, and whether the store is currently trading.
                 </li>
                 <li>
-                  <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. The initial focus is water extraction, stock triage and protection of salvageable inventory, and containment to limit the spread of damage.
+                  <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.
                 </li>
                 <li>
                   <strong>Make-safe and stock documentation</strong> &mdash; The contractor documents all damaged stock and fitout with photographs, video, and detailed inventories before any cleanup or disposal begins. This documentation is provided as part of your claims package.
                 </li>
                 <li>
-                  <strong>Formal contract and restoration</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including scope of works and target reopening date. The contractor bills you (the store owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
+                  <strong>Written scope of works</strong> &mdash; The contractor bills you (the store owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Fitout restoration and reopening</strong> &mdash; Structural drying, fitout restoration, and customer-facing finishes are completed to a standard that is indistinguishable from pre-loss condition. The contractor provides all documentation needed for your building, contents, and business interruption claims.
                 </li>
               </ol>
               <p className="mt-4">
-                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for commercial restorations.
+                Businesses may be able to apply for finance through a referral to <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>. Disaster Recovery is a referrer, not the lender.
               </p>
             </div>
           ),
@@ -229,7 +229,7 @@ export default function RetailFloodInventoryRecoveryPage() {
         },
         {
           question: 'How is billing handled for commercial retail restoration?',
-          answer: 'The contractor bills you (the store owner or tenant) directly, not your insurer. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'The contractor bills you (the store owner or tenant) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice covering building damage and contents (stock) losses to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender.',
         },
       ]}
       relatedGuides={[
