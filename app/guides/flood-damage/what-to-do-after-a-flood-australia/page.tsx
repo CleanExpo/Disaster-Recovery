@@ -43,6 +43,9 @@ export const metadata: Metadata = {
  * Sourced sentences, each stated once (DR-1036).
  * NSW SES: https://www.ses.nsw.gov.au/during-emergency/during-flood (read 15/12/2026)
  * VICSES: https://www.ses.vic.gov.au/plan-and-stay-safe/emergencies/flood (read 15/12/2026)
+ * NSW SES Recovery: https://www.ses.nsw.gov.au/recovery (read 15/12/2026, DR-1044)
+ * NSW SES Electricity, gas and water safety:
+ *   https://www.ses.nsw.gov.au/plan-and-prepare/electricity-gas-and-water-safety (read 15/12/2026)
  */
 const SAFE_TO_RETURN =
   'If you were evacuated, do not return until emergency services say it is safe. In NSW, the State Emergency Service advises residents when it is safe to return to a flood-affected area.';
@@ -50,6 +53,10 @@ const STRUCTURE_AND_ASBESTOS =
   'After flash flooding, the NSW State Emergency Service advises making sure your property is structurally stable before you enter, checking windows, walls and the roof for damage, and being cautious of poisons, including asbestos.';
 const FLOODWATER_CONTENTS =
   "Victoria's State Emergency Service warns that floodwater may contain sewage and debris, so avoid contact with it.";
+const GAS_SAFETY =
+  'The NSW State Emergency Service advises making sure the electricity and gas are turned off before going inside, having gas appliances and gas bottles that were exposed to floodwater inspected for safety before use, and not reconnecting a damaged or disconnected gas, electricity or water supply yourself.';
+const PROTECTIVE_GEAR =
+  'When cleaning up, the NSW State Emergency Service advises wearing suitable protective clothing, including sturdy boots, long pants and long sleeves, eye protection and gloves.';
 const GENERATOR =
   "The NSW State Emergency Service advises against connecting a portable generator to your home's wiring unless a licensed electrician has installed a changeover switch.";
 
@@ -67,7 +74,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 1,
       name: 'Confirm it is safe before entering',
-      text: `${SAFE_TO_RETURN} ${STRUCTURE_AND_ASBESTOS} ${FLOODWATER_CONTENTS}`,
+      text: `${SAFE_TO_RETURN} ${STRUCTURE_AND_ASBESTOS} ${GAS_SAFETY} ${FLOODWATER_CONTENTS} ${PROTECTIVE_GEAR}`,
     },
     {
       '@type': 'HowToStep',
@@ -91,7 +98,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 5,
       name: 'Do not close up until drying is confirmed',
-      text: 'Ask your contractor how they will check for moisture in walls, subfloors and ceilings. Do not replace flooring, repaint, or close up walls until your contractor confirms drying is complete.',
+      text: 'Ask your contractor which areas, if any, need checking for hidden moisture, such as walls, subfloors or ceilings, and how they will check them. Do not replace flooring, repaint, or close up walls until your contractor confirms drying is complete.',
     },
     {
       '@type': 'HowToStep',
@@ -117,7 +124,7 @@ const faqSchema = {
       name: 'Is it safe to enter my house after a flood?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `${SAFE_TO_RETURN} ${STRUCTURE_AND_ASBESTOS} ${FLOODWATER_CONTENTS} Contact your energy provider or a licensed electrician if you are unsure whether it is safe to use the power.`,
+        text: `${SAFE_TO_RETURN} ${STRUCTURE_AND_ASBESTOS} ${GAS_SAFETY} ${FLOODWATER_CONTENTS} ${PROTECTIVE_GEAR} Contact your energy provider or a licensed electrician if you are unsure whether it is safe to use the power.`,
       },
     },
     {
@@ -130,7 +137,7 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'How quickly does mould grow after a flood?',
+      name: 'How quickly should a flooded home be dried?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: `${EPA_DRY_WITHIN} That is why water extraction and drying should start as soon as it is safe.`,
@@ -138,10 +145,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'What does the water category mean?',
+      name: 'What should I ask about the water category?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Restoration contractors assess the category of water damage under the IICRC S500 water damage standard. Ask your contractor which category they have assessed and whether it changes the work needed.',
+        text: 'Ask your contractor whether they assess the category of water damage, and if so, which standard they use, such as the IICRC S500 water damage standard. If a category has been assessed, ask which one and whether it changes the work needed.',
       },
     },
     {
@@ -149,7 +156,7 @@ const faqSchema = {
       name: 'Can I clean up flood damage myself?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Wait until it is safe to return. ${FLOODWATER_CONTENTS} Ask a restoration contractor to check the property for moisture, and keep the records of any drying work in case your insurer asks for them.`,
+        text: `Wait until it is safe to return. ${FLOODWATER_CONTENTS} ${PROTECTIVE_GEAR} Ask a restoration contractor to check the property for moisture, and keep the records of any drying work in case your insurer asks for them.`,
       },
     },
     {
@@ -192,7 +199,9 @@ export default function WhatToDoAfterFloodPage() {
               <div className="space-y-3 text-gray-300">
                 <p>{SAFE_TO_RETURN}</p>
                 <p>{STRUCTURE_AND_ASBESTOS}</p>
+                <p>{GAS_SAFETY}</p>
                 <p>{FLOODWATER_CONTENTS}</p>
+                <p>{PROTECTIVE_GEAR}</p>
                 <p>
                   Contact your energy provider or a licensed electrician if you are unsure whether
                   it is safe to use the power. {GENERATOR}
@@ -269,8 +278,9 @@ export default function WhatToDoAfterFloodPage() {
             body: (
               <div className="space-y-3 text-gray-300">
                 <p>
-                  Ask your contractor how they will check for moisture in walls, subfloors and
-                  ceilings, and how long they expect drying to take after inspecting the damage.
+                  Ask your contractor which areas, if any, need checking for hidden moisture, such
+                  as walls, subfloors or ceilings, how they will check them, and how long they
+                  expect drying to take after inspecting the damage.
                 </p>
                 <p>
                   Do not repaint, re-carpet, or close up walls until your restoration contractor

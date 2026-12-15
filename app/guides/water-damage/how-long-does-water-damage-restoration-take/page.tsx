@@ -106,8 +106,8 @@ const timelinePhases: TimelinePhase[] = [
     questions: [
       'When can a contractor attend?',
       'Are there any hazards, including electrical safety, that need checking first?',
-      'What category of water damage have you assessed?',
-      'How will you check for moisture that cannot be seen?',
+      'Have you assessed the category of water damage, and if so, which category is it?',
+      'Does any hidden moisture need checking, and if so, who will check it and how?',
       'Does carpet or underlay need to be lifted?',
     ],
   },
@@ -127,7 +127,7 @@ const timelinePhases: TimelinePhase[] = [
     duration: 'Day 4–6 (after drying confirmed)',
     colour: '#EAB308',
     questions: [
-      'How will you confirm that drying is complete?',
+      'Who, if anyone, has confirmed that drying is complete, and what records show it?',
       'Do any surfaces need antimicrobial treatment?',
       'Is any further testing needed?',
       'If drying equipment is used, when will it be removed?',
