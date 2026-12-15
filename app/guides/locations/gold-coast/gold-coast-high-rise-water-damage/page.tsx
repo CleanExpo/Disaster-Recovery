@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'How is billing handled for multi-unit high-rise water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Your IICRC-certified contractor bills you directly. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\u2019 insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Your IICRC-certified contractor bills you directly.',
       },
     },
   ],
@@ -163,9 +163,6 @@ export default function GoldCoastHighRiseWaterDamagePage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across the Gold Coast. Emergency water extraction begins on all affected levels simultaneously. The water source is isolated (working with building management to shut down risers if necessary). Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the full multi-unit restoration scope.
-                </li>
-                <li>
                   <strong>Coordinated multi-unit restoration</strong> — Drying equipment is deployed across all affected units and common areas as a coordinated program. Daily moisture monitoring tracks progress on each level. The contractor coordinates access with all affected owners and tenants.
                 </li>
                 <li>
@@ -198,7 +195,7 @@ export default function GoldCoastHighRiseWaterDamagePage() {
         },
         {
           question: 'How is billing handled for multi-unit high-rise water damage?',
-          answer: 'Your IICRC-certified contractor bills you directly. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\' insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

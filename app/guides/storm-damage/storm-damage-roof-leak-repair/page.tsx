@@ -204,9 +204,7 @@ export default function StormDamageRoofLeakRepairPage() {
                 </li>
               </ol>
               <p>
-                <strong>The NRPG advantage:</strong> Your IICRC-certified contractor bills you directly. Full claims documentation is provided — photos, moisture readings, scope of works, and treatment records — giving you everything your insurer needs for reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>{' '}
-                if you need to manage cash flow during the claims process.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </div>
           ),

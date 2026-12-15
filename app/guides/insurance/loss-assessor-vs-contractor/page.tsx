@@ -59,14 +59,6 @@ export default function LossAssessorVsContractorPage() {
           text: 'Yes, absolutely. The two roles are complementary. The contractor performs the physical restoration and provides technical documentation. The loss assessor uses that documentation \u2014 along with their own assessment \u2014 to negotiate the best possible settlement with your insurer. For large or disputed claims, this combination can be very effective.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'How does Disaster Recovery handle insurance claims without a loss assessor?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Disaster Recovery contractors provide full claims documentation including pre-work photographic evidence, moisture mapping data, thermal imaging reports, detailed scope of works with line-item costings, daily progress reports, and a comprehensive completion report. This documentation package is designed to meet insurer requirements without needing a loss assessor for standard claims. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) if needed while your claim is processed.',
-        },
-      },
     ],
   };
 
@@ -234,9 +226,6 @@ export default function LossAssessorVsContractorPage() {
               <p>
                 This level of documentation is what insurers need to process a claim efficiently. In most straightforward claims, this documentation eliminates the need for a loss assessor entirely — because the evidence is comprehensive, professional, and defensible.
               </p>
-              <p>
-                Work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> if you need to manage cash flow while your claim is processed.
-              </p>
             </div>
           ),
         },
@@ -257,10 +246,6 @@ export default function LossAssessorVsContractorPage() {
         {
           question: 'Can I use both a loss assessor and my own contractor?',
           answer: 'Yes, absolutely. The two roles are complementary. The contractor performs the physical restoration and provides technical documentation. The loss assessor uses that documentation — along with their own assessment — to negotiate the best possible settlement with your insurer. For large or disputed claims, this combination can be very effective.',
-        },
-        {
-          question: 'How does Disaster Recovery handle insurance claims without a loss assessor?',
-          answer: 'Disaster Recovery contractors provide full claims documentation including pre-work photographic evidence, moisture mapping data, thermal imaging reports, detailed scope of works with line-item costings, daily progress reports, and a comprehensive completion report. This documentation package is designed to meet insurer requirements without needing a loss assessor for standard claims. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) if needed while your claim is processed.',
         },
       ]}
       relatedGuides={[

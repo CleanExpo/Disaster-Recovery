@@ -910,10 +910,6 @@ function FireDamageGuidePageOriginal() {
               a: 'Fire damage restoration typically takes 2–8 weeks depending on severity. Minor smoke damage (one room) can be addressed in 1–2 weeks. Moderate fire damage requiring structural repairs takes 4–6 weeks. Major fire damage with structural compromise, roof replacement, or extensive reconstruction can take 8–16 weeks. The process includes emergency board-up, water extraction (from firefighting), smoke and soot removal, structural drying, odour neutralisation, and reconstruction.',
             },
             {
-              q: 'Is fire damage covered by home insurance in Australia?',
-              a: 'Yes, fire damage is covered by virtually all Australian home and contents insurance policies under the "fire and explosion" peril. This includes structural damage, smoke damage, and firefighter water damage. Most policies also cover temporary accommodation (typically 12 months) while your home is uninhabitable. However, you must document all damage before any cleanup begins and lodge your claim promptly.',
-            },
-            {
               q: 'Can smoke damage be cleaned or does everything need replacing?',
               a: 'Many smoke-damaged items can be professionally cleaned and restored, but it depends on the smoke type and material. Protein residue from kitchen fires cleans well from hard surfaces. Synthetic smoke (from burning plastics) is more corrosive and may permanently stain porous materials. Soft furnishings, carpets, and curtains often need replacing if heavily affected. Hard surfaces like countertops, tiles, and glass generally respond well to professional cleaning with specialised solvents. An IICRC-certified technician can assess what is salvageable versus what requires replacement.',
             },
@@ -1014,14 +1010,6 @@ const fireDamageFaqSchema = JSON.stringify({
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Fire damage restoration typically takes 2–8 weeks depending on severity. Minor smoke damage (one room) can be addressed in 1–2 weeks. Moderate fire damage requiring structural repairs takes 4–6 weeks. Major fire damage with structural compromise can take 8–16 weeks.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is fire damage covered by home insurance in Australia?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, fire damage is covered by virtually all Australian home and contents insurance policies under the fire and explosion peril. This includes structural damage, smoke damage, and firefighter water damage. Most policies also cover temporary accommodation.',
       },
     },
     {

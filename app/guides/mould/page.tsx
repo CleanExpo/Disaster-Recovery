@@ -1208,10 +1208,6 @@ function MouldRemediationGuidePageOriginal() {
               a: 'Professional mould remediation in Australia typically costs $1,500–$8,000+ depending on the extent and location. Small areas (under 1 sqm, surface mould on accessible walls) cost $500–$1,500. Moderate infestations (1–10 sqm, behind walls or in ceiling cavities) cost $2,000–$5,000. Large-scale remediation (structural mould, entire rooms, HVAC contamination) can exceed $8,000–$15,000. The Disaster Recovery platform fee is $550 with $2,200 held for your contractor. Costs increase when mould is in concealed areas requiring demolition for access. Payment plans are available through Equipped Commercial Finance.',
             },
             {
-              q: 'Does insurance cover mould removal in Australia?',
-              a: 'Mould removal is covered by most Australian insurance policies only when the mould results from a covered event — such as a burst pipe, storm damage, or firefighting water. Mould from gradual moisture buildup, poor ventilation, condensation, or maintenance neglect is almost always excluded. To maximise your claim: document the original water event, report promptly (mould from a covered event reported months later may be disputed), and get a professional mould assessment linking the growth to the insured event.',
-            },
-            {
               q: 'Can I remove mould myself or do I need professionals?',
               a: 'Small areas of surface mould under 1 square metre on non-porous surfaces (tiles, glass, metal) can be cleaned with a solution of 80% white vinegar and 20% water. However, professional remediation is essential when: mould exceeds 1 sqm, mould is on porous materials (gyprock, timber, carpet), mould is in concealed spaces (wall cavities, ceiling voids), occupants have health symptoms, or the moisture source has not been identified. DIY cleaning of large mould areas without proper containment can spread millions of spores through your HVAC system, making the problem significantly worse.',
             },
@@ -1315,14 +1311,6 @@ const mouldFaqSchema = JSON.stringify({
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Professional mould remediation typically costs $1,500–$8,000+. Small areas cost $500–$1,500, moderate infestations $2,000–$5,000, and large-scale remediation can exceed $8,000–$15,000.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does insurance cover mould removal in Australia?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Mould removal is covered only when the mould results from a covered event such as a burst pipe or storm damage. Mould from gradual moisture, poor ventilation, or maintenance neglect is almost always excluded.',
       },
     },
     {

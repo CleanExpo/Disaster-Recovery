@@ -41,14 +41,6 @@ export default function MouldRemovalInsuranceCoveragePage() {
       },
       {
         '@type': 'Question',
-        name: 'Can I start mould remediation before my insurer approves the claim?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, and in many cases you should. Mould spreads rapidly \u2014 delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'How much does professional mould remediation cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -236,7 +228,7 @@ export default function MouldRemovalInsuranceCoveragePage() {
                 </li>
               </ul>
               <p>
-                Your IICRC-certified contractor bills you directly. This is important because mould spreads quickly — every day of delay expands the contamination zone and increases the remediation cost. After make-safe, your contractor provides a formal contract with full terms and conditions.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p>
                 Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through{' '}
@@ -259,10 +251,6 @@ export default function MouldRemovalInsuranceCoveragePage() {
         {
           question: 'Why do insurers deny mould claims?',
           answer: 'The most common reasons for mould claim denial are: the mould is classified as gradual deterioration (not linked to a sudden event), the property owner failed to maintain the building (known leaks not repaired, poor ventilation), the mould was pre-existing before the claimed event, or the policyholder delayed reporting or failed to mitigate further damage. Insufficient documentation — no professional assessment, no moisture mapping, no evidence linking mould to a covered event — is also a frequent cause of denial.',
-        },
-        {
-          question: 'Can I start mould remediation before my insurer approves the claim?',
-          answer: 'Yes, and in many cases you should. Mould spreads rapidly — delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
         },
         {
           question: 'How much does professional mould remediation cost in Australia?',

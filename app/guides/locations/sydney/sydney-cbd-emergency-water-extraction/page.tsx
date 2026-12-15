@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'How is billing handled for CBD water extraction?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Your IICRC-certified contractor bills you directly. After make-safe and initial extraction, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering structural damage, fitout damage, contents and IT losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -163,9 +163,6 @@ export default function SydneyCbdEmergencyWaterExtractionPage() {
                   <strong>Emergency response</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across Sydney CBD. Emergency water extraction begins on arrival, coordinating with building management for loading dock and goods lift access. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe and initial extraction, the contractor provides a formal contract with full terms and conditions covering the full drying and restoration scope.
-                </li>
-                <li>
                   <strong>Drying and restoration</strong> — Industrial drying equipment is deployed across all affected levels with daily moisture monitoring. Restoration of fitout, flooring, ceilings, and building services proceeds in coordination with building management and affected tenants.
                 </li>
                 <li>
@@ -194,7 +191,7 @@ export default function SydneyCbdEmergencyWaterExtractionPage() {
         },
         {
           question: 'How is billing handled for CBD water extraction?',
-          answer: 'Your IICRC-certified contractor bills you directly. After make-safe and initial extraction, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering structural damage, fitout damage, contents and IT losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
         {
           question: 'What if the water has reached the basement car park and server room?',

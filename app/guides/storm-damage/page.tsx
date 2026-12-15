@@ -1003,10 +1003,6 @@ function StormDamageGuidePageOriginal() {
               a: 'Safety first — do not enter the property if you suspect structural damage, fallen power lines, or gas leaks. Once safe: (1) Document all damage with timestamped photos and video before any temporary repairs. (2) Perform temporary make-safe only — cover roof holes with tarps, board up broken windows. (3) Contact your insurer to lodge a claim within 24 hours. (4) Contact a professional restoration company for emergency board-up and water extraction. (5) Keep all receipts for emergency expenses. Do not make permanent repairs until your insurer has assessed the damage or authorised repairs.',
             },
             {
-              q: 'Does home insurance cover storm damage in Australia?',
-              a: 'Most Australian home insurance policies cover storm damage including wind, hail, rain, and lightning. This typically includes roof damage, water ingress from storm damage, fallen trees (on your property), broken windows, and fence damage. However, flood damage from rising water levels usually requires separate flood cover — check your Product Disclosure Statement. Stormwater damage (water entering through storm-damaged openings) is generally covered, but pre-existing maintenance issues like worn roof tiles may reduce your claim.',
-            },
-            {
               q: 'How long does storm damage repair take?',
               a: 'Emergency make-safe (tarping, board-up, water extraction) is completed within 24–48 hours. Minor storm repairs (broken windows, gutter replacement, small roof patches) take 1–2 weeks. Moderate damage (partial roof replacement, ceiling repairs, structural drying) takes 3–6 weeks. Major storm damage (full roof replacement, structural repairs, extensive water damage remediation) can take 6–12 weeks. After major weather events, repair timelines can extend due to high demand for materials and tradespeople.',
             },
@@ -1105,14 +1101,6 @@ const stormDamageFaqSchema = JSON.stringify({
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Safety first. Once safe: document all damage with timestamped photos, perform temporary make-safe, contact your insurer within 24 hours, and contact a professional restoration company. Do not make permanent repairs until your insurer has assessed the damage.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does home insurance cover storm damage in Australia?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Most Australian home insurance policies cover storm damage including wind, hail, rain, and lightning. Flood damage from rising water usually requires separate cover. Check your PDS for specifics.',
       },
     },
     {

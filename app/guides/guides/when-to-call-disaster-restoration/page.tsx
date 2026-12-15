@@ -52,7 +52,7 @@ export default function WhenToCallDisasterRestorationPage() {
         name: 'How does the Disaster Recovery platform connect me with a restorer?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Lodge your claim online at disasterrecovery.com.au/claim with your damage details and photos. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area. Full claims documentation is provided to support your insurance reimbursement.',
+          text: 'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area.',
         },
       },
     ],
@@ -197,11 +197,6 @@ export default function WhenToCallDisasterRestorationPage() {
                   or triple compared to same-day intervention.
                 </li>
               </ul>
-              <p style={{ marginTop: '1rem' }}>
-                This is why Disaster Recovery exists as a 24/7 platform. Every hour
-                saved in the response window translates directly to lower restoration costs
-                and better outcomes.
-              </p>
             </>
           ),
         },
@@ -272,7 +267,7 @@ export default function WhenToCallDisasterRestorationPage() {
         {
           question: 'How does the Disaster Recovery platform connect me with a restorer?',
           answer:
-            'Lodge your claim online at disasterrecovery.com.au/claim with your damage details and photos. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area. Full claims documentation is provided to support your insurance reimbursement.',
+            'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area.',
         },
       ]}
       relatedGuides={[

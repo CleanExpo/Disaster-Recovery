@@ -168,7 +168,7 @@ export default function WaterExtractionEmergencyResponsePage() {
                   </li>
                 </ul>
                 <p>
-                  Your IICRC-certified contractor bills you directly. Full documentation is provided as part of your claims package.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </div>
             ),

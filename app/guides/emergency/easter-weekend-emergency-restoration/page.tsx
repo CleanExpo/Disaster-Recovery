@@ -33,14 +33,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I need to wait for my insurer to approve restoration over Easter?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Most insurance call centres run skeleton staff or close entirely over the Easter long weekend. Full claims documentation is provided to support your reimbursement once your insurer is available.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'What types of storm damage are common over Easter in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -183,11 +175,7 @@ export default function EasterWeekendEmergencyRestorationPage() {
                 of the week or public holiday status.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                Your IICRC-certified contractor bills you directly. This is a significant
-                advantage over Easter because it means your restoration is not held up by
-                insurer availability. You control the process, your contractor starts work
-                immediately, and full claims documentation is assembled for your insurer once
-                they reopen after the break.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 If managing the upfront cost over a long weekend is a concern, payment plans
@@ -211,11 +199,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
           question: 'Why is the Easter long weekend a high-risk period for property damage?',
           answer:
             'Easter falls during late-season severe weather in QLD and NSW, with storms, heavy rainfall, and hail common in March and April. The four-day weekend means damage that occurs on Good Friday may go unaddressed until Tuesday if you cannot find a 24/7 service — allowing water damage, mould growth, and secondary deterioration to escalate significantly.',
-        },
-        {
-          question: 'Do I need to wait for my insurer to approve restoration over Easter?',
-          answer:
-            'No. Most insurance call centres run skeleton staff or close entirely over the Easter long weekend. Full claims documentation is provided to support your reimbursement once your insurer is available.',
         },
         {
           question: 'What types of storm damage are common over Easter in Australia?',

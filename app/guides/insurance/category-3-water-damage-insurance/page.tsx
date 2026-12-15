@@ -60,7 +60,7 @@ export default function Category3WaterDamageInsurancePage() {
         name: 'How does Disaster Recovery handle Category 3 billing?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Your IICRC-certified contractor bills you directly. This means work begins immediately without waiting for insurer approval, which is critical for Category 3 events where every hour of delay increases contamination. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au).',
+          text: 'Your IICRC-certified contractor bills you directly.',
         },
       },
     ],
@@ -202,8 +202,7 @@ export default function Category3WaterDamageInsurancePage() {
                 <li><strong>Clearance testing and documentation</strong> — Post-remediation verification confirms the environment is safe. Full photographic documentation, moisture readings, and test results are provided to support your insurance claim.</li>
               </ul>
               <p>
-                Your IICRC-certified contractor bills you directly. Work begins immediately without waiting for insurer approval, so the contamination does not worsen while you wait. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </>
           ),
@@ -232,7 +231,7 @@ export default function Category3WaterDamageInsurancePage() {
         },
         {
           question: 'How does Disaster Recovery handle Category 3 billing?',
-          answer: 'Your IICRC-certified contractor bills you directly. This means work begins immediately without waiting for insurer approval, which is critical for Category 3 events where every hour of delay increases contamination. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au).',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

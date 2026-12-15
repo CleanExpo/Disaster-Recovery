@@ -290,12 +290,6 @@ export default function YouiStormDamageRulingPage() {
                   producing a photographic record that meets the evidence standards expected
                   by insurers and AFCA.
                 </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Make-safe works begin immediately:</strong> You should not leave
-                  your property exposed to further damage while a dispute is underway.
-                  Emergency make-safe — tarping the roof, boarding penetrations, extracting
-                  water — is undertaken immediately and fully documented.
-                </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
                 Disaster Recovery is a contractor matching platform. We connect you with

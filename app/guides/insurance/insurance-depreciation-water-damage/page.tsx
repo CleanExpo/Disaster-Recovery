@@ -227,15 +227,7 @@ export default function InsuranceDepreciationWaterDamagePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Your IICRC-certified contractor bills you directly. Work begins immediately
-                without waiting for insurer approval, and full claims documentation is
-                provided to support your reimbursement. After make-safe, your NRPG contractor
-                provides a formal contract with terms and conditions for the full restoration
-                scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                if needed.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </>
           ),

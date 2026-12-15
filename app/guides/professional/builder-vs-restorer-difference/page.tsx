@@ -191,9 +191,6 @@ export default function BuilderVsRestorerPage() {
                   <strong>priority emergency response</strong> — Your matched contractor responds as soon as a certified contractor is confirmed for your area, 24/7, to begin make-safe and prevent further damage.
                 </li>
                 <li>
-                  <strong>Work begins immediately</strong> without waiting for insurer approval.
-                </li>
-                <li>
                   After the make-safe phase, the contractor provides a <strong>formal contract with terms and conditions</strong> for the full restoration scope.
                 </li>
               </ol>

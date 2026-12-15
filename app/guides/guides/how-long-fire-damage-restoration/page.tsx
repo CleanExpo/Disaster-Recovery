@@ -60,14 +60,6 @@ export default function HowLongFireDamageRestorationPage() {
           text: 'For minor fire damage confined to one area, it may be possible to remain in the property during restoration, provided the affected area can be effectively contained and air quality in occupied areas is safe. For moderate to severe fire damage, temporary relocation is typically necessary for health and safety \u2014 smoke residue, soot particles, and deodourisation chemicals create an environment that is not suitable for occupation. Most home insurance policies include temporary accommodation cover.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'Do I need to wait for insurance approval before fire restoration starts?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Your IICRC-certified contractor bills you directly. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost.',
-        },
-      },
     ],
   };
 
@@ -234,9 +226,6 @@ export default function HowLongFireDamageRestorationPage() {
                   <strong>Engage a professional restorer immediately</strong> — The sooner make-safe is completed and the restoration process begins, the less secondary damage (water, mould, corrosion) accumulates. Every day of delay adds to the scope. Lodge your claim at <Link href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</Link> for a priority emergency response.
                 </li>
                 <li>
-                  <strong>Do not wait for insurer approval to begin</strong> — Your IICRC-certified contractor bills you directly. This eliminates the most common delay in fire restoration — waiting weeks for an insurer-appointed assessor and then weeks more for approval to proceed.
-                </li>
-                <li>
                   <strong>Document everything early</strong> — Photograph all damage before any cleanup or demolition begins. Create a written inventory of damaged contents. This documentation will be needed for your insurance claim, and having it ready prevents delays later. Your restoration professional also documents thoroughly, but your own records provide a useful cross-reference.
                 </li>
                 <li>
@@ -289,8 +278,7 @@ export default function HowLongFireDamageRestorationPage() {
                 All of this documentation is provided as part of our service. Full claims documentation supports your insurance reimbursement — your insurer receives a comprehensive record of the damage, the remediation process, and the completed restoration.
               </p>
               <p>
-                Your IICRC-certified contractor bills you directly. After make-safe, your contractor provides a formal contract with full terms and conditions. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p className="mt-4">
                 <Link href="/claim" className="text-blue-400 hover:underline font-medium">
@@ -317,10 +305,6 @@ export default function HowLongFireDamageRestorationPage() {
         {
           question: 'Can I live in my house during fire damage restoration?',
           answer: 'For minor fire damage confined to one area, it may be possible to remain in the property during restoration, provided the affected area can be effectively contained and air quality in occupied areas is safe. For moderate to severe fire damage, temporary relocation is typically necessary for health and safety — smoke residue, soot particles, and deodourisation chemicals create an environment that is not suitable for occupation. Most home insurance policies include temporary accommodation cover.',
-        },
-        {
-          question: 'Do I need to wait for insurance approval before fire restoration starts?',
-          answer: 'No. Your IICRC-certified contractor bills you directly. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost.',
         },
       ]}
       relatedGuides={[

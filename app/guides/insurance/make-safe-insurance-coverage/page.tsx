@@ -24,14 +24,6 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Am I legally required to arrange make-safe before my insurer approves my claim?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Under Section 56 of the Insurance Contracts Act 1984, you have a duty to take reasonable steps to prevent or minimise further loss. Delaying make-safe while waiting for insurer approval can result in reduced payouts or declined coverage for secondary damage.',
-      },
-    },
-    {
-      '@type': 'Question',
       name: 'Does insurance cover the cost of make-safe works?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -149,11 +141,6 @@ export default function MakeSafeInsuranceCoveragePage() {
                 steps&quot; — you are not expected to perform the work yourself, but you are
                 expected to arrange professional make-safe in a timely manner.
               </p>
-              <p style={{ marginTop: '1rem' }}>
-                This is precisely why Disaster Recovery exists. Your duty to mitigate
-                is fulfilled the moment you lodge your claim and your contractor begins
-                make-safe works.
-              </p>
             </>
           ),
         },
@@ -241,11 +228,6 @@ export default function MakeSafeInsuranceCoveragePage() {
           question: 'What is included in make-safe works for water damage?',
           answer:
             'Water damage make-safe includes emergency water extraction, deployment of commercial dehumidifiers and air movers, antimicrobial treatment to prevent mould, furniture elevation, initial moisture mapping, and comprehensive photographic documentation. This stabilises the property and prevents secondary damage while the full restoration scope is assessed.',
-        },
-        {
-          question: 'Am I legally required to arrange make-safe before my insurer approves my claim?',
-          answer:
-            'Yes. Under Section 56 of the Insurance Contracts Act 1984, you have a duty to take reasonable steps to prevent or minimise further loss. Delaying make-safe while waiting for insurer approval can result in reduced payouts or declined coverage for secondary damage.',
         },
         {
           question: 'Does insurance cover the cost of make-safe works?',

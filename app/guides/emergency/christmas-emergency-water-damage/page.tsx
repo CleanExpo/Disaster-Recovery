@@ -33,14 +33,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Full claims documentation is provided to support your reimbursement.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'How much does Christmas Day emergency water damage restoration cost?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -120,9 +112,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 online claim platform accepts submissions around the clock — no phone queues,
                 no answering services, no &quot;we will call you back after the break.&quot; Submit your
                 claim with photos of the damage, and the system matches you with an IICRC
-                certified contractor in your area immediately. Your contractor provides full
-                claims documentation — photos, moisture reports, scope of works — so your
-                insurer has everything they need to process your reimbursement.
+                certified contractor in your area.
               </p>
             </>
           ),
@@ -176,13 +166,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 regardless of whether it is December 25 or a regular Tuesday.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                Your IICRC-certified contractor bills you directly. This means work begins
-                immediately without waiting for insurer approval, which is especially important
-                over Christmas when insurer call centres are often closed or running skeleton
-                staff. After make-safe, your NRPG contractor provides a formal contract with
-                terms and conditions for the full restoration scope. Full claims documentation
-                is provided to support your insurance reimbursement once your insurer is back
-                to normal operations in January.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 If managing the upfront cost over the holiday period is a concern, payment
@@ -206,11 +190,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
           question: 'Why is water damage more common over the Christmas period?',
           answer:
             'Christmas gatherings put extra strain on household plumbing — more showers, dishwasher cycles, and laundry loads. Summer heat causes thermal expansion in pipes. Many homes also sit empty while owners travel, allowing small leaks to become major floods before anyone notices.',
-        },
-        {
-          question: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
-          answer:
-            'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Full claims documentation is provided to support your reimbursement.',
         },
         {
           question: 'How much does Christmas Day emergency water damage restoration cost?',

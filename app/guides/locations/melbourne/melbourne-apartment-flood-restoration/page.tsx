@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'How is billing handled for apartment flood damage in Melbourne?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Your IICRC-certified contractor bills you directly. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\u2019 insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Your IICRC-certified contractor bills you directly.',
       },
     },
   ],
@@ -163,9 +163,6 @@ export default function MelbourneApartmentFloodRestorationPage() {
                   <strong>Emergency response</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across greater Melbourne. Emergency water extraction and source isolation begin immediately. If the source is a common property pipe, the contractor works with building management to isolate the affected riser. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions covering all affected units and common property.
-                </li>
-                <li>
                   <strong>Coordinated multi-level restoration</strong> — Drying equipment is deployed across all affected levels as a coordinated program. Thermal imaging and daily moisture monitoring track progress at each level. The contractor coordinates access with all affected owners and tenants, including issuing 24-hour access notices where required under the OC rules.
                 </li>
                 <li>
@@ -198,7 +195,7 @@ export default function MelbourneApartmentFloodRestorationPage() {
         },
         {
           question: 'How is billing handled for apartment flood damage in Melbourne?',
-          answer: 'Your IICRC-certified contractor bills you directly. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\' insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[
