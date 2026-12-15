@@ -155,7 +155,7 @@ export default function SchoolUniversityFloodDamagePage() {
                   <strong>Universities and TAFEs</strong> typically hold institutional insurance policies negotiated at the entity level, often with specialist education sector coverage provisions. Facilities and estates departments manage the claims process. Large-scale flood events at a university may trigger business interruption provisions covering lost tuition revenue, research continuity costs, and student accommodation loss.
                 </p>
                 <p>
-                  All education sector operators &mdash; regardless of sector &mdash; benefit from the same fundamental principle: the IICRC-certified contractor bills the operator directly, not the insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
+                  In every education sector, the IICRC-certified contractor bills the operator directly, not the insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </p>
               </div>
             ),

@@ -257,9 +257,8 @@ export default function DocumentStormDamageInsurancePage() {
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Send your evidence to your insurer early:</strong> Attach timestamped
-                    photos and video to your insurance claim. Do not wait for a physical
-                    assessor visit to submit your documentation — the more evidence your
-                    insurer has on file at lodgement, the better.
+                    photos and video to your insurance claim. Ask your insurer whether you can
+                    submit your documentation before an assessor visits.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Request weather event confirmation:</strong> Ask your insurer

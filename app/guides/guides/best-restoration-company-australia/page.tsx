@@ -45,7 +45,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         name: 'How much does disaster restoration typically cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs vary significantly depending on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+          text: 'Costs depend on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -260,7 +260,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         {
           question: 'How much does disaster restoration typically cost in Australia?',
           answer:
-            'Costs vary significantly depending on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
+            'Costs depend on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I choose my own restoration company or do I have to use my insurer\'s preferred supplier?',
