@@ -196,8 +196,8 @@ export default function MakeSafeInsuranceCoveragePage() {
                   photos at disasterrecovery.com.au/claim. The platform operates 24/7.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Step 2 — Contractor matching:</strong> You are matched with an IICRC
-                  certified contractor in your area.
+                  <strong>Step 2 — Contractor contact:</strong> The contractor confirms timing
+                  for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Step 3 — Emergency make-safe:</strong> Your contractor performs all

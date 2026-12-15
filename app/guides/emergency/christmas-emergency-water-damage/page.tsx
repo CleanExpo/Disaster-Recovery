@@ -107,13 +107,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 set up structural drying equipment, or prevent the mould growth that begins
                 within 24 to 48 hours.
               </p>
-              <p style={{ marginTop: '1rem' }}>
-                Disaster Recovery operates 365 days a year, including Christmas Day. Our
-                online claim platform accepts submissions around the clock — no phone queues,
-                no answering services, no &quot;we will call you back after the break.&quot; Submit your
-                claim with photos of the damage, and the system matches you with an IICRC
-                certified contractor in your area.
-              </p>
             </>
           ),
         },
