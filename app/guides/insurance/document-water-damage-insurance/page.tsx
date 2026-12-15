@@ -256,8 +256,7 @@ export default function DocumentWaterDamageInsurancePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Everything your insurer needs is included — you control the process from start to
-                finish.
+                Ask your contractor which of these records they can provide for your claim.
               </p>
             </>
           ),

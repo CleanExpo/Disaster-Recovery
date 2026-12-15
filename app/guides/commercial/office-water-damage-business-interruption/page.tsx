@@ -119,7 +119,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Serviced offices</strong> &mdash; Available at short notice in most Australian CBDs and major regional centres. Providers like Regus, WeWork, and local operators can accommodate teams from 2 to 200+ with desks, internet, and meeting rooms operational within 24&ndash;48 hours.</li>
-                <li><strong>Remote work activation</strong> &mdash; If your IT infrastructure supports it (cloud-based systems, VPN access, laptops), mobilising staff to work from home can often be arranged quickly. Document the additional costs (IT support, communication tools, productivity impacts) for your BI claim.</li>
+                <li><strong>Remote work activation</strong> &mdash; If your IT infrastructure supports it (cloud-based systems, VPN access, laptops), mobilising staff to work from home may be an option. Document the additional costs (IT support, communication tools, productivity impacts) for your BI claim.</li>
                 <li><strong>Alternative premises</strong> &mdash; For longer disruptions, negotiating a short-term lease on nearby vacant office space may be more cost-effective than serviced offices. Your BI policy&apos;s &ldquo;increased cost of working&rdquo; provision typically covers this.</li>
               </ul>
               <p>

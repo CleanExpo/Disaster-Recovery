@@ -173,8 +173,7 @@ export default function BestRestorationCompanyAustraliaPage() {
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Submit your claim online:</strong> Complete the online claim form with
-                  details of the damage and your location. Keep any photos on your phone; your contractor will collect them when they contact you. The form takes
-                  approximately 5 minutes.
+                  details of the damage and your location. Keep any photos on your phone; your contractor will collect them when they contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Matched with an IICRC-certified contractor:</strong> Our platform

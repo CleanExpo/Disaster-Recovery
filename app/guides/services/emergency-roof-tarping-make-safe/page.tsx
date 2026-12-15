@@ -168,10 +168,9 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     Once emergency services give the all-clear, the clock starts.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>You do not need insurer approval first:</strong> Emergency make-safe
-                    works — including roof tarping — do not require insurer pre-approval. You
-                    have the right to engage a contractor immediately to fulfil your duty to
-                    mitigate. Your IICRC-certified contractor bills you directly, not your
+                    <strong>Check whether you need approval:</strong> Check your policy or ask your
+                    insurer whether you need approval before make-safe work, including roof
+                    tarping. Your IICRC-certified contractor bills you directly, not your
                     insurer.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>

@@ -125,8 +125,8 @@ export default function Find24HourEmergencyRestorationPage() {
                   operators may use incorrect drying methods that cause more damage.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Voicemail or answering service only:</strong> A genuine after-hours
-                  service has real people answering calls or — in Disaster Recovery&apos;s case — an
+                  <strong>Voicemail or answering service only:</strong> Ask how after-hours
+                  enquiries are handled. With Disaster Recovery, you lodge a claim through the
                   online claim form, after which a qualified local IICRC-certified contractor will
                   contact you. If you get a
                   generic voicemail promising a callback &quot;during business hours,&quot; keep looking.
@@ -165,7 +165,7 @@ export default function Find24HourEmergencyRestorationPage() {
                   professional work.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Genuine after-hours response:</strong> Ask directly: &quot;If I call at
+                  <strong>After-hours response:</strong> Ask directly: &quot;If I call at
                   midnight, will a crew be dispatched tonight or tomorrow?&quot; Ask who is available
                   and when they can attend.
                 </li>

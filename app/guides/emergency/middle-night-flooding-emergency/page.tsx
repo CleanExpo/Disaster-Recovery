@@ -312,7 +312,7 @@ export default function MiddleNightFloodingEmergencyPage() {
         {
           title: 'Find 24-Hour Emergency Restoration',
           href: '/guides/emergency/find-24-hour-emergency-restoration',
-          description: 'How to identify genuine after-hours restoration services and avoid common traps.',
+          description: 'What to check when choosing an after-hours restoration service.',
         },
         {
           title: 'How to Document Water Damage for Insurance',
