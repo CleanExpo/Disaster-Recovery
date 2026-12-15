@@ -18,8 +18,26 @@ const SKIP = new Set(['node_modules', '.next', '__tests__']);
 
 // A word that cannot end a sentence or phrase.
 const DANGLING = new Set([
-  'a', 'about', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'into',
-  'of', 'on', 'or', 'our', 'the', 'their', 'to', 'with', 'your',
+  'a',
+  'about',
+  'an',
+  'and',
+  'as',
+  'at',
+  'by',
+  'for',
+  'from',
+  'in',
+  'into',
+  'of',
+  'on',
+  'or',
+  'our',
+  'the',
+  'their',
+  'to',
+  'with',
+  'your',
 ]);
 
 // subtitle="..." or subtitle: '...' or subtitle={"..."}, single-line literals only.
@@ -67,5 +85,7 @@ describe('hero subtitles', () => {
     // Positive control: the scan must reach real subtitles, or an empty list proves nothing.
     expect(scanned).toBeGreaterThan(50);
     expect(offenders).toEqual([]);
-  });
+    // The scan reads every source file in app/ and src/ inside the test body, so the
+    // default 5s limit fails it on a loaded machine (DR-1043: 6.0s at load average 20).
+  }, 60_000);
 });
