@@ -1,29 +1,71 @@
 /**
- * Scanner for guide-claims.test.ts (DR-1041). Kept apart from the test so the
- * baseline list can be produced from the same rules the test applies.
+ * Scanner for guide-claims.test.ts (DR-1041, widened in DR-1043). Kept apart
+ * from the test so the baseline can be produced from the same rules the test
+ * applies.
  */
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const ROOT = join(__dirname, '..', '..', '..');
-const GUIDES = join(ROOT, 'app', 'guides');
+
+/**
+ * Where customer-facing copy lives. Pages under app/, plus the shared
+ * components, content sections and generators that pages render text from
+ * (city and location copy is built in src/lib and lib/, not in page.tsx).
+ * API routes are not copy and are left out.
+ */
+export const SCAN_ROOTS = [
+  'app',
+  'components',
+  'src/components',
+  'src/lib/content-sections',
+  'src/lib/location-content',
+  'src/lib/gbp',
+  'src/lib/seo',
+  'src/lib/dynamic-content-generator.ts',
+  'lib/location-service-generator.ts',
+  'data/seo',
+];
+
+/**
+ * Folders left out wherever they sit. Not copy: API routes and tests.
+ * Not homeowner-facing: signed-in portals and dashboards, contractor surfaces
+ * (contractors do pay Disaster Recovery a platform fee and do upload photos,
+ * business-rules.md section 2), demos and pitch decks, and generic UI widgets.
+ */
+export const SKIP_DIRS = new Set([
+  'api',
+  '__tests__',
+  'node_modules',
+  'admin',
+  'dashboard',
+  'portal',
+  'client-portal',
+  'contractor-portal',
+  'partner-portal',
+  'contractor',
+  'demo',
+  'premium-demo',
+  'r6-demo',
+  'workflow-demo',
+  'pitch',
+  'ui',
+  'mobile',
+  'settings',
+  'audit',
+  'auth',
+  'api-docs',
+]);
 
 export type Kind =
-  | 'billing'
-  | 'response'
-  | 'fee'
-  | 'photo'
-  | 'splice'
-  | 'policy'
-  | 'finance'
-  | 'contract'
-  | 'price';
+  'billing' | 'response' | 'fee' | 'photo' | 'splice' | 'policy' | 'finance' | 'contract' | 'price';
 
 export const PATTERNS: Record<Kind, RegExp[]> = {
   billing: [
-    /\bwe\s+(?:bill|invoice)\b/i,
+    /\bwe(?:'ll| will| can| then)?\s+(?:bill|invoice)\b/i,
     /\bDisaster Recovery\b[^.]{0,60}\b(?:bills?|invoices?)\b/i,
+    /\bbilled (?:directly )?(?:by|through) (?:us|Disaster Recovery)\b/i,
     /\bwe provide (?:\w+ ){0,2}documentation\b/i,
     /\bdocumentation we provide\b/i,
   ],
@@ -31,13 +73,15 @@ export const PATTERNS: Record<Kind, RegExp[]> = {
     /24\/7/,
     /\b24 hours a day\b/i,
     /\b7 days a week\b/i,
+    /\bday or night\b/i,
     /\bwithin (?:minutes|hours|the hour)\b/i,
-    /\bwithin \d+(?:\s?[–-]\s?\d+)? minutes\b/i,
+    /\bwithin \d+(?:\s?[–-]\s?\d+)? (?:minutes|hours?)\b/i,
+    /\bin under an hour\b/i,
     /\b(?:begins?|starts?|commences?) immediately\b/i,
     /\b(?:a|around|round)[- ]the[- ]clock\b/i,
     /\bdispatched within\b/i,
     /\barrives? within\b/i,
-    /\b\d+(?:\s?[–-]\s?\d+)?[- ]hour (?:on-?site )?response\b/i,
+    /\b\d+(?:\s?[–-]\s?\d+)?[- ](?:hour|minute) (?:on-?site )?response\b/i,
     /\binstantly (?:match|connect|dispatch|assign)/i,
   ],
   fee: [
@@ -66,7 +110,10 @@ export const PATTERNS: Record<Kind, RegExp[]> = {
   ],
   // The finance referral serves Australian businesses only (app/finance/page.tsx).
   finance: [/\bpayment plans?\b[^.]{0,20}\bavailable\b/i],
-  contract: [/\byou control the process and the timeline\b/i, /\bformal contract with full terms\b/i],
+  contract: [
+    /\byou control the process and the timeline\b/i,
+    /\bformal contract with full terms\b/i,
+  ],
   // No price source exists in the repo for these bands.
   price: [/\b(?:a few thousand dollars|tens of thousands)\b/i],
 };
@@ -114,19 +161,84 @@ export const CONTROLS: Record<Kind, { bad: string; good: string }> = {
 
 // Wordings a review planted that an earlier version of the patterns let through.
 export const VARIANTS: Partial<Record<Kind, string[]>> = {
-  billing: ['We provide comprehensive claims documentation.'],
-  response: ['Contractors arrive within 2 hours.', 'NRPG instantly matches you. A 2–4 hour on-site response is standard.'],
+  billing: [
+    'We provide comprehensive claims documentation.',
+    "We'll invoice your insurer once the job is done.",
+    'The work is billed directly by Disaster Recovery.',
+    'Disaster Recovery does not bill you up front; we bill your insurer.',
+  ],
+  response: [
+    'Contractors arrive within 2 hours.',
+    'NRPG instantly matches you. A 2–4 hour on-site response is standard.',
+    'Call us day or night.',
+    'A contractor can be with you in under an hour.',
+    'Expect a 60-minute response.',
+  ],
   fee: ['Disaster Recovery charges a $500 homeowner fee.'],
   photo: ['Upload pictures with your claim.'],
 };
 
+// Sentences that state the business rule and must not count as a claim.
+export const NEGATED: Partial<Record<Kind, string[]>> = {
+  billing: [
+    'Disaster Recovery does not bill you; your contractor bills you directly.',
+    'Disaster Recovery never invoices homeowners.',
+    "Disaster Recovery doesn't bill your insurer.",
+  ],
+};
+
 export const KINDS = Object.keys(PATTERNS) as Kind[];
 
-function pages(dir: string, out: string[] = []): string[] {
-  for (const name of readdirSync(dir)) {
-    const full = join(dir, name);
-    if (statSync(full).isDirectory()) pages(full, out);
-    else if (name === 'page.tsx') out.push(full);
+/** A negation right before the verb the billing pattern ends on. */
+const NEGATION_BEFORE_VERB =
+  /\b(?:not|never|no longer|doesn't|don't|won't|cannot|can't)\s+(?:directly\s+|ever\s+)?$/i;
+const BILLING_VERB = /\b(?:bills?|invoices?)\b/gi;
+
+/**
+ * True when this one billing match denies the claim ("Disaster Recovery does
+ * not bill you"). Scoped to the match: another, un-negated match in the same
+ * sentence still counts.
+ */
+function negated(kind: Kind, match: string): boolean {
+  if (kind !== 'billing') return false;
+  // The first verb belongs to the subject the pattern names; a later one
+  // ("...; your contractor bills you") belongs to someone else.
+  const first = [...match.matchAll(BILLING_VERB)][0];
+  if (!first || first.index === undefined) return false;
+  return NEGATION_BEFORE_VERB.test(match.slice(0, first.index));
+}
+
+/** Number of claim matches of this kind in the text, across every pattern. */
+export function countHits(kind: Kind, text: string): number {
+  let count = 0;
+  for (const re of PATTERNS[kind]) {
+    const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+    for (const m of text.matchAll(global)) if (!negated(kind, m[0])) count++;
+  }
+  return count;
+}
+
+export function hits(kind: Kind, text: string): boolean {
+  return countHits(kind, text) > 0;
+}
+
+function isCopyFile(name: string): boolean {
+  return (
+    /\.(?:ts|tsx)$/.test(name) &&
+    !/\.(?:test|spec)\.(?:ts|tsx)$/.test(name) &&
+    !name.endsWith('.d.ts')
+  );
+}
+
+function walk(full: string, out: string[]): string[] {
+  if (!existsSync(full)) return out;
+  if (statSync(full).isFile()) {
+    if (isCopyFile(full)) out.push(full);
+    return out;
+  }
+  for (const name of readdirSync(full)) {
+    if (SKIP_DIRS.has(name)) continue;
+    walk(join(full, name), out);
   }
   return out;
 }
@@ -148,27 +260,26 @@ function closingBrace(src: string, open: number): number {
   return -1;
 }
 
-/** The page text a reader or search engine sees as claims: no metadata export, no titles. */
+/**
+ * The text a reader or search engine sees as claims: everything except the
+ * `metadata` export, which DR-1038 owns. Only a real export at the start of a
+ * line is stripped, so a comment that mentions it cannot hide page text.
+ * Visible titles and headings are scanned: a claim in a heading is still a claim.
+ */
 export function claimText(src: string): string {
   let text = src;
-  const start = text.indexOf('export const metadata');
-  if (start !== -1) {
+  const found = /^export const metadata\b/m.exec(text);
+  if (found) {
+    const start = found.index;
     const open = text.indexOf('{', start);
     const end = open === -1 ? -1 : closingBrace(text, open);
     text = text.slice(0, start) + (end === -1 ? '' : text.slice(end + 1));
   }
   return text
-    .split('\n')
-    .filter((line) => !/^\s*title\s*[=:]/.test(line))
-    .join('\n')
     .replace(/\\u2014/g, '—')
     .replace(/\\u2013/g, '–')
     .replace(/&mdash;/g, '—')
     .replace(/&ndash;/g, '–');
-}
-
-export function hits(kind: Kind, text: string): boolean {
-  return PATTERNS[kind].some((re) => re.test(text));
 }
 
 /**
@@ -180,18 +291,27 @@ export function toPosix(path: string, separator: string = sep): string {
   return path.split(separator).join('/');
 }
 
-/** Every guide page, as its path and scanned claim text. */
-export function guideFiles(): { path: string; text: string }[] {
-  return pages(GUIDES).map((full) => ({
+/** Every scanned copy file, as its path and scanned claim text. */
+export function copyFiles(): { path: string; text: string }[] {
+  const all: string[] = [];
+  for (const root of SCAN_ROOTS) walk(join(ROOT, root), all);
+  return [...new Set(all)].sort().map((full) => ({
     path: toPosix(relative(ROOT, full)),
     text: claimText(readFileSync(full, 'utf8')),
   }));
 }
 
-/** Guide pages that carry each kind of claim. */
-export function offendersByKind(): Record<Kind, string[]> {
-  const files = guideFiles();
-  return Object.fromEntries(
-    KINDS.map((kind) => [kind, files.filter((f) => hits(kind, f.text)).map((f) => f.path)]),
-  ) as Record<Kind, string[]>;
+export type Counts = Record<Kind, Record<string, number>>;
+
+/** Claim counts per kind and file; files with none are left out. */
+export function countsByKind(files = copyFiles()): Counts {
+  const out = {} as Counts;
+  for (const kind of KINDS) {
+    out[kind] = {};
+    for (const f of files) {
+      const n = countHits(kind, f.text);
+      if (n > 0) out[kind][f.path] = n;
+    }
+  }
+  return out;
 }

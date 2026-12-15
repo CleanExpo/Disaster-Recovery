@@ -1,5 +1,5 @@
 /**
- * Guard test: guide pages make no claim the business cannot back.
+ * Guard test: customer-facing copy makes no claim the business cannot back.
  *
  * DR-1041 (15/12/2026). A review sweep found guide pages that said Disaster
  * Recovery bills the client, promised response times with no evidence, quoted
@@ -15,33 +15,54 @@
  *   the contractor confirms timing for the area.
  * - Photos: app/claim/ClaimFormClient.tsx keeps captures on the device.
  *
- * Page titles and the `metadata` export are not scanned: they belong to
- * DR-1012 (titles) and DR-1038 (search descriptions).
+ * DR-1043 widened the scan from app/guides/ to every customer-facing copy file
+ * (SCAN_ROOTS), and changed the baseline from a list of pages to a count of
+ * claims per file and kind, so a new claim on a page that already has one of
+ * the same kind is caught. The `metadata` export is not scanned (DR-1038).
  *
- * Pages that still carry a claim and were outside DR-1041 are listed in
- * guide-claims-baseline.json; DR-1043 cleans them. That list may only shrink:
- * a listed page that is now clean fails the test until it is removed.
+ * guide-claims-baseline.json holds the claims still to be cleaned. It may only
+ * shrink: a file whose count drops fails the test until its entry is lowered.
  */
 
 import { describe, it, expect } from 'vitest';
 import baseline from './guide-claims-baseline.json';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import {
   CONTROLS,
   KINDS,
+  NEGATED,
   VARIANTS,
   claimText,
-  guideFiles,
+  copyFiles,
+  countHits,
+  countsByKind,
   hits,
   toPosix,
-  type Kind,
+  type Counts,
 } from './guide-claims-scan';
 
-const BASELINE = baseline as Record<Kind, string[]>;
-const files = guideFiles();
+const BASELINE = baseline as Counts;
+const files = copyFiles();
+const counts = countsByKind(files);
 
-describe('guide page claims (DR-1041)', () => {
-  it('scans the guide pages', () => {
-    expect(files.length).toBeGreaterThan(100);
+// The wording pages are cleaned to. A replacement that tripped the guard would
+// make every fix fail.
+const REPLACEMENTS = [
+  CALLOUT_FEE_EXPLAINER,
+  'Your IICRC-certified contractor bills you directly.',
+  'The contractor confirms timing for your area.',
+  'Keep your photos on your phone to show the contractor.',
+  'Check your policy or ask your insurer what it covers.',
+];
+
+describe('customer-facing claims (DR-1041, DR-1043)', () => {
+  it('scans guide pages, other pages and shared content', () => {
+    const paths = new Set(files.map((f) => f.path));
+    expect(files.length).toBeGreaterThan(500);
+    expect(paths.has('app/guides/fire-damage/page.tsx')).toBe(true);
+    expect(paths.has('app/how-it-works/page.tsx')).toBe(true);
+    expect(paths.has('src/lib/location-content/faq-generator.ts')).toBe(true);
+    expect([...paths].some((p) => p.startsWith('app/api/'))).toBe(false);
   });
 
   it('page paths use forward slashes on every platform', () => {
@@ -61,9 +82,37 @@ describe('guide page claims (DR-1041)', () => {
     expect(hits('response', text)).toBe(true);
   });
 
-  it('the baseline lists each page once per kind', () => {
+  it('a comment that mentions the metadata export does not hide page text', () => {
+    const src = [
+      '// export const metadata is set in layout.tsx {',
+      "const faq = { text: 'Contractors respond 24/7.' };",
+      '// }',
+    ].join('\n');
+    expect(countHits('response', claimText(src))).toBe(1);
+  });
+
+  it('scans visible titles and headings', () => {
+    const src = "const sections = [{ title: 'Help available 24/7', body: 'x' }];";
+    expect(hits('response', claimText(src))).toBe(true);
+  });
+
+  it('counts every claim, so a second one on the same page is caught', () => {
+    const text = 'Contractors respond 24/7.\nCall us 24/7 on the hotline.';
+    expect(countHits('response', text)).toBe(2);
+  });
+
+  it('the cleaned-to wording carries no claim of any kind', () => {
+    for (const line of REPLACEMENTS) {
+      for (const kind of KINDS)
+        expect({ kind, line, n: countHits(kind, line) }).toEqual({ kind, line, n: 0 });
+    }
+  });
+
+  it('the baseline holds positive whole counts only', () => {
     for (const kind of KINDS) {
-      expect(new Set(BASELINE[kind]).size).toBe(BASELINE[kind].length);
+      for (const [path, n] of Object.entries(BASELINE[kind])) {
+        expect({ path, n, ok: Number.isInteger(n) && n > 0 }).toEqual({ path, n, ok: true });
+      }
     }
   });
 
@@ -72,18 +121,24 @@ describe('guide page claims (DR-1041)', () => {
       it('recognises a bad line and passes a clean one', () => {
         expect(hits(kind, CONTROLS[kind].bad)).toBe(true);
         expect(hits(kind, CONTROLS[kind].good)).toBe(false);
-        for (const variant of VARIANTS[kind] ?? []) expect(hits(kind, variant)).toBe(true);
+        for (const variant of VARIANTS[kind] ?? [])
+          expect({ variant, hit: hits(kind, variant) }).toEqual({ variant, hit: true });
+        for (const line of NEGATED[kind] ?? [])
+          expect({ line, hit: hits(kind, line) }).toEqual({ line, hit: false });
       });
 
-      it('no guide page outside the shrinking baseline carries the claim', () => {
-        const allowed = new Set(BASELINE[kind]);
-        const offenders = files.filter((f) => hits(kind, f.text)).map((f) => f.path);
-        expect(offenders.filter((p) => !allowed.has(p))).toEqual([]);
+      it('no file has more claims than the shrinking baseline allows', () => {
+        const over = Object.entries(counts[kind])
+          .filter(([path, n]) => n > (BASELINE[kind][path] ?? 0))
+          .map(([path, n]) => `${path}: ${n} (baseline ${BASELINE[kind][path] ?? 0})`);
+        expect(over).toEqual([]);
       });
 
-      it('every baseline page still carries the claim (the list only shrinks)', () => {
-        const offending = new Set(files.filter((f) => hits(kind, f.text)).map((f) => f.path));
-        expect(BASELINE[kind].filter((p) => !offending.has(p))).toEqual([]);
+      it('every baseline count is current (the baseline only shrinks)', () => {
+        const stale = Object.entries(BASELINE[kind])
+          .filter(([path, n]) => (counts[kind][path] ?? 0) < n)
+          .map(([path, n]) => `${path}: now ${counts[kind][path] ?? 0}, baseline ${n}`);
+        expect(stale).toEqual([]);
       });
     });
   }
