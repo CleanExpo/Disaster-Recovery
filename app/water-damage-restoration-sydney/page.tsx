@@ -307,7 +307,6 @@ export default function WaterDamageRestorationSydneyPage() {
           { title: 'Water Damage Restoration Cost Guide Australia 2026', href: '/guides/cost-guides/how-much-water-damage-restoration-cost', description: 'Detailed cost breakdown by damage class and water category.' },
           { title: 'How to Document Water Damage for Insurance', href: '/guides/insurance/document-water-damage-insurance', description: 'Step-by-step guide to documenting damage for a successful insurance claim.' },
           { title: 'Sydney CBD Emergency Water Extraction', href: '/guides/locations/sydney/sydney-cbd-emergency-water-extraction', description: 'Location-specific guide for Sydney CBD commercial and residential water emergencies.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers from make-safe to rebuild.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

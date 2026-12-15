@@ -33,14 +33,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I need to wait for my insurer to approve restoration over Easter?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Most insurance call centres run skeleton staff or close entirely over the Easter long weekend. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement once your insurer is available.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'What types of storm damage are common over Easter in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -163,11 +155,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
                   contractors includes professionals rostered specifically for holiday period
                   response. You are not waiting for someone to check their emails on Tuesday.
                 </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Work begins immediately:</strong> We bill you directly, so there is
-                  no delay waiting for insurer approval — especially important over Easter when
-                  insurance call centres run skeleton staff or close entirely.
-                </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
                 After make-safe, your NRPG contractor provides a formal contract with terms and
@@ -188,11 +175,7 @@ export default function EasterWeekendEmergencyRestorationPage() {
                 of the week or public holiday status.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. This is a significant
-                advantage over Easter because it means your restoration is not held up by
-                insurer availability. You control the process, your contractor starts work
-                immediately, and full claims documentation is assembled for your insurer once
-                they reopen after the break.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 If managing the upfront cost over a long weekend is a concern, payment plans
@@ -218,11 +201,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
             'Easter falls during late-season severe weather in QLD and NSW, with storms, heavy rainfall, and hail common in March and April. The four-day weekend means damage that occurs on Good Friday may go unaddressed until Tuesday if you cannot find a 24/7 service — allowing water damage, mould growth, and secondary deterioration to escalate significantly.',
         },
         {
-          question: 'Do I need to wait for my insurer to approve restoration over Easter?',
-          answer:
-            'No. Most insurance call centres run skeleton staff or close entirely over the Easter long weekend. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement once your insurer is available.',
-        },
-        {
           question: 'What types of storm damage are common over Easter in Australia?',
           answer:
             'Common Easter storm damage includes roof penetration from hail or wind, flash flooding and overland flow, wind-driven rain ingress through seals and junctions, and structural damage from fallen trees. Late-season supercell thunderstorms in Queensland and northern NSW are the primary driver of Easter weekend property damage.',
@@ -238,11 +216,6 @@ export default function EasterWeekendEmergencyRestorationPage() {
           title: 'Emergency Board Up and Storm Damage Services',
           href: '/guides/emergency/emergency-board-up-storm-damage',
           description: 'How emergency board-up and tarping protects your property after storm damage.',
-        },
-        {
-          title: 'Weekend & Public Holiday Emergency Restoration',
-          href: '/guides/emergency/weekend-public-holiday-emergency',
-          description: 'Accessing emergency restoration services on weekends and public holidays across Australia.',
         },
         {
           title: 'The Real Cost of Insurance Delays',

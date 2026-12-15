@@ -23,7 +23,6 @@ const emergencyGuides = [
   { title: 'Find 24-Hour Emergency Restoration', href: '/guides/emergency/find-24-hour-emergency-restoration', description: 'How to find reliable 24/7 emergency restoration services anywhere in Australia.' },
   { title: 'Middle-of-Night Flooding Emergency', href: '/guides/emergency/middle-night-flooding-emergency', description: 'Step-by-step guide when flooding hits in the middle of the night — safety first, then action.' },
   { title: "New Year's Eve Disaster Recovery", href: '/guides/emergency/new-years-eve-disaster-recovery', description: "Dealing with property damage over New Year's Eve — firework damage, party flooding, and more." },
-  { title: 'Weekend & Public Holiday Emergency', href: '/guides/emergency/weekend-public-holiday-emergency', description: 'Getting emergency help on weekends and public holidays when regular services are unavailable.' },
 ];
 
 export default function EmergencyGuidesPage() {

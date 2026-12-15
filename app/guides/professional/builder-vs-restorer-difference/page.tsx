@@ -182,16 +182,13 @@ export default function BuilderVsRestorerPage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> — describe the damage, upload photos, and select your location.
+                  <strong>Lodge your claim online</strong> at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> — describe the damage and select your location. Keep your photos on your phone to show the contractor.
                 </li>
                 <li>
                   <strong>Instant matching</strong> — NRPG matches you with the nearest available IICRC-certified restorer within your selected radius (20&ndash;100 km).
                 </li>
                 <li>
                   <strong>priority emergency response</strong> — Your matched contractor responds as soon as a certified contractor is confirmed for your area, 24/7, to begin make-safe and prevent further damage.
-                </li>
-                <li>
-                  <strong>Work begins immediately</strong> without waiting for insurer approval. We bill you directly, and provide full claims documentation — photos, moisture logs, scope of works, and treatment records — so you have everything your insurer needs for reimbursement.
                 </li>
                 <li>
                   After the make-safe phase, the contractor provides a <strong>formal contract with terms and conditions</strong> for the full restoration scope.

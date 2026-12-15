@@ -191,12 +191,6 @@ export default function HowMuchMouldRemediationCostPage() {
                     Mould-specific exclusions are more commonly triggered when mould is the primary
                     described event. Document the original water ingress with timestamped photos.
                   </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>IICRC S520 documentation:</strong> A remediation report produced under IICRC
-                    S520 — including condition assessment, scope of works, and clearance certificate —
-                    gives your insurer the technical evidence needed to process the claim. We provide this
-                    documentation as part of our standard service.
-                  </li>
                 </ul>
               </>
             ),

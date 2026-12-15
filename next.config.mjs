@@ -10,6 +10,11 @@ const nextConfig = {
       // CleanExpo247 Trade Hall lives in its own Vercel project. Redirect (not proxy) so no
       // disasterrecovery.com.au cookies reach it. Temporary so the target can change later.
       { source: '/trade-hall', destination: 'https://cleanexpo247-hall.vercel.app/trade-hall', permanent: false },
+      // DR-1043: guides built on the retired $550 + $2,200 fee model, retired by Phill 15/12/2026.
+      { source: '/guides/pricing/professional-response-pricing-breakdown', destination: '/guides/cost-guides/how-much-water-damage-restoration-cost', permanent: true },
+      { source: '/guides/pricing/real-emergency-response-costs', destination: '/guides/cost-guides/how-much-water-damage-restoration-cost', permanent: true },
+      { source: '/guides/services/what-disaster-recovery-includes', destination: '/how-it-works', permanent: true },
+      { source: '/guides/emergency/weekend-public-holiday-emergency', destination: '/guides/emergency/find-24-hour-emergency-restoration', permanent: true },
       { source: '/for/:path*', destination: '/for-business/:path*', permanent: true },
       // Biohazard hub canonicalisation: one canonical URL, /services/biohazard-cleaning
       { source: '/services/biohazard', destination: '/services/biohazard-cleaning', permanent: true },

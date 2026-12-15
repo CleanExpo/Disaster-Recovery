@@ -50,14 +50,6 @@ export default function InvoiceShockEpidemicPage() {
           text: 'The power imbalance in emergency situations allows unscrupulous operators to exploit distressed property owners. Common tactics include low phone quotes that balloon on-site, billing for equipment never deployed, charging inflated overtime rates, and using vague line items that cannot be independently verified.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'How does Disaster Recovery prevent invoice shock?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Disaster Recovery publishes clear upfront pricing ($2,750 initial commitment), requires IICRC certification for all contractors, provides a formal contract with terms and conditions after make-safe, and delivers full claims documentation. We bill you directly with complete transparency \u2014 no hidden charges, no scope creep without approval.',
-        },
-      },
     ],
   };
 
@@ -160,44 +152,6 @@ export default function InvoiceShockEpidemicPage() {
           ),
         },
         {
-          heading: 'The Transparent Pricing Alternative',
-          body: (
-            <>
-              <p>
-                Disaster Recovery was built specifically to address the trust deficit in the
-                restoration industry. Our pricing structure is transparent from the outset:
-              </p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Clear upfront commitment:</strong> The initial commitment is $2,750
-                  ($550 platform fee plus $2,200 contractor credit for emergency make-safe
-                  works). This is published, documented, and consistent — not a bait-and-switch
-                  estimate.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Formal contract after make-safe:</strong> After the emergency is
-                  stabilised, your NRPG contractor provides a formal contract with clear terms
-                  and conditions for the full restoration scope. You review and approve the
-                  scope before any additional work begins.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>IICRC certified contractors only:</strong> Every contractor in the
-                  NRPG network must maintain current IICRC certification, carry minimum $20
-                  million public liability insurance, and pass quality audits. This ensures
-                  equipment usage and drying timelines are based on evidence, not bill padding.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Full documentation provided:</strong> We bill you directly — the
-                  client, not the insurer. Full claims documentation is provided including
-                  photos, moisture reports, equipment logs, and scope of works. This
-                  transparency works in your favour with your insurer and eliminates the
-                  opaque billing that enables invoice shock.
-                </li>
-              </ul>
-            </>
-          ),
-        },
-        {
           heading: 'What to Do If You Have Experienced Invoice Shock',
           body: (
             <>
@@ -263,18 +217,8 @@ export default function InvoiceShockEpidemicPage() {
           answer:
             'The power imbalance in emergency situations allows unscrupulous operators to exploit distressed property owners. Common tactics include low phone quotes that balloon on-site, billing for equipment never deployed, charging inflated overtime rates, and using vague line items that cannot be independently verified.',
         },
-        {
-          question: 'How does Disaster Recovery prevent invoice shock?',
-          answer:
-            'Disaster Recovery publishes clear upfront pricing ($2,750 initial commitment), requires IICRC certification for all contractors, provides a formal contract with terms and conditions after make-safe, and delivers full claims documentation. We bill you directly with complete transparency — no hidden charges, no scope creep without approval.',
-        },
       ]}
       relatedGuides={[
-        {
-          title: 'Real Emergency Response Costs Explained',
-          href: '/guides/pricing/real-emergency-response-costs',
-          description: 'A transparent breakdown of what emergency restoration actually costs in Australia.',
-        },
         {
           title: 'The Real Cost of Insurance Delays',
           href: '/guides/insurance/real-cost-insurance-delays',

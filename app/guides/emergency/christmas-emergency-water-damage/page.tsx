@@ -33,14 +33,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'How much does Christmas Day emergency water damage restoration cost?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -115,16 +107,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 set up structural drying equipment, or prevent the mould growth that begins
                 within 24 to 48 hours.
               </p>
-              <p style={{ marginTop: '1rem' }}>
-                Disaster Recovery operates 365 days a year, including Christmas Day. Our
-                online claim platform accepts submissions around the clock — no phone queues,
-                no answering services, no &quot;we will call you back after the break.&quot; Submit your
-                claim with photos of the damage, and the system matches you with an IICRC
-                certified contractor in your area immediately. Work begins without waiting for
-                insurer approval because we bill you directly. Your contractor provides full
-                claims documentation — photos, moisture reports, scope of works — so your
-                insurer has everything they need to process your reimbursement.
-              </p>
             </>
           ),
         },
@@ -177,13 +159,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 regardless of whether it is December 25 or a regular Tuesday.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. This means work begins
-                immediately without waiting for insurer approval, which is especially important
-                over Christmas when insurer call centres are often closed or running skeleton
-                staff. After make-safe, your NRPG contractor provides a formal contract with
-                terms and conditions for the full restoration scope. Full claims documentation
-                is provided to support your insurance reimbursement once your insurer is back
-                to normal operations in January.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 If managing the upfront cost over the holiday period is a concern, payment
@@ -209,11 +185,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
             'Christmas gatherings put extra strain on household plumbing — more showers, dishwasher cycles, and laundry loads. Summer heat causes thermal expansion in pipes. Many homes also sit empty while owners travel, allowing small leaks to become major floods before anyone notices.',
         },
         {
-          question: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
-          answer:
-            'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement.',
-        },
-        {
           question: 'How much does Christmas Day emergency water damage restoration cost?',
           answer:
             'The initial commitment through Disaster Recovery is $2,750 ($550 platform fee plus $2,200 contractor credit for make-safe works) — the same price year-round with no holiday surcharges. After make-safe, your contractor provides a formal contract with terms and conditions. Payment plans are available through Equipped Commercial Finance.',
@@ -225,11 +196,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
         },
       ]}
       relatedGuides={[
-        {
-          title: 'Weekend & Public Holiday Emergency Restoration',
-          href: '/guides/emergency/weekend-public-holiday-emergency',
-          description: 'How to access emergency restoration services outside of business hours, including public holidays.',
-        },
         {
           title: '24 Hour Emergency Restoration Services Near You',
           href: '/guides/emergency/find-24-hour-emergency-restoration',

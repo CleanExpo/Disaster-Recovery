@@ -51,14 +51,6 @@ export default function WhyMouldReturnsPage() {
           text: 'IICRC-certified mould remediators use specialised equipment including pin and pinless moisture meters to measure moisture content in building materials, thermal imaging cameras to detect temperature anomalies that indicate hidden moisture, and hygrometers to measure relative humidity. They inspect accessible cavities (roof spaces, subfloors, wall cavities) and may use borescopes to examine concealed areas. Common hidden sources include slow plumbing leaks, roof flashing failures, rising damp, and chronic condensation.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'Is mould remediation covered by insurance in Australia?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Through Disaster Recovery, we bill you directly so remediation begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
-        },
-      },
     ],
   };
 
@@ -307,16 +299,7 @@ export default function WhyMouldReturnsPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. Full claims documentation is provided — including moisture reports,
-                photos, air testing results (if conducted), and detailed scope of works — giving
-                your insurer everything they need to process your reimbursement. After the
-                make-safe, your contractor provides a formal contract with terms and conditions
-                for the full remediation scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </>
           ),
@@ -342,11 +325,6 @@ export default function WhyMouldReturnsPage() {
           question: 'How do professionals find hidden moisture causing mould?',
           answer:
             'IICRC-certified mould remediators use specialised equipment including pin and pinless moisture meters to measure moisture content in building materials, thermal imaging cameras to detect temperature anomalies that indicate hidden moisture, and hygrometers to measure relative humidity. They inspect accessible cavities (roof spaces, subfloors, wall cavities) and may use borescopes to examine concealed areas. Common hidden sources include slow plumbing leaks, roof flashing failures, rising damp, and chronic condensation.',
-        },
-        {
-          question: 'Is mould remediation covered by insurance in Australia?',
-          answer:
-            'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Through Disaster Recovery, we bill you directly so remediation begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
         },
       ]}
       relatedGuides={[

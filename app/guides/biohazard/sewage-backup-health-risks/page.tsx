@@ -60,14 +60,6 @@ export default function SewageBackupHealthRisksPage() {
           text: 'Professional sewage remediation typically takes 3 to 7 days, depending on the extent of contamination and the area affected. This includes extraction and removal of contaminated materials (day 1\u20132), antimicrobial treatment (day 2\u20133), structural drying (days 3\u20135+), and post-remediation verification. Reconstruction (replacing removed plasterboard, flooring, etc.) follows after clearance and adds additional time.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'Does insurance cover sewage backup cleanup?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. We bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation \u2014 including contamination assessment, remediation scope, and post-remediation verification \u2014 is provided to support your insurance reimbursement.',
-        },
-      },
     ],
   };
 
@@ -261,8 +253,7 @@ export default function SewageBackupHealthRisksPage() {
               </p>
 
               <p className="mt-4">
-                We bill you directly, so work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including contamination assessment, remediation scope, moisture data, and post-remediation verification results — is provided to support your insurance reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p className="mt-4">
                 <Link href="/claim" className="text-blue-400 hover:underline font-medium">
@@ -290,10 +281,6 @@ export default function SewageBackupHealthRisksPage() {
           question: 'How long does professional sewage cleanup take?',
           answer: 'Professional sewage remediation typically takes 3 to 7 days, depending on the extent of contamination and the area affected. This includes extraction and removal of contaminated materials (day 1-2), antimicrobial treatment (day 2-3), structural drying (days 3-5+), and post-remediation verification. Reconstruction (replacing removed plasterboard, flooring, etc.) follows after clearance and adds additional time.',
         },
-        {
-          question: 'Does insurance cover sewage backup cleanup?',
-          answer: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. We bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation — including contamination assessment, remediation scope, and post-remediation verification — is provided to support your insurance reimbursement.',
-        },
       ]}
       relatedGuides={[
         {
@@ -305,11 +292,6 @@ export default function SewageBackupHealthRisksPage() {
           title: 'Why IICRC Certification Matters',
           href: '/guides/certifications/why-hire-iicrc-certified',
           description: 'Why IICRC certification is essential for biohazard and contamination remediation.',
-        },
-        {
-          title: 'What Does Disaster Recovery Include?',
-          href: '/guides/services/what-disaster-recovery-includes',
-          description: 'Full scope of professional disaster recovery services from assessment to rebuild.',
         },
       ]}
     />

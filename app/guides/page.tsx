@@ -108,9 +108,6 @@ export default function GuidesIndexPage() {
               <div className="grid md:grid-cols-2 gap-4 not-prose mt-4">
                 {[
                   { title: 'Water Damage Restoration Cost', href: '/guides/cost-guides/how-much-water-damage-restoration-cost', desc: 'Cost breakdown by IICRC damage class — $2,000 to $15,000+.' },
-                  { title: 'Professional Response Pricing', href: '/guides/pricing/professional-response-pricing-breakdown', desc: 'What professional response costs include and typical price ranges.' },
-                  { title: 'Real Emergency Response Costs', href: '/guides/pricing/real-emergency-response-costs', desc: 'Emergency callout fees, after-hours pricing, and the DR model.' },
-                  { title: 'What Disaster Recovery Includes', href: '/guides/services/what-disaster-recovery-includes', desc: 'Full breakdown of the $550 platform fee and $2,200 contractor credit.' },
                   { title: 'Contents Pack-Out & Storage', href: '/guides/services/contents-pack-out-storage', desc: 'How contents are inventoried, packed, stored, and returned.' },
                   { title: 'Structural Drying Equipment Cost', href: '/guides/equipment/structural-drying-equipment-cost', desc: 'Equipment types, hire rates, and how they affect project cost.' },
                 ].map((guide) => (

@@ -284,11 +284,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
             href: '/guides/insurance/insurance-claim-denial-rights',
             description: 'Your rights when an insurer denies or reduces a claim — and how to respond.',
           },
-          {
-            title: 'What Disaster Recovery Includes',
-            href: '/guides/services/what-disaster-recovery-includes',
-            description: 'The full scope of services available through the Disaster Recovery platform.',
-          },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />
