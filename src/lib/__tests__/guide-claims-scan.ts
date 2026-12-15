@@ -24,8 +24,12 @@ export const SCAN_ROOTS = [
   'src/lib/gbp',
   'src/lib/seo',
   'src/lib/dynamic-content-generator.ts',
+  'src/lib/internal-links.ts',
   'lib/location-service-generator.ts',
+  'lib/whos-first-generator.ts',
   'data/seo',
+  // Public page under a folder SKIP_DIRS leaves out (linked from the footer).
+  'app/settings/language',
 ];
 
 /**
@@ -64,7 +68,8 @@ export type Kind =
 export const PATTERNS: Record<Kind, RegExp[]> = {
   billing: [
     /\bwe(?:'ll| will| can| then)?\s+(?:bill|invoice)\b/i,
-    /\bDisaster Recovery\b[^.]{0,60}\b(?:bills?|invoices?)\b/i,
+    // Lazy, so each "Disaster Recovery ... bills" clause is its own match.
+    /\bDisaster Recovery\b[^.]{0,60}?\b(?:bills?|invoices?)\b/i,
     /\bbilled (?:directly )?(?:by|through) (?:us|Disaster Recovery)\b/i,
     /\bwe provide (?:\w+ ){0,2}documentation\b/i,
     /\bdocumentation we provide\b/i,
@@ -96,8 +101,8 @@ export const PATTERNS: Record<Kind, RegExp[]> = {
     /\bhomeowner fee\b/i,
   ],
   photo: [
-    /\bupload(?:ing|ed)?\b[^.]{0,80}\b(?:photos?|pictures?|images?|videos?)\b/i,
-    /\b(?:photos?|pictures?|images?|videos?)\b[^.]{0,80}\bupload/i,
+    /\bupload(?:ing|ed)?\b[^.]{0,80}?\b(?:photos?|pictures?|images?|videos?)\b/i,
+    /\b(?:photos?|pictures?|images?|videos?)\b[^.]{0,80}?\bupload/i,
   ],
   splice: [/\bconfirmed for your area of\b/i],
   // Disaster Recovery gives no insurance advice (business-rules.md section 8),
@@ -184,36 +189,83 @@ export const NEGATED: Partial<Record<Kind, string[]>> = {
     'Disaster Recovery does not bill you; your contractor bills you directly.',
     'Disaster Recovery never invoices homeowners.',
     "Disaster Recovery doesn't bill your insurer.",
+    'Disaster Recovery doesn’t bill your insurer.',
+    'You are not billed directly by Disaster Recovery.',
+    'You will never be billed by us.',
+  ],
+  finance: ['Payment plans are not available through Disaster Recovery.'],
+};
+
+// Wordings that look like a denial but still make the claim (DR-1043 review).
+export const NOT_NEGATED: Partial<Record<Kind, string[]>> = {
+  billing: [
+    'Disaster Recovery never bills you, but Disaster Recovery bills the insurer.',
+    'Disaster Recovery does not bill you but invoices your insurer.',
+    'Disaster Recovery does not bill you until work starts.',
+    'Disaster Recovery does not bill you unless repairs begin.',
+    'We’ll invoice your insurer.',
   ],
 };
 
 export const KINDS = Object.keys(PATTERNS) as Kind[];
 
-/** A negation right before the verb the billing pattern ends on. */
-const NEGATION_BEFORE_VERB =
-  /\b(?:not|never|no longer|doesn't|don't|won't|cannot|can't)\s+(?:directly\s+|ever\s+)?$/i;
-const BILLING_VERB = /\b(?:bills?|invoices?)\b/gi;
+const NEGATION =
+  "(?:not|never|no longer|doesn't|don't|won't|isn't|aren't|cannot|can't)\\s+(?:be\\s+)?(?:directly\\s+|ever\\s+)?";
+/** A negation that ends right where the verb starts. */
+const NEGATION_BEFORE_VERB = new RegExp(`\\b${NEGATION}$`, 'i');
+const BILLING_VERB = /\b(?:bills?|billed|invoices?|invoiced)\b/i;
+/** Later in the same sentence: the denial is only for now, or a second verb affirms it. */
+const DENIAL_UNDONE =
+  /\b(?:until|unless|except|before)\b|\bbut\s+(?:also\s+)?(?:bills?|invoices?)\b/i;
+const FINANCE_DENIAL = new RegExp(`\\b${NEGATION}available\\b`, 'i');
 
-/**
- * True when this one billing match denies the claim ("Disaster Recovery does
- * not bill you"). Scoped to the match: another, un-negated match in the same
- * sentence still counts.
- */
-function negated(kind: Kind, match: string): boolean {
-  if (kind !== 'billing') return false;
-  // The first verb belongs to the subject the pattern names; a later one
-  // ("...; your contractor bills you") belongs to someone else.
-  const first = [...match.matchAll(BILLING_VERB)][0];
-  if (!first || first.index === undefined) return false;
-  return NEGATION_BEFORE_VERB.test(match.slice(0, first.index));
+/** Typographic apostrophes and runs of whitespace, as a reader sees them. */
+export function normalise(text: string): string {
+  return text.replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
 }
 
-/** Number of claim matches of this kind in the text, across every pattern. */
-export function countHits(kind: Kind, text: string): number {
-  let count = 0;
+/**
+ * True when this one match denies the claim ("Disaster Recovery does not bill
+ * you", "you are not billed by us", "payment plans are not available").
+ * Scoped to the match and its own sentence: another, un-negated match in the
+ * same sentence still counts.
+ */
+function negated(kind: Kind, text: string, index: number, match: string): boolean {
+  if (kind === 'finance') return FINANCE_DENIAL.test(match);
+  if (kind !== 'billing') return false;
+  const verb = BILLING_VERB.exec(match);
+  if (!verb) return false;
+  // The words before the verb, inside the match and just before it (a passive
+  // "are not billed" starts the match at "billed").
+  const before = text.slice(Math.max(0, index - 30), index) + match.slice(0, verb.index);
+  if (!NEGATION_BEFORE_VERB.test(before)) return false;
+  const rest = text.slice(index + match.length).split(/[.!?;]/)[0];
+  return !DENIAL_UNDONE.test(rest);
+}
+
+/**
+ * Number of separate claims of this kind in the text. Matches from different
+ * patterns that overlap are one claim ("arrive within 2 hours" matches two
+ * patterns); the count is the largest set of non-overlapping matches.
+ */
+export function countHits(kind: Kind, raw: string): number {
+  const text = normalise(raw);
+  const spans: [number, number][] = [];
   for (const re of PATTERNS[kind]) {
     const global = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
-    for (const m of text.matchAll(global)) if (!negated(kind, m[0])) count++;
+    for (const m of text.matchAll(global)) {
+      const at = m.index ?? 0;
+      if (!negated(kind, text, at, m[0])) spans.push([at, at + m[0].length]);
+    }
+  }
+  spans.sort((a, b) => a[1] - b[1]);
+  let count = 0;
+  let lastEnd = -1;
+  for (const [start, end] of spans) {
+    if (start >= lastEnd) {
+      count++;
+      lastEnd = end;
+    }
   }
   return count;
 }
@@ -224,8 +276,8 @@ export function hits(kind: Kind, text: string): boolean {
 
 function isCopyFile(name: string): boolean {
   return (
-    /\.(?:ts|tsx)$/.test(name) &&
-    !/\.(?:test|spec)\.(?:ts|tsx)$/.test(name) &&
+    /\.(?:ts|tsx|js|jsx)$/.test(name) &&
+    !/\.(?:test|spec)\.(?:ts|tsx|js|jsx)$/.test(name) &&
     !name.endsWith('.d.ts')
   );
 }
@@ -261,19 +313,34 @@ function closingBrace(src: string, open: number): number {
 }
 
 /**
- * The text a reader or search engine sees as claims: everything except the
- * `metadata` export, which DR-1038 owns. Only a real export at the start of a
- * line is stripped, so a comment that mentions it cannot hide page text.
- * Visible titles and headings are scanned: a claim in a heading is still a claim.
+ * Source with comments removed: block comments (including JSX `{/* *\/}`) and
+ * whole-line `//` comments. A reader never sees them, and a comment must not
+ * hide or fake page text. A `//` inside a line (a URL) is left alone.
+ */
+export function stripComments(src: string): string {
+  return src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^[ \t]*\/\/.*$/gm, '');
+}
+
+/**
+ * The text a reader or search engine sees as claims: everything except
+ * comments and the `metadata` export, which DR-1038 owns. Only the export
+ * statement itself is removed: an object literal up to its matching brace, or
+ * an identifier up to its semicolon. Visible titles and headings are scanned:
+ * a claim in a heading is still a claim.
  */
 export function claimText(src: string): string {
-  let text = src;
-  const found = /^export const metadata\b/m.exec(text);
+  let text = stripComments(src);
+  const found = /^[ \t]*export const metadata\b/m.exec(text);
   if (found) {
     const start = found.index;
     const open = text.indexOf('{', start);
-    const end = open === -1 ? -1 : closingBrace(text, open);
-    text = text.slice(0, start) + (end === -1 ? '' : text.slice(end + 1));
+    const semi = text.indexOf(';', start);
+    if (open !== -1 && (semi === -1 || open < semi)) {
+      const end = closingBrace(text, open);
+      text = text.slice(0, start) + (end === -1 ? '' : text.slice(end + 1));
+    } else if (semi !== -1) {
+      text = text.slice(0, start) + text.slice(semi + 1);
+    }
   }
   return text
     .replace(/\\u2014/g, '—')
