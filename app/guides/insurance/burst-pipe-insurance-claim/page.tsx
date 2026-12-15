@@ -86,7 +86,7 @@ const faqSchema = {
       name: 'How do I maximise a burst pipe insurance payout?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Photograph all damage before cleanup. Keep your restoration contractor’s drying records and moisture readings. Make a contents inventory with photographs, purchase receipts and replacement cost quotes. If you are offered a cash settlement, ask whether your policy offers repairs instead, and ask your insurer to explain both options.',
+        text: 'Photograph all damage before cleaning up. Keep your restoration contractor’s drying records and moisture readings. Make a contents inventory with photographs, purchase receipts and replacement cost quotes. If you are offered a cash settlement, ask whether repairs are available under your policy instead. If they are, ask your insurer to compare the two options.',
       },
     },
   ],
@@ -164,7 +164,7 @@ export default function BurstPipeInsuranceClaimPage() {
                   {
                     n: '2',
                     title: 'Photograph the damage before cleaning up',
-                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or begin any cleanup.',
+                    body: 'Photograph every affected area — walls, floors, ceilings, contents — before you mop up, move furniture, or start cleaning up.',
                   },
                   {
                     n: '3',
@@ -276,13 +276,13 @@ export default function BurstPipeInsuranceClaimPage() {
                     applies.
                   </li>
                   <li>
-                    If you are offered a cash settlement, ask whether your policy offers repairs
-                    instead, and ask your insurer to explain both options.
+                    If you are offered a cash settlement, ask whether repairs are available under
+                    your policy instead. If they are, ask your insurer to compare the two options.
                   </li>
                   <li>
-                    If you disagree with the insurer&apos;s assessor, ask your insurer whether it will
-                    consider an independent report on the scope of damage, and what that report would
-                    need to include.
+                    If you disagree with the insurer&apos;s assessor, ask your insurer whether it
+                    will consider an independent report on the scope of damage, and what that report
+                    would need to include.
                   </li>
                 </ul>
               </div>

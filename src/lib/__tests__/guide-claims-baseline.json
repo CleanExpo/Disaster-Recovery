@@ -57,11 +57,9 @@
     "app/guides/emergency/weekend-public-holiday-emergency/page.tsx",
     "app/guides/equipment/structural-drying-equipment-cost/page.tsx",
     "app/guides/flood-damage/flood-damage-hardwood-floors/page.tsx",
-    "app/guides/flood-damage/what-to-do-after-a-flood-australia/page.tsx",
     "app/guides/guides/how-long-fire-damage-restoration/page.tsx",
     "app/guides/guides/when-to-call-disaster-restoration/page.tsx",
     "app/guides/insurance-guides/mould-removal-insurance-coverage/page.tsx",
-    "app/guides/insurance/burst-pipe-insurance-claim/page.tsx",
     "app/guides/insurance/category-3-water-damage-insurance/page.tsx",
     "app/guides/insurance/insurance-approved-contractors/page.tsx",
     "app/guides/insurance/insurance-depreciation-water-damage/page.tsx",
@@ -104,7 +102,6 @@
     "app/guides/storm-damage/page.tsx",
     "app/guides/storm-damage/storm-damage-roof-leak-repair/page.tsx",
     "app/guides/water-damage/burst-pipe-ceiling-repair-cost/page.tsx",
-    "app/guides/water-damage/how-long-does-water-damage-restoration-take/page.tsx",
     "app/guides/water-damage/page.tsx"
   ],
   "fee": [
@@ -137,8 +134,7 @@
   "splice": [
     "app/guides/locations/innisfail/innisfail-tc-maila-recovery/page.tsx",
     "app/guides/professional/nrp-best-practices-guide/page.tsx",
-    "app/guides/professional/restoration-timeline-expectations/page.tsx",
-    "app/guides/water-damage/how-long-does-water-damage-restoration-take/page.tsx"
+    "app/guides/professional/restoration-timeline-expectations/page.tsx"
   ],
   "policy": [
     "app/guides/biohazard/sewage-backup-health-risks/page.tsx",
@@ -162,13 +158,11 @@
     "app/guides/fire-damage/page.tsx",
     "app/guides/fire-smoke/iicrc-s700-fire-smoke-restoration-standard/page.tsx",
     "app/guides/flood-damage/flood-damage-hardwood-floors/page.tsx",
-    "app/guides/flood-damage/what-to-do-after-a-flood-australia/page.tsx",
     "app/guides/guides/how-long-fire-damage-restoration/page.tsx",
     "app/guides/how-to-make-an-insurance-claim-australia/page.tsx",
     "app/guides/insurance-claim-rejected-what-to-do/page.tsx",
     "app/guides/insurance-guides/mould-removal-insurance-coverage/page.tsx",
     "app/guides/insurance/affordability-anxiety-2026/page.tsx",
-    "app/guides/insurance/burst-pipe-insurance-claim/page.tsx",
     "app/guides/insurance/category-3-water-damage-insurance/page.tsx",
     "app/guides/insurance/contents-insurance-disaster-claims/page.tsx",
     "app/guides/insurance/cyclone-insurance-claim-process/page.tsx",
