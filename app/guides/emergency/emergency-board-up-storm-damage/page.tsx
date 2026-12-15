@@ -170,7 +170,7 @@ export default function EmergencyBoardUpStormDamagePage() {
                 is covered, but the preventable water damage may not be.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                This is why acting quickly matters. Your IICRC-certified contractor bills you
+                Act quickly to limit further damage. Your IICRC-certified contractor bills you
                 directly, not your insurer. Ask your contractor to photograph the damage before
                 and during board-up. Ask your contractor for a written scope of works and an
                 itemised invoice to send to your insurer.

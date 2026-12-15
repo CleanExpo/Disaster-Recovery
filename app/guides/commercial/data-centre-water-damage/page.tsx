@@ -94,7 +94,7 @@ export default function DataCentreWaterDamagePage() {
                   <strong>Power isolation assessment</strong> &mdash; Water and electricity are a lethal combination. The first priority is determining whether power must be isolated to affected zones. This decision involves the facility manager, electrical engineer, and restoration contractor working together. Partial isolation (individual PDUs or circuits) is preferred over full shutdown where safely achievable, as it minimises business interruption.
                 </li>
                 <li>
-                  <strong>Water source identification and containment</strong> &mdash; Identify the source (cooling system, roof leak, pipe failure, fire suppression discharge) and stop it if possible. Deploy containment barriers, plastic sheeting, and water diversion to protect unaffected equipment. In raised floor environments, sub-floor extraction should start as soon as it is safe to do so, to prevent water migration.
+                  <strong>Water source identification and containment</strong> &mdash; Identify the source (cooling system, roof leak, pipe failure, fire suppression discharge) and stop it if possible. Deploy containment barriers, plastic sheeting, and water diversion to protect unaffected equipment. In raised floor environments, sub-floor extraction should start as soon as it is safe to do so, to help limit water migration.
                 </li>
                 <li>
                   <strong>Emergency extraction</strong> &mdash; Commercial-grade extraction equipment removes standing water from the sub-floor plenum, cable trays, and equipment areas. Specialist low-moisture extraction techniques are used around energised equipment where power cannot be safely isolated.

@@ -124,7 +124,7 @@ export default function SchoolUniversityFloodDamagePage() {
                   Every school day lost to flood damage has a direct educational impact and, for private and independent schools, a financial cost. Fast-track restoration requires advance planning, experienced contractors, and a zone-by-zone approach that keeps as much of the facility operational as possible throughout the process.
                 </p>
                 <p>
-                  <strong>Modular drying equipment</strong> can allow a high volume of dehumidifiers, air movers, and desiccant systems to be deployed across large floor areas. Commercial-grade drying equipment can run continuously. Daily moisture logging documents drying progress and informs the restoration timeline.
+                  <strong>Modular drying equipment</strong> can allow a high volume of dehumidifiers, air movers, and desiccant systems to be deployed across large floor areas. Commercial-grade drying equipment can run continuously. Daily moisture logging can document drying progress and inform the restoration timeline.
                 </p>
                 <p>
                   <strong>Zone-by-zone restoration</strong> sequences works so that classrooms and learning spaces are restored progressively, with completed rooms returned to the school as each zone is cleared. This approach allows teaching to resume in restored areas while works continue in others, reducing total days of educational disruption compared to a whole-building shutdown approach.

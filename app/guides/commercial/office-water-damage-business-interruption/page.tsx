@@ -76,7 +76,7 @@ export default function OfficeWaterDamageBusinessInterruptionPage() {
                 <strong>Multi-tenancy complications</strong> are common in Australian office buildings. A water event on one floor frequently affects tenants on the floors below. Liability, access, and coordination between multiple tenants, the building manager, and separate insurance policies add layers of complexity that do not exist in single-occupancy properties.
               </p>
               <p>
-                <strong>Staff displacement</strong> can start straight away. Electrical safety requirements may force power isolation to entire floors. Wet carpet and ceiling tile debris create slip hazards. Depending on the water source, contamination concerns (sewage from failed sanitary plumbing, grey water from HVAC) may require evacuation until the space is assessed and cleared.
+                <strong>Staff displacement</strong> can start straight away. Electrical safety requirements may force power isolation to entire floors. Wet carpet and ceiling tile debris can create slip hazards. Depending on the water source, contamination concerns (sewage from failed sanitary plumbing, grey water from HVAC) may require evacuation until the space is assessed and cleared.
               </p>
             </div>
           ),

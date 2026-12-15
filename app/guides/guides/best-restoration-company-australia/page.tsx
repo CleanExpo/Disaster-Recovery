@@ -97,7 +97,7 @@ export default function BestRestorationCompanyAustraliaPage() {
                   certification numbers and verify them on the IICRC website.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>After-hours availability:</strong> Disasters do not wait for business hours.
+                  <strong>After-hours availability:</strong>
                   Ask how the company handles after-hours emergencies and what response time it
                   can confirm for your area.
                 </li>
