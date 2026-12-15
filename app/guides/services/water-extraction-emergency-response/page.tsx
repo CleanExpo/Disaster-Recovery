@@ -168,7 +168,7 @@ export default function WaterExtractionEmergencyResponsePage() {
                   </li>
                 </ul>
                 <p>
-                  We bill you directly so that emergency response — including extraction and initial drying setup — begins immediately without waiting for insurer approval. Full documentation is provided as part of your claims package.
+                  Your IICRC-certified contractor bills you directly. Full documentation is provided as part of your claims package.
                 </p>
               </div>
             ),

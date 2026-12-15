@@ -65,7 +65,7 @@ export default function SewageBackupHealthRisksPage() {
         name: 'Does insurance cover sewage backup cleanup?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. We bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation \u2014 including contamination assessment, remediation scope, and post-remediation verification \u2014 is provided to support your insurance reimbursement.',
+          text: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. Full claims documentation \u2014 including contamination assessment, remediation scope, and post-remediation verification \u2014 is provided to support your insurance reimbursement.',
         },
       },
     ],
@@ -261,7 +261,7 @@ export default function SewageBackupHealthRisksPage() {
               </p>
 
               <p className="mt-4">
-                We bill you directly, so work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including contamination assessment, remediation scope, moisture data, and post-remediation verification results — is provided to support your insurance reimbursement. Payment plans are available through{' '}
+                Your IICRC-certified contractor bills you directly. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including contamination assessment, remediation scope, moisture data, and post-remediation verification results — is provided to support your insurance reimbursement. Payment plans are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
               </p>
               <p className="mt-4">
@@ -292,7 +292,7 @@ export default function SewageBackupHealthRisksPage() {
         },
         {
           question: 'Does insurance cover sewage backup cleanup?',
-          answer: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. We bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation — including contamination assessment, remediation scope, and post-remediation verification — is provided to support your insurance reimbursement.',
+          answer: 'Most Australian home insurance policies cover sewage backup from blocked or failed plumbing as accidental damage. Stormwater ingress and sewage overflow from municipal mains may also be covered depending on policy terms. Full claims documentation — including contamination assessment, remediation scope, and post-remediation verification — is provided to support your insurance reimbursement.',
         },
       ]}
       relatedGuides={[
@@ -305,11 +305,6 @@ export default function SewageBackupHealthRisksPage() {
           title: 'Why IICRC Certification Matters',
           href: '/guides/certifications/why-hire-iicrc-certified',
           description: 'Why IICRC certification is essential for biohazard and contamination remediation.',
-        },
-        {
-          title: 'What Does Disaster Recovery Include?',
-          href: '/guides/services/what-disaster-recovery-includes',
-          description: 'Full scope of professional disaster recovery services from assessment to rebuild.',
         },
       ]}
     />

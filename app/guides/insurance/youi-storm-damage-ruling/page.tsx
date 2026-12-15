@@ -294,8 +294,7 @@ export default function YouiStormDamageRulingPage() {
                   <strong>Make-safe works begin immediately:</strong> You should not leave
                   your property exposed to further damage while a dispute is underway.
                   Emergency make-safe — tarping the roof, boarding penetrations, extracting
-                  water — is undertaken immediately and fully documented. We bill you
-                  directly so work does not wait on insurer approval.
+                  water — is undertaken immediately and fully documented.
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>

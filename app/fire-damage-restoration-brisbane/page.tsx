@@ -295,7 +295,6 @@ export default function FireDamageRestorationBrisbanePage() {
           { title: 'Fire Damage Restoration Guide', href: '/guides/fire-damage', description: 'Complete guide to the fire damage restoration process from make-safe to rebuild.' },
           { title: 'Smoke Damage Cleaning Guide', href: '/guides/fire-damage/smoke-damage-cleaning-guide', description: 'Detailed guide to professional smoke and soot removal techniques.' },
           { title: 'Brisbane Commercial Water Damage', href: '/guides/locations/brisbane/brisbane-commercial-water-damage', description: 'Brisbane-specific guide for commercial property restoration.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

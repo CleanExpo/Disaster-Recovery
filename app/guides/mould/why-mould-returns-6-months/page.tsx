@@ -56,7 +56,7 @@ export default function WhyMouldReturnsPage() {
         name: 'Is mould remediation covered by insurance in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Through Disaster Recovery, we bill you directly so remediation begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
+          text: 'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
         },
       },
     ],
@@ -307,8 +307,7 @@ export default function WhyMouldReturnsPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. Full claims documentation is provided — including moisture reports,
+                Your IICRC-certified contractor bills you directly. Full claims documentation is provided — including moisture reports,
                 photos, air testing results (if conducted), and detailed scope of works — giving
                 your insurer everything they need to process your reimbursement. After the
                 make-safe, your contractor provides a formal contract with terms and conditions
@@ -346,7 +345,7 @@ export default function WhyMouldReturnsPage() {
         {
           question: 'Is mould remediation covered by insurance in Australia?',
           answer:
-            'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Through Disaster Recovery, we bill you directly so remediation begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
+            'It depends on the cause. Mould resulting from a sudden, insured event (such as a burst pipe or storm damage) is generally covered under home insurance. Mould caused by gradual deterioration, poor maintenance, or chronic condensation is typically excluded. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance for costs not covered by insurance.',
         },
       ]}
       relatedGuides={[

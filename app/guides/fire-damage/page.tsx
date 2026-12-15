@@ -911,7 +911,7 @@ function FireDamageGuidePageOriginal() {
             },
             {
               q: 'Is fire damage covered by home insurance in Australia?',
-              a: 'Yes, fire damage is covered by virtually all Australian home and contents insurance policies under the "fire and explosion" peril. This includes structural damage, smoke damage, and firefighter water damage. Most policies also cover temporary accommodation (typically 12 months) while your home is uninhabitable. However, you must document all damage before any cleanup begins and lodge your claim promptly. We bill you directly — you then claim reimbursement from your insurer with the full documentation we provide.',
+              a: 'Yes, fire damage is covered by virtually all Australian home and contents insurance policies under the "fire and explosion" peril. This includes structural damage, smoke damage, and firefighter water damage. Most policies also cover temporary accommodation (typically 12 months) while your home is uninhabitable. However, you must document all damage before any cleanup begins and lodge your claim promptly.',
             },
             {
               q: 'Can smoke damage be cleaned or does everything need replacing?',

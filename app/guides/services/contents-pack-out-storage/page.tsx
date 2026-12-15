@@ -28,7 +28,7 @@ export default function ContentsPackOutStoragePage() {
         name: 'Does insurance cover contents pack-out and storage?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most Australian home and contents insurance policies cover pack-out and storage as a necessary component of the restoration process. The pack-out inventory and documentation serve as evidence for your contents claim. We bill you directly so pack-out work begins immediately without waiting for insurer approval, and provide full documentation to support your reimbursement claim.',
+          text: 'Most Australian home and contents insurance policies cover pack-out and storage as a necessary component of the restoration process. The pack-out inventory and documentation serve as evidence for your contents claim.',
         },
       },
       {
@@ -197,7 +197,7 @@ export default function ContentsPackOutStoragePage() {
                 </li>
               </ul>
               <p>
-                <strong>Important:</strong> We bill you directly so that work — including pack-out — begins immediately without waiting for insurer approval. The full inventory, photographs, and pack-out documentation are provided as part of your claims documentation package, giving your insurer everything they need to process your reimbursement.
+                <strong>Important:</strong> Your IICRC-certified contractor bills you directly. The full inventory, photographs, and pack-out documentation are provided as part of your claims documentation package, giving your insurer everything they need to process your reimbursement.
               </p>
             </div>
           ),
@@ -227,7 +227,7 @@ export default function ContentsPackOutStoragePage() {
                 </li>
               </ul>
               <p>
-                We bill you directly so work begins immediately without waiting for insurer approval. After the initial $2,750 commitment ($550 platform fee + $2,200 contractor credit), additional works including pack-out are quoted in the formal contract with full terms and conditions. Payment plans are available through{' '}
+                Your IICRC-certified contractor bills you directly. After the initial $2,750 commitment ($550 platform fee + $2,200 contractor credit), additional works including pack-out are quoted in the formal contract with full terms and conditions. Payment plans are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
               </p>
             </div>
@@ -241,7 +241,7 @@ export default function ContentsPackOutStoragePage() {
         },
         {
           question: 'Does insurance cover contents pack-out and storage?',
-          answer: 'Most Australian home and contents insurance policies cover pack-out and storage as a necessary component of the restoration process. The pack-out inventory and documentation serve as evidence for your contents claim. We bill you directly so pack-out work begins immediately without waiting for insurer approval, and provide full documentation to support your reimbursement claim.',
+          answer: 'Most Australian home and contents insurance policies cover pack-out and storage as a necessary component of the restoration process. The pack-out inventory and documentation serve as evidence for your contents claim.',
         },
         {
           question: 'How long are my belongings stored during restoration?',
@@ -258,19 +258,9 @@ export default function ContentsPackOutStoragePage() {
       ]}
       relatedGuides={[
         {
-          title: 'What Disaster Recovery Includes',
-          href: '/guides/services/what-disaster-recovery-includes',
-          description: 'The full platform service breakdown — from claim lodgement through to restoration completion.',
-        },
-        {
           title: 'Should I Take an Insurance Payout?',
           href: '/guides/insurance/should-i-take-a-payout',
           description: 'When cash settlements help and when they hurt — including the contents claims strategy.',
-        },
-        {
-          title: 'Real Emergency Response Costs',
-          href: '/guides/pricing/real-emergency-response-costs',
-          description: 'What emergency disaster response actually costs in Australia — transparent pricing explained.',
         },
       ]}
     />

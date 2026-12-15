@@ -28,7 +28,7 @@ export default function AdelaideRentalMouldRemediationPage() {
         name: 'How much does mould remediation cost in an Adelaide rental property?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Mould remediation in Adelaide rental properties typically ranges from $2,200 for a single room (bathroom or bedroom) to $8,000\u2013$15,000 for multi-room contamination involving wall cavity mould, subfloor treatment, and material replacement. The cost depends on the contamination extent, materials affected, and whether structural repairs (plumbing, waterproofing, ventilation) are required. We bill you directly so work begins immediately, and provide full claims documentation for insurance reimbursement.',
+          text: 'Mould remediation in Adelaide rental properties typically ranges from $2,200 for a single room (bathroom or bedroom) to $8,000\u2013$15,000 for multi-room contamination involving wall cavity mould, subfloor treatment, and material replacement. The cost depends on the contamination extent, materials affected, and whether structural repairs (plumbing, waterproofing, ventilation) are required.',
         },
       },
       {
@@ -52,7 +52,7 @@ export default function AdelaideRentalMouldRemediationPage() {
         name: 'How is billing handled for rental mould remediation?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly \u2014 whichever party engages the service (landlord or tenant). Work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance. The documentation package also supports SACAT proceedings if the cost responsibility between landlord and tenant is disputed.',
+          text: 'Your IICRC-certified contractor bills you directly. Work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance. The documentation package also supports SACAT proceedings if the cost responsibility between landlord and tenant is disputed.',
         },
       },
     ],
@@ -166,7 +166,7 @@ export default function AdelaideRentalMouldRemediationPage() {
                   <strong>Assessment and make-safe</strong> — The contractor attends the property to conduct a full mould assessment. If the mould presents an immediate health risk, containment and make-safe measures begin immediately. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the scope of remediation works, timeline, and cost. We bill you directly — the property owner or tenant who engages the service.
+                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the scope of remediation works, timeline, and cost.
                 </li>
                 <li>
                   <strong>Remediation and documentation</strong> — Full IICRC S520:2025 remediation is completed with comprehensive documentation including pre- and post-remediation photos, moisture readings, air quality test results, and a detailed report identifying the moisture source and causation factors.
@@ -189,7 +189,7 @@ export default function AdelaideRentalMouldRemediationPage() {
         },
         {
           question: 'How much does mould remediation cost in an Adelaide rental property?',
-          answer: 'Mould remediation in Adelaide rental properties typically ranges from $2,200 for a single room (bathroom or bedroom) to $8,000–$15,000 for multi-room contamination involving wall cavity mould, subfloor treatment, and material replacement. The cost depends on the contamination extent, materials affected, and whether structural repairs (plumbing, waterproofing, ventilation) are required. We bill you directly so work begins immediately, and provide full claims documentation for insurance reimbursement.',
+          answer: 'Mould remediation in Adelaide rental properties typically ranges from $2,200 for a single room (bathroom or bedroom) to $8,000–$15,000 for multi-room contamination involving wall cavity mould, subfloor treatment, and material replacement. The cost depends on the contamination extent, materials affected, and whether structural repairs (plumbing, waterproofing, ventilation) are required.',
         },
         {
           question: 'Can I stay in the property during mould remediation?',
@@ -201,7 +201,7 @@ export default function AdelaideRentalMouldRemediationPage() {
         },
         {
           question: 'How is billing handled for rental mould remediation?',
-          answer: 'We bill you directly — whichever party engages the service (landlord or tenant). Work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance. The documentation package also supports SACAT proceedings if the cost responsibility between landlord and tenant is disputed.',
+          answer: 'Your IICRC-certified contractor bills you directly. Work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance. The documentation package also supports SACAT proceedings if the cost responsibility between landlord and tenant is disputed.',
         },
       ]}
       relatedGuides={[

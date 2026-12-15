@@ -65,7 +65,7 @@ export default function HowLongFireDamageRestorationPage() {
         name: 'Do I need to wait for insurance approval before fire restoration starts?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. We bill you directly, so work begins immediately without waiting for insurer approval. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost. We provide full claims documentation so you can claim reimbursement from your insurer.',
+          text: 'No. Your IICRC-certified contractor bills you directly. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost.',
         },
       },
     ],
@@ -234,7 +234,7 @@ export default function HowLongFireDamageRestorationPage() {
                   <strong>Engage a professional restorer immediately</strong> — The sooner make-safe is completed and the restoration process begins, the less secondary damage (water, mould, corrosion) accumulates. Every day of delay adds to the scope. Lodge your claim at <Link href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</Link> for a priority emergency response.
                 </li>
                 <li>
-                  <strong>Do not wait for insurer approval to begin</strong> — We bill you directly, so work begins immediately without waiting for insurer approval. This eliminates the most common delay in fire restoration — waiting weeks for an insurer-appointed assessor and then weeks more for approval to proceed. You control the process and your insurer reimburses you using the documentation we provide.
+                  <strong>Do not wait for insurer approval to begin</strong> — Your IICRC-certified contractor bills you directly. This eliminates the most common delay in fire restoration — waiting weeks for an insurer-appointed assessor and then weeks more for approval to proceed.
                 </li>
                 <li>
                   <strong>Document everything early</strong> — Photograph all damage before any cleanup or demolition begins. Create a written inventory of damaged contents. This documentation will be needed for your insurance claim, and having it ready prevents delays later. Your restoration professional also documents thoroughly, but your own records provide a useful cross-reference.
@@ -289,7 +289,7 @@ export default function HowLongFireDamageRestorationPage() {
                 All of this documentation is provided as part of our service. Full claims documentation supports your insurance reimbursement — your insurer receives a comprehensive record of the damage, the remediation process, and the completed restoration.
               </p>
               <p>
-                We bill you directly — you control the process and claim reimbursement from your insurer. After make-safe, your contractor provides a formal contract with full terms and conditions. Payment plans are available through{' '}
+                Your IICRC-certified contractor bills you directly. After make-safe, your contractor provides a formal contract with full terms and conditions. Payment plans are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
               </p>
               <p className="mt-4">
@@ -320,7 +320,7 @@ export default function HowLongFireDamageRestorationPage() {
         },
         {
           question: 'Do I need to wait for insurance approval before fire restoration starts?',
-          answer: 'No. We bill you directly, so work begins immediately without waiting for insurer approval. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost. We provide full claims documentation so you can claim reimbursement from your insurer.',
+          answer: 'No. Your IICRC-certified contractor bills you directly. This is critical for fire restoration because soot corrosion can permanently damage metals, electronics, and finishes within 72 hours, and water from firefighting creates mould risk within 24 to 48 hours. Every day of delay increases the scope and cost.',
         },
       ]}
       relatedGuides={[

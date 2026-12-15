@@ -190,7 +190,7 @@ export default function BurstPipeCeilingRepairCostPage() {
                 <li>Damage that occurred because you did not take reasonable steps to mitigate after discovering the burst</li>
               </ul>
               <p>
-                <strong>The NRPG advantage:</strong> We bill you directly so work begins immediately without waiting for insurer approval — critical when every hour of delay increases damage and cost. Full claims documentation is provided — photos, moisture readings, drying logs, and a detailed scope of works — giving you everything your insurer needs for reimbursement. After the make-safe phase, the contractor provides a formal contract with terms and conditions.
+                <strong>The NRPG advantage:</strong> Your IICRC-certified contractor bills you directly. Full claims documentation is provided — photos, moisture readings, drying logs, and a detailed scope of works — giving you everything your insurer needs for reimbursement. After the make-safe phase, the contractor provides a formal contract with terms and conditions.
               </p>
               <p>
                 Payment plans are available through{' '}

@@ -227,7 +227,7 @@ export default function InsuranceDepreciationWaterDamagePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. Work begins immediately
+                Your IICRC-certified contractor bills you directly. Work begins immediately
                 without waiting for insurer approval, and full claims documentation is
                 provided to support your reimbursement. After make-safe, your NRPG contractor
                 provides a formal contract with terms and conditions for the full restoration

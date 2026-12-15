@@ -309,7 +309,6 @@ export default function WaterDamageRestorationMelbournePage() {
           { title: 'Water Damage Restoration Cost Guide Australia 2026', href: '/guides/cost-guides/how-much-water-damage-restoration-cost', description: 'Detailed cost breakdown by damage class and water category.' },
           { title: 'Melbourne Apartment Flood Restoration', href: '/guides/locations/melbourne/melbourne-apartment-flood-restoration', description: 'Specific guide for apartment water damage in Melbourne.' },
           { title: 'How to Document Water Damage for Insurance', href: '/guides/insurance/document-water-damage-insurance', description: 'Step-by-step documentation guide for insurance claims.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

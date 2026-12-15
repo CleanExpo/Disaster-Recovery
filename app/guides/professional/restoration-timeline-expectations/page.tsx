@@ -112,7 +112,7 @@ export default function RestorationTimelineExpectationsPage() {
                 </p>
                 <ul className="list-disc pl-6 space-y-3">
                   <li>
-                    <strong>Emergency response (same day)</strong> — NRPG contractors attend as soon as a certified contractor is confirmed for your area of your call, 24 hours a day. Emergency response includes water extraction, make-safe measures, and an initial assessment to determine damage class and category.
+                    <strong>Emergency response (same day)</strong> — The contractor confirms timing for your area. Emergency response includes water extraction, make-safe measures, and an initial assessment to determine damage class and category.
                   </li>
                   <li>
                     <strong>Make-safe (1–3 days)</strong> — Securing the property against further damage: boarding windows, tarping roofs, removing standing water, and isolating electrical circuits in affected areas. This phase protects both the occupants and the structure while the scope is being prepared.

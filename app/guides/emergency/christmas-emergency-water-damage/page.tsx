@@ -36,7 +36,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
         name: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement.',
+          text: 'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Full claims documentation is provided to support your reimbursement.',
         },
       },
       {
@@ -120,8 +120,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 online claim platform accepts submissions around the clock — no phone queues,
                 no answering services, no &quot;we will call you back after the break.&quot; Submit your
                 claim with photos of the damage, and the system matches you with an IICRC
-                certified contractor in your area immediately. Work begins without waiting for
-                insurer approval because we bill you directly. Your contractor provides full
+                certified contractor in your area immediately. Your contractor provides full
                 claims documentation — photos, moisture reports, scope of works — so your
                 insurer has everything they need to process your reimbursement.
               </p>
@@ -177,7 +176,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
                 regardless of whether it is December 25 or a regular Tuesday.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. This means work begins
+                Your IICRC-certified contractor bills you directly. This means work begins
                 immediately without waiting for insurer approval, which is especially important
                 over Christmas when insurer call centres are often closed or running skeleton
                 staff. After make-safe, your NRPG contractor provides a formal contract with
@@ -211,7 +210,7 @@ export default function ChristmasEmergencyWaterDamagePage() {
         {
           question: 'Do I need to wait for my insurer before starting emergency restoration over Christmas?',
           answer:
-            'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your reimbursement.',
+            'No. Most insurance policies require you to take reasonable steps to mitigate further damage (your duty to mitigate). Full claims documentation is provided to support your reimbursement.',
         },
         {
           question: 'How much does Christmas Day emergency water damage restoration cost?',
@@ -225,11 +224,6 @@ export default function ChristmasEmergencyWaterDamagePage() {
         },
       ]}
       relatedGuides={[
-        {
-          title: 'Weekend & Public Holiday Emergency Restoration',
-          href: '/guides/emergency/weekend-public-holiday-emergency',
-          description: 'How to access emergency restoration services outside of business hours, including public holidays.',
-        },
         {
           title: '24 Hour Emergency Restoration Services Near You',
           href: '/guides/emergency/find-24-hour-emergency-restoration',

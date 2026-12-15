@@ -1004,7 +1004,7 @@ function StormDamageGuidePageOriginal() {
             },
             {
               q: 'Does home insurance cover storm damage in Australia?',
-              a: 'Most Australian home insurance policies cover storm damage including wind, hail, rain, and lightning. This typically includes roof damage, water ingress from storm damage, fallen trees (on your property), broken windows, and fence damage. However, flood damage from rising water levels usually requires separate flood cover — check your Product Disclosure Statement. Stormwater damage (water entering through storm-damaged openings) is generally covered, but pre-existing maintenance issues like worn roof tiles may reduce your claim. We bill you directly for restoration work, and you claim reimbursement from your insurer.',
+              a: 'Most Australian home insurance policies cover storm damage including wind, hail, rain, and lightning. This typically includes roof damage, water ingress from storm damage, fallen trees (on your property), broken windows, and fence damage. However, flood damage from rising water levels usually requires separate flood cover — check your Product Disclosure Statement. Stormwater damage (water entering through storm-damaged openings) is generally covered, but pre-existing maintenance issues like worn roof tiles may reduce your claim.',
             },
             {
               q: 'How long does storm damage repair take?',

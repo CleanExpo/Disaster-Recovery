@@ -44,7 +44,7 @@ export default function MouldRemovalInsuranceCoveragePage() {
         name: 'Can I start mould remediation before my insurer approves the claim?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, and in many cases you should. Mould spreads rapidly \u2014 delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We bill you directly so work begins immediately without waiting for insurer approval. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
+          text: 'Yes, and in many cases you should. Mould spreads rapidly \u2014 delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
         },
       },
       {
@@ -236,7 +236,7 @@ export default function MouldRemovalInsuranceCoveragePage() {
                 </li>
               </ul>
               <p>
-                We bill you directly so mould remediation work begins immediately without waiting for insurer approval. This is important because mould spreads quickly — every day of delay expands the contamination zone and increases the remediation cost. After make-safe, your contractor provides a formal contract with full terms and conditions.
+                Your IICRC-certified contractor bills you directly. This is important because mould spreads quickly — every day of delay expands the contamination zone and increases the remediation cost. After make-safe, your contractor provides a formal contract with full terms and conditions.
               </p>
               <p>
                 Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through{' '}
@@ -262,7 +262,7 @@ export default function MouldRemovalInsuranceCoveragePage() {
         },
         {
           question: 'Can I start mould remediation before my insurer approves the claim?',
-          answer: 'Yes, and in many cases you should. Mould spreads rapidly — delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We bill you directly so work begins immediately without waiting for insurer approval. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
+          answer: 'Yes, and in many cases you should. Mould spreads rapidly — delaying remediation while waiting for insurer approval allows contamination to expand, increasing both the health risk and the total cost. We provide comprehensive pre-remediation documentation (photos, moisture mapping, air quality testing) and post-remediation clearance results so your insurer has full evidence to process your reimbursement.',
         },
         {
           question: 'How much does professional mould remediation cost in Australia?',

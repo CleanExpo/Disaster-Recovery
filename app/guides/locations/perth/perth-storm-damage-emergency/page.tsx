@@ -36,7 +36,7 @@ export default function PerthStormDamageEmergencyPage() {
         name: 'Should I get emergency tarping or wait for my insurer to send someone?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Get emergency tarping done immediately. Every rainfall event after the storm causes additional water damage through the damaged roof, increasing the total claim cost and the risk of mould growth. Insurers expect policyholders to take reasonable steps to mitigate further damage \u2014 emergency tarping is a recognised and claimable mitigation measure. We bill you directly so work begins immediately without waiting for insurer approval, and the emergency make-safe is documented as part of your overall claim.',
+          text: 'Get emergency tarping done immediately. Every rainfall event after the storm causes additional water damage through the damaged roof, increasing the total claim cost and the risk of mould growth. Insurers expect policyholders to take reasonable steps to mitigate further damage \u2014 emergency tarping is a recognised and claimable mitigation measure.',
         },
       },
       {
@@ -52,7 +52,7 @@ export default function PerthStormDamageEmergencyPage() {
         name: 'How is billing handled for Perth storm damage restoration?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories and restoration works to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          text: 'Your IICRC-certified contractor bills you directly. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories and restoration works to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
         },
       },
     ],
@@ -166,7 +166,7 @@ export default function PerthStormDamageEmergencyPage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across greater Perth. Emergency tarping, board-up, debris removal, and electrical isolation begin immediately when safe to do so. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the complete restoration scope (roof repair/replacement, interior drying and restoration, window replacement, fencing, and structural repairs). We bill you directly so you control the process and timeline.
+                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the complete restoration scope (roof repair/replacement, interior drying and restoration, window replacement, fencing, and structural repairs).
                 </li>
                 <li>
                   <strong>Restoration</strong> — Permanent roof repairs, internal drying (if water ingress has occurred), ceiling and insulation replacement, repainting, and all other restoration works are completed with ongoing documentation.
@@ -193,7 +193,7 @@ export default function PerthStormDamageEmergencyPage() {
         },
         {
           question: 'Should I get emergency tarping or wait for my insurer to send someone?',
-          answer: 'Get emergency tarping done immediately. Every rainfall event after the storm causes additional water damage through the damaged roof, increasing the total claim cost and the risk of mould growth. Insurers expect policyholders to take reasonable steps to mitigate further damage — emergency tarping is a recognised and claimable mitigation measure. We bill you directly so work begins immediately without waiting for insurer approval, and the emergency make-safe is documented as part of your overall claim.',
+          answer: 'Get emergency tarping done immediately. Every rainfall event after the storm causes additional water damage through the damaged roof, increasing the total claim cost and the risk of mould growth. Insurers expect policyholders to take reasonable steps to mitigate further damage — emergency tarping is a recognised and claimable mitigation measure.',
         },
         {
           question: 'What if my solar panels were damaged by hail in Perth?',
@@ -201,7 +201,7 @@ export default function PerthStormDamageEmergencyPage() {
         },
         {
           question: 'How is billing handled for Perth storm damage restoration?',
-          answer: 'We bill you directly so work begins immediately without waiting for insurer approval. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories and restoration works to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly. You control the process and the timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories and restoration works to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
         },
       ]}
       relatedGuides={[

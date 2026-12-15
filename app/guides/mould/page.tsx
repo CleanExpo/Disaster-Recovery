@@ -1209,7 +1209,7 @@ function MouldRemediationGuidePageOriginal() {
             },
             {
               q: 'Does insurance cover mould removal in Australia?',
-              a: 'Mould removal is covered by most Australian insurance policies only when the mould results from a covered event — such as a burst pipe, storm damage, or firefighting water. Mould from gradual moisture buildup, poor ventilation, condensation, or maintenance neglect is almost always excluded. To maximise your claim: document the original water event, report promptly (mould from a covered event reported months later may be disputed), and get a professional mould assessment linking the growth to the insured event. We provide full documentation to support your insurance claim.',
+              a: 'Mould removal is covered by most Australian insurance policies only when the mould results from a covered event — such as a burst pipe, storm damage, or firefighting water. Mould from gradual moisture buildup, poor ventilation, condensation, or maintenance neglect is almost always excluded. To maximise your claim: document the original water event, report promptly (mould from a covered event reported months later may be disputed), and get a professional mould assessment linking the growth to the insured event.',
             },
             {
               q: 'Can I remove mould myself or do I need professionals?',

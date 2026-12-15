@@ -194,8 +194,7 @@ export default function HowMuchMouldRemediationCostPage() {
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>IICRC S520 documentation:</strong> A remediation report produced under IICRC
                     S520 — including condition assessment, scope of works, and clearance certificate —
-                    gives your insurer the technical evidence needed to process the claim. We provide this
-                    documentation as part of our standard service.
+                    gives your insurer the technical evidence needed to process the claim.
                   </li>
                 </ul>
               </>

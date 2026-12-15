@@ -65,7 +65,7 @@ export default function FloodDamageHardwoodFloorsPage() {
         name: 'Does insurance cover hardwood floor restoration after flooding?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most Australian home insurance policies cover hardwood floor restoration for sudden water damage events such as burst pipes, appliance leaks, and storm damage. Flood damage requires separate flood cover. Your insurer will require documentation showing the damage, the restoration process, moisture readings, and a scope of works. We provide full claims documentation to support your reimbursement, and work begins immediately without waiting for insurer approval.',
+          text: 'Most Australian home insurance policies cover hardwood floor restoration for sudden water damage events such as burst pipes, appliance leaks, and storm damage. Flood damage requires separate flood cover. Your insurer will require documentation showing the damage, the restoration process, moisture readings, and a scope of works.',
         },
       },
     ],
@@ -261,7 +261,7 @@ export default function FloodDamageHardwoodFloorsPage() {
               </ul>
 
               <p className="mt-4">
-                We bill you directly, so work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including all moisture data, photographs, and scope of works — is provided to support your insurance reimbursement. Payment plans are available through{' '}
+                Your IICRC-certified contractor bills you directly. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including all moisture data, photographs, and scope of works — is provided to support your insurance reimbursement. Payment plans are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
               </p>
               <p className="mt-4">
@@ -292,7 +292,7 @@ export default function FloodDamageHardwoodFloorsPage() {
         },
         {
           question: 'Does insurance cover hardwood floor restoration after flooding?',
-          answer: 'Most Australian home insurance policies cover hardwood floor restoration for sudden water damage events such as burst pipes, appliance leaks, and storm damage. Flood damage requires separate flood cover. Your insurer will require documentation showing the damage, the restoration process, moisture readings, and a scope of works. We provide full claims documentation to support your reimbursement, and work begins immediately without waiting for insurer approval.',
+          answer: 'Most Australian home insurance policies cover hardwood floor restoration for sudden water damage events such as burst pipes, appliance leaks, and storm damage. Flood damage requires separate flood cover. Your insurer will require documentation showing the damage, the restoration process, moisture readings, and a scope of works.',
         },
       ]}
       relatedGuides={[

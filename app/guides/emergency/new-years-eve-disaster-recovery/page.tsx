@@ -44,7 +44,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
         name: 'Do I need insurer approval before starting restoration on New Year\u2019s Day?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. Most insurers run skeleton staff over the New Year period. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.',
+          text: 'No. Most insurers run skeleton staff over the New Year period. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.',
         },
       },
       {
@@ -180,8 +180,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. Full claims documentation is provided — photos, moisture or smoke
+                Your IICRC-certified contractor bills you directly. Full claims documentation is provided — photos, moisture or smoke
                 damage reports, and scope of works — giving your insurer everything they need
                 to process your reimbursement.
               </p>
@@ -199,7 +198,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
                 December 31 or midday on a regular Wednesday.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. This is particularly
+                Your IICRC-certified contractor bills you directly. This is particularly
                 valuable over the New Year period when insurance companies are running reduced
                 staff and claims processing slows significantly. You control the process, your
                 contractor begins work immediately, and full claims documentation is assembled
@@ -235,7 +234,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
         {
           question: "Do I need insurer approval before starting restoration on New Year's Day?",
           answer:
-            "No. Most insurers run skeleton staff over the New Year period. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.",
+            "No. Most insurers run skeleton staff over the New Year period. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.",
         },
         {
           question: "How much does New Year's Eve emergency restoration cost?",
