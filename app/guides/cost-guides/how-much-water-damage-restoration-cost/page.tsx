@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { DollarSign } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Water Damage Restoration Cost Guide Australia 2026',
@@ -27,7 +28,7 @@ const faqSchema = {
       name: 'Does insurance cover water damage restoration costs?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Gradual damage from slow leaks or lack of maintenance is typically excluded. Check your Product Disclosure Statement (PDS) for specifics. We bill you directly and provide full claims documentation \u2014 photos, moisture readings, scope of works, and itemised invoices \u2014 so you can submit to your insurer for reimbursement.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -48,10 +49,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Are payment plans available for water damage restoration?',
+      name: 'Is finance available for water damage restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) to help manage the cost of restoration while you await your insurance reimbursement. The Disaster Recovery platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe works. Your contractor then provides a formal contract with transparent pricing for the full scope of restoration.',
+        text: 'The Disaster Recovery finance referral currently serves Australian businesses only. Ask your contractor about payment options.',
       },
     },
   ],
@@ -157,33 +158,7 @@ export default function HowMuchWaterDamageRestorationCostPage() {
           heading: 'Platform Pricing — How Disaster Recovery Works',
           body: (
             <>
-              <p>
-                Disaster Recovery connects you with IICRC-certified contractors through a transparent,
-                fixed-fee platform model. There are no hidden charges or surprise invoices.
-              </p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> Covers your claim lodgement, contractor matching,
-                  documentation pack, and ongoing support throughout the restoration process.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 contractor credit:</strong> Held in trust and applied directly to your
-                  restoration works. Your contractor provides a formal contract with full terms and
-                  conditions after the initial make-safe assessment.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,750 total initial commitment:</strong> This gets your project started with
-                  emergency make-safe and a detailed scope of works. Additional restoration costs are
-                  quoted transparently by your assigned contractor.
-                </li>
-              </ul>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you wait for your insurance reimbursement.
-              </p>
+              <p>{CALLOUT_FEE_EXPLAINER}</p>
             </>
           ),
         },
@@ -192,12 +167,10 @@ export default function HowMuchWaterDamageRestorationCostPage() {
           body: (
             <>
               <p>
-                We bill you directly — not your insurer. This means work begins immediately without
-                waiting for insurer approval, scope disputes, or panel contractor availability. You
-                control the process from day one.
+                Your IICRC-certified contractor bills you directly, not your insurer.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We provide full claims documentation to support your insurance reimbursement, including:
+                Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Useful records for your claim include:
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>Timestamped photo and video evidence of all damage</li>
@@ -225,7 +198,7 @@ export default function HowMuchWaterDamageRestorationCostPage() {
         {
           question: 'Does insurance cover water damage restoration costs?',
           answer:
-            'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Gradual damage from slow leaks or lack of maintenance is typically excluded. Check your Product Disclosure Statement (PDS) for specifics. We bill you directly and provide full claims documentation — photos, moisture readings, scope of works, and itemised invoices — so you can submit to your insurer for reimbursement.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Why does water damage restoration cost so much?',
@@ -238,9 +211,9 @@ export default function HowMuchWaterDamageRestorationCostPage() {
             'Drying time depends on the damage class. Class 1 damage typically dries in 2–3 days. Class 2 takes 3–5 days. Class 3 requires 5–7 days. Class 4 specialty drying can take 7–14 days or longer. These timeframes assume professional equipment is deployed promptly. Delays in starting restoration increase both drying time and total cost, as water continues to migrate and degrade materials.',
         },
         {
-          question: 'Are payment plans available for water damage restoration?',
+          question: 'Is finance available for water damage restoration?',
           answer:
-            'Yes. Payment plans are available through Equipped Commercial Finance (equippedcf.com.au) to help manage the cost of restoration while you await your insurance reimbursement. The Disaster Recovery platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe works. Your contractor then provides a formal contract with transparent pricing for the full scope of restoration.',
+            'The Disaster Recovery finance referral currently serves Australian businesses only. Ask your contractor about payment options.',
         },
       ]}
       relatedGuides={[

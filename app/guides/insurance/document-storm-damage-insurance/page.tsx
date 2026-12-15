@@ -22,7 +22,7 @@ const faqSchema = {
       name: 'How long do I have to lodge a storm damage insurance claim?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most home and contents policies require you to notify your insurer as soon as reasonably practicable after the event — ideally within 72 hours. Check your Product Disclosure Statement (PDS) for your policy\u2019s specific notification window. Delayed lodgement does not automatically void a claim, but it can complicate evidence collection and give insurers grounds to question whether damage occurred during the storm event. Lodge early, even if your full documentation is not yet complete.',
+        text: 'Notify your insurer as soon as you can after the event. Check your policy or Product Disclosure Statement (PDS), or ask your insurer, about your policy\'s notification requirements. Lodge early, even if your full documentation is not yet complete.',
       },
     },
     {
@@ -256,10 +256,9 @@ export default function DocumentStormDamageInsurancePage() {
                     what you can see and let the assessor determine the rest.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Upload your evidence immediately:</strong> Attach timestamped
-                    photos and video to your claim lodgement. Do not wait for a physical
-                    assessor visit to submit your documentation — the more evidence on file
-                    at lodgement, the faster the claim moves.
+                    <strong>Send your evidence to your insurer early:</strong> Attach timestamped
+                    photos and video to your insurance claim. Ask your insurer whether you can
+                    submit your documentation before an assessor visits.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Request weather event confirmation:</strong> Ask your insurer
@@ -289,12 +288,9 @@ export default function DocumentStormDamageInsurancePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Through the Disaster Recovery platform, we bill you directly so emergency
-                  make-safe work — including roof tarping and board-up — begins immediately
-                  without waiting for insurer approval. Your IICRC-certified contractor
-                  provides a full documentation package including pre-work photographs,
-                  scope of works, and a contractor assessment report, giving your insurer
-                  everything they need to process your reimbursement efficiently.
+                  Your IICRC-certified contractor bills you directly, not your insurer. Ask
+                  your contractor for a written scope of works and an itemised invoice to
+                  send to your insurer.
                 </p>
               </>
             ),
@@ -304,7 +300,7 @@ export default function DocumentStormDamageInsurancePage() {
           {
             question: 'How long do I have to lodge a storm damage insurance claim?',
             answer:
-              'Most home and contents policies require you to notify your insurer as soon as reasonably practicable after the event — ideally within 72 hours. Check your Product Disclosure Statement (PDS) for your policy\'s specific notification window. Delayed lodgement does not automatically void a claim, but it can complicate evidence collection and give insurers grounds to question whether damage occurred during the storm event. Lodge early, even if your full documentation is not yet complete.',
+              'Notify your insurer as soon as you can after the event. Check your policy or Product Disclosure Statement (PDS), or ask your insurer, about your policy\'s notification requirements. Lodge early, even if your full documentation is not yet complete.',
           },
           {
             question: 'Can I clean up before photographing storm damage?',

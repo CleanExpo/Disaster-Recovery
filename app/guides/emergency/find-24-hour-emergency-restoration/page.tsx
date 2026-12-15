@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Siren } from 'lucide-react';
 import Script from 'next/script';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: '24 Hour Emergency Restoration Services Near You',
@@ -19,7 +20,7 @@ const faqSchema = {
       name: 'How do I find a genuine 24-hour emergency restoration service in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Look for companies with IICRC-certified technicians, genuine after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Disaster Recovery operates a national 24/7 platform that matches you with certified contractors \u2014 submit a claim online any time of day or night and contractor matching begins immediately.',
+        text: 'Look for companies with IICRC-certified technicians, after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
       },
     },
     {
@@ -27,7 +28,7 @@ const faqSchema = {
       name: 'Why is it important to start water extraction within the first few hours?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Water damage escalates rapidly. Within hours, plasterboard absorbs moisture and carpet underlay saturates. Within 24 to 48 hours, mould can begin growing on damp organic materials. Every hour of delay increases restoration costs and extends drying timelines. Starting extraction within 6 hours and having drying equipment running within 24 hours significantly reduces total damage.',
+        text: 'Water damage can spread quickly: plasterboard absorbs moisture and carpet underlay saturates. Starting extraction and drying sooner can limit the damage.',
       },
     },
     {
@@ -35,15 +36,15 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before calling a restorer?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage \u2014 this is your duty to mitigate. Delaying make-safe works while waiting for insurer approval can actually jeopardise your claim. Through Disaster Recovery, we bill you directly so work begins immediately. Full claims documentation is provided to support your insurance reimbursement.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What does emergency make-safe cost through Disaster Recovery?',
+      name: 'Is there a call-out fee?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The initial commitment through the Disaster Recovery platform is $2,750, comprising a $550 platform fee (covering claim lodgement, contractor matching, documentation, and support) and $2,200 in contractor credit applied to your emergency make-safe works. After make-safe, your contractor provides a formal contract with terms and conditions for the full restoration scope. Payment plans are available through Equipped Commercial Finance.',
+        text: CALLOUT_FEE_EXPLAINER,
       },
     },
     {
@@ -51,7 +52,7 @@ const faqSchema = {
       name: 'What areas does Disaster Recovery cover for emergency restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Disaster Recovery operates a national network covering all Australian capital cities, regional centres, and many remote areas. Our IICRC-certified contractors handle all disaster types including water damage, fire damage, storm damage, mould remediation, biohazard, and more. Response times vary by location \u2014 metropolitan areas typically have faster response than remote regions.',
+        text: 'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and other damage types. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
       },
     },
   ],
@@ -78,7 +79,7 @@ export default function Find24HourEmergencyRestorationPage() {
       ]}
       sections={[
         {
-          heading: 'Why 24/7 Availability Matters in Disaster Recovery',
+          heading: 'Why After-Hours Response Matters After Water Damage',
           body: (
             <>
               <p>
@@ -107,8 +108,8 @@ export default function Find24HourEmergencyRestorationPage() {
           body: (
             <>
               <p>
-                Not every company advertising &quot;24/7 emergency service&quot; actually delivers it.
-                When you are searching online at midnight in a crisis, watch for these warning signs:
+                Ask what a company can do outside business hours before you book. When you are
+                searching online at midnight in a crisis, watch for these warning signs:
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
@@ -124,9 +125,10 @@ export default function Find24HourEmergencyRestorationPage() {
                   operators may use incorrect drying methods that cause more damage.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Voicemail or answering service only:</strong> A genuine after-hours
-                  service has real people answering calls or — in Disaster Recovery&apos;s case — an
-                  online claim platform that dispatches contractors immediately. If you get a
+                  <strong>Voicemail or answering service only:</strong> Ask how after-hours
+                  enquiries are handled. With Disaster Recovery, you lodge a claim through the
+                  online claim form, after which a qualified local IICRC-certified contractor will
+                  contact you. If you get a
                   generic voicemail promising a callback &quot;during business hours,&quot; keep looking.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
@@ -163,10 +165,9 @@ export default function Find24HourEmergencyRestorationPage() {
                   professional work.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Genuine after-hours response:</strong> Ask directly: &quot;If I call at
-                  midnight, will a crew be dispatched tonight or tomorrow?&quot; The answer tells you
-                  everything. True 24/7 operators have on-call crews rostered specifically for
-                  out-of-hours response.
+                  <strong>After-hours response:</strong> Ask directly: &quot;If I call at
+                  midnight, will a crew be dispatched tonight or tomorrow?&quot; Ask who is available
+                  and when they can attend.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Documented make-safe process:</strong> A professional make-safe includes
@@ -176,10 +177,7 @@ export default function Find24HourEmergencyRestorationPage() {
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Transparent pricing structure:</strong> You should understand what you
-                  will be paying before work begins. Through Disaster Recovery, the initial
-                  commitment is $2,750 ($550 platform fee plus $2,200 contractor credit for
-                  make-safe works). After make-safe, your contractor provides a formal contract
-                  with terms and conditions for the full restoration scope.
+                  will be paying before work begins. {CALLOUT_FEE_EXPLAINER}
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Australia-wide coverage:</strong> Disasters happen everywhere — from
@@ -196,88 +194,62 @@ export default function Find24HourEmergencyRestorationPage() {
           body: (
             <>
               <p>
-                Understanding the typical emergency response timeline helps set realistic
-                expectations and reduces anxiety during an already stressful event.
+                Here is what to expect after you lodge a claim.
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>0–1 hours — Claim submission and contractor matching:</strong> You
-                  submit your claim through the Disaster Recovery platform (online, 24/7). The
-                  system matches you with an IICRC-certified contractor in your area based on
-                  location, availability, and the type of damage reported.
+                  <strong>Claim submission:</strong> Lodge a claim online at
+                  disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor
+                  will contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>1–4 hours — Contractor dispatch and arrival:</strong> Your matched
-                  contractor is notified and dispatched. Metropolitan response times are typically
-                  faster than regional areas. The contractor will contact you to confirm arrival
-                  time and access details.
+                  <strong>Contractor contact:</strong> Your contractor contacts you to arrange
+                  access. The contractor confirms timing for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>4–8 hours — Emergency make-safe:</strong> On arrival, the crew performs
-                  water extraction, deploys drying equipment (air movers and dehumidifiers), takes
-                  initial moisture readings, applies antimicrobial treatment if needed, and begins
-                  comprehensive documentation.
+                  <strong>Emergency make-safe:</strong> The crew can extract water, deploy drying
+                  equipment (air movers and dehumidifiers), take initial moisture readings, apply
+                  antimicrobial treatment if needed, and document the damage. Your contractor
+                  confirms the scope for your property.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>24–48 hours — Monitoring and assessment:</strong> The contractor returns
-                  to check moisture levels, adjust equipment placement, and finalise the damage
-                  assessment. After make-safe, they provide a formal contract with full terms and
-                  conditions for the remaining restoration works.
+                  <strong>Monitoring and assessment:</strong> Ask your contractor whether return
+                  visits are needed to check moisture levels, adjust equipment placement, and
+                  finalise the damage assessment.
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. Full claims documentation is provided — photos, moisture reports, and
-                scope of works — giving your insurer everything they need to process your
-                reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance outcome.
+                Your IICRC-certified contractor bills you directly, not your insurer. Ask your
+                contractor for a written scope of works and an itemised invoice to send to your
+                insurer.
               </p>
             </>
           ),
         },
         {
-          heading: 'How Disaster Recovery\'s 24/7 Network Operates',
+          heading: 'How the Disaster Recovery Network Operates',
           body: (
             <>
               <p>
-                Disaster Recovery operates a national network of IICRC-certified restoration
-                contractors available around the clock, every day of the year — including
-                weekends and public holidays. Here is how the system works:
+                Disaster Recovery connects you with IICRC-certified restoration contractors.
+                Here is how the system works:
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Online claim platform:</strong> Our platform accepts claims 24/7 with no
-                  phone queues or voicemail. Submit your details, upload photos if available, and
-                  the system begins matching immediately.
+                  <strong>Online claim platform:</strong> Lodge a claim online at
+                  disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor
+                  will contact you. Take photos and videos of the damage and keep them on your
+                  phone. Your contractor may ask for them when they contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>National contractor network:</strong> Contractors across metropolitan,
-                  regional, and remote Australia are rostered for after-hours response. From Sydney
-                  CBD to regional Queensland, the network covers all disaster types — water, fire,
-                  storm, mould, biohazard, and more.
+                  <strong>Contractor network:</strong> The network covers water, fire, storm,
+                  mould, biohazard and other damage types. The contractor confirms timing for
+                  your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Transparent billing:</strong> We bill you directly — the client, not your
-                  insurer. This means work starts immediately without scope disputes or approval
-                  delays. You control the process and your contractor provides full claims
-                  documentation to support your insurance reimbursement.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Payment flexibility:</strong> The initial $2,750 commitment covers
-                  platform access and emergency make-safe. Payment plans through{' '}
-                  <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                    Equipped Commercial Finance
-                  </a>{' '}
-                  are available for those who need to spread costs while awaiting insurance
-                  reimbursement.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Formal contract after make-safe:</strong> Once the emergency is stabilised,
-                  your NRPG contractor provides a formal contract with clear terms and conditions
-                  for the full restoration scope. No surprises, no ambiguity.
+                  <strong>Who bills you:</strong> Your IICRC-certified contractor bills you
+                  directly, not your insurer. Ask your contractor for a written scope of works and
+                  an itemised invoice to send to your insurer.
                 </li>
               </ul>
             </>
@@ -288,27 +260,26 @@ export default function Find24HourEmergencyRestorationPage() {
         {
           question: 'How do I find a genuine 24-hour emergency restoration service in Australia?',
           answer:
-            'Look for companies with IICRC-certified technicians, genuine after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Disaster Recovery operates a national 24/7 platform that matches you with certified contractors — submit a claim online any time of day or night and contractor matching begins immediately.',
+            'Look for companies with IICRC-certified technicians, after-hours crews (not just a voicemail), documented make-safe processes, and transparent pricing. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.',
         },
         {
           question: 'Why is it important to start water extraction within the first few hours?',
           answer:
-            'Water damage escalates rapidly. Within hours, plasterboard absorbs moisture and carpet underlay saturates. Within 24 to 48 hours, mould can begin growing on damp organic materials. Every hour of delay increases restoration costs and extends drying timelines. Starting extraction within 6 hours and having drying equipment running within 24 hours significantly reduces total damage.',
+            'Water damage can spread quickly: plasterboard absorbs moisture and carpet underlay saturates. Starting extraction and drying sooner can limit the damage.',
         },
         {
           question: 'Do I need to wait for my insurer before calling a restorer?',
           answer:
-            'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage — this is your duty to mitigate. Delaying make-safe works while waiting for insurer approval can actually jeopardise your claim. Through Disaster Recovery, we bill you directly so work begins immediately. Full claims documentation is provided to support your insurance reimbursement.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
-          question: 'What does emergency make-safe cost through Disaster Recovery?',
-          answer:
-            'The initial commitment through the Disaster Recovery platform is $2,750, comprising a $550 platform fee (covering claim lodgement, contractor matching, documentation, and support) and $2,200 in contractor credit applied to your emergency make-safe works. After make-safe, your contractor provides a formal contract with terms and conditions for the full restoration scope. Payment plans are available through Equipped Commercial Finance.',
+          question: 'Is there a call-out fee?',
+          answer: CALLOUT_FEE_EXPLAINER,
         },
         {
           question: 'What areas does Disaster Recovery cover for emergency restoration?',
           answer:
-            'Disaster Recovery operates a national network covering all Australian capital cities, regional centres, and many remote areas. Our IICRC-certified contractors handle all disaster types including water damage, fire damage, storm damage, mould remediation, biohazard, and more. Response times vary by location — metropolitan areas typically have faster response than remote regions.',
+            'Disaster Recovery connects you with IICRC-certified contractors for water damage, fire damage, storm damage, mould remediation, biohazard and other damage types. Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
         },
       ]}
       relatedGuides={[

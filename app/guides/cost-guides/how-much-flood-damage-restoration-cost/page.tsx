@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Cost Guide Australia 2026',
@@ -49,10 +50,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'What is the $2,750 initial commitment fee?',
+      name: 'Is there a call-out fee?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The $2,750 initial commitment comprises a $550 platform fee and a $2,200 contractor credit. The platform fee covers your claim lodgement, contractor matching, documentation pack, and ongoing support. The $2,200 contractor credit is held in trust and applied directly to your emergency restoration works — your assigned IICRC-certified contractor begins make-safe and water extraction immediately after the initial commitment is received. Your contractor then provides a formal contract with full transparent pricing for the complete restoration scope. This model means emergency works begin without waiting for insurer approval or panel contractor allocation.',
+        text: CALLOUT_FEE_EXPLAINER,
       },
     },
     {
@@ -331,9 +332,8 @@ export default function HowMuchFloodDamageRestorationCostPage() {
               'Water extraction typically takes 1 day. Structural drying under IICRC S500:2025 psychrometric protocols takes 5–14 days depending on material types and depth of saturation. Building repairs and reinstatement take 2–8 weeks after drying is certified complete. Category 3 properties require decontamination validation before drying commences, adding 1–3 days at the front end. In a declared catastrophe event such as Ex-TC Alfred 2026, contractor availability across the affected region can extend total project timelines significantly.',
           },
           {
-            question: 'What is the $2,750 initial commitment fee?',
-            answer:
-              'The $2,750 initial commitment comprises a $550 platform fee and a $2,200 contractor credit. The platform fee covers your claim lodgement, contractor matching, documentation pack, and ongoing support. The $2,200 contractor credit is held in trust and applied directly to your emergency restoration works — your assigned IICRC-certified contractor begins make-safe and water extraction immediately. Your contractor then provides a formal contract with full transparent pricing for the complete restoration scope, without waiting for insurer approval or panel contractor allocation.',
+            question: 'Is there a call-out fee?',
+            answer: CALLOUT_FEE_EXPLAINER,
           },
           {
             question: 'Can I still claim Ex-TC Alfred flood damage in 2026?',
