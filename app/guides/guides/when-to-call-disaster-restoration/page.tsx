@@ -52,7 +52,7 @@ export default function WhenToCallDisasterRestorationPage() {
         name: 'How does the Disaster Recovery platform connect me with a restorer?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area.',
+          text: 'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The contractor confirms timing for your area.',
         },
       },
     ],
@@ -267,7 +267,7 @@ export default function WhenToCallDisasterRestorationPage() {
         {
           question: 'How does the Disaster Recovery platform connect me with a restorer?',
           answer:
-            'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The platform matches you with an IICRC certified contractor in your area as soon as a certified contractor is confirmed for your area.',
+            'Lodge your claim online at disasterrecovery.com.au/claim with your damage details. The contractor confirms timing for your area.',
         },
       ]}
       relatedGuides={[
