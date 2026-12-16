@@ -93,7 +93,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Your step-by-step guide to water damage in {{city}}: 1) Make the area safe if you can. 2) Lodge your claim online. 3) The contractor confirms timing for your area. 4) Your IICRC-certified contractor bills you directly.',
+        summary: 'Your step-by-step guide to water damage in {{city}}: 1) Wait for the emergency services all-clear. 2) Lodge your claim online. 3) The contractor confirms timing for your area. 4) Your IICRC-certified contractor bills you directly.',
         ctaText: 'Read the Guide',
         ctaPath: '/guides/water-damage',
         topicType: 'STANDARD',
@@ -128,7 +128,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Fire damage restoration in {{city}} needs specialist work, such as smoke decontamination. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
+        summary: 'Fire damage in {{city}}? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Get Help Now',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -169,7 +169,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Black mould in {{city}}? DIY removal can spread spores. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
+        summary: 'Black mould in {{city}}? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Learn More',
         ctaPath: '/guides/mould',
         topicType: 'STANDARD',
@@ -222,7 +222,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'After a severe storm in {{city}}, secondary water damage is a real risk. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
+        summary: 'Storm damage in {{city}}? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Start Your Claim',
         ctaPath: '/claim',
         topicType: 'STANDARD',

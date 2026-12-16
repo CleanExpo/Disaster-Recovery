@@ -53,7 +53,7 @@ const floodFAQs = [
   {
     question: 'Will my insurance cover flood damage restoration?',
     answer:
-      'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly. Start your claim online and our system will guide you through the process.',
+      'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
   },
   {
     question: 'How long does it take to dry out a property after flooding?',

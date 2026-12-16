@@ -39,7 +39,7 @@ const faqSchema = JSON.stringify({
       name: 'Is storm drain backup damage covered by home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Check your PDS for flood versus storm exclusions, as some policies distinguish between riverine flooding and stormwater inundation. Your IICRC-certified contractor bills you directly.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

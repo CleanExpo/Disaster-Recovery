@@ -69,7 +69,7 @@ const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Every contractor in our network is IICRC-certified and human-led. We do not work for insurers.',
+          'Contractors in the network are IICRC-certified. Disaster Recovery does not work for insurers.',
       },
     },
   ],

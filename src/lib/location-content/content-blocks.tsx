@@ -39,9 +39,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
             moisture and mould can begin within hours of the initial event.
           </p>
           <p>
-            Whether your property has been affected by wind damage, rising floodwaters, or water
-            ingress from a compromised roof, our {city} teams carry the industrial-grade equipment
-            needed to extract water and stabilise structures.
+            If your property has been affected by wind damage, rising floodwaters, or water ingress
+            from a compromised roof, lodge a claim online and the contractor confirms timing for your area.
             Your IICRC-certified contractor bills you directly.
           </p>
         </>
@@ -66,8 +65,7 @@ export function generateIntroSection(data: LocationData): ContentSection {
             colonisation — which can begin within 24-48 hours in {city}&apos;s warm, moist conditions.
           </p>
           <p>
-            From emergency water extraction and structural drying to complete flood recovery and
-            full restoration, IICRC-certified contractors work across {city}.
+            Lodge a claim online and the contractor confirms timing for your area.
             Your IICRC-certified contractor bills you directly.
           </p>
         </>
@@ -117,9 +115,7 @@ export function generateIntroSection(data: LocationData): ContentSection {
             where in {city} your property is located.
           </p>
           <p>
-            Whether it&apos;s a burst pipe in a CBD high-rise, storm damage to a heritage home in
-            the inner suburbs, or flood recovery in a riverside property, our {city} teams have
-            the expertise and equipment to handle every scale of restoration.
+            Lodge a claim online and the contractor confirms timing for your area.
             Your IICRC-certified contractor bills you directly.
           </p>
         </>
@@ -335,9 +331,7 @@ export function generateCoverageSection(data: LocationData): ContentSection {
           </>
         )}
         <p>
-          Our network extends beyond these areas to cover the broader {stateFullName} region.
-          All contractors hold current IICRC certification and carry appropriate state-specific
-          licences. Your IICRC-certified contractor bills you directly.
+          Contractors in the network are IICRC-certified. Your IICRC-certified contractor bills you directly.
         </p>
       </>
     ),

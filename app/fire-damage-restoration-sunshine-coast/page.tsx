@@ -90,7 +90,7 @@ const faqSchema = {
       name: 'How does fire damage restoration work in a multi-unit strata building on the Sunshine Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units can involve both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. Ask the contractor to record each claimant's damage separately.",
+        text: "For strata units, check both the lot owner's policy and the strata policy with the insurers. Your IICRC-certified contractor bills you directly.",
       },
     },
     {
@@ -252,7 +252,7 @@ export default function FireDamageRestorationSunshineCoastPage() {
           {
             question: 'How does fire damage restoration work in a multi-unit strata building on the Sunshine Coast?',
             answer:
-              "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units can involve both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. Ask the contractor to record each claimant's damage separately.",
+              "For strata units, check both the lot owner's policy and the strata policy with the insurers. Your IICRC-certified contractor bills you directly.",
           },
           {
             question: 'Can a fire during post-Alfred recovery works be claimed on my home insurance?',

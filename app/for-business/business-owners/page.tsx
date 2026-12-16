@@ -172,10 +172,8 @@ export default function BusinessOwnersPage() {
 
                 <h3>7. Contact your insurance broker or company</h3>
                 <p>
-                  Lodge your claim as early as possible. Have your policy number, the date and time
-                  of the event, your initial photos and a brief description of the damage ready.
-                  If you have both building and contents insurance, you may need to lodge separate
-                  claims. Your broker can guide you. The initial notification should come from you.
+                  Have your policy number, the date and time of the event, your initial photos and a
+                  brief description of the damage ready. Check your policy with your insurer.
                 </p>
               </div>
             ),
@@ -502,10 +500,8 @@ export default function BusinessOwnersPage() {
             body: (
               <div className="prose prose-lg max-w-none">
                 <p>
-                  Navigating the insurance process after a disaster is one of the most frustrating
-                  parts of recovery. You are already dealing with damage, lost revenue and
-                  operational disruption — the last thing you need is weeks of back-and-forth with
-                  your insurer before work can even begin.
+                  Your insurance claim is between you and your insurer; Disaster Recovery is not a party
+                  to it.
                 </p>
 
                 <h3>Your contractor bills you directly</h3>

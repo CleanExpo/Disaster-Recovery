@@ -42,7 +42,7 @@ const faqSchema = JSON.stringify({
       name: 'Is animal waste cleanup covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Coverage depends on how the infestation occurred. Review your Product Disclosure Statement under vermin or pest damage exclusions. Your IICRC-certified contractor bills you directly.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

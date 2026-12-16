@@ -79,7 +79,7 @@ const faqSchema = {
       name: 'How quickly can you extract water from a flooded property?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. After extraction, the contractor sets up drying equipment.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
     {

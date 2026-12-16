@@ -65,7 +65,7 @@ const faqSchema = JSON.stringify({
       name: 'How quickly can you respond to a biohazard emergency?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Early cleanup limits the spread of contamination and reduces the decontamination needed.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
   ],

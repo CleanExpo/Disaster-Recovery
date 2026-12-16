@@ -303,7 +303,6 @@ export default function PropertyManagersPage() {
             body: (
               <div className="prose prose-lg max-w-none">
                 <p>
-                  As a property manager, you are the link between the contractor and the building owner.
                   Ask the insurer which records the owner&apos;s claim needs, and ask the contractor which
                   records they can give you.
                 </p>

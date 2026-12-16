@@ -38,7 +38,7 @@ const faqSchema = {
       name: 'How fast do you respond to a disaster emergency?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Emergency make-safe can include tarping, board-up and water extraction.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
     {

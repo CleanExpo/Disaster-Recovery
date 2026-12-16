@@ -31,7 +31,7 @@ const faqSchema = JSON.stringify({
       name: 'How do you remediate commercial sewage while minimising business disruption?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The contractor sets up containment barriers and extraction and drying equipment to limit the affected zone. Unaffected areas of the premises may stay open where it is structurally safe. Ask the contractor which records they will give your property manager and insurer.',
+        text: 'The contractor confirms timing for your area. Ask the contractor which records they can give you.',
       },
     },
     {

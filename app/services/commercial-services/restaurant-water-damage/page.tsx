@@ -39,7 +39,7 @@ const faqSchema = JSON.stringify({
       name: 'Does business insurance cover a restaurant closure after flood damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Cover for physical damage and business interruption depends on your policies, so check them with your insurer. Your IICRC-certified contractor bills you directly.',
+        text: 'Cover depends on your policies, so check them with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

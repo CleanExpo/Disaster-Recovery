@@ -90,7 +90,7 @@ const faqSchema = {
       name: 'Is flood damage covered by Perth home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Cover depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff, so check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -319,7 +319,7 @@ export default function FloodDamageRestorationPerthPage() {
           {
             question: 'Is flood damage covered by Perth home insurance?',
             answer:
-              'Cover depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff, so check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
+              'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'How do I know if my Perth property has Category 3 contamination?',

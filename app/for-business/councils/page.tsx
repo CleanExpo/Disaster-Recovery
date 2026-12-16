@@ -154,8 +154,7 @@ export default function CouncilsPage() {
               <p>
                 We understand that councils operate within procurement frameworks. Whether you
                 engage contractors through standing offer arrangements, select quotes, or
-                pre-approved vendor panels, contact us about onboarding Disaster Recovery through
-                your established processes.
+                pre-approved vendor panels, contact us to discuss your established processes.
               </p>
 
               <h3>Standing Offer and Panel Eligibility</h3>
@@ -168,9 +167,8 @@ export default function CouncilsPage() {
 
               <h3>Compliance and Certification Documentation</h3>
               <p>
-                Our contractors hold current IICRC certification across water damage restoration
-                (WRT), fire and smoke restoration (FSRT), and mould remediation (AMRT). Ask
-                about the following records for your vendor registration process:
+                Contractors in the network are IICRC-certified. Ask about the following records for
+                your vendor registration process:
               </p>
               <ul>
                 <li><strong>ABN and company registration details</strong></li>

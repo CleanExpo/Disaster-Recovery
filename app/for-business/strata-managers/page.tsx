@@ -33,7 +33,7 @@ const faqs: { question: string; answer: string }[] = [
     question:
       'How does body corporate insurance work for disaster restoration?',
     answer:
-      'When common property is damaged, the body corporate lodges a claim with its insurer. Cover and excess depend on the policy, so check it with the insurer. Your IICRC-certified contractor bills the body corporate directly.',
+      'Cover and excess depend on the body corporate policy, so check it with the insurer. Your IICRC-certified contractor bills the body corporate directly.',
   },
   {
     question:
@@ -505,8 +505,8 @@ export default function StrataManagersPage() {
             body: (
               <div className="prose prose-lg max-w-none">
                 <p>
-                  The body corporate engages the contractor and lodges the insurance
-                  claim with its insurer as a separate step.
+                  The insurance claim is between the body corporate and its insurer; Disaster
+                  Recovery is not a party to it.
                 </p>
 
                 <h3>The contractor bills the body corporate</h3>
