@@ -53,7 +53,7 @@ const floodFAQs = [
   {
     question: 'Will my insurance cover flood damage restoration?',
     answer:
-      'Most Australian home and contents policies now include flood cover following regulatory changes after the 2022 floods, though some policies still exclude riverine flooding. We bill you directly so work begins immediately, and provide comprehensive documentation to support your reimbursement claim with any insurer. Start your claim online and our system will guide you through the process.',
+      'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly. Start your claim online and our system will guide you through the process.',
   },
   {
     question: 'How long does it take to dry out a property after flooding?',
@@ -410,7 +410,7 @@ export default function FloodDamageRestorationPage() {
                     {
                       icon: <CheckCircle style={{ width: '1.5rem', height: '1.5rem', color: '#0369A1' }} />,
                       title: 'Full Claims Documentation',
-                      text: 'We bill you directly and provide comprehensive documentation to support your reimbursement claim with any insurer. Payment plans available through Equipped Commercial Finance.',
+                      text: 'Your IICRC-certified contractor bills you directly.',
                     },
                     {
                       icon: <Clock style={{ width: '1.5rem', height: '1.5rem', color: '#0369A1' }} />,

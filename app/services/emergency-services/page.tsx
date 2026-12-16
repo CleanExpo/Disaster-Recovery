@@ -38,7 +38,7 @@ const faqSchema = {
       name: 'How fast do you respond to a disaster emergency?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG dispatches certified technicians as soon as a certified contractor is confirmed for your area of lodgement in major metropolitan areas. After-hours and regional response is available 24/7. Emergency make-safe — tarping, board-up, and water extraction — is completed on the first dispatch.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Emergency make-safe can include tarping, board-up and water extraction.',
       },
     },
     {

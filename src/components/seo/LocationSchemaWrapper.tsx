@@ -51,7 +51,7 @@ function getDefaultFAQs(city: string, state: string): { question: string; answer
     },
     {
       question: `Is insurance accepted for disaster recovery in ${city}?`,
-      answer: `Yes. Our vetted contractors bill you directly so work begins immediately. We provide full claims documentation to support your reimbursement with any major Australian insurer. Payment plans are available.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `Are contractors in ${city} certified?`,

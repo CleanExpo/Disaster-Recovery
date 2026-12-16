@@ -154,9 +154,8 @@ export default function CouncilsPage() {
               <p>
                 We understand that councils operate within procurement frameworks. Whether you
                 engage contractors through standing offer arrangements, select quotes, or
-                pre-approved vendor panels, we provide the documentation and compliance
-                credentials you need to onboard Disaster Recovery through your established
-                processes.
+                pre-approved vendor panels, contact us about onboarding Disaster Recovery through
+                your established processes.
               </p>
 
               <h3>Standing Offer and Panel Eligibility</h3>
@@ -170,8 +169,8 @@ export default function CouncilsPage() {
               <h3>Compliance and Certification Documentation</h3>
               <p>
                 Our contractors hold current IICRC certification across water damage restoration
-                (WRT), fire and smoke restoration (FSRT), and mould remediation (AMRT). We
-                provide the following documentation for your vendor registration process:
+                (WRT), fire and smoke restoration (FSRT), and mould remediation (AMRT). Ask
+                about the following records for your vendor registration process:
               </p>
               <ul>
                 <li><strong>ABN and company registration details</strong></li>
@@ -197,12 +196,7 @@ export default function CouncilsPage() {
 
               <h3>Billing — How It Works</h3>
               <p>
-                <strong>We bill you directly — the council as our client.</strong> There is no
-                requirement to wait for insurer approval or scope negotiation before work begins.
-                You control the process from engagement to completion. We provide a detailed
-                scope of works, compliant tax invoices, and full documentation for your
-                records, audit trail, and any insurance claim your council chooses to lodge for
-                reimbursement.
+                <strong>Your IICRC-certified contractor bills the council directly.</strong>
               </p>
               <p>
                 The emergency make-safe fee is <strong>$2,750</strong>, comprising:

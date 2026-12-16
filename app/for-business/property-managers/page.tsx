@@ -18,15 +18,15 @@ const faqData = [
   },
   {
     question: 'Who is responsible for restoration costs — the owner or the tenant?',
-    answer: 'The building owner\'s landlord insurance typically covers structural damage and fixtures (walls, floors, ceilings, plumbing). The tenant\'s contents insurance covers their personal belongings, furniture, and stock. In strata properties, the body corporate policy covers common areas. Disaster Recovery bills the client directly — whoever engages us — and provides full documentation for their insurance claim.',
+    answer: 'Cover depends on each policy, so the building owner, the tenant and the body corporate should each check theirs. Your IICRC-certified contractor bills whoever engages them.',
   },
   {
     question: 'How quickly can you respond to a commercial property emergency?',
-    answer: 'An IICRC-certified contractor from our NRPG network will contact you as soon as a certified contractor is confirmed for your area of your claim being lodged, and can be on-site within the hour — 24 hours a day, 7 days a week, 365 days a year. This applies Australia-wide, including after hours, weekends, and public holidays.',
+    answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
   },
   {
-    question: 'What documentation do you provide for building owners?',
-    answer: 'We provide comprehensive documentation including: before, during, and after photo evidence; moisture mapping and readings; a detailed scope of works and methodology report; progress updates throughout the restoration; and a final completion certificate. This package gives the building owner everything they need to lodge an insurance claim for reimbursement.',
+    question: 'What records should a building owner ask for?',
+    answer: 'Ask your IICRC-certified contractor which job records they will give you, such as photos, moisture readings and the scope of works.',
   },
   {
     question: 'Can I set up a preferred supplier arrangement for my entire portfolio?',
@@ -260,17 +260,10 @@ export default function PropertyManagersPage() {
                   New South Wales.
                 </p>
 
-                <h3>How Disaster Recovery Billing Works</h3>
+                <h3>Who bills you</h3>
                 <p>
-                  <strong>We bill you directly — the client who engages us.</strong> In most cases, this is the
-                  building owner or the managing agent acting on their behalf. Work begins immediately upon
-                  engagement, with no need to wait for insurer approval, scope negotiations, or claims
-                  assessors. You control the process from start to finish.
-                </p>
-                <p>
-                  We provide full documentation — photos, moisture readings, scope of works, progress reports,
-                  and a compliant tax invoice — so the building owner has everything their insurer requires to
-                  lodge a claim for reimbursement.
+                  <strong>Your IICRC-certified contractor bills whoever engages them.</strong> In most cases,
+                  that is the building owner or the managing agent acting on their behalf.
                 </p>
 
                 <h3>The $2,750 Emergency Make-Safe Fee</h3>
@@ -306,15 +299,14 @@ export default function PropertyManagersPage() {
           /* Section 4: Documentation (light bg)                                 */
           /* ------------------------------------------------------------------ */
           {
-            heading: 'Documentation We Provide',
+            heading: 'Records to Ask For',
             background: 'light',
             body: (
               <div className="prose prose-lg max-w-none">
                 <p>
-                  As a property manager, you are the conduit between the restoration company and the
-                  building owner. The owner needs comprehensive documentation to lodge their insurance claim,
-                  and you need documentation to demonstrate that you managed the incident professionally. Our
-                  documentation package is designed to serve both purposes.
+                  As a property manager, you are the link between the contractor and the building owner.
+                  The owner needs job records to lodge their insurance claim, and you need records that show
+                  how the incident was managed. Ask the contractor which records they will give you.
                 </p>
 
                 <h3>Photo Documentation — Before, During, and After</h3>

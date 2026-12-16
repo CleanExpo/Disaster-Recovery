@@ -42,7 +42,7 @@ const faqSchema = JSON.stringify({
       name: 'Is blood cleanup after a traumatic event covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Blood cleanup following a traumatic event is covered under most Australian home and business insurance policies as an emergency make-safe or contents damage claim. We provide full documentation — incident description, scope of works, disposal manifests — required for claims. Contact your insurer as soon as possible and do not disturb the scene before professional assessment.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

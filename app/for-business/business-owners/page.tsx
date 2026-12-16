@@ -33,9 +33,9 @@ const faqs: { question: string; answer: string }[] = [
       'Our emergency response arrives as soon as a certified contractor is confirmed for your area, 24 hours a day, 7 days a week. The full restoration timeline depends on the extent of damage, but we prioritise commercial properties because we understand that every day closed is revenue lost. For many water damage incidents, we can have you partially trading again within 24–48 hours while restoration continues in affected areas.',
   },
   {
-    question: 'What business interruption documentation do you provide for insurance?',
+    question: 'What records should I ask for my business interruption claim?',
     answer:
-      'We provide a comprehensive documentation package: timestamped before, during and after photographs; moisture mapping and readings; a detailed scope of works; restoration timeline; materials and equipment logs; and a completion certificate. This package is designed to support your business interruption claim and give your insurer everything they need to process your reimbursement.',
+      'Ask your IICRC-certified contractor which job records they will give you, such as photos, moisture readings and the scope of works.',
   },
   {
     question: 'Can I keep trading while restoration work is happening?',
@@ -45,7 +45,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: 'How does payment work — do I pay or does my insurance?',
     answer:
-      'We bill you directly — the business owner or tenant — not your insurer. This is actually a significant advantage: it means work starts immediately without waiting for insurer approval, loss adjuster visits or scope negotiations. We provide full documentation so you can submit our invoices to your insurer for reimbursement. Payment plans are also available through Equipped Commercial Finance for larger restorations.',
+      'Your IICRC-certified contractor bills you directly.',
   },
   {
     question: 'What is the emergency make-safe fee?',
@@ -175,8 +175,7 @@ export default function BusinessOwnersPage() {
                   Lodge your claim as early as possible. Have your policy number, the date and time
                   of the event, your initial photos and a brief description of the damage ready.
                   If you have both building and contents insurance, you may need to lodge separate
-                  claims. Your broker can guide you. We provide all the documentation your insurer
-                  will need — but the initial notification should come from you.
+                  claims. Your broker can guide you. The initial notification should come from you.
                 </p>
               </div>
             ),
@@ -244,14 +243,10 @@ export default function BusinessOwnersPage() {
                   landlord nor tenant benefits from a worse outcome.
                 </p>
 
-                <h3>How Disaster Recovery handles the billing</h3>
+                <h3>Who bills you</h3>
                 <p>
-                  We bill whoever engages us — the business owner, the tenant, the landlord or the
-                  property manager. We do not get involved in tenant–landlord disputes about who
-                  should ultimately bear the cost. Our job is to restore your premises as fast as
-                  possible and provide the documentation both parties need for their respective
-                  insurance claims. If you are the tenant and you engage us, we bill you directly,
-                  and you claim reimbursement from your insurer.
+                  Your IICRC-certified contractor bills whoever engages them: the business owner,
+                  the tenant, the landlord or the property manager.
                 </p>
               </div>
             ),
@@ -298,10 +293,9 @@ export default function BusinessOwnersPage() {
                   <li>The restoration scope of works and timeline from your contractor</li>
                 </ul>
 
-                <h3>What Disaster Recovery provides</h3>
+                <h3>Records to ask your contractor for</h3>
                 <p>
-                  We provide a comprehensive documentation package specifically designed to support
-                  insurance claims:
+                  Ask your contractor which of these records they will give you for your claim:
                 </p>
                 <ul>
                   <li><strong>Timestamped photographic record</strong> — before, during and after restoration</li>
@@ -310,12 +304,6 @@ export default function BusinessOwnersPage() {
                   <li><strong>Restoration timeline</strong> — when work started, milestones reached, completion date</li>
                   <li><strong>Completion certificate</strong> — confirming the premises has been restored to pre-loss condition</li>
                 </ul>
-                <p>
-                  This documentation package is provided as part of your restoration — you do not
-                  need to request it separately. It is designed to give your insurer and loss
-                  adjuster everything they need without follow-up requests that delay your
-                  reimbursement.
-                </p>
 
                 <h3>How to document your lost revenue</h3>
                 <p>
@@ -517,19 +505,12 @@ export default function BusinessOwnersPage() {
                   Navigating the insurance process after a disaster is one of the most frustrating
                   parts of recovery. You are already dealing with damage, lost revenue and
                   operational disruption — the last thing you need is weeks of back-and-forth with
-                  your insurer before work can even begin. Our billing model eliminates that delay
-                  entirely.
+                  your insurer before work can even begin.
                 </p>
 
-                <h3>We bill you directly — not your insurer</h3>
+                <h3>Your contractor bills you directly</h3>
                 <p>
-                  This is the single most important thing to understand about how we work:
-                  <strong> we bill you directly</strong> — the business owner or tenant. We do not
-                  bill your insurance company, and we do not wait for your insurer to approve
-                  the scope of works before starting. This means work begins immediately. No
-                  waiting for a loss adjuster to visit. No waiting for scope negotiations between
-                  your insurer and a panel contractor. No two-week delay while paperwork moves
-                  between departments.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
 
                 <h3>You control the process</h3>
@@ -541,9 +522,9 @@ export default function BusinessOwnersPage() {
                   restoration you need, when you need it.
                 </p>
 
-                <h3>Full documentation for your claim</h3>
+                <h3>Records for your claim</h3>
                 <p>
-                  We provide everything your insurer needs to process your reimbursement claim:
+                  Ask your contractor for these records for your claim:
                 </p>
                 <ul>
                   <li>Timestamped before, during and after photographs</li>

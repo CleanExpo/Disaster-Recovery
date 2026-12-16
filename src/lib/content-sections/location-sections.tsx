@@ -128,8 +128,8 @@ export function getLocationSections({ city, state, suburbs }: LocationSectionPar
           )}
           <p>
             All our {city} contractors hold current IICRC certification, WorkSafe licences, and are
-            approved by major insurers including AAMI, Suncorp, Allianz, NRMA, QBE, and more. We
-            bill you directly so work begins immediately, then provide full documentation to support your insurance claim.
+            approved by major insurers including AAMI, Suncorp, Allianz, NRMA, QBE, and more.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),
@@ -146,10 +146,7 @@ export function getLocationSections({ city, state, suburbs }: LocationSectionPar
           </p>
           <h3>Do you work with my insurer?</h3>
           <p>
-            We work with clients insured by all major Australian providers. We bill you directly — allowing
-            immediate work commencement — and provide comprehensive documentation to support your insurance
-            claim for reimbursement. Payment plans available through{' '}
-            <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+            Disaster Recovery is not a party to your insurance claim. Your IICRC-certified contractor bills you directly.
           </p>
           <h3>What types of damage do you repair in {city}?</h3>
           <p>

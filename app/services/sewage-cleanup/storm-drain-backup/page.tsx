@@ -39,7 +39,7 @@ const faqSchema = JSON.stringify({
       name: 'Is storm drain backup damage covered by home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Stormwater and storm surge damage is covered under most Australian storm damage insurance policies. The key factor is whether the event was caused by a sudden storm — which it typically is. Check your PDS for flood versus storm exclusions, as some policies distinguish between riverine flooding and stormwater inundation. We provide incident documentation including storm date, rainfall data, and ingress point to support your claim.',
+        text: 'Check your PDS for flood versus storm exclusions, as some policies distinguish between riverine flooding and stormwater inundation. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

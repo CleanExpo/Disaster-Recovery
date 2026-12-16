@@ -149,7 +149,7 @@ export function generateEmergencyResponse(location: LocationData): string {
 }
 
 export function generateInsuranceSection(location: LocationData): string {
-  return `Working with ${location.city} insurance claims is our specialty. We bill you directly so work begins immediately, then provide all documentation your insurer needs to process your reimbursement claim. Our local expertise ensures compliance with ${location.state} insurance requirements.`;
+  return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`;
 }
 
 export function generatePreventionTips(location: LocationData): string {
@@ -267,7 +267,7 @@ export function generateFAQSchema(location: LocationData, service: string) {
         "name": `Do you work with insurance companies in ${location.city}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Yes, we work with clients insured by all major providers in ${location.state}. We bill you directly so work begins immediately, and provide all claims documentation for your insurer.`
+          "text": `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`
         }
       },
       {

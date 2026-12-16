@@ -90,7 +90,7 @@ const faqSchema = {
       name: 'Is flood damage covered by Perth home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies include flood cover as standard or as an add-on following post-2022 reforms. Perth properties are not subject to the ARPC Cyclone Pool (which applies only to Northern Australia). Coverage depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff. We bill you directly so work begins immediately, and provide full documentation — timestamped photos, moisture readings, scope of works, and daily drying logs — to support your insurance claim.',
+        text: 'Perth properties are not subject to the ARPC Cyclone Pool (which applies only to Northern Australia). Cover depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff, so check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -319,7 +319,7 @@ export default function FloodDamageRestorationPerthPage() {
           {
             question: 'Is flood damage covered by Perth home insurance?',
             answer:
-              'Most Australian home and contents insurance policies include flood cover as standard or as an add-on following post-2022 reforms. Perth properties are not subject to the ARPC Cyclone Pool (which applies only to Northern Australia). Coverage depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff. We bill you directly so work begins immediately, and provide full documentation — timestamped photos, moisture readings, scope of works, and daily drying logs — to support your insurance claim.',
+              'Perth properties are not subject to the ARPC Cyclone Pool (which applies only to Northern Australia). Cover depends on whether your damage is classified as flood (river/groundwater inundation), storm (wind-driven rain, roof breach), or stormwater runoff, so check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'How do I know if my Perth property has Category 3 contamination?',

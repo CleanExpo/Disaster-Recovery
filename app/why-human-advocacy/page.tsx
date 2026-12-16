@@ -69,7 +69,7 @@ const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Every contractor in our network is IICRC-certified and human-led. We provide site documentation that supports policyholders when claims are disputed or under-scoped. We do not work for insurers.',
+          'Every contractor in our network is IICRC-certified and human-led. We do not work for insurers.',
       },
     },
   ],

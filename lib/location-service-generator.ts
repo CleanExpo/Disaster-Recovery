@@ -546,7 +546,7 @@ export class LocationServiceGenerator {
       'Full claims documentation for all major insurers',
       'IICRC certified technicians',
       '100% satisfaction guarantee',
-      'Transparent pricing — we bill you directly',
+      'Direct billing — your IICRC-certified contractor bills you directly',
       'Payment plans available via Equipped Commercial Finance',
     ];
 

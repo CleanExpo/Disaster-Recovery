@@ -39,7 +39,7 @@ const faqSchema = JSON.stringify({
       name: 'Does business insurance cover a restaurant closure after flood damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Commercial property insurance covers physical damage. Business interruption insurance may cover revenue loss during closure, ongoing staff wages, and fixed costs. We provide complete documentation — scope of works, moisture logs, council clearance requirements — to support all components of your insurance claim.',
+        text: 'Cover for physical damage and business interruption depends on your policies, so check them with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

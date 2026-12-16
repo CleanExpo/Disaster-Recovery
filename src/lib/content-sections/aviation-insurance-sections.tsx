@@ -24,11 +24,7 @@ export function getAviationInsuranceSections({ insurerName, insurerSlug }: Aviat
             cargo handling areas, fuelling infrastructure, and air traffic control buildings.
           </p>
           <p>
-            We bill you directly — not your insurer or underwriter. This means work begins immediately without
-            waiting for {insurerName} loss adjuster approval. Once restoration is complete,
-            we provide full documentation to support your {insurerName} claim for reimbursement.
-            Payment plans are available through our finance partner,{' '}
-            <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),
@@ -89,11 +85,7 @@ export function getAviationInsuranceSections({ insurerName, insurerSlug }: Aviat
             Our billing model supports this urgency:
           </p>
           <ul>
-            <li><strong>We bill you directly</strong> — Our contractors invoice you (the airport operator, airline, MRO company, or facility owner), not your insurer. This allows emergency work to begin without waiting for loss adjuster approval.</li>
-            <li><strong>You claim reimbursement from {insurerName}</strong> — We provide all documentation, photos, scope of works, decontamination reports, and compliance certificates your insurer needs to process your claim.</li>
-            <li><strong>Why this is better for aviation clients</strong> — No waiting for panel assessors. No scope disputes delaying critical facility restoration. You control the response timeline and quality.</li>
-            <li><strong>Payment options available</strong> — Flexible payment terms through our finance partner <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a> for fast loan approvals.</li>
-            <li><strong>Contract provided</strong> — After the make-safe is completed, your contractor provides a formal contract with clear terms, milestones, and conditions.</li>
+            <li><strong>Who bills you</strong> — your IICRC-certified contractor bills you directly.</li>
           </ul>
         </>
       ),

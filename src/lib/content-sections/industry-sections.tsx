@@ -24,10 +24,7 @@ export function getIndustrySections({ industryName, context }: IndustrySectionPa
             non-compliance, safety risks, and reputational damage.
           </p>
           <p>
-            We work with clients insured by all major Australian providers and offer 24/7 emergency
-            response. We bill you directly so work begins immediately, and provide full documentation
-            for your insurance claim. Our project managers coordinate with your operations team to
-            minimise business disruption while ensuring thorough, compliant restoration.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),
@@ -84,7 +81,7 @@ export function getIndustrySections({ industryName, context }: IndustrySectionPa
             <li><strong>Building Code of Australia (BCA)</strong> — All structural repairs meet current BCA requirements for the applicable building classification.</li>
             <li><strong>Work Health and Safety (WHS)</strong> — Our contractors maintain current WHS certifications and follow documented safe work method statements for every job.</li>
             <li><strong>Industry-specific standards</strong> — We understand and comply with sector-specific regulations including hygiene standards, environmental requirements, and operational safety protocols.</li>
-            <li><strong>Documentation and audit trails</strong> — We provide comprehensive documentation for compliance records, including before/after photos, test results, and certification of completion.</li>
+            <li><strong>Records and audit trails</strong> — ask the contractor which records they will give you, such as before and after photos and test results.</li>
             <li><strong>Hazardous materials management</strong> — Licensed handling and disposal of asbestos, contaminated materials, and other hazardous substances in accordance with state and federal regulations.</li>
           </ul>
         </>
@@ -108,9 +105,7 @@ export function getIndustrySections({ industryName, context }: IndustrySectionPa
           </p>
           <h3>How do you handle {industryName.toLowerCase()} compliance requirements?</h3>
           <p>
-            Our project managers are briefed on sector-specific compliance requirements before work
-            begins. We provide all necessary documentation, testing, and certification to support
-            your compliance obligations.
+            Ask the contractor which records they will give you for your compliance obligations.
           </p>
           <h3>Do you offer ongoing maintenance or monitoring?</h3>
           <p>

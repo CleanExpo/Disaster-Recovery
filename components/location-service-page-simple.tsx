@@ -241,9 +241,9 @@ export default function LocationServicePageComponent({ data, video }: { data: an
               <div className="mb-8">
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <Shield className="w-6 h-6 text-blue-600" />
-                  Insurance Partners
+                  Insurers
                 </h3>
-                <p className="mb-4">We provide claims documentation for all major insurance companies:</p>
+                <p className="mb-4">Disaster Recovery is not affiliated with these insurers. Your IICRC-certified contractor bills you directly.</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {data.content.insurancePartners.map((partner: any, idx: number) => (
                     <div key={idx} className="bg-gray-50 p-3 rounded text-center font-medium">

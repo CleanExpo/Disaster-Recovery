@@ -200,8 +200,7 @@ export default function StormDamageRestorationGoldCoastPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  We bill you directly — not your insurer. This means work begins immediately without waiting for insurer
-                  approval, scope disputes, or panel contractor availability. You control the process from day one.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </>
             ),
@@ -281,11 +280,11 @@ export default function StormDamageRestorationGoldCoastPage() {
           },
           {
             question: 'How quickly can a storm damage contractor respond on the Gold Coast?',
-            answer: 'NRPG contractors across the Gold Coast respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim and you are instantly matched with the nearest available IICRC-certified contractor. The service operates 24 hours a day, 7 days a week, including public holidays.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
           },
           {
             question: 'Does insurance cover storm damage restoration on the Gold Coast?',
-            answer: 'Most Australian home and contents insurance policies cover storm damage including wind, hail, and storm-related water ingress. Flood cover from rising water is typically a separate add-on. We bill you directly so work begins immediately, and provide full claims documentation — timestamped photos, detailed scope of works, and progress reports — to support your insurance reimbursement.',
+            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'What should I do immediately after storm damage to my Gold Coast property?',

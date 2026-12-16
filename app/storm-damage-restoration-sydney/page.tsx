@@ -116,7 +116,7 @@ export default function StormDamageRestorationSydneyPage() {
               <>
                 <ul style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Emergency response:</strong> Roof tarping and temporary boarding as soon as a certified contractor is confirmed for your area of call for
+                    <strong>Emergency make-safe:</strong> Roof tarping and temporary boarding for
                     properties with structural breaches.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>

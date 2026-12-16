@@ -69,7 +69,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Did you know? 37% of Australian insurance claims involve water damage — more than fire, storm, and theft combined. Our {{city}} restoration network is standing by 24/7 with IICRC-certified technicians and advanced drying equipment. We bill you directly with transparent pricing.',
+        summary: 'Water damage in {{city}}? You can lodge a claim online at any hour. The contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Submit a Claim',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -93,13 +93,13 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Your step-by-step guide to water damage restoration in {{city}}: 1) Document damage with photos. 2) Submit your claim online. 3) Our IICRC-certified team arrives within 60 minutes. 4) Full restoration with claims documentation. We bill you directly — you claim from your insurer.',
+        summary: 'Your step-by-step guide to water damage in {{city}}: 1) Make the area safe if you can. 2) Lodge your claim online. 3) The contractor confirms timing for your area. 4) Your IICRC-certified contractor bills you directly.',
         ctaText: 'Read the Guide',
         ctaPath: '/guides/water-damage',
         topicType: 'STANDARD',
       },
       {
-        summary: 'Commercial water damage in {{city}}? From office buildings to retail spaces, our network handles large-scale water extraction and drying. Minimise downtime with our rapid emergency response. Transparent pricing — we bill you directly. Payment plans available.',
+        summary: 'Commercial water damage in {{city}}, from office buildings to retail spaces? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Submit a Claim',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -110,7 +110,7 @@ export const postTemplates: GBPPostTemplate[] = [
     service: 'fire-damage-restoration',
     variants: [
       {
-        summary: 'After a fire in {{city}}, professional restoration is critical. Our IICRC-certified team handles make-safe, soot removal, smoke odour treatment, and full structural repair. We provide comprehensive documentation for your insurance claim. Available 24/7.',
+        summary: 'After a fire in {{city}}? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Get Emergency Help',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -128,7 +128,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Fire damage restoration in {{city}} requires specialist expertise. Our network follows Australian standards for structural assessment, hazardous material handling, and smoke decontamination. We bill you directly with full documentation for your insurer.',
+        summary: 'Fire damage restoration in {{city}} needs specialist work, such as smoke decontamination. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Get Help Now',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -169,7 +169,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Black mould in {{city}}? Professional remediation is essential. DIY removal spreads spores and makes the problem worse. Our certified team tests, contains, removes, and prevents recurrence. We bill you directly — full documentation for your insurer.',
+        summary: 'Black mould in {{city}}? DIY removal can spread spores. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Learn More',
         ctaPath: '/guides/mould',
         topicType: 'STANDARD',
@@ -199,7 +199,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Is your insurance likely to cover mould removal in {{city}}? Generally yes — if the mould resulted from a sudden event (burst pipe, storm damage, flooding). Our team provides the documentation your insurer needs. We bill you directly.',
+        summary: 'Wondering about mould removal and your insurance in {{city}}? Check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Check Coverage',
         ctaPath: '/is-it-covered',
         topicType: 'STANDARD',
@@ -222,7 +222,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'After a severe storm in {{city}}, secondary water damage is the biggest risk. Our team arrives quickly to tarp damaged roofs, extract standing water, and begin structural drying — preventing thousands in additional damage. We bill you directly.',
+        summary: 'After a severe storm in {{city}}, secondary water damage is a real risk. Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Start Your Claim',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -269,7 +269,7 @@ export const postTemplates: GBPPostTemplate[] = [
     service: 'flood-recovery',
     variants: [
       {
-        summary: 'Flood damage in {{city}}? Our disaster recovery network provides emergency water extraction, structural drying, and sanitisation. We follow IICRC S500:2025 protocols for floodwater contamination. Full claims documentation — we bill you directly.',
+        summary: 'Flood damage in {{city}}? Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Get Emergency Help',
         ctaPath: '/claim',
         topicType: 'STANDARD',
@@ -299,7 +299,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Insurance claim after flooding in {{city}}? We provide all the documentation your insurer needs: scope of works, moisture readings, photos, contamination reports, and restoration timeline. We bill you directly with transparent pricing.',
+        summary: 'Insurance claim after flooding in {{city}}? Check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Check Coverage',
         ctaPath: '/is-it-covered',
         topicType: 'STANDARD',
@@ -334,7 +334,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Australia has the #1 most expensive disaster recovery market in the OECD. Our {{city}} network provides transparent pricing — we bill you directly, not your insurer. See exactly what the work costs. Payment plans available through Equipped Commercial Finance.',
+        summary: 'Need to understand restoration costs in {{city}}? Ask the contractor for a written estimate before work begins. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Learn More',
         ctaPath: '/about',
         topicType: 'STANDARD',
@@ -358,7 +358,7 @@ export const postTemplates: GBPPostTemplate[] = [
         topicType: 'STANDARD',
       },
       {
-        summary: 'Not sure if your property damage is covered by insurance? Our {{city}} team provides full claims documentation for all major Australian insurers. We bill you directly — you claim reimbursement from your insurer.',
+        summary: 'Not sure about your insurance after property damage in {{city}}? Check your policy with your insurer. Your IICRC-certified contractor bills you directly.',
         ctaText: 'Check Coverage',
         ctaPath: '/is-it-covered',
         topicType: 'STANDARD',

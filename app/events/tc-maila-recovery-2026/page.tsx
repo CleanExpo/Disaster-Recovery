@@ -185,7 +185,7 @@ export default function TCMailaRecovery2026Page() {
               <>
                 <p>
                   NRPG IICRC-certified contractors are deployed across the full TC Maila impact corridor and
-                  available as soon as a certified contractor is confirmed for your area of post-clearance for the following services:
+                  available after clearance for the following services:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>

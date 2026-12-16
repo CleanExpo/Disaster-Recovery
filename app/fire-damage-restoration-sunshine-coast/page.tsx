@@ -90,7 +90,7 @@ const faqSchema = {
       name: 'How does fire damage restoration work in a multi-unit strata building on the Sunshine Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units involves both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. We liaise with both the building manager and individual owners. Emergency board-up, smoke odour treatment, and structural assessment proceed from the lot boundary inward. We provide separate itemised documentation for each claimant.",
+        text: "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units can involve both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. Ask the contractor to record each claimant's damage separately.",
       },
     },
     {
@@ -252,7 +252,7 @@ export default function FireDamageRestorationSunshineCoastPage() {
           {
             question: 'How does fire damage restoration work in a multi-unit strata building on the Sunshine Coast?',
             answer:
-              "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units involves both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. We liaise with both the building manager and individual owners. Emergency board-up, smoke odour treatment, and structural assessment proceed from the lot boundary inward. We provide separate itemised documentation for each claimant.",
+              "In high-density coastal areas like Noosa Heads, Mooloolaba, and Maroochydore, fire damage in strata units can involve both the individual owner's lot policy and the building's strata insurance. A kitchen or electrical fire in one unit can spread smoke through shared HVAC systems, ceiling cavities, and adjoining walls. Ask the contractor to record each claimant's damage separately.",
           },
           {
             question: 'Can a fire during post-Alfred recovery works be claimed on my home insurance?',

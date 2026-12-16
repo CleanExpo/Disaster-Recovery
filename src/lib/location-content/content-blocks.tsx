@@ -41,9 +41,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
           <p>
             Whether your property has been affected by wind damage, rising floodwaters, or water
             ingress from a compromised roof, our {city} teams carry the industrial-grade equipment
-            needed to extract water, stabilise structures, and begin the restoration process immediately.
-            We bill you directly so work begins without delay, and provide full claims documentation
-            to support your insurance reimbursement.
+            needed to extract water and stabilise structures.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -68,10 +67,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
           </p>
           <p>
             From emergency water extraction and structural drying to complete flood recovery and
-            insurance claims support, we provide end-to-end disaster recovery services across {city}.
-            We bill you directly so restoration begins immediately, and provide comprehensive
-            documentation to support your insurance claim. Payment plans are available through{' '}
-            <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+            full restoration, IICRC-certified contractors work across {city}.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -96,8 +93,7 @@ export function generateIntroSection(data: LocationData): ContentSection {
           <p>
             Beyond bushfire, {city} properties also face {risks.primary[1]?.type} and{' '}
             {risks.primary[2]?.type || 'storm damage'}, requiring a versatile restoration capability.
-            We bill you directly so work begins immediately following any disaster event, and provide
-            full claims documentation to support your insurance reimbursement.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -123,10 +119,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
           <p>
             Whether it&apos;s a burst pipe in a CBD high-rise, storm damage to a heritage home in
             the inner suburbs, or flood recovery in a riverside property, our {city} teams have
-            the expertise and equipment to handle every scale of restoration. We bill you directly
-            so work begins without delay, and provide comprehensive claims documentation for your
-            insurer. Payment plans are available through{' '}
-            <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+            the expertise and equipment to handle every scale of restoration.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -142,9 +136,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
             {risks.primary[0]?.type} and {risks.primary[1]?.type} as the primary disaster risks.
           </p>
           <p>
-            Our IICRC-certified contractor network provides 24/7 emergency response across {city}
-            and the wider {stateFullName} region. We bill you directly so work begins immediately,
-            and provide full claims documentation to support your insurance reimbursement.
+            Our IICRC-certified contractor network covers {city} and the wider {stateFullName}
+            region. Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -345,8 +338,7 @@ export function generateCoverageSection(data: LocationData): ContentSection {
         <p>
           Our network extends beyond these areas to cover the broader {stateFullName} region.
           All contractors hold current IICRC certification and carry appropriate state-specific
-          licences. We bill you directly so work begins immediately, then provide full documentation
-          to support your insurance claim.
+          licences. Your IICRC-certified contractor bills you directly.
         </p>
       </>
     ),
@@ -405,11 +397,7 @@ export function generateInsuranceSection(data: LocationData): ContentSection {
           )}
         </p>
         <p>
-          <strong>How billing works:</strong> We bill you directly — not your insurer. This means
-          work begins immediately without waiting for insurer approval. You control the process
-          with no scope disputes or delays. We provide full claims documentation including photos,
-          moisture reports, scope of works, and completion certificates — everything your insurer
-          needs to process your reimbursement.
+          <strong>How billing works:</strong> Your IICRC-certified contractor bills you directly.
         </p>
         <p>
           After the initial make-safe, your contractor provides a formal contract with clear terms

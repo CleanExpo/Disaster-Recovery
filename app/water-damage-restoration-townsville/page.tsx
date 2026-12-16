@@ -87,7 +87,7 @@ const faqSchema = {
       name: 'What should I do immediately after water damage in Townsville?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans \u2014 they spread mould spores in Townsville\u2019s humidity. NRPG will dispatch IICRC-certified contractors as soon as a certified contractor is confirmed for your area of area clearance.",
+        text: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans \u2014 they spread mould spores in Townsville\u2019s humidity. Once the area is cleared, the contractor confirms timing for your area.",
       },
     },
   ],
@@ -212,7 +212,7 @@ export default function WaterDamageRestorationTownsvillePage() {
           },
           {
             question: 'What should I do immediately after water damage in Townsville?',
-            answer: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans — they spread mould spores in Townsville's humidity. NRPG will dispatch IICRC-certified contractors as soon as a certified contractor is confirmed for your area of area clearance.",
+            answer: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans — they spread mould spores in Townsville's humidity. Once the area is cleared, the contractor confirms timing for your area.",
           },
         ]}
         relatedGuides={[
