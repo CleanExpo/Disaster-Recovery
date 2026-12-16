@@ -124,7 +124,7 @@ const howToSchema = JSON.stringify({
       '@type': 'HowToStep',
       position: 1,
       name: 'Lodge Your Claim',
-      text: 'Submit the claim online — describe the damage, upload photos, and provide your location. The platform is available 24/7.',
+      text: 'Submit the claim online — describe the damage and provide your location. You can lodge a claim online at any hour.',
     },
     {
       '@type': 'HowToStep',
@@ -160,7 +160,7 @@ const stages = [
     timeframe: 'Hour 0–24',
     nrpg: 'Platform matches the job to the nearest available IICRC-certified contractor. Policyholder receives confirmation with job reference and expected response time.',
     policyholder:
-      'Lodge via the NRPG platform or website — describe the damage, upload photos, confirm location.',
+      'Lodge via the NRPG platform or website — describe the damage and confirm your location.',
   },
   {
     num: '2',

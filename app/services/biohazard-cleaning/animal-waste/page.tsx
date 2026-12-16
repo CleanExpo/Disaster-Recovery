@@ -42,7 +42,7 @@ const faqSchema = JSON.stringify({
       name: 'Is animal waste cleanup covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Coverage depends on how the infestation occurred. Sudden damage events — such as a wildlife intrusion after storm damage — are more likely to be covered than gradual infestations. Review your Product Disclosure Statement under vermin or pest damage exclusions. We provide assessment documentation that clearly describes the cause and scope to support your claim.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

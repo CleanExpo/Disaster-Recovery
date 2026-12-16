@@ -79,7 +79,7 @@ const faqSchema = {
       name: 'How quickly can you extract water from a flooded property?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG dispatches certified extraction technicians as soon as a certified contractor is confirmed for your area of claim lodgement in major metropolitan areas. Truck-mounted extraction units can remove thousands of litres per hour. Most residential extractions are completed in 2–4 hours, followed immediately by drying equipment deployment.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
     {

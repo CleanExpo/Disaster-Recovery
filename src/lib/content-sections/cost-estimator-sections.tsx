@@ -116,10 +116,7 @@ export function getCostEstimatorSections(): ContentSection[] {
             </tbody>
           </table>
           <p>
-            <strong>Important:</strong> Our contractors bill you directly, allowing work to begin
-            immediately without waiting for insurer approval. We provide all documentation your
-            insurer requires to process your reimbursement claim. Payment plans are available through
-            our finance partner.
+            <strong>Important:</strong> Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),

@@ -50,9 +50,9 @@ const factsFAQs = [
       'IICRC (Institute of Inspection, Cleaning and Restoration Certification) is the globally recognised standard for the restoration industry. It certifies technicians in water damage restoration (WRT), fire and smoke restoration (FSRT), mould remediation, and other specialisations.',
   },
   {
-    question: 'How does Disaster Recovery bill for services?',
+    question: 'Who bills me for the work?',
     answer:
-      "Contractors bill the client (property owner) directly. This means work begins immediately without waiting for insurer approval. Disaster Recovery provides comprehensive documentation to support the client's insurance reimbursement claim. Payment plans are available through Equipped Commercial Finance.",
+      'Your IICRC-certified contractor bills you directly.',
   },
 ];
 

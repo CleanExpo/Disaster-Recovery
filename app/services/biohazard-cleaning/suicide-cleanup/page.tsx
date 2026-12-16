@@ -42,7 +42,7 @@ const faqSchema = JSON.stringify({
       name: 'Is suicide scene cleanup covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Most Australian home and property insurance policies cover biohazard cleanup costs following a traumatic event at the property, including suicide, as part of the property damage claim. We provide full documentation — scope of works, disposal manifests, clearance certificates — for your insurer. Contact us and your insurer simultaneously — do not delay cleanup as decomposition rapidly escalates the restoration scope.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

@@ -25,7 +25,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `Does insurance cover water damage restoration in ${locationText(city, suburb)}?`,
-      answer: `Most Australian home insurance policies cover sudden water damage from burst pipes, appliance leaks, and storm events. We bill you directly so work begins immediately — no waiting for insurer approval. Our contractors provide full claims documentation including photos, moisture logs, and scope of works to support your insurance reimbursement.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `What should I do immediately after water damage in ${locationText(city, suburb)}?`,
@@ -56,7 +56,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `Does insurance cover fire restoration in ${locationText(city, suburb)}?`,
-      answer: `Most Australian home and contents policies cover fire damage restoration including structural repair, smoke damage, contents cleaning, and temporary accommodation. We bill you directly so emergency make-safe begins immediately. Our contractors provide comprehensive claims documentation including damage assessment, photo evidence, and detailed scope of works.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `What happens to my belongings after a fire in ${locationText(city, suburb)}?`,
@@ -83,7 +83,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `Does insurance cover mould removal in ${locationText(city, suburb)}?`,
-      answer: `Insurance typically covers mould remediation when it results from a covered event (burst pipe, storm damage, flood). Pre-existing or maintenance-related mould is generally excluded. We bill you directly so remediation begins immediately. Our contractors provide full documentation including air quality reports and moisture source identification to support your claim.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `How do you prevent mould from coming back after remediation in ${locationText(city, suburb)}?`,
@@ -106,7 +106,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `Does insurance cover flood damage in ${locationText(city, suburb)}?`,
-      answer: `Flood cover is often a separate add-on to home insurance policies in Australia. Check your Product Disclosure Statement for coverage details. We bill you directly so emergency extraction begins immediately — no waiting for insurer approval. Our contractors provide complete claims documentation including contamination reports, moisture logs, and photographic evidence.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `How long does it take to dry a flood-damaged property in ${locationText(city, suburb)}?`,
@@ -133,7 +133,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `Does insurance cover storm damage in ${locationText(city, suburb)}?`,
-      answer: `Most Australian home insurance policies cover storm damage including wind, hail, and rain ingress. We bill you directly so emergency make-safe begins immediately — no waiting for insurer approval. Our contractors provide full claims documentation including damage photos, detailed scope of works, and completion certificates to support your insurance reimbursement.`,
+      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `What should I do immediately after storm damage to my ${locationText(city, suburb)} property?`,
@@ -162,7 +162,7 @@ export const defaultServiceFAQs: ServiceFAQGenerator = (city, suburb) => [
   },
   {
     question: `How does billing and insurance work for disaster recovery in ${locationText(city, suburb)}?`,
-    answer: `We bill you directly — not your insurer — so work begins immediately without waiting for approval. Our contractors provide full claims documentation including photos, moisture reports, scope of works, and completion certificates to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance.`,
+    answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
   },
   {
     question: `Are your ${locationText(city, suburb)} contractors certified and insured?`,

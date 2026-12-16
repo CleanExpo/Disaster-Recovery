@@ -60,7 +60,7 @@ const aboutFAQs = [
   {
     question: 'Is Disaster Recovery a restoration company?',
     answer:
-      'No. Disaster Recovery is a distribution network, not a restoration company. We match property owners with certified contractors in their area. Contractors bill you directly, and we provide full documentation for your insurance reimbursement claim.',
+      'No. Disaster Recovery is a network platform, not a restoration company. Your IICRC-certified contractor bills you directly.',
   },
   {
     question: 'What areas does Disaster Recovery cover?',
@@ -73,9 +73,9 @@ const aboutFAQs = [
       'All contractors must maintain current IICRC certification, minimum $20 million public liability insurance, WorkSafe accreditation, and compliance with Australian Standards including AS/NZS 4360. Specialist certifications (asbestos, HAZMAT, ISO) are required for relevant work categories.',
   },
   {
-    question: 'How does billing work with Disaster Recovery?',
+    question: 'Who bills me for the work?',
     answer:
-      'Your matched contractor bills you directly — not your insurer. This means work begins immediately without waiting for insurer approval. We provide comprehensive documentation to support your insurance reimbursement claim. Payment plans are available through Equipped Commercial Finance.',
+      'Your IICRC-certified contractor bills you directly.',
   },
   {
     question: 'How quickly can a contractor respond?',
@@ -163,16 +163,7 @@ export default function AboutPage() {
                 <p>
                   We believe in complete transparency: no hidden fees, no unnecessary delays, and no
                   intermediaries between the property owner and the contractor doing the work. Every
-                  contractor in our network bills you directly — so work begins immediately without
-                  insurer delays. We provide all documentation you need to claim reimbursement from
-                  your insurer.
-                </p>
-                <p>
-                  We bill you directly; we provide the services you&apos;re entitled to — the
-                  insurance policy holders pay in accordance with your policy. We follow Australian
-                  laws, recommendations, and best practices, and all our qualified and certified
-                  business owners do too. It is a network you can trust, but we also need to be
-                  paid.
+                  contractor in our network bills you directly.
                 </p>
               </div>
             ),
@@ -366,7 +357,7 @@ export default function AboutPage() {
                 </p>
                 <ol className="list-decimal pl-6 space-y-3">
                   <li>
-                    <strong>Submit your claim online</strong> — Describe the damage, upload photos,
+                    <strong>Submit your claim online</strong> — Describe the damage
                     and provide your location. Our system is available 24/7.
                   </li>
                   <li>

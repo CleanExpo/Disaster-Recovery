@@ -23,11 +23,7 @@ export function getInsuranceSections({ insurerName, insurerSlug }: InsuranceSect
             faster claim approvals, fewer delays, and a better outcome for you.
           </p>
           <p>
-            We bill you directly — not your insurer. This means work begins immediately without
-            waiting for insurer approval or scope-of-works sign-off. Once restoration is complete,
-            we provide full documentation to support your {insurerName} claim for reimbursement.
-            Payment plans are available through our finance partner,{' '}
-            <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+            Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),
@@ -80,17 +76,7 @@ export function getInsuranceSections({ insurerName, insurerSlug }: InsuranceSect
       background: 'light',
       body: (
         <>
-          <p>
-            Understanding how billing works ensures there are no surprises. Our model is designed
-            to get work started faster and keep you in control of the process:
-          </p>
-          <ul>
-            <li><strong>We bill you directly</strong> — Our contractors invoice you (the property owner / policyholder / management group), not your insurer. This allows work to begin immediately.</li>
-            <li><strong>You claim reimbursement from {insurerName}</strong> — We provide all documentation, photos, scope of works, and reports your insurer needs to process your claim.</li>
-            <li><strong>Why this is better for you</strong> — No waiting for insurer approval before make-safe begins. No scope disputes delaying your restoration. You control the process.</li>
-            <li><strong>Payment options available</strong> — Flexible payment terms through our finance partner <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a> for fast loan approvals.</li>
-            <li><strong>Contract provided</strong> — After the make-safe is completed, your contractor provides a formal contract with clear terms and conditions.</li>
-          </ul>
+          <p>Your IICRC-certified contractor bills you directly.</p>
         </>
       ),
     },

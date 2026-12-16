@@ -65,7 +65,7 @@ export function getPropertyTypeSections({ propertyType, description }: PropertyT
           </p>
           <ol>
             <li><strong>Rapid assessment with minimal disruption</strong> — We work around occupants and operations wherever possible, using containment barriers and negative air pressure to isolate affected areas.</li>
-            <li><strong>Compliance-first restoration</strong> — All work meets Australian Standards, local building codes, and industry-specific regulations. We provide full documentation for compliance records.</li>
+            <li><strong>Compliance records</strong> — ask the contractor which records they will give you for your compliance file.</li>
             <li><strong>Stakeholder coordination</strong> — Our project managers liaise with building managers, body corporates, tenants, insurers, and council where required.</li>
             <li><strong>Specialist equipment</strong> — We deploy commercial-grade dehumidifiers, air scrubbers, thermal imaging, and moisture mapping equipment sized for {propertyType.toLowerCase()} applications.</li>
             <li><strong>Quality assurance</strong> — Every job includes post-restoration moisture readings, air quality testing, and a detailed completion report.</li>
@@ -111,9 +111,7 @@ export function getPropertyTypeSections({ propertyType, description }: PropertyT
           </p>
           <h3>How do you handle insurance for {propertyType.toLowerCase()} properties?</h3>
           <p>
-            We work with all major Australian insurers and understand the specific claims processes
-            for {propertyType.toLowerCase()} properties, including strata insurance, landlord
-            policies, and commercial cover. We bill you directly and provide complete documentation to support your insurance reimbursement claim. Payment plans are available.
+            Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.
           </p>
           <h3>What certifications do your contractors hold?</h3>
           <p>

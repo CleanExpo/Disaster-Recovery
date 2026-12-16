@@ -26,7 +26,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'How do I make an insurance claim for disaster damage?',
-        a: 'Lodge your claim online at disasterrecovery.com.au/claim with damage photos, your address, and a brief description. NRPG matches you with a certified contractor within your selected radius (20–100 km). We bill you directly so work begins immediately — no waiting for insurer approval. Your contractor provides the full documentation package your insurer requires, including IICRC-compliant scope of works, before-and-after photos, and moisture readings.',
+        a: 'Lodge the insurance claim with your insurer. To request an IICRC-certified contractor, complete the form at disasterrecovery.com.au/claim with your address and a short description of the damage. Your IICRC-certified contractor bills you directly.',
       },
       {
         q: 'Can I choose my own restoration contractor when making an insurance claim?',
@@ -168,7 +168,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'How do I lodge an emergency claim online?',
-        a: 'Visit disasterrecovery.com.au/claim and complete the four-step form: describe the damage, provide your property address, upload photos (optional but recommended), and select your response radius. You will receive a contractor match confirmation immediately. The process takes under 3 minutes. No account is required to lodge a claim.',
+        a: 'Visit disasterrecovery.com.au/claim and complete the form: describe the damage and provide your property address. No account is required to lodge a claim.',
       },
     ],
   },

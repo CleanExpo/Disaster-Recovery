@@ -178,7 +178,7 @@ export default function HowItWorksPage() {
                 <li><strong>Technical reports</strong> — moisture readings, drying logs, and scope of works completed</li>
                 <li><strong>Authority to Commence</strong> — the signed contract supporting your claim</li>
               </ul>
-              <p><strong>We bill you directly — not your insurer.</strong> This means work begins immediately without waiting for insurer approval. You lodge the documentation with your insurer to claim reimbursement. Under the General Insurance Code of Practice (GICOP), insurers must respond to claims within <strong>10 business days</strong> of receipt.</p>
+              <p><strong>Your IICRC-certified contractor bills you directly.</strong></p>
             </div>
           ),
           background: 'light',
@@ -187,13 +187,7 @@ export default function HowItWorksPage() {
           heading: 'Billing & Payment Options',
           body: (
             <div className="prose prose-lg max-w-none">
-              <p>Disaster Recovery contractors bill you directly — the client, not the insurer. This is by design:</p>
-              <ul>
-                <li><strong>Work begins immediately</strong> — no waiting for insurer approval or scope disputes</li>
-                <li><strong>You control the process</strong> — direct communication with your contractor, no intermediaries</li>
-                <li><strong>Full claims documentation provided</strong> — we give you everything your insurer needs for reimbursement</li>
-                <li><strong>Contractor provides a formal contract</strong> — clear terms and conditions after make-safe</li>
-              </ul>
+              <p>Your IICRC-certified contractor bills you directly.</p>
               <p><strong>Flexible payment plans</strong> are available through{' '}
                 <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Equipped Commercial Finance</a>
                 {' '}— so you can manage restoration costs while your insurance claim is processed.
@@ -212,7 +206,7 @@ export default function HowItWorksPage() {
                 <li><strong>IICRC-certified network</strong> — every contractor meets the highest industry standards</li>
                 <li><strong>priority response target</strong> — our dispatch team aims to have a contractor contact you within the hour</li>
                 <li><strong>Insurance-compliant documentation</strong> — all invoicing formatted for insurer acceptance</li>
-                <li><strong>We bill you directly</strong> — work begins immediately, no insurer delays</li>
+                <li><strong>Direct billing</strong> — your IICRC-certified contractor bills you directly</li>
                 <li><strong>Flexible payment plans</strong> — manage costs through{' '}
                   <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Equipped Commercial Finance</a>
                 </li>

@@ -199,8 +199,8 @@ export default function MouldRemediationCairnsPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  NRPG IICRC S520-certified contractors perform emergency make-safe and initial drying
-                  as soon as a certified contractor is confirmed for your area of clearance to prevent mould becoming the dominant issue.
+                  Work can start only after emergency services give the all-clear, and the contractor
+                  confirms timing for your area.
                 </p>
               </>
             ),

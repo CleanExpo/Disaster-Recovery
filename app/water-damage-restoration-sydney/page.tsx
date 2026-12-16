@@ -61,7 +61,7 @@ const faqSchema = {
       name: 'How quickly can a water damage restoration contractor respond in Sydney?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG contractors across Sydney metro respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim and you are instantly matched with the nearest available IICRC-certified contractor. The service operates 24 hours a day, 7 days a week, including public holidays.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
       },
     },
     {
@@ -69,7 +69,7 @@ const faqSchema = {
       name: 'Does insurance cover water damage restoration in Sydney?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Flood cover is typically a separate add-on. We bill you directly so work begins immediately, and provide full claims documentation \u2014 timestamped photos, moisture readings, scope of works, and daily drying logs \u2014 to support your insurance reimbursement.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -203,8 +203,7 @@ export default function WaterDamageRestorationSydneyPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  We bill you directly — not your insurer. This means work begins immediately without waiting for insurer
-                  approval, scope disputes, or panel contractor availability. You control the process from day one.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </>
             ),
@@ -284,11 +283,11 @@ export default function WaterDamageRestorationSydneyPage() {
           },
           {
             question: 'How quickly can a water damage restoration contractor respond in Sydney?',
-            answer: 'NRPG contractors across Sydney metro respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim and you are instantly matched with the nearest available IICRC-certified contractor. The service operates 24 hours a day, 7 days a week, including public holidays.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
           },
           {
             question: 'Does insurance cover water damage restoration in Sydney?',
-            answer: 'Most Australian home and contents insurance policies cover sudden and accidental water damage such as burst pipes, appliance failures, and storm damage. Flood cover is typically a separate add-on. We bill you directly so work begins immediately, and provide full claims documentation — timestamped photos, moisture readings, scope of works, and daily drying logs — to support your insurance reimbursement.',
+            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'What suburbs in Sydney do you cover for water damage restoration?',

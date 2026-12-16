@@ -31,7 +31,7 @@ const faqSchema = JSON.stringify({
       name: 'How do you remediate commercial sewage while minimising business disruption?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG establishes containment barriers and deploys extraction and drying equipment to limit the affected zone. Unaffected areas of the premises remain operational where structurally and safety-wise possible. Intensive remediation work is scheduled outside trading hours. We provide documentation for your property manager, insurer, and any regulatory authority requiring evidence of professional remediation.',
+        text: 'The contractor confirms timing for your area. Ask the contractor which records they can give you.',
       },
     },
     {

@@ -88,7 +88,7 @@ const faqSchema = {
       name: 'How quickly will NRPG contractors reach my Cairns property after TC Maila?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG contractors are pre-positioned across FNQ. Response occurs as soon as a certified contractor is confirmed for your area of emergency services issuing the all-clear for your area. Lodge your claim at disasterrecovery.com.au/claim now \u2014 we queue assignments and dispatch the moment clearance is confirmed.',
+        text: 'Work can start only after emergency services give the all-clear. Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
     {
@@ -211,8 +211,8 @@ export default function CycloneDamageRestorationCairnsPage() {
                   NRPG certified contractors are pre-positioned across postcodes 4870 (Cairns), 4877
                   (Port Douglas), 4895 (Daintree), 4874 (Mossman), 4875 (Wonga Beach), 4873
                   (Kuranda), and 4880 (Atherton Tablelands). Claims can be lodged online 24/7.
-                  Contractor dispatch occurs as soon as a certified contractor is confirmed for your
-                  area of emergency services issuing the all-clear for affected areas.
+                  Work can start only after emergency services give the all-clear for affected
+                  areas, and the contractor confirms timing for your area.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>
@@ -365,7 +365,7 @@ export default function CycloneDamageRestorationCairnsPage() {
           {
             question: 'How quickly will NRPG contractors reach my Cairns property after TC Maila?',
             answer:
-              'NRPG contractors are pre-positioned across FNQ. Response occurs as soon as a certified contractor is confirmed for your area of emergency services issuing the all-clear for your area. Lodge your claim at disasterrecovery.com.au/claim now — we queue assignments and dispatch the moment clearance is confirmed.',
+              'Work can start only after emergency services give the all-clear. Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
           },
           {
             question: 'Is cyclone damage covered by home insurance in FNQ?',

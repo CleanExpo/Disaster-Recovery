@@ -49,7 +49,7 @@ const faqSchema = JSON.stringify({
       name: 'Is biohazard cleaning covered by insurance in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Many Australian home and business insurance policies cover biohazard cleaning under property damage or specified events. Coverage depends on the policy and the cause of the contamination. We provide full documentation — scope of works, IICRC-certified reports, photographs — to support your claim. Contact your insurer to confirm your coverage before work begins.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -65,7 +65,7 @@ const faqSchema = JSON.stringify({
       name: 'How quickly can you respond to a biohazard emergency?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG deploys IICRC-certified biohazard technicians 24/7 across Australia. In most metro areas, response is as soon as a certified contractor is confirmed for your area of lodging a claim at disasterrecovery.com.au/claim. Prompt response limits secondary contamination spread and reduces the scope of decontamination required.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
       },
     },
   ],
