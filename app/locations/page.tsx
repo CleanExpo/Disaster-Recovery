@@ -8,7 +8,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 export const metadata: Metadata = {
   title: 'Service Locations | Disaster Recovery-Wide',
   description:
-    'Find disaster recovery services across all Australian states and territories. 24/7 emergency response via the national contractor network (metro-prioritised; regional times vary).',
+    'Find disaster recovery services across all Australian states and territories. Request help online 24/7 via the national contractor network (metro-prioritised; regional times vary).',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations',
   },

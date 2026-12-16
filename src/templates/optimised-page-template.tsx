@@ -136,7 +136,7 @@ export function generateAustralianMetadata({
 }): Metadata {
   return {
     title: title,
-    description: `${description} 24/7 emergency response across Australia. Full claims documentation provided. CSIRO-backed methods.`,
+    description: `${description} Request help online 24/7 across Australia. Full claims documentation provided. CSIRO-backed methods.`,
     keywords: [...keywords, 'Australia', 'emergency', '24/7', 'IICRC certified'].join(', '),
     authors: [{ name: 'Disaster Recovery' }],
     creator: 'Disaster Recovery',
@@ -382,7 +382,7 @@ export const DataVisualisation = ({
 
 // Emergency CTA Component
 export const EmergencyCTA = ({
-  title = "Emergency? We're Here 24/7",
+  title = 'Emergency? Request Help Online 24/7',
   subtitle = 'Every minute counts in disaster recovery',
 }) => {
   return (
@@ -419,7 +419,7 @@ export const TrustIndicators = () => {
       </div>
       <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full">
         <Clock className="h-5 w-5 text-blue-500" />
-        <span className="text-white text-sm">24/7 Response</span>
+        <span className="text-white text-sm">Online Requests 24/7</span>
       </div>
     </div>
   );

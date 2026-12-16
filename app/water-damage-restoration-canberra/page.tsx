@@ -5,13 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Canberra | Burst Pipes, Storm Ingress & Heritage 24/7',
+  title: 'Water Damage Restoration Canberra | Burst Pipes, Storm Ingress & Heritage',
   description:
     'Emergency water damage restoration across Canberra and the ACT. IICRC S500-certified contractors for burst pipes, frozen pipe damage, storm water ingress, and government/heritage building water damage. Lodge your claim 24/7.',
   keywords:
     'water damage restoration canberra, water damage canberra, burst pipe canberra, frozen pipes canberra, storm water ingress canberra ACT, heritage water damage canberra, water damage repair ACT',
   openGraph: {
-    title: 'Water Damage Restoration Canberra | Burst Pipes, Storm Ingress & Heritage 24/7',
+    title: 'Water Damage Restoration Canberra | Burst Pipes, Storm Ingress & Heritage',
     description:
       'Emergency water damage restoration across Canberra and the ACT. IICRC S500-certified contractors for burst pipes, frozen pipe damage, storm water ingress, and government/heritage building water damage. Lodge your claim 24/7.',
     images: [

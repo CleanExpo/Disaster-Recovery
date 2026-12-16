@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'After Hours Emergency Response',
-  description: 'Professional after hours emergency response services across Australia. 24/7 emergency response for night emergency, weekend service.',
+  description: 'Professional after hours emergency response services across Australia. Request help online 24/7 for night emergency, weekend service.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/after-hours-response',
   },

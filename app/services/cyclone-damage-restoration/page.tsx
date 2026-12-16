@@ -23,9 +23,9 @@ import {
 // SEO Metadata — cyclone damage restoration (national, cyclone-prone focus)
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = generateSEO({
-  title: 'Cyclone Damage Restoration | 24/7 Emergency',
+  title: 'Cyclone Damage Restoration | Emergency Restoration',
   description:
-    'Australia-wide cyclone damage restoration — emergency response for Category 1 to Category 5 cyclone damage, roof loss, structural failure, storm surge flooding and wind damage. IICRC-certified contractors, claims-ready documentation, 24/7 availability. Start your claim online now.',
+    'Australia-wide cyclone damage restoration — emergency response for Category 1 to Category 5 cyclone damage, roof loss, structural failure, storm surge flooding and wind damage. IICRC-certified contractors, claims-ready documentation, online claim lodgement 24/7. Start your claim online now.',
   keywords: [
     'cyclone damage restoration',
     'cyclone cleanup Australia',
@@ -44,7 +44,7 @@ export const metadata: Metadata = generateSEO({
   ],
   canonical: 'https://disasterrecovery.com.au/services/cyclone-damage-restoration',
   openGraph: {
-    title: 'Cyclone Damage Restoration Australia — 24/7 Emergency Response',
+    title: 'Cyclone Damage Restoration Australia — Request Help Online 24/7',
     description:
       'IICRC-certified cyclone damage restoration across Australia. Emergency make-safe, roof restoration, structural repair, storm surge cleanup and full insurance claim support for Category 1 to 5 cyclones.',
     images: [

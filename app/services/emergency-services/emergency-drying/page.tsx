@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency Structural Drying',
-  description: 'Professional emergency structural drying services across Australia. 24/7 emergency response for rapid drying, moisture removal.',
+  description: 'Professional emergency structural drying services across Australia. Request help online 24/7 for rapid drying, moisture removal.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/emergency-drying',
   },

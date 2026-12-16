@@ -10,13 +10,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Mackay | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Mackay | IICRC Certified',
   description:
     'Professional water damage restoration across Mackay and the Whitsunday coast. IICRC S500:2025 certified. priority response. Cyclone and storm flood recovery support.',
   keywords:
     'water damage restoration mackay, water damage mackay, burst pipe mackay, storm flooding mackay, TC Maila mackay, IICRC mackay',
   openGraph: {
-    title: 'Water Damage Restoration Mackay | 24/7 IICRC Certified',
+    title: 'Water Damage Restoration Mackay | IICRC Certified',
     description:
       'Emergency water damage restoration across Mackay and the Whitsunday coast. IICRC S500:2025 certified. priority response. TC Maila water damage recovery.',
     images: [

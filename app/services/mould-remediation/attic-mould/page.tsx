@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Attic Mould Removal',
-  description: 'Professional attic mould removal services across Australia. 24/7 emergency response for roof cavity mould, ceiling mould.',
+  description: 'Professional attic mould removal services across Australia. Request help online 24/7 for roof cavity mould, ceiling mould.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/attic-mould',
   },

@@ -17,13 +17,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Mould Remediation Hobart | IICRC-Certified 24/7 Emergency',
+  title: 'Mould Remediation Hobart | IICRC-Certified Contractors',
   description:
     'Professional mould remediation across Hobart. IICRC-certified contractors for heritage lime plaster, post-storm, and winter condensation mould. HEPA remediation, Heritage Tasmania compliant. Lodge your claim 24/7.',
   keywords:
     'mould remediation hobart, mould removal hobart, heritage mould hobart, mould battery point, mould remediation tasmania, lime plaster mould hobart, black mould hobart, mould inspection hobart',
   openGraph: {
-    title: 'Mould Remediation Hobart | IICRC-Certified 24/7 Emergency',
+    title: 'Mould Remediation Hobart | IICRC-Certified Contractors',
     description:
       'Professional mould remediation across Hobart. IICRC-certified contractors for heritage lime plaster, post-storm, and winter condensation mould. HEPA remediation, Heritage Tasmania compliant.',
     images: [

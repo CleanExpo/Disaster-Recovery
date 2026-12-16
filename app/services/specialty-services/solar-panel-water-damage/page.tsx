@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Solar Panel Water Damage',
-  description: 'Professional solar panel water damage services across Australia. 24/7 emergency response for solar system, panel flooding.',
+  description: 'Professional solar panel water damage services across Australia. Request help online 24/7 for solar system, panel flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/solar-panel-water-damage',
   },

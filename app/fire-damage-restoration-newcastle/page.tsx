@@ -5,15 +5,15 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Fire Damage Restoration Newcastle | 24/7 Emergency Response',
+  title: 'Fire Damage Restoration Newcastle | Request Help Online 24/7',
   description:
-    'Emergency fire damage restoration across Newcastle and the Hunter region. IICRC-certified contractors for industrial fire scenarios, heritage terrace restoration, and Upper Hunter bushfire damage. Available 24/7.',
+    'Emergency fire damage restoration across Newcastle and the Hunter region. IICRC-certified contractors for industrial fire scenarios, heritage terrace restoration, and Upper Hunter bushfire damage. Lodge your claim online 24/7.',
   keywords:
     'fire damage restoration newcastle, fire damage newcastle, smoke damage newcastle, industrial fire newcastle, heritage terrace fire newcastle, upper hunter bushfire, hunter region fire restoration',
   openGraph: {
-    title: 'Fire Damage Restoration Newcastle | 24/7 Emergency Response',
+    title: 'Fire Damage Restoration Newcastle | Request Help Online 24/7',
     description:
-      'Emergency fire damage restoration across Newcastle and the Hunter region. IICRC-certified contractors for industrial fire scenarios, heritage terrace restoration, and Upper Hunter bushfire damage. Available 24/7.',
+      'Emergency fire damage restoration across Newcastle and the Hunter region. IICRC-certified contractors for industrial fire scenarios, heritage terrace restoration, and Upper Hunter bushfire damage. Lodge your claim online 24/7.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Fire+Damage+Restoration&city=Newcastle&service=fire-damage-restoration`,

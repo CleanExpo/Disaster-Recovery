@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Factory Flood Recovery',
-  description: 'Professional factory flood recovery services across Australia. 24/7 emergency response for manufacturing plant, industrial water.',
+  description: 'Professional factory flood recovery services across Australia. Request help online 24/7 for manufacturing plant, industrial water.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/commercial-services/factory-water-damage',
   },

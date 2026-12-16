@@ -5,13 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Canberra | Hail, Wind & Bushfire Interface 24/7',
+  title: 'Storm Damage Restoration Canberra | Hail, Wind & Bushfire Interface',
   description:
     'Emergency storm damage restoration across Canberra and the ACT. IICRC-certified contractors for hail damage, roof repairs, wind damage, and bushfire interface storm loss. Heritage ACT building specialists. Lodge your claim 24/7.',
   keywords:
     'storm damage restoration canberra, storm damage canberra, hail damage canberra, roof damage canberra ACT, wind damage canberra, storm restoration ACT, 2020 canberra hailstorm, heritage building storm repair canberra',
   openGraph: {
-    title: 'Storm Damage Restoration Canberra | Hail, Wind & Bushfire Interface 24/7',
+    title: 'Storm Damage Restoration Canberra | Hail, Wind & Bushfire Interface',
     description:
       'Emergency storm damage restoration across Canberra and the ACT. IICRC-certified contractors for hail damage, roof repairs, wind damage, and bushfire interface storm loss. Lodge your claim 24/7.',
     images: [

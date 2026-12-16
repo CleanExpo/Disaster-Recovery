@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Tornado Damage Cleanup',
-  description: 'Professional tornado damage cleanup services across Australia. 24/7 emergency response for twister damage, severe wind.',
+  description: 'Professional tornado damage cleanup services across Australia. Request help online 24/7 for twister damage, severe wind.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/tornado-damage',
   },

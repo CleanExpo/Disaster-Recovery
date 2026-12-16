@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Brisbane CBD Water Damage',
-  description: 'Professional brisbane cbd water damage services in Queensland. 24/7 emergency response for city flooding, downtown Brisbane.',
+  description: 'Professional brisbane cbd water damage services in Queensland. Request help online 24/7 for city flooding, downtown Brisbane.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/brisbane-cbd-water-damage',
   },

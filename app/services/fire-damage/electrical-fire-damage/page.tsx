@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Electrical Fire Damage Cleanup',
-  description: 'Professional electrical fire damage cleanup services across Australia. 24/7 emergency response for wiring fire, electrical burn damage.',
+  description: 'Professional electrical fire damage cleanup services across Australia. Request help online 24/7 for wiring fire, electrical burn damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/electrical-fire-damage',
   },

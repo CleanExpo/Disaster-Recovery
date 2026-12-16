@@ -6,7 +6,7 @@ import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Best Restoration Companies in Australia: How to Choose',
-  description: 'Expert answers and solutions for "which restoration company is best in australia". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "which restoration company is best in australia". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'which restoration company is best in australia, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/guides/best-restoration-company-australia' },
 };

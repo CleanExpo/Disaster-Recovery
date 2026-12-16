@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Soot Damage Cleaning',
-  description: 'Professional soot damage cleaning services across Australia. 24/7 emergency response for soot removal, carbon cleaning.',
+  description: 'Professional soot damage cleaning services across Australia. Request help online 24/7 for soot removal, carbon cleaning.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/soot-damage-cleanup',
   },

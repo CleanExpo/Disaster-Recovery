@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Black Water Contamination',
-  description: 'Professional black water contamination services across Australia. 24/7 emergency response for category 3 water, hazardous sewage.',
+  description: 'Professional black water contamination services across Australia. Request help online 24/7 for category 3 water, hazardous sewage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/black-water-cleanup',
   },

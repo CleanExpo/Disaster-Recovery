@@ -5,7 +5,7 @@ import { MapPin, AlertTriangle, Phone } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Queensland | 24/7 Emergency Services QLD',
+  title: 'Disaster Recovery Queensland | Emergency Restoration Services QLD',
   description:
     'IICRC-certified disaster recovery across Queensland. Cyclone, flood, fire and storm damage restoration in Brisbane, Gold Coast, Townsville, Cairns and all QLD regions. Lodge a claim online 24/7.',
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'fire damage Cairns',
     'insurance claim restoration QLD',
     'IICRC certified Queensland',
-    '24/7 emergency disaster recovery',
+    'emergency disaster recovery',
   ],
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/qld',

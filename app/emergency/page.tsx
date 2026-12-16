@@ -5,9 +5,9 @@ import { getEmergencySections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Emergency Response Times & Fees | 24/7',
+  title: 'Emergency Response Times & Fees | Request Help Online 24/7',
   description:
-    'Emergency disaster recovery available 24/7/365. After hours, weekends, and holiday surcharges explained. IICRC-certified.',
+    'Lodge your emergency request online 24/7; the contractor confirms timing for your area. After hours, weekends, and holiday surcharges explained. IICRC-certified.',
   alternates: { canonical: 'https://disasterrecovery.com.au/emergency' },
 };
 

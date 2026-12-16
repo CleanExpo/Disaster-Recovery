@@ -12,7 +12,7 @@ function buildPageList(combinations: ReturnType<typeof generateLocationCombinati
     const priorityScore = calculatePagePriority(location, service, propertyType, businessType);
     const estimatedSearchVolume = getEstimatedSearchVolume(location, service, propertyType);
     const title = `${service.name} ${propertyType.name} | ${location.city} ${location.state} ${location.postcode}`;
-    const metaDescription = `${service.name} for ${propertyType.name.toLowerCase()} in ${location.city}, ${location.state}. 24/7 emergency response.`;
+    const metaDescription = `${service.name} for ${propertyType.name.toLowerCase()} in ${location.city}, ${location.state}. Request help online 24/7.`;
     return {
       id: `preview-${index}-${slug}`,
       slug,

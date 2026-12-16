@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Residential Home Disaster Recovery | $2200',
-  description: 'Complete disaster recovery for houses, townhouses, and residential properties. IICRC-certified contractors, 24/7 emergency response, full claims documentation.',
+  description: 'Complete disaster recovery for houses, townhouses, and residential properties. IICRC-certified contractors, online requests 24/7, full claims documentation.',
   keywords: ["residential disaster recovery","home restoration","house water damage"],
   alternates: { canonical: 'https://disasterrecovery.com.au/property-types/residential-homes' },
 };

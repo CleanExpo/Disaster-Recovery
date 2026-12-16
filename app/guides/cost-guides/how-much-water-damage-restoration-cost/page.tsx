@@ -6,7 +6,7 @@ import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Water Damage Restoration Cost Guide Australia 2026',
-  description: 'Expert answers and solutions for "how much does water damage restoration cost in australia". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "how much does water damage restoration cost in australia". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'how much does water damage restoration cost in australia, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/cost-guides/how-much-water-damage-restoration-cost' },
 };

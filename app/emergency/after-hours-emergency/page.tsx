@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 export const metadata: Metadata = {
   title: 'After Hours Emergency Service | 5PM - 9AM Weekdays',
   description:
-    '24/7 emergency response when disaster strikes outside business hours. 30 minutes response time. Available 5PM - 9AM Weekdays. IICRC-certified.',
+    'Request help online outside business hours, including 5PM - 9AM weekdays. Your IICRC-certified contractor confirms timing for your area.',
   keywords: ['after hours emergency', 'night time disaster recovery', 'evening emergency service'],
   alternates: { canonical: 'https://disasterrecovery.com.au/emergency/after-hours' },
 };

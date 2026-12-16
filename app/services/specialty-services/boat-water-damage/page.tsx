@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Marine Water Damage',
-  description: 'Professional marine water damage services across Australia. 24/7 emergency response for boat flooding, yacht restoration.',
+  description: 'Professional marine water damage services across Australia. Request help online 24/7 for boat flooding, yacht restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/boat-water-damage',
   },

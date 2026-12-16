@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Piano Water Damage Restoration',
-  description: 'Professional piano water damage restoration services across Australia. 24/7 emergency response for musical instrument, piano flooding.',
+  description: 'Professional piano water damage restoration services across Australia. Request help online 24/7 for musical instrument, piano flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/piano-water-damage',
   },

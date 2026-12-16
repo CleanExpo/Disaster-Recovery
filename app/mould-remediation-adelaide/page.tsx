@@ -19,13 +19,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Mould Remediation Adelaide | IICRC-Certified 24/7 Emergency',
+  title: 'Mould Remediation Adelaide | IICRC-Certified Contractors',
   description:
     'Professional mould remediation across Adelaide. IICRC-certified contractors for post-winter moisture, heritage properties, subfloor mould, and post-fire damage. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
   keywords:
     'mould remediation adelaide, mould removal adelaide, black mould adelaide, subfloor mould adelaide, heritage mould remediation adelaide, mould after rain adelaide, mould remediation adelaide hills, mould inspection adelaide',
   openGraph: {
-    title: 'Mould Remediation Adelaide | IICRC-Certified 24/7 Emergency',
+    title: 'Mould Remediation Adelaide | IICRC-Certified Contractors',
     description:
       'Professional mould remediation across Adelaide. IICRC-certified contractors for post-winter moisture, heritage properties, subfloor mould, and post-fire damage. HEPA remediation, 48-hour response.',
     images: [

@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Trauma Scene Cleanup | IICRC-Certified Specialists',
-  description: 'Professional trauma scene cleanup services across Australia. IICRC-certified technicians for unattended death, accident, and crime scene restoration. Compassionate, discreet, available 24/7.',
+  description: 'Professional trauma scene cleanup services across Australia. IICRC-certified technicians for unattended death, accident, and crime scene restoration. Compassionate, discreet,. Request help online 24/7.',
   keywords: [
     'trauma cleanup',
     'trauma scene cleaning',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Trauma Scene Cleanup | IICRC-Certified Specialists',
-    description: 'Professional trauma scene cleanup across Australia. Compassionate, discreet IICRC-certified technicians available 24/7.',
+    description: 'Professional trauma scene cleanup across Australia. Compassionate, discreet IICRC-certified technicians. Request help online 24/7.',
     images: [
       {
         url: '/images/optimised/process/3D Hazardous Cleaning.png',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Trauma Scene Cleanup | IICRC-Certified Specialists',
-    description: 'Professional trauma scene cleanup. IICRC-certified technicians. Compassionate, discreet service available 24/7.',
+    description: 'Professional trauma scene cleanup. IICRC-certified technicians. Compassionate, discreet service. Request help online 24/7.',
     images: ['/images/optimised/process/3D Hazardous Cleaning.png'] },
   alternates: {
     canonical: '/services/trauma-cleanup' },

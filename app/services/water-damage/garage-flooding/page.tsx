@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Garage Flood Cleanup',
-  description: 'Professional garage flood cleanup services across Australia. 24/7 emergency response for garage water damage, carport flooding.',
+  description: 'Professional garage flood cleanup services across Australia. Request help online 24/7 for garage water damage, carport flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/garage-flooding',
   },

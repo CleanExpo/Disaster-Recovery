@@ -7,7 +7,7 @@ import { NAP } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Mould Remediation Geelong | IICRC S520 Coastal Humidity & Heritage Buildings',
   description:
-    'Professional mould remediation across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC S520-certified contractors for coastal humidity mould, post-2010 storm structural mould, and heritage industrial building conversions. 24/7 response.',
+    'Professional mould remediation across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC S520-certified contractors for coastal humidity mould, post-2010 storm structural mould, and heritage industrial building conversions. Lodge your claim online 24/7.',
   keywords:
     'mould remediation geelong, mould removal geelong, black mould geelong, mould heritage building geelong, surf coast mould, bellarine peninsula mould, post-storm mould geelong, geelong mould cost',
   openGraph: {

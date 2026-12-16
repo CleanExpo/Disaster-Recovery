@@ -14,13 +14,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Perth | IICRC-Certified 24/7 Emergency',
+  title: 'Water Damage Restoration Perth | IICRC-Certified Contractors',
   description:
     'Professional water damage restoration across Perth and Western Australia. IICRC S500:2025 certified contractors, priority response. Burst pipes, storm flooding, and water ingress specialists. Lodge your claim 24/7.',
   keywords:
     'water damage restoration perth, water damage perth, burst pipe perth, storm water damage perth, water damage repair perth WA, IICRC perth, flood damage restoration perth',
   openGraph: {
-    title: 'Water Damage Restoration Perth | IICRC-Certified 24/7 Emergency',
+    title: 'Water Damage Restoration Perth | IICRC-Certified Contractors',
     description:
       'Professional water damage restoration across Perth and Western Australia. IICRC S500:2025 certified contractors, priority response.',
     images: [

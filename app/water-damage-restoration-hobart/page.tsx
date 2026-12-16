@@ -16,13 +16,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Hobart | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Hobart | IICRC Certified',
   description:
     'Professional water damage restoration across all Hobart suburbs. IICRC S500:2025 certified contractors. Specialist lime-compatible drying for heritage sandstone properties. Derwent River flooding support. Lodge your claim 24/7.',
   keywords:
     'water damage restoration hobart, water damage hobart, flood damage hobart, burst pipe hobart, water damage tasmania, derwent flooding hobart, heritage water damage hobart, sandstone water damage hobart',
   openGraph: {
-    title: 'Water Damage Restoration Hobart | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Hobart | Request Help Online 24/7',
     description:
       'Emergency water damage restoration across all Hobart suburbs. IICRC S500:2025 certified. Specialist heritage sandstone drying. Derwent River flooding support.',
     images: [

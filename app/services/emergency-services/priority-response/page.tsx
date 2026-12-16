@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Priority Emergency Response',
-  description: 'Professional priority emergency response services across Australia. 24/7 emergency response for rapid deployment, first response.',
+  description: 'Professional priority emergency response services across Australia. Request help online 24/7 for rapid deployment, first response.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/priority-response',
   },

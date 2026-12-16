@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Bushfire Smoke Damage',
-  description: 'Professional bushfire smoke damage services across Australia. 24/7 emergency response for wildfire smoke, outdoor fire damage.',
+  description: 'Professional bushfire smoke damage services across Australia. Request help online 24/7 for wildfire smoke, outdoor fire damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/bushfire-smoke-damage',
   },

@@ -6,7 +6,7 @@ import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Cost Guide Australia 2026',
-  description: 'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'how much does mould remediation cost in australia, mould remediation, mould removal cost, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: `${NAP.url}/guides/cost-guides/how-much-mould-remediation-cost` },
 };

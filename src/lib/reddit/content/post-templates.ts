@@ -1458,7 +1458,7 @@ The IICRC S500:2025 standard (5th Edition, 2021) documents that water damage esc
 ## The $2,750 Emergency Service
 
 Disaster Recovery's $2,750 covers the initial emergency attendance and make-safe scope:
-- 24/7 emergency dispatch of IICRC-certified technician
+- Emergency dispatch of an IICRC-certified technician
 - Initial damage assessment with photos and moisture readings
 - Emergency water extraction with industrial-grade equipment
 - Temporary weatherproofing (tarping, boarding, sealing)

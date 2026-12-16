@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Geelong | Westerly Fronts & Surf Coast 24/7',
+  title: 'Storm Damage Restoration Geelong | Westerly Fronts & Surf Coast',
   description: 'Emergency storm damage restoration across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC-certified contractors for westerly wind damage, Corio industrial buildings, coastal storm events at Torquay and Barwon Heads. Lodge your claim 24/7.',
   keywords: 'storm damage restoration geelong, storm damage geelong, surf coast storm damage, bellarine peninsula storm damage, torquay storm damage, barwon heads storm damage, wind damage geelong, corio industrial storm damage, anglesea storm damage',
   openGraph: {
-    title: 'Storm Damage Restoration Geelong | Westerly Fronts & Surf Coast 24/7',
+    title: 'Storm Damage Restoration Geelong | Westerly Fronts & Surf Coast',
     description: 'Emergency storm damage restoration across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC-certified contractors for westerly wind damage, Corio industrial buildings, coastal storm events at Torquay and Barwon Heads. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Geelong')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

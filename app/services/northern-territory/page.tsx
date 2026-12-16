@@ -11,14 +11,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity'
 import { NAP } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services Northern Territory | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services Northern Territory | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors serving the Northern Territory. Cyclone damage, tropical storm recovery, flood and water damage restoration. Available 24/7 across Darwin, Alice Springs, Katherine and all NT regions.',
+    'IICRC-certified disaster recovery and restoration contractors serving the Northern Territory. Cyclone damage, tropical storm recovery, flood and water damage restoration. Lodge your claim online 24/7 across Darwin, Alice Springs, Katherine and all NT regions.',
   alternates: {
     canonical: `${NAP.url}/services/northern-territory`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services Northern Territory | 24/7',
+    title: 'Disaster Recovery Services Northern Territory | Request Help Online 24/7',
     description:
       'Professional disaster recovery across the Northern Territory. IICRC-certified contractors for cyclone, tropical storm, flood and water damage. Serving Darwin, Alice Springs, Katherine and beyond.',
     url: `${NAP.url}/services/northern-territory`,

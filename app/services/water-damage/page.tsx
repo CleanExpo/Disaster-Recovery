@@ -65,8 +65,8 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration | 24/7 IICRC S500:2025',
-  description: 'Professional water damage restoration following ANSI/IICRC S500:2025 standards. Immediate extraction, structural drying, and mould prevention. Available 24/7. Network contractors target a 60-minute response in metropolitan areas; regional times vary.',
+  title: 'Water Damage Restoration | IICRC S500:2025',
+  description: 'Professional water damage restoration following ANSI/IICRC S500:2025 standards. Immediate extraction, structural drying, and mould prevention. Lodge your claim online 24/7. Network contractors target a 60-minute response in metropolitan areas; regional times vary.',
   keywords: 'water damage restoration, flood cleanup, water extraction, structural drying, IICRC S500:2025, emergency water removal, burst pipe repair, sewage cleanup, basement flooding, water mitigation',
   openGraph: {
     title: 'Emergency Water Damage - IICRC Certified Professionals',

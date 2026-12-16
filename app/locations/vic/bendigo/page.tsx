@@ -5,8 +5,8 @@ import { getLocationSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Bendigo | 24/7 Emergency VIC',
-  description: '24/7 disaster recovery in Bendigo, Victoria. Water damage, fire restoration, mould removal. Lodge a claim online 24/7.' ,
+  title: 'Disaster Recovery Bendigo | Emergency Restoration VIC',
+  description: 'Disaster recovery in Bendigo, Victoria. Water damage, fire restoration, mould removal. Lodge a claim online 24/7.' ,
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/vic/bendigo',
   },

@@ -6,8 +6,8 @@ import { getServiceChildSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Burst Pipe Emergency Services | 24/7',
-  description: 'Emergency burst pipe repair and water damage restoration across Australia. 24/7 response for pipe bursts, leaks, and flooding. IICRC-certified technicians.',
+  title: 'Burst Pipe Emergency Services | Request Help Online 24/7',
+  description: 'Emergency burst pipe repair and water damage restoration across Australia. Request help online 24/7 for pipe bursts, leaks, and flooding. IICRC-certified technicians.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/burst-pipes',
   },

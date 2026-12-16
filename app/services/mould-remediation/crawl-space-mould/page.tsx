@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Crawl Space Mould Treatment',
-  description: 'Professional crawl space mould treatment services across Australia. 24/7 emergency response for subfloor mould, under house mould.',
+  description: 'Professional crawl space mould treatment services across Australia. Request help online 24/7 for subfloor mould, under house mould.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/crawl-space-mould',
   },

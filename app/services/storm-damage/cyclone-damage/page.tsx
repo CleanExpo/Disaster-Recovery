@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Cyclone Damage Restoration',
-  description: 'Professional cyclone damage restoration services across Australia. 24/7 emergency response for tropical cyclone, hurricane damage.',
+  description: 'Professional cyclone damage restoration services across Australia. Request help online 24/7 for tropical cyclone, hurricane damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/cyclone-damage',
   },

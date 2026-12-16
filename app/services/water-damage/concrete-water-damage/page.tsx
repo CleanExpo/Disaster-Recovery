@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Concrete Water Damage Restoration',
-  description: 'Professional concrete water damage restoration services across Australia. 24/7 emergency response for concrete flooding, slab moisture.',
+  description: 'Professional concrete water damage restoration services across Australia. Request help online 24/7 for concrete flooding, slab moisture.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/concrete-water-damage',
   },

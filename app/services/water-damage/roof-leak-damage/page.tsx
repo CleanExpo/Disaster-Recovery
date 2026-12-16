@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Roof Leak Water Damage',
-  description: 'Professional roof leak water damage services across Australia. 24/7 emergency response for roof leaking, storm water damage.',
+  description: 'Professional roof leak water damage services across Australia. Request help online 24/7 for roof leaking, storm water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/roof-leak-damage',
   },

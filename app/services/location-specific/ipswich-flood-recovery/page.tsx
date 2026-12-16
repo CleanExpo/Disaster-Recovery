@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Ipswich Flood Recovery',
-  description: 'Professional ipswich flood recovery services in Queensland. 24/7 emergency response for western flooding, Ipswich restoration.',
+  description: 'Professional ipswich flood recovery services in Queensland. Request help online 24/7 for western flooding, Ipswich restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/ipswich-flood-recovery',
   },

@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Redlands Storm Damage',
-  description: 'Professional redlands storm damage services in Queensland. 24/7 emergency response for bayside damage, island restoration.',
+  description: 'Professional redlands storm damage services in Queensland. Request help online 24/7 for bayside damage, island restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/redlands-storm-damage',
   },

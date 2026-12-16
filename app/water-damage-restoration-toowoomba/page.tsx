@@ -13,11 +13,11 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Toowoomba | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Toowoomba | IICRC Certified',
   description: 'Professional water damage restoration across Toowoomba and the Darling Downs. IICRC S500:2025 certified contractors. priority response. Burst pipes, storm flooding, insurance claims. Lodge 24/7.',
   keywords: 'water damage restoration toowoomba, water damage toowoomba, flood damage toowoomba, burst pipe toowoomba, darling downs water damage, IICRC toowoomba, storm damage toowoomba',
   openGraph: {
-    title: 'Water Damage Restoration Toowoomba | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Toowoomba | Request Help Online 24/7',
     description: 'Emergency water damage restoration across Toowoomba and the Darling Downs. IICRC S500:2025 certified. priority response.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Toowoomba')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

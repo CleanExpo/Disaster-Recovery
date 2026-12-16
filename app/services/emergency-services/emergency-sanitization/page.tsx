@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency Sanitisation',
-  description: 'Professional emergency sanitisation services across Australia. 24/7 emergency response for urgent disinfection, contamination control.',
+  description: 'Professional emergency sanitisation services across Australia. Request help online 24/7 for urgent disinfection, contamination control.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/emergency-sanitization',
   },

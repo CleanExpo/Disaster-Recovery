@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Timber Mould Treatment',
-  description: 'Professional timber mould treatment services across Australia. 24/7 emergency response for wood rot, structural mould.',
+  description: 'Professional timber mould treatment services across Australia. Request help online 24/7 for wood rot, structural mould.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/timber-mould',
   },

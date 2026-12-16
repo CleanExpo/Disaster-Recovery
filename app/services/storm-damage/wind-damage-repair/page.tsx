@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Wind Damage Restoration',
-  description: 'Professional wind damage restoration services across Australia. 24/7 emergency response for cyclone damage, storm wind repair.',
+  description: 'Professional wind damage restoration services across Australia. Request help online 24/7 for cyclone damage, storm wind repair.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/wind-damage-repair',
   },

@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Perth | Hail, Wind and Roof Damage 24/7',
+  title: 'Storm Damage Restoration Perth | Hail, Wind and Roof Damage',
   description: 'Emergency storm damage restoration across Perth. IICRC-certified contractors for hail damage, wind damage, roof repairs, and structural make-safe. priority response. Lodge your claim 24/7.',
   keywords: 'storm damage restoration perth, storm damage perth, hail damage perth, roof damage perth, wind damage perth WA, storm restoration perth, cyclone damage perth',
   openGraph: {
-    title: 'Storm Damage Restoration Perth | Hail, Wind and Roof Damage 24/7',
+    title: 'Storm Damage Restoration Perth | Hail, Wind and Roof Damage',
     description: 'Emergency storm damage restoration across Perth. IICRC-certified contractors for hail damage, wind damage, roof repairs, and structural make-safe. priority response. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Perth')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

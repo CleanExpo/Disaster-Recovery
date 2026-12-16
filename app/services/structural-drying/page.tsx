@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Structural Drying Services | Professional Water Extraction',
-    description: 'Expert structural drying services. Industrial dehumidifiers, air movers, and professional moisture monitoring available 24/7.',
+    description: 'Expert structural drying services. Industrial dehumidifiers, air movers, and professional moisture monitoring. Request help online 24/7.',
   },
   alternates: {
     canonical: '/services/structural-drying' },

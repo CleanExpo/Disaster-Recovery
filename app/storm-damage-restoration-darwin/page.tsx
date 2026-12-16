@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Darwin | Cyclone & Wet Season Storm Damage 24/7',
+  title: 'Storm Damage Restoration Darwin | Cyclone & Wet Season Storm Damage',
   description: 'Emergency storm damage restoration across Darwin and the NT. IICRC-certified contractors for cyclone structural damage, Wet Season storm damage, highset home repairs, and lightning strike events. TC Maila watch zone — lodge your claim 24/7.',
   keywords: 'storm damage restoration darwin, cyclone damage darwin, TC Maila darwin, storm damage NT, wet season storm damage darwin, cyclone repair darwin, storm restoration northern territory, highset home storm damage darwin',
   openGraph: {
-    title: 'Storm Damage Restoration Darwin | Cyclone & Wet Season Storm Damage 24/7',
+    title: 'Storm Damage Restoration Darwin | Cyclone & Wet Season Storm Damage',
     description: 'Emergency storm damage restoration across Darwin and the NT. IICRC-certified contractors for cyclone structural damage, Wet Season storm damage, highset home repairs, and lightning strike events. TC Maila watch zone — lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Darwin')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
