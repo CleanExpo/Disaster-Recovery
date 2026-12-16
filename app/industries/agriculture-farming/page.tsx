@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Agriculture & Farming Disaster Recovery',
-  description: 'Farm and agricultural facility disaster recovery including livestock areas and crop storage. 24/7 emergency response, IICRC-certified, rapid, IICRC-certified restoration.',
+  description: 'Farm and agricultural facility disaster recovery including livestock areas and crop storage. IICRC-certified restoration. Request help online 24/7.',
   keywords: ["farm disaster recovery","agricultural restoration","rural property cleanup"],
   alternates: { canonical: 'https://disasterrecovery.com.au/industries/agriculture-farming' },
 };

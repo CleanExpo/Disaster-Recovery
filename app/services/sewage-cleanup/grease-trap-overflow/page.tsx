@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Grease Trap Overflow',
-  description: 'Professional grease trap overflow services across Australia. 24/7 emergency response for commercial kitchen, grease spill.',
+  description: 'Professional grease trap overflow services across Australia. Request help online 24/7 for commercial kitchen, grease spill.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/grease-trap-overflow',
   },

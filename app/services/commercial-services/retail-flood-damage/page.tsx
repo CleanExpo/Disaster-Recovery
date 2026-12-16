@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Retail Store Flood Recovery',
-  description: 'Professional retail store flood recovery services across Australia. 24/7 emergency response for shop flooding, retail water damage.',
+  description: 'Professional retail store flood recovery services across Australia. Request help online 24/7 for shop flooding, retail water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/commercial-services/retail-flood-damage',
   },

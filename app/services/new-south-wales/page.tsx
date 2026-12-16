@@ -6,14 +6,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services New South Wales | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services New South Wales | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors across New South Wales. Flood damage, storm damage, fire and water restoration. Available 24/7 across Sydney, Newcastle, Wollongong and regional NSW.',
+    'IICRC-certified disaster recovery and restoration contractors across New South Wales. Flood damage, storm damage, fire and water restoration. Lodge your claim online 24/7 across Sydney, Newcastle, Wollongong and regional NSW.',
   alternates: {
     canonical: `${NAP.url}/services/new-south-wales`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services New South Wales | 24/7',
+    title: 'Disaster Recovery Services New South Wales | Request Help Online 24/7',
     description:
       'Professional disaster recovery across NSW. IICRC-certified contractors for flood, storm, fire and water damage. Sydney, Newcastle, Wollongong and all regional areas.',
     url: `${NAP.url}/services/new-south-wales`,

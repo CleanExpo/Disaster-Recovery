@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Toilet Sewage Backup Cleanup',
-  description: 'Professional toilet sewage backup cleanup services across Australia. 24/7 emergency response for toilet overflow, bathroom sewage.',
+  description: 'Professional toilet sewage backup cleanup services across Australia. Request help online 24/7 for toilet overflow, bathroom sewage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/toilet-backup',
   },

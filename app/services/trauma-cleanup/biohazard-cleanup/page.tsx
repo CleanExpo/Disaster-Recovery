@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Biohazard Cleanup After Trauma | IICRC S540 Certified',
-    description: 'Specialised biohazard decontamination following trauma events. IICRC S540-certified technicians available 24/7 Australia-wide.',
+    description: 'Specialised biohazard decontamination following trauma events. IICRC S540-certified technicians. Request help online 24/7 Australia-wide.',
     images: [
       {
         url: '/images/optimised/process/3D Hazardous Cleaning.png',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Biohazard Cleanup After Trauma | IICRC S540 Certified',
-    description: 'Specialised biohazard cleanup after trauma events. S540-certified decontamination available 24/7 Australia-wide.',
+    description: 'Specialised biohazard cleanup after trauma events. S540-certified decontamination. Request help online 24/7 Australia-wide.',
     images: ['/images/optimised/process/3D Hazardous Cleaning.png'] },
   alternates: {
     canonical: '/services/trauma-cleanup/biohazard-cleanup' },

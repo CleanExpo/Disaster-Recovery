@@ -17,13 +17,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Mould Remediation Perth | IICRC-Certified 24/7 Emergency',
+  title: 'Mould Remediation Perth | IICRC-Certified Contractors',
   description:
     'Professional mould remediation across Perth. IICRC-certified contractors for post-winter-flooding, post-fire, and water-damage mould. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
   keywords:
     'mould remediation perth, mould removal perth, black mould perth, mould after flooding perth, mould inspection perth, toxic mould perth, mould remediation perth hills, fibro mould perth',
   openGraph: {
-    title: 'Mould Remediation Perth | IICRC-Certified 24/7 Emergency',
+    title: 'Mould Remediation Perth | IICRC-Certified Contractors',
     description:
       'Professional mould remediation across Perth. IICRC-certified contractors for post-winter-flooding, post-fire, and water-damage mould. HEPA remediation, 48-hour response.',
     images: [

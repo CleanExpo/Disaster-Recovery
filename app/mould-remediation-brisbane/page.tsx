@@ -15,13 +15,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Mould Remediation Brisbane | IICRC-Certified 24/7 Emergency',
+  title: 'Mould Remediation Brisbane | IICRC-Certified Contractors',
   description:
     'Professional mould remediation across Brisbane. IICRC-certified contractors for post-flood, post-Alfred, and post-water damage mould. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
   keywords:
     'mould remediation brisbane, mould removal brisbane, black mould brisbane, mould after flooding brisbane, alfred mould brisbane, mould inspection brisbane, toxic mould brisbane',
   openGraph: {
-    title: 'Mould Remediation Brisbane | IICRC-Certified 24/7 Emergency',
+    title: 'Mould Remediation Brisbane | IICRC-Certified Contractors',
     description:
       'Professional mould remediation across Brisbane. IICRC-certified contractors for post-flood, post-Alfred, and post-water damage mould. HEPA remediation, 48-hour response.',
     images: [

@@ -5,7 +5,7 @@ import { MapPin } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery SA | 24/7 Emergency Services South Australia',
+  title: 'Disaster Recovery SA | Emergency Restoration Services South Australia',
   description:
     'IICRC-certified disaster recovery across South Australia. Bushfire, storm, flood and water damage restoration in Adelaide, Mount Gambier, Port Augusta and all SA regions. Lodge a claim online 24/7.',
   keywords: [
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'mould remediation South Australia',
     'insurance claim restoration SA',
     'IICRC certified South Australia',
-    '24/7 emergency disaster recovery SA',
+    'emergency disaster recovery SA',
     'Eyre Peninsula bushfire recovery',
   ],
   alternates: {

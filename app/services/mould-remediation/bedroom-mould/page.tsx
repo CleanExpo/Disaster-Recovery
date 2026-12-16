@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Bedroom Mould Remediation',
-  description: 'Professional bedroom mould remediation services across Australia. 24/7 emergency response for sleeping area mould, health risks.',
+  description: 'Professional bedroom mould remediation services across Australia. Request help online 24/7 for sleeping area mould, health risks.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/bedroom-mould',
   },

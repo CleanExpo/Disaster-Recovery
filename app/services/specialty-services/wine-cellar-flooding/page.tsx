@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Wine Cellar Flood Recovery',
-  description: 'Professional wine cellar flood recovery services across Australia. 24/7 emergency response for wine storage, cellar water damage.',
+  description: 'Professional wine cellar flood recovery services across Australia. Request help online 24/7 for wine storage, cellar water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/wine-cellar-flooding',
   },

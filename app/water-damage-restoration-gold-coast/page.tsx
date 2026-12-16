@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Gold Coast | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Gold Coast | IICRC Certified',
   description: 'Professional water damage restoration across the Gold Coast. IICRC S500:2025 certified contractors respond as quickly as possible. Burst pipes, storm flooding, Ex-TC Alfred recovery. Lodge 24/7.',
   keywords: 'water damage restoration gold coast, water damage gold coast, flood damage gold coast, burst pipe gold coast, water damage repair gold coast, IICRC gold coast, alfred water damage gold coast, structural drying gold coast',
   openGraph: {
-    title: 'Water Damage Restoration Gold Coast | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Gold Coast | Request Help Online 24/7',
     description: 'Emergency water damage restoration across the Gold Coast. IICRC S500:2025 certified. priority response. Ex-TC Alfred recovery support.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Gold Coast')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

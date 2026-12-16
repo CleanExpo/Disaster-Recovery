@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Logan Water Damage Services',
-  description: 'Professional logan water damage services services in Queensland. 24/7 emergency response for Logan flooding, southern Brisbane.',
+  description: 'Professional logan water damage services services in Queensland. Request help online 24/7 for Logan flooding, southern Brisbane.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/logan-water-damage',
   },

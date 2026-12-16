@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Retail & Shopping Centre Disaster Recovery',
-  description: 'Rapid restoration for retail stores and shopping centres to minimise business interruption. 24/7 emergency response, IICRC-certified, rapid, IICRC-certified restoration.',
+  description: 'Rapid restoration for retail stores and shopping centres to minimise business interruption. IICRC-certified restoration. Request help online 24/7.',
   keywords: ["retail disaster recovery","shopping centre restoration","store cleanup"],
   alternates: { canonical: 'https://disasterrecovery.com.au/industries/retail-shopping' },
 };

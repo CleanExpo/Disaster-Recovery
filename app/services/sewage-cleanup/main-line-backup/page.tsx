@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Main Sewer Line Backup',
-  description: 'Professional main sewer line backup services across Australia. 24/7 emergency response for sewer blockage, main drain backup.',
+  description: 'Professional main sewer line backup services across Australia. Request help online 24/7 for sewer blockage, main drain backup.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/main-line-backup',
   },

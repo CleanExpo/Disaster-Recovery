@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Rockhampton | 24/7 IICRC Certified',
+  title: 'Storm Damage Restoration Rockhampton | IICRC Certified',
   description: 'Storm damage restoration across Rockhampton and Central Queensland. IICRC-certified contractors. Cyclone-driven storm, hail, and flood events. priority emergency response.',
   keywords: 'storm damage restoration rockhampton, cyclone damage rockhampton, storm rockhampton, central queensland storm restoration, rocky storm damage',
   openGraph: {
-    title: 'Storm Damage Restoration Rockhampton | 24/7 IICRC Certified',
+    title: 'Storm Damage Restoration Rockhampton | IICRC Certified',
     description: 'Storm damage restoration across Rockhampton and Central Queensland. IICRC-certified contractors. Cyclone-driven storm, hail, and flood events. priority emergency response.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Rockhampton')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

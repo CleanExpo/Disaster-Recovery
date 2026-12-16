@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency Plumbing Services',
-  description: 'Professional emergency plumbing services services across Australia. 24/7 emergency response for burst pipe repair, leak stop.',
+  description: 'Professional emergency plumbing services services across Australia. Request help online 24/7 for burst pipe repair, leak stop.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/emergency-plumbing',
   },

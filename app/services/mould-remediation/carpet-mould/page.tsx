@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Carpet Mould Remediation',
-  description: 'Professional carpet mould remediation services across Australia. 24/7 emergency response for mouldy carpet, underlay mould.',
+  description: 'Professional carpet mould remediation services across Australia. Request help online 24/7 for mouldy carpet, underlay mould.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/carpet-mould',
   },

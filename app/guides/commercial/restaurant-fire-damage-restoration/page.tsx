@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Restaurant Kitchen Fire Damage Restoration',
-  description: 'Expert answers and solutions for "restaurant kitchen fire damage restoration". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "restaurant kitchen fire damage restoration". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'restaurant kitchen fire damage restoration, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/commercial/restaurant-fire-damage-restoration' },
 };

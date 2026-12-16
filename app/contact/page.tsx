@@ -7,16 +7,16 @@ import Script from 'next/script';
 const ModernContactPage = dynamic(() => import('./ContactClient'));
 
 export const metadata: Metadata = {
-  title: 'Contact Us | 24/7 Emergency Line',
+  title: 'Contact Us | Request Help Online 24/7',
   description:
-    'Get immediate emergency help for property damage. Contact our 24/7 online response team. Certified restoration specialists respond as soon as a certified contractor is confirmed for your area.',
+    'Get immediate emergency help for property damage. Lodge your request online 24/7; the contractor confirms timing for your area.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/contact',
   },
   openGraph: {
-    title: 'Contact Us | 24/7 Emergency Line',
+    title: 'Contact Us | Request Help Online 24/7',
     description:
-      'Get immediate emergency help for property damage. 24/7 online response with certified restoration specialists.',
+      'Get immediate emergency help for property damage. Lodge your request online 24/7; the contractor confirms timing for your area.',
     type: 'website',
   },
 };

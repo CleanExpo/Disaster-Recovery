@@ -3,9 +3,9 @@ import { Zap } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: '24/7 Emergency Restoration',
+  title: 'Emergency Restoration | Request Help Online 24/7',
   description:
-    'Disaster Recovery connects property owners with IICRC-certified restoration contractors. 24/7 emergency response for water, fire, storm, and mould damage.',
+    'Disaster Recovery connects property owners with IICRC-certified restoration contractors. Request help online 24/7 for water, fire, storm, and mould damage.',
   robots: { index: false, follow: false },
 };
 

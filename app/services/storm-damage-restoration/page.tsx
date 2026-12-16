@@ -22,9 +22,9 @@ import {
 // SEO Metadata with AI optimisation
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = generateSEO({
-  title: 'Storm Damage Restoration | 24/7 Emergency',
+  title: 'Storm Damage Restoration | Emergency Restoration',
   description:
-    'Australia-wide storm damage restoration — emergency response for cyclone damage, hail damage, wind damage, roof damage and fallen trees. IICRC-certified contractors, claims-ready documentation, 24/7 availability. Start your claim online now.',
+    'Australia-wide storm damage restoration — emergency response for cyclone damage, hail damage, wind damage, roof damage and fallen trees. IICRC-certified contractors, claims-ready documentation, online claim lodgement 24/7. Start your claim online now.',
   keywords: [
     'storm damage restoration',
     'cyclone damage repair',
@@ -43,7 +43,7 @@ export const metadata: Metadata = generateSEO({
   ],
   canonical: 'https://disasterrecovery.com.au/services/storm-damage-restoration',
   openGraph: {
-    title: 'Storm Damage Restoration Australia — 24/7 Emergency Response',
+    title: 'Storm Damage Restoration Australia — Request Help Online 24/7',
     description:
       'IICRC-certified storm damage restoration across Australia. Emergency make-safe, roof repairs, hail and cyclone damage, full insurance claim support.',
     images: [

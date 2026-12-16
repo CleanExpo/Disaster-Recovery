@@ -6,14 +6,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services South Australia | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services South Australia | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors across South Australia. Storm damage, hail damage, flood recovery and bushfire restoration. Available 24/7 across Adelaide metro and all regional SA.',
+    'IICRC-certified disaster recovery and restoration contractors across South Australia. Storm damage, hail damage, flood recovery and bushfire restoration. Lodge your claim online 24/7 across Adelaide metro and all regional SA.',
   alternates: {
     canonical: `${NAP.url}/services/south-australia`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services South Australia | 24/7',
+    title: 'Disaster Recovery Services South Australia | Request Help Online 24/7',
     description:
       'Professional disaster recovery across South Australia. IICRC-certified contractors for storm, hail, flood and bushfire damage. Adelaide metro and all regional SA.',
     url: `${NAP.url}/services/south-australia`,

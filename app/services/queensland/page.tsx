@@ -6,14 +6,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services Queensland | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services Queensland | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors across Queensland. Flood damage, cyclone recovery, storm damage, fire and water restoration. Available 24/7 across all declared DRFA regions.',
+    'IICRC-certified disaster recovery and restoration contractors across Queensland. Flood damage, cyclone recovery, storm damage, fire and water restoration. Lodge your claim online 24/7 across all declared DRFA regions.',
   alternates: {
     canonical: `${NAP.url}/services/queensland`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services Queensland | 24/7',
+    title: 'Disaster Recovery Services Queensland | Request Help Online 24/7',
     description:
       'Professional disaster recovery across Queensland. IICRC-certified contractors for flood, cyclone, storm and fire damage. DRFA-supported regions covered.',
     url: `${NAP.url}/services/queensland`,

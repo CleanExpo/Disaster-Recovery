@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Kitchen Fire Damage Restoration',
-  description: 'Professional kitchen fire damage restoration services across Australia. 24/7 emergency response for cooking fire, kitchen smoke damage.',
+  description: 'Professional kitchen fire damage restoration services across Australia. Request help online 24/7 for cooking fire, kitchen smoke damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/kitchen-fire-damage',
   },

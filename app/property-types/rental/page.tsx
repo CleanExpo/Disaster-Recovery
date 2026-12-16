@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Rental Properties Disaster Recovery',
-  description: 'Specialised disaster recovery for rental properties. Investment and rental homes. IICRC-certified, 24/7 response.',
+  description: 'Specialised disaster recovery for rental properties. Investment and rental homes. IICRC-certified. Lodge your claim online 24/7.',
   alternates: { canonical: 'https://disasterrecovery.com.au/property-types/rental' },
 };
 

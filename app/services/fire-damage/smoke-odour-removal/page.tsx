@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Smoke Odour Removal Services',
-  description: 'Professional smoke odour removal services services across Australia. 24/7 emergency response for smoke smell, fire odour elimination.',
+  description: 'Professional smoke odour removal services services across Australia. Request help online 24/7 for smoke smell, fire odour elimination.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/smoke-odour-removal',
   },

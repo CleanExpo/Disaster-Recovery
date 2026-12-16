@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Rural Properties Disaster Recovery',
-  description: 'Specialised disaster recovery for rural properties. Farms and country properties. IICRC-certified, 24/7 response.',
+  description: 'Specialised disaster recovery for rural properties. Farms and country properties. IICRC-certified. Lodge your claim online 24/7.',
   alternates: { canonical: 'https://disasterrecovery.com.au/property-types/rural' },
 };
 

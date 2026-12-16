@@ -5,7 +5,7 @@ import { MapPin, AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery WA | 24/7 Emergency Services Western Australia',
+  title: 'Disaster Recovery WA | Emergency Restoration Services Western Australia',
   description:
     'IICRC-certified disaster recovery across Western Australia. Cyclone, bushfire, storm and water damage restoration in Perth, Bunbury, Geraldton and all WA regions. Lodge a claim online 24/7.',
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'insurance claim restoration Western Australia',
     'IICRC certified WA',
     'Cyclone Narelle recovery',
-    '24/7 emergency disaster recovery WA',
+    'emergency disaster recovery WA',
   ],
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/wa',

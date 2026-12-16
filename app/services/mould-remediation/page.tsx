@@ -16,7 +16,7 @@ import {  Clock, Shield, AlertTriangle, CheckCircle, ArrowRight, Wind, Microscop
 // SEO Metadata with AI optimisation
 export const metadata: Metadata = generateSEO({
   title: 'Mould Remediation Services | IICRC Certified',
-  description: 'Expert mould remediation and removal across Australia. IICRC-certified mould inspection, testing, and complete removal. Health-focused solutions with 24/7 response.',
+  description: 'Expert mould remediation and removal across Australia. IICRC-certified mould inspection, testing, and complete removal. Health-focused solutions Request help online 24/7.',
   keywords: [
     'mould remediation',
     'mould removal services',

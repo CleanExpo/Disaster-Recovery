@@ -115,7 +115,7 @@ export async function GET(request: NextRequest) {
         ? `Emergency Restoration in ${city}`
         : service
           ? service
-          : '24/7 Emergency Restoration Services';
+          : 'Emergency Restoration Services';
 
   return new ImageResponse(
     <div
@@ -147,7 +147,7 @@ export async function GET(request: NextRequest) {
             padding: '8px 20px',
           }}
         >
-          <div style={{ color: 'white', fontSize: 18, fontWeight: 700 }}>24/7 EMERGENCY</div>
+          <div style={{ color: 'white', fontSize: 18, fontWeight: 700 }}>LODGE ONLINE 24/7</div>
         </div>
       </div>
 
@@ -178,7 +178,6 @@ export async function GET(request: NextRequest) {
       >
         {[
           { label: 'IICRC Certified', value: '100%' },
-          { label: 'Response Time', value: '60 min' },
           { label: 'Coverage', value: 'Nationwide' },
           { label: 'Liability', value: '$20M+' },
         ].map(({ label, value }) => (

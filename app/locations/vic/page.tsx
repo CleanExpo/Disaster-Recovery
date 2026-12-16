@@ -5,7 +5,7 @@ import { MapPin, AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Victoria | 24/7 Emergency Services VIC',
+  title: 'Disaster Recovery Victoria | Emergency Restoration Services VIC',
   description:
     'IICRC-certified disaster recovery across Victoria. Bushfire, storm, flood and water damage restoration in Melbourne, Geelong, Ballarat and all VIC regions. Lodge a claim online 24/7.',
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'insurance claim restoration Victoria',
     'IICRC certified Victoria',
     'Victoria bushfire 2025 2026 recovery',
-    '24/7 emergency disaster recovery VIC',
+    'emergency disaster recovery VIC',
   ],
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/vic',

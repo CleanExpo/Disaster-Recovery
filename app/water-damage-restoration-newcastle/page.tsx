@@ -15,11 +15,11 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Newcastle | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Newcastle | IICRC Certified',
   description: 'Professional water damage restoration across Newcastle and the Hunter region. IICRC S500:2025 certified contractors respond as quickly as possible. Hunter River flooding, east coast low storm damage, burst pipes. Lodge your claim 24/7.',
   keywords: 'water damage restoration newcastle, water damage newcastle, flood damage newcastle, burst pipe newcastle, hunter valley flood damage, maitland flood damage, water damage repair newcastle, IICRC newcastle, east coast low water damage',
   openGraph: {
-    title: 'Water Damage Restoration Newcastle | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Newcastle | Request Help Online 24/7',
     description: 'Emergency water damage restoration across Newcastle and the Hunter region. IICRC S500:2025 certified. priority response. Hunter River flood and east coast low storm damage specialists.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Newcastle')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

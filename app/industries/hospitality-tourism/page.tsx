@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Hospitality & Tourism Disaster Recovery',
-  description: 'Hotel, resort, and tourism facility disaster recovery nationwide. 24/7 emergency response, IICRC-certified, rapid, IICRC-certified restoration.',
+  description: 'Hotel, resort, and tourism facility disaster recovery nationwide. IICRC-certified restoration. Request help online 24/7.',
   keywords: ["hotel disaster recovery","resort restoration","tourism facility cleanup"],
   alternates: { canonical: 'https://disasterrecovery.com.au/industries/hospitality-tourism' },
 };

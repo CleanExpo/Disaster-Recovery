@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Grey Water Damage Cleanup',
-  description: 'Professional grey water damage cleanup services across Australia. 24/7 emergency response for washing machine water, sink overflow.',
+  description: 'Professional grey water damage cleanup services across Australia. Request help online 24/7 for washing machine water, sink overflow.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/grey-water-cleanup',
   },

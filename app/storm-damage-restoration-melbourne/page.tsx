@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Melbourne | Hail, Wind & Roof Damage 24/7',
+  title: 'Storm Damage Restoration Melbourne | Hail, Wind & Roof Damage',
   description: 'Emergency storm damage restoration across Melbourne. IICRC-certified contractors for hail damage, roof repairs, wind damage, and structural make-safe. Melbourne storm season response. Lodge your claim 24/7.',
   keywords: 'storm damage restoration melbourne, storm damage melbourne, hail damage melbourne, roof damage melbourne, wind damage melbourne, storm restoration victoria, storm damage repair melbourne',
   openGraph: {
-    title: 'Storm Damage Restoration Melbourne | Hail, Wind & Roof Damage 24/7',
+    title: 'Storm Damage Restoration Melbourne | Hail, Wind & Roof Damage',
     description: 'Emergency storm damage restoration across Melbourne. IICRC-certified contractors for hail damage, roof repairs, wind damage, and structural make-safe. Melbourne storm season response. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Melbourne')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

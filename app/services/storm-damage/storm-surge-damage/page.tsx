@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Storm Surge Flood Damage',
-  description: 'Professional storm surge flood damage services across Australia. 24/7 emergency response for coastal flooding, tidal damage.',
+  description: 'Professional storm surge flood damage services across Australia. Request help online 24/7 for coastal flooding, tidal damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/storm-surge-damage',
   },

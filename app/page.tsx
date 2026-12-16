@@ -5,16 +5,16 @@ import { App3CollectionNotice } from '@/components/privacy/App3CollectionNotice'
 import { generateHowToSchema } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery | 24/7 Emergency Restoration Services',
+  title: 'Disaster Recovery | Emergency Restoration Services',
   description:
-    'Emergency water damage, fire, mould & storm restoration across Australia. IICRC-certified contractors, priority emergency response, 24/7. Lodge a claim online.',
+    'Emergency water damage, fire, mould & storm restoration across Australia. IICRC-certified contractors, request help online 24/7. Lodge a claim online.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au',
   },
   openGraph: {
-    title: 'Disaster Recovery | 24/7 Emergency Restoration Services',
+    title: 'Disaster Recovery | Emergency Restoration Services',
     description:
-      'Emergency restoration for water damage, fire, mould & storm. IICRC-certified, priority emergency response, 24/7 nationwide.',
+      'Emergency restoration for water damage, fire, mould & storm. IICRC-certified, request help online 24/7 nationwide.',
     type: 'website',
     url: 'https://disasterrecovery.com.au',
   },

@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Washing Machine Flood Damage',
-  description: 'Professional washing machine flood damage services across Australia. 24/7 emergency response for washing machine overflow, laundry flooding.',
+  description: 'Professional washing machine flood damage services across Australia. Request help online 24/7 for washing machine overflow, laundry flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/washing-machine-flooding',
   },

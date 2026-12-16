@@ -6,14 +6,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services Victoria | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services Victoria | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors across Victoria. Bushfire recovery, flood damage, storm damage, smoke and soot remediation. Available 24/7 across Melbourne metro and all regional Victoria.',
+    'IICRC-certified disaster recovery and restoration contractors across Victoria. Bushfire recovery, flood damage, storm damage, smoke and soot remediation. Lodge your claim online 24/7 across Melbourne metro and all regional Victoria.',
   alternates: {
     canonical: `${NAP.url}/services/victoria`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services Victoria | 24/7',
+    title: 'Disaster Recovery Services Victoria | Request Help Online 24/7',
     description:
       'Professional disaster recovery across Victoria. IICRC-certified contractors for bushfire recovery, flood damage and storm damage. Melbourne metro and all regional Victoria.',
     url: `${NAP.url}/services/victoria`,

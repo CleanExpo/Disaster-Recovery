@@ -6,7 +6,7 @@ import { getServiceChildSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Ceiling Water Damage Repair | 24/7 Response',
+  title: 'Ceiling Water Damage Repair | Request Help Online 24/7',
   description: 'Expert ceiling water damage repair and restoration across Australia. Emergency response for ceiling leaks, sagging, and collapse prevention.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/ceiling-water-damage',

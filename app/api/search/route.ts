@@ -41,7 +41,7 @@ const searchDatabase: SearchResult[] = [
     type: 'service',
     title: 'Emergency Water Damage Restoration',
     description:
-      '24/7 emergency water damage restoration with rapid response. Professional water extraction, structural drying, and mould prevention services.',
+      'Emergency water damage restoration. Professional water extraction, structural drying, and mould prevention services. Request help online 24/7.',
     category: 'Water Damage',
     location: 'Brisbane CBD',
     rating: 4.9,

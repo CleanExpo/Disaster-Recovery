@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Dishwasher Leak Water Damage',
-  description: 'Professional dishwasher leak water damage services across Australia. 24/7 emergency response for dishwasher flooding, kitchen water damage.',
+  description: 'Professional dishwasher leak water damage services across Australia. Request help online 24/7 for dishwasher flooding, kitchen water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/dishwasher-leaks',
   },

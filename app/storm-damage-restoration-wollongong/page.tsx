@@ -5,12 +5,12 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Wollongong | Escarpment, ECL & Coastal Damage 24/7',
-  description: 'Emergency storm damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for east coast low damage, escarpment flooding, coastal structural damage, and make-safe. 24/7 response.',
+  title: 'Storm Damage Restoration Wollongong | Escarpment, ECL & Coastal Damage',
+  description: 'Emergency storm damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for east coast low damage, escarpment flooding, coastal structural damage, and make-safe. Lodge your claim online 24/7.',
   keywords: 'storm damage restoration wollongong, storm damage wollongong, illawarra storm damage, east coast low wollongong, escarpment flooding, coastal storm damage wollongong, wind damage wollongong, roof damage wollongong',
   openGraph: {
-    title: 'Storm Damage Restoration Wollongong | Escarpment, ECL & Coastal Damage 24/7',
-    description: 'Emergency storm damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for east coast low damage, escarpment flooding, coastal structural damage, and make-safe. 24/7 response.',
+    title: 'Storm Damage Restoration Wollongong | Escarpment, ECL & Coastal Damage',
+    description: 'Emergency storm damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for east coast low damage, escarpment flooding, coastal structural damage, and make-safe. Lodge your claim online 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Wollongong')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },

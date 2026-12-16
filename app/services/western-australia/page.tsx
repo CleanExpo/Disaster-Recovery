@@ -6,14 +6,14 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Services Western Australia | 24/7 IICRC-Certified',
+  title: 'Disaster Recovery Services Western Australia | IICRC-Certified',
   description:
-    'IICRC-certified disaster recovery and restoration contractors across Western Australia. Cyclone recovery, storm damage, flood restoration and bushfire recovery. Available 24/7 across Perth metro and all regional WA.',
+    'IICRC-certified disaster recovery and restoration contractors across Western Australia. Cyclone recovery, storm damage, flood restoration and bushfire recovery. Lodge your claim online 24/7 across Perth metro and all regional WA.',
   alternates: {
     canonical: `${NAP.url}/services/western-australia`,
   },
   openGraph: {
-    title: 'Disaster Recovery Services Western Australia | 24/7',
+    title: 'Disaster Recovery Services Western Australia | Request Help Online 24/7',
     description:
       'Professional disaster recovery across Western Australia. IICRC-certified contractors for cyclone, storm, flood and bushfire damage. Perth metro and all regional WA.',
     url: `${NAP.url}/services/western-australia`,

@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Storm Window Damage',
-  description: 'Professional storm window damage services across Australia. 24/7 emergency response for broken windows, glass damage.',
+  description: 'Professional storm window damage services across Australia. Request help online 24/7 for broken windows, glass damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/window-storm-damage',
   },

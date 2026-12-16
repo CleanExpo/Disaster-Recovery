@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Documenting Water Damage for Insurance Claims',
-  description: 'Expert answers and solutions for "how to document water damage for insurance claim". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "how to document water damage for insurance claim". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'how to document water damage for insurance claim, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/insurance/document-water-damage-insurance' },
 };

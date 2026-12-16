@@ -5,8 +5,8 @@ import { getDisasterSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Major Flood Recovery Services | 24/7',
-  description: 'Comprehensive flood damage restoration, water extraction, and mould prevention across Australia. 24/7 emergency response with IICRC-certified contractors.',
+  title: 'Major Flood Recovery Services | Request Help Online 24/7',
+  description: 'Comprehensive flood damage restoration, water extraction, and mould prevention across Australia. Request help online 24/7. Work is carried out by IICRC-certified contractors.',
   keywords: ["flood recovery","water damage restoration","flood cleanup"],
   alternates: { canonical: 'https://disasterrecovery.com.au/disasters/flood-recovery' },
 };

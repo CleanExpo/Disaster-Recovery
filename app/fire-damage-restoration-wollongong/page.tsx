@@ -5,15 +5,15 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Fire Damage Restoration Wollongong | 24/7 Emergency Response',
+  title: 'Fire Damage Restoration Wollongong | Request Help Online 24/7',
   description:
-    'Emergency fire damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for Escarpment BAL zone bushfire damage, BlueScope industrial fire scenarios, and heritage terrace restoration. Available 24/7.',
+    'Emergency fire damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for Escarpment BAL zone bushfire damage, BlueScope industrial fire scenarios, and heritage terrace restoration. Lodge your claim online 24/7.',
   keywords:
     'fire damage restoration wollongong, fire damage wollongong, smoke damage wollongong, illawarra escarpment bushfire, bal zone fire damage, port kembla fire damage, wollongong terrace fire restoration',
   openGraph: {
-    title: 'Fire Damage Restoration Wollongong | 24/7 Emergency Response',
+    title: 'Fire Damage Restoration Wollongong | Request Help Online 24/7',
     description:
-      'Emergency fire damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for Escarpment BAL zone bushfire damage, BlueScope industrial fire scenarios, and heritage terrace restoration. Available 24/7.',
+      'Emergency fire damage restoration across Wollongong and the Illawarra. IICRC-certified contractors for Escarpment BAL zone bushfire damage, BlueScope industrial fire scenarios, and heritage terrace restoration. Lodge your claim online 24/7.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Fire+Damage+Restoration&city=Wollongong&service=fire-damage-restoration`,

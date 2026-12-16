@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
-  description: 'The page you are looking for could not be found. Browse our disaster recovery services or lodge a claim for 24/7 emergency restoration.',
+  description: 'The page you are looking for could not be found. Browse our disaster recovery services or lodge a claim online 24/7.',
   robots: { index: false, follow: true },
 }
 

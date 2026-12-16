@@ -5,8 +5,8 @@ import { getLocationPageContent, generateLocationSchemas } from '@/lib/location-
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Melbourne | 24/7',
-  description: 'Professional disaster recovery in Melbourne, Victoria. 578.3mm annual rainfall, flash flooding along Maribyrnong River, and bushfire risk in outer suburbs. IICRC-certified contractors for water damage, fire damage, mould remediation. 24/7 emergency response for 4.9M+ residents.',
+  title: 'Disaster Recovery Melbourne | Request Help Online 24/7',
+  description: 'Professional disaster recovery in Melbourne, Victoria. 578.3mm annual rainfall, flash flooding along Maribyrnong River, and bushfire risk in outer suburbs. IICRC-certified contractors for water damage, fire damage, mould remediation. Request help online 24/7 for 4.9M+ residents.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/melbourne',
   },

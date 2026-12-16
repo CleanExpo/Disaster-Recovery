@@ -15,13 +15,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Sunshine Coast | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Sunshine Coast | IICRC Certified',
   description:
     'Professional water damage restoration across the Sunshine Coast. IICRC S500:2025 certified contractors. Ex-TC Alfred recovery support, hinterland seepage, canal estate flooding. Lodge your claim 24/7.',
   keywords:
     'water damage restoration sunshine coast, water damage sunshine coast, flood damage sunshine coast, noosa water damage, maroochydore water damage, caloundra water damage, alfred water damage sunshine coast, IICRC sunshine coast, structural drying sunshine coast',
   openGraph: {
-    title: 'Water Damage Restoration Sunshine Coast | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Sunshine Coast | Request Help Online 24/7',
     description:
       'Emergency water damage restoration across the Sunshine Coast. IICRC S500:2025 certified. Alfred and storm flood claim support. Noosa, Maroochydore, Caloundra, Kawana.',
     images: [

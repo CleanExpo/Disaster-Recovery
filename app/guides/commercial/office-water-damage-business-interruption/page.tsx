@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Office Water Damage: Minimising Business Interruption',
-  description: 'Expert answers and solutions for "office building water damage business interruption". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "office building water damage business interruption". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'office building water damage business interruption, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/commercial/office-water-damage-business-interruption' },
 };

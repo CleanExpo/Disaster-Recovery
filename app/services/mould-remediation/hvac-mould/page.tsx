@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Air Conditioning Mould Removal',
-  description: 'Professional air conditioning mould removal services across Australia. 24/7 emergency response for AC duct mould, HVAC contamination.',
+  description: 'Professional air conditioning mould removal services across Australia. Request help online 24/7 for AC duct mould, HVAC contamination.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/hvac-mould',
   },

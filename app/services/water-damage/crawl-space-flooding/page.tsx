@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Crawl Space Water Removal',
-  description: 'Professional crawl space water removal services across Australia. 24/7 emergency response for under house flooding, subfloor water.',
+  description: 'Professional crawl space water removal services across Australia. Request help online 24/7 for under house flooding, subfloor water.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/crawl-space-flooding',
   },

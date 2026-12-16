@@ -480,7 +480,7 @@ export const IMAGE_LIBRARY: ImageAsset[] = [
       medium: '/images/branding/disaster-recovery-logo-3d-md.webp',
       large: '/images/branding/disaster-recovery-logo-3d-lg.webp'
     },
-    alt: 'Disaster Recovery - 24/7 Emergency Restoration Services | Water, Fire, Mould Damage Specialists'
+    alt: 'Disaster Recovery - Emergency Restoration Services | Water, Fire, Mould Damage Specialists'
   },
   {
     id: 'disaster-recovery-logo-standard',

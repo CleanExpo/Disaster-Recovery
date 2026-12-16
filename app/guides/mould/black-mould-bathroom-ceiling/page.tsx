@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Black Mould on Bathroom Ceiling: Removal Guide',
-  description: 'Expert answers and solutions for "black mould removal bathroom ceiling". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "black mould removal bathroom ceiling". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'black mould removal bathroom ceiling, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/mould/black-mould-bathroom-ceiling' },
 };

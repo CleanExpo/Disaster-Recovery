@@ -5,8 +5,8 @@ import { getDisasterSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Bushfire & Smoke Damage Services | 24/7',
-  description: 'Complete bushfire recovery including smoke damage, soot removal, and structural restoration across Australia. 24/7 emergency response with IICRC-certified contractors.',
+  title: 'Bushfire & Smoke Damage Services | Request Help Online 24/7',
+  description: 'Complete bushfire recovery including smoke damage, soot removal, and structural restoration across Australia. Request help online 24/7. Work is carried out by IICRC-certified contractors.',
   keywords: ["bushfire restoration","smoke damage cleanup","fire recovery"],
   alternates: { canonical: 'https://disasterrecovery.com.au/disasters/bushfire-restoration' },
 };

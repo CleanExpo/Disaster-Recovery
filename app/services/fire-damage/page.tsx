@@ -65,8 +65,8 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
-  title: 'Fire & Smoke Damage Restoration | 24/7 IICRC',
-  description: 'Expert fire and smoke damage restoration services following IICRC S700:2025 standards. Soot removal, smoke odour elimination, structural fire damage repair. 24/7 emergency response via the national contractor network (metro-prioritised; regional times vary).',
+  title: 'Fire & Smoke Damage Restoration | IICRC Certified',
+  description: 'Expert fire and smoke damage restoration services following IICRC S700:2025 standards. Soot removal, smoke odour elimination, structural fire damage repair. Request help online 24/7 via the national contractor network (metro-prioritised; regional times vary).',
   keywords: [
     'fire damage restoration',
     'smoke damage cleanup',
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Fire & Smoke Damage Restoration | IICRC Certified Specialists',
-    description: 'Professional fire and smoke damage restoration following IICRC S700:2025 standards. 24/7 emergency response for complete fire damage recovery.',
+    description: 'Professional fire and smoke damage restoration following IICRC S700:2025 standards. Request help online 24/7 for complete fire damage recovery.',
     images: [
       {
         url: '/images/optimised/damage/3D image of a house fire.png',
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Fire & Smoke Damage Restoration | IICRC Certified',
-    description: 'Expert fire damage restoration services. IICRC S700:2025 certified technicians. 24/7 emergency response via the national contractor network (metro-prioritised; regional times vary).',
+    description: 'Expert fire damage restoration services. IICRC S700:2025 certified technicians. Request help online 24/7 via the national contractor network (metro-prioritised; regional times vary).',
     images: ['/images/optimised/damage/3D image of a house fire.png'] },
   alternates: {
     canonical: '/services/fire-damage' },

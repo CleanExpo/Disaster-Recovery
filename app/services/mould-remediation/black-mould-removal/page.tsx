@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Black Mould Removal | IICRC Certified',
-  description: 'Professional black mould removal services across Australia. 24/7 emergency response for toxic black mould, stachybotrys removal. IICRC S520:2025 certified.',
+  description: 'Professional black mould removal services across Australia. Request help online 24/7 for toxic black mould, stachybotrys removal. IICRC S520:2025 certified.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/black-mould-removal',
   },

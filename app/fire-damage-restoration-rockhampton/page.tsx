@@ -10,13 +10,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Fire Damage Restoration Rockhampton | 24/7 IICRC Certified',
+  title: 'Fire Damage Restoration Rockhampton | IICRC Certified',
   description:
     'Fire and smoke damage restoration across Rockhampton and Central Queensland. IICRC S700:2025 certified. Bushfire interface risk, industrial fire, structural fire. priority response.',
   keywords:
     'fire damage restoration rockhampton, fire damage rockhampton, smoke damage rockhampton, central queensland fire restoration, IICRC rockhampton fire',
   openGraph: {
-    title: 'Fire Damage Restoration Rockhampton | 24/7 IICRC Certified',
+    title: 'Fire Damage Restoration Rockhampton | IICRC Certified',
     description:
       'Fire and smoke damage restoration across Rockhampton and Central Queensland. IICRC S700:2025 certified. Bushfire interface risk, industrial fire, structural fire. priority response.',
     type: 'website',

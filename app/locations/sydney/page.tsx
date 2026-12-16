@@ -6,8 +6,8 @@ import { getRelatedPages } from '@/lib/internal-links';
 import { LocationSchemaWrapper } from '@/components/seo/LocationSchemaWrapper';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Sydney | 24/7',
-  description: 'Professional disaster recovery services in Sydney, New South Wales. IICRC-certified contractors for water damage, fire damage, mould remediation. 24/7 emergency response.',
+  title: 'Disaster Recovery Sydney | Request Help Online 24/7',
+  description: 'Professional disaster recovery services in Sydney, New South Wales. IICRC-certified contractors for water damage, fire damage, mould remediation. Request help online 24/7.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/sydney',
   },
