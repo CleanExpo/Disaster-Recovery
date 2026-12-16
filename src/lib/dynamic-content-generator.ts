@@ -149,7 +149,7 @@ export function generateEmergencyResponse(location: LocationData): string {
 }
 
 export function generateInsuranceSection(location: LocationData): string {
-  return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`;
+  return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor in ${location.city}, ${location.state}, bills you directly.`;
 }
 
 export function generatePreventionTips(location: LocationData): string {
