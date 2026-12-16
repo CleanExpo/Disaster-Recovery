@@ -178,9 +178,8 @@ export default function StrataManagersPage() {
                 <p>
                   As a strata manager, you need a restoration partner who
                   understands these distinctions and documents damage accordingly.
-                  Ask the contractor to record common property damage and
-                  lot-specific damage separately, so the body corporate and individual lot
-                  owners each have what they need for their claims.
+                  Ask the contractor whether they can record common property damage and
+                  lot-specific damage separately.
                 </p>
               </div>
             ),

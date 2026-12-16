@@ -150,10 +150,10 @@ export function generateEmergencyResponse(location: LocationData): string {
 
 export function generateInsuranceSection(location: LocationData): string {
   const place = [location.city, location.state]
-    .map((part) => (part ?? '').trim())
+    .map((part) => (typeof part === 'string' ? part.trim() : ''))
     .filter(Boolean)
     .join(', ');
-  const where = place ? ` in ${place},` : '';
+  const where = place ? ` in ${place}` : '';
   return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor${where} bills you directly.`;
 }
 

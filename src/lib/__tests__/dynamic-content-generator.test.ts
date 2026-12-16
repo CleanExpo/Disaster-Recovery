@@ -155,4 +155,9 @@ describe('generateInsuranceSection — compliance-load-bearing', () => {
     expect(result).not.toMatch(/,\s*,|in\s*,|undefined/);
     expect(result).toContain('Your IICRC-certified contractor bills you directly.');
   });
+
+  it('reads cleanly when only the city is known (DR-1043)', () => {
+    const result = generateInsuranceSection({ ...SYDNEY, state: '' });
+    expect(result).toContain('Your IICRC-certified contractor in Sydney bills you directly.');
+  });
 });
