@@ -148,4 +148,11 @@ describe('generateInsuranceSection — compliance-load-bearing', () => {
   it('mentions the state name (NSW) for jurisdiction context', () => {
     expect(generateInsuranceSection(SYDNEY)).toMatch(/NSW/);
   });
+
+  it('leaves no stray commas or "undefined" when the location is blank (DR-1043)', () => {
+    const blank = { ...SYDNEY, city: '', state: '' };
+    const result = generateInsuranceSection(blank);
+    expect(result).not.toMatch(/,\s*,|in\s*,|undefined/);
+    expect(result).toContain('Your IICRC-certified contractor bills you directly.');
+  });
 });

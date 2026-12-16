@@ -79,12 +79,8 @@ export function getMarineInsuranceSections({ insurerName, insurerSlug }: MarineI
       body: (
         <>
           <p>
-            Marine losses require immediate action — vessels cannot sit idle, cargo cannot remain
-            contaminated, and port operations cannot stay shut down. Our billing model supports this urgency:
+            Your IICRC-certified contractor bills you directly.
           </p>
-          <ul>
-            <li><strong>Who bills you</strong> — your IICRC-certified contractor bills you directly.</li>
-          </ul>
         </>
       ),
     },

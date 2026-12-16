@@ -149,7 +149,12 @@ export function generateEmergencyResponse(location: LocationData): string {
 }
 
 export function generateInsuranceSection(location: LocationData): string {
-  return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor in ${location.city}, ${location.state}, bills you directly.`;
+  const place = [location.city, location.state]
+    .map((part) => (part ?? '').trim())
+    .filter(Boolean)
+    .join(', ');
+  const where = place ? ` in ${place},` : '';
+  return `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor${where} bills you directly.`;
 }
 
 export function generatePreventionTips(location: LocationData): string {
@@ -267,7 +272,7 @@ export function generateFAQSchema(location: LocationData, service: string) {
         "name": `Do you work with insurance companies in ${location.city}?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`
+          "text": `Your insurance claim is between you and your insurer; Disaster Recovery is not a party to it. Check your policy with your insurer. Your IICRC-certified contractor bills you directly.`
         }
       },
       {

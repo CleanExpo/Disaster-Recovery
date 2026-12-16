@@ -136,8 +136,7 @@ export function generateIntroSection(data: LocationData): ContentSection {
             {risks.primary[0]?.type} and {risks.primary[1]?.type} as the primary disaster risks.
           </p>
           <p>
-            Our IICRC-certified contractor network covers {city} and the wider {stateFullName}
-            region. Your IICRC-certified contractor bills you directly.
+            Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );

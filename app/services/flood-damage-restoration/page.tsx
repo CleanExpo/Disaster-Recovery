@@ -409,7 +409,7 @@ export default function FloodDamageRestorationPage() {
                     },
                     {
                       icon: <CheckCircle style={{ width: '1.5rem', height: '1.5rem', color: '#0369A1' }} />,
-                      title: 'Full Claims Documentation',
+                      title: 'Who Bills You',
                       text: 'Your IICRC-certified contractor bills you directly.',
                     },
                     {

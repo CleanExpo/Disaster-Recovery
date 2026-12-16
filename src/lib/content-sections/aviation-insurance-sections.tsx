@@ -80,13 +80,8 @@ export function getAviationInsuranceSections({ insurerName, insurerSlug }: Aviat
       body: (
         <>
           <p>
-            Aviation facility damage requires immediate response — hangars cannot sit water-damaged,
-            terminals cannot remain contaminated, and MRO facilities cannot stay offline.
-            Our billing model supports this urgency:
+            Your IICRC-certified contractor bills you directly.
           </p>
-          <ul>
-            <li><strong>Who bills you</strong> — your IICRC-certified contractor bills you directly.</li>
-          </ul>
         </>
       ),
     },

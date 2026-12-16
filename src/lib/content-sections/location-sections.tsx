@@ -127,9 +127,7 @@ export function getLocationSections({ city, state, suburbs }: LocationSectionPar
             </p>
           )}
           <p>
-            All our {city} contractors hold current IICRC certification, WorkSafe licences, and are
-            approved by major insurers including AAMI, Suncorp, Allianz, NRMA, QBE, and more.
-            Your IICRC-certified contractor bills you directly.
+            Contractors in the network are IICRC-certified. Your IICRC-certified contractor bills you directly.
           </p>
         </>
       ),

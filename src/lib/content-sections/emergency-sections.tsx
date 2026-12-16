@@ -62,7 +62,7 @@ export function getEmergencySections({ emergencyType, context }: EmergencySectio
             <li><strong>On-site arrival (within 60 minutes)</strong> — Our technician arrives with emergency equipment, secures the property, and stops any ongoing damage.</li>
             <li><strong>Emergency stabilisation</strong> — This may include water extraction, emergency board-up, tarping, power restoration, or containment of hazardous materials.</li>
             <li><strong>Assessment and documentation</strong> — We document the damage, provide you with an initial assessment, and prepare all documentation you need to lodge your insurance claim.</li>
-            <li><strong>Restoration plan</strong> — the contractor gives you a restoration plan with timeline and costs.</li>
+            <li><strong>Restoration plan</strong> — ask your contractor to confirm scope, timing and costs.</li>
           </ul>
         </>
       ),

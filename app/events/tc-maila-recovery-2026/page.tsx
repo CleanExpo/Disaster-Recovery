@@ -184,8 +184,8 @@ export default function TCMailaRecovery2026Page() {
             body: (
               <>
                 <p>
-                  NRPG IICRC-certified contractors are deployed across the full TC Maila impact corridor and
-                  available after clearance for the following services:
+                  Work can start only after emergency services give the all-clear. Ask the contractor to
+                  confirm timing and which of these services they offer for your area:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>

@@ -88,13 +88,7 @@ export function getCommercialInsuranceSections({ insurerName, insurerSlug, tier 
       background: 'light',
       body: (
         <>
-          <p>
-            Our billing model is designed for commercial clients who need work to begin immediately,
-            without the delays of insurer-managed procurement:
-          </p>
-          <ul>
-            <li><strong>Who bills you</strong> — your IICRC-certified contractor bills you directly.</li>
-          </ul>
+          <p>Your IICRC-certified contractor bills you directly.</p>
         </>
       ),
     },

@@ -76,13 +76,7 @@ export function getInsuranceSections({ insurerName, insurerSlug }: InsuranceSect
       background: 'light',
       body: (
         <>
-          <p>
-            Understanding how billing works ensures there are no surprises. Our model is designed
-            to get work started faster and keep you in control of the process:
-          </p>
-          <ul>
-            <li><strong>Who bills you</strong> — your IICRC-certified contractor bills you directly.</li>
-          </ul>
+          <p>Your IICRC-certified contractor bills you directly.</p>
         </>
       ),
     },

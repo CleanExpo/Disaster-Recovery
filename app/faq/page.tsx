@@ -26,7 +26,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'How do I make an insurance claim for disaster damage?',
-        a: 'Lodge your claim online at disasterrecovery.com.au/claim with your address and a short description of the damage. Your IICRC-certified contractor bills you directly.',
+        a: 'Lodge the insurance claim with your insurer. To request an IICRC-certified contractor, complete the form at disasterrecovery.com.au/claim with your address and a short description of the damage. Your IICRC-certified contractor bills you directly.',
       },
       {
         q: 'Can I choose my own restoration contractor when making an insurance claim?',

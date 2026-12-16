@@ -87,7 +87,7 @@ const faqSchema = {
       name: 'What should I do immediately after water damage in Townsville?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans \u2014 they spread mould spores in Townsville\u2019s humidity. Once the area is cleared, the contractor confirms timing for your area.",
+        text: "Wait for the emergency services all-clear. Then: (1) photograph all damage before touching anything; (2) stop the water source if safe to do so; (3) lodge your claim at disasterrecovery.com.au/claim; (4) do not use household fans \u2014 they spread mould spores in Townsville's humidity. Once the area is cleared, the contractor confirms timing for your area.",
       },
     },
   ],

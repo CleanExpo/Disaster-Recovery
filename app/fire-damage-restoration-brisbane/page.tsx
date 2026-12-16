@@ -76,7 +76,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How quickly can you respond to a house fire in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for emergency board-up and make-safe. Fire-damaged properties must be cleared by Queensland Fire and Emergency Services before any restoration work can begin.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for emergency board-up and make-safe. Work can start only after emergency services give the all-clear.' },
     },
   ],
 };
@@ -288,7 +288,7 @@ export default function FireDamageRestorationBrisbanePage() {
           },
           {
             question: 'How quickly can you respond to a house fire in Brisbane?',
-            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for emergency board-up and make-safe. Fire-damaged properties must be cleared by Queensland Fire and Emergency Services before any restoration work can begin.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for emergency board-up and make-safe. Work can start only after emergency services give the all-clear.',
           },
         ]}
         relatedGuides={[

@@ -53,7 +53,7 @@ const faqSchema = {
       name: 'Is storm damage covered by home insurance on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 most standard home insurance policies cover sudden storm damage including wind, hail, and rain ingress through a breached roof or wall. Lodge as \u2018storm damage\u2019 and \u2018water ingress\u2019 separately to maximise your coverage position. Gradual damage from maintenance failures is typically excluded.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -61,7 +61,7 @@ const faqSchema = {
       name: 'Does Ex-TC Alfred damage qualify for an insurance claim on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 damage caused by Ex-TC Alfred in March 2026 is a covered event under most standard home insurance policies. Lodge as \u2018storm damage\u2019 referencing the March 2026 event. NRPG provides full documentation packs to support claim lodgement across northern Gold Coast suburbs.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -69,7 +69,7 @@ const faqSchema = {
       name: 'How quickly can NRPG respond to storm damage on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG contractors are available 24/7 across the Gold Coast LGA. Lodge your claim at disasterrecovery.com.au/claim and we dispatch for emergency make-safe including roof tarping and water extraction. Response times vary by event severity and suburb location.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
       },
     },
     {

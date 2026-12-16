@@ -262,8 +262,7 @@ export default function PropertyManagersPage() {
 
                 <h3>Who bills you</h3>
                 <p>
-                  <strong>Your IICRC-certified contractor bills whoever engages them.</strong> In most cases,
-                  that is the building owner or the managing agent acting on their behalf.
+                  <strong>Your IICRC-certified contractor bills whoever engages them.</strong>
                 </p>
 
                 <h3>The $2,750 Emergency Make-Safe Fee</h3>
@@ -305,8 +304,8 @@ export default function PropertyManagersPage() {
               <div className="prose prose-lg max-w-none">
                 <p>
                   As a property manager, you are the link between the contractor and the building owner.
-                  The owner needs job records to lodge their insurance claim, and you need records that show
-                  how the incident was managed. Ask the contractor which records they will give you.
+                  Ask the insurer which records the owner&apos;s claim needs, and ask the contractor which
+                  records they can give you.
                 </p>
 
                 <h3>Photo Documentation — Before, During, and After</h3>

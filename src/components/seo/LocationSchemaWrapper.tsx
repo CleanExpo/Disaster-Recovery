@@ -51,7 +51,7 @@ function getDefaultFAQs(city: string, state: string): { question: string; answer
     },
     {
       question: `Is insurance accepted for disaster recovery in ${city}?`,
-      answer: `Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.`,
+      answer: `Your insurance claim is between you and your insurer; Disaster Recovery is not a party to it. Check your policy with your insurer. Your IICRC-certified contractor bills you directly.`,
     },
     {
       question: `Are contractors in ${city} certified?`,

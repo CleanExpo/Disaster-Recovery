@@ -46,7 +46,7 @@ const faqSchema = {
       name: 'How quickly can emergency roof repairs be done after a storm?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Work can start only after emergency services give the all-clear, and the contractor confirms timing for your area. Permanent roof repairs are scheduled after your insurer approves the scope.',
+        text: 'Work can start only after emergency services give the all-clear, and the contractor confirms timing for your area.',
       },
     },
   ],
