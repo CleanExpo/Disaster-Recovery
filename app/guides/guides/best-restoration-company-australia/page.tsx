@@ -2,10 +2,11 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { BookOpen } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Best Restoration Companies in Australia: How to Choose',
-  description: 'Expert answers and solutions for "which restoration company is best in australia". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "which restoration company is best in australia". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'which restoration company is best in australia, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/guides/best-restoration-company-australia' },
 };
@@ -28,7 +29,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         name: 'How quickly should a restoration company respond to an emergency?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'In metropolitan areas, a 2\u20134 hour on-site response is the industry standard for genuine emergencies such as active water leaks, fire damage or sewage overflows. Regional response times may be longer depending on distance, but a reputable company will commit to a specific timeframe in writing before you engage them.',
+          text: 'Response times vary with location and conditions. Before you engage a company, ask it to commit to a specific timeframe in writing.',
         },
       },
       {
@@ -44,7 +45,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         name: 'How much does disaster restoration typically cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. We bill you directly with a transparent, written scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided to support your insurance reimbursement claim.',
+          text: 'Costs depend on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -52,7 +53,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         name: 'Can I choose my own restoration company or do I have to use my insurer\u2019s preferred supplier?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Under Australian insurance law, you are not obligated to use your insurer\u2019s preferred supplier. You have the right to choose your own contractor. Using the Disaster Recovery platform, you are matched with an IICRC-certified contractor and we provide all the documentation your insurer needs to process your reimbursement claim. You control the process from start to finish.',
+          text: 'Check your policy or ask your insurer whether you can choose your own contractor. Using the Disaster Recovery platform, you are matched with an IICRC-certified contractor. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
     ],
@@ -68,7 +69,6 @@ export default function BestRestorationCompanyAustraliaPage() {
       <AgGuidePageTemplate
       category="Guides"
       title="Best Restoration Companies in Australia: How to Choose"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #0F2942 0%, #1A4674 100%)"
       icon={<BookOpen className="h-10 w-10" />}
       breadcrumbs={[
@@ -97,10 +97,9 @@ export default function BestRestorationCompanyAustraliaPage() {
                   certification numbers and verify them on the IICRC website.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>24/7 availability:</strong> Disasters do not wait for business hours.
-                  A credible restoration company offers genuine round-the-clock emergency response
-                  — not just an answering service. Ask what their average response time is and
-                  whether they guarantee on-site arrival within a specific window.
+                  <strong>After-hours availability:</strong>
+                  Ask how the company handles after-hours emergencies and what response time it
+                  can confirm for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Insurance claims experience:</strong> Your restoration company should
@@ -174,8 +173,7 @@ export default function BestRestorationCompanyAustraliaPage() {
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Submit your claim online:</strong> Complete the online claim form with
-                  details of the damage, your location and any photos you have. The form takes
-                  approximately 5 minutes.
+                  details of the damage and your location. Keep any photos on your phone; your contractor will collect them when they contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Matched with an IICRC-certified contractor:</strong> Our platform
@@ -184,15 +182,7 @@ export default function BestRestorationCompanyAustraliaPage() {
                   for certification, insurance and track record.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> A one-time platform fee covers claim
-                  processing, contractor matching and documentation support. This is clearly
-                  disclosed before you proceed.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 held for contractor mobilisation:</strong> An initial amount is
-                  held to secure your contractor&apos;s mobilisation to site. After the make-safe
-                  is complete, your contractor provides a formal contract with full terms and
-                  conditions.
+                  <strong>Call-out fee:</strong> {CALLOUT_FEE_EXPLAINER}
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Full documentation provided:</strong> Throughout the restoration, your
@@ -202,13 +192,7 @@ export default function BestRestorationCompanyAustraliaPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, which means work begins immediately with no waiting for
-                insurer approval. You control the process and there are no scope disputes with
-                third parties. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>
-                .
+                Your IICRC-certified contractor bills you directly, not your insurer.
               </p>
             </>
           ),
@@ -229,10 +213,9 @@ export default function BestRestorationCompanyAustraliaPage() {
                   <em>www.iicrc.org</em>.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>&quot;What is your guaranteed response time?&quot;</strong> — For
-                  emergencies, a 2–4 hour on-site response is standard in metro areas. Regional
-                  areas may be longer, but the company should commit to a specific timeframe in
-                  writing.
+                  <strong>&quot;What response time will you commit to?&quot;</strong> — Response
+                  times vary with location and conditions. The company should commit to a
+                  specific timeframe in writing.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>&quot;Will I receive a written scope of works before you start?&quot;</strong> —
@@ -266,7 +249,7 @@ export default function BestRestorationCompanyAustraliaPage() {
         {
           question: 'How quickly should a restoration company respond to an emergency?',
           answer:
-            'In metropolitan areas, a 2–4 hour on-site response is the industry standard for genuine emergencies such as active water leaks, fire damage or sewage overflows. Regional response times may be longer depending on distance, but a reputable company will commit to a specific timeframe in writing before you engage them.',
+            'Response times vary with location and conditions. Before you engage a company, ask it to commit to a specific timeframe in writing.',
         },
         {
           question: 'How does Disaster Recovery vet its contractor network?',
@@ -276,12 +259,12 @@ export default function BestRestorationCompanyAustraliaPage() {
         {
           question: 'How much does disaster restoration typically cost in Australia?',
           answer:
-            'Costs vary significantly depending on the damage type, extent and property size. A minor water leak in a single room may cost a few thousand dollars; a whole-house fire restoration can run to tens of thousands. We bill you directly with a transparent, written scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided to support your insurance reimbursement claim.',
+            'Costs depend on the damage type, extent and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I choose my own restoration company or do I have to use my insurer\'s preferred supplier?',
           answer:
-            'Under Australian insurance law, you are not obligated to use your insurer\'s preferred supplier. You have the right to choose your own contractor. Using the Disaster Recovery platform, you are matched with an IICRC-certified contractor and we provide all the documentation your insurer needs to process your reimbursement claim. You control the process from start to finish.',
+            'Check your policy or ask your insurer whether you can choose your own contractor. Using the Disaster Recovery platform, you are matched with an IICRC-certified contractor. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       ]}
       relatedGuides={[

@@ -115,7 +115,7 @@ export const leadNotificationTemplate = (data: {
     
     <p>Dear ${data.customerName},</p>
     
-    <p>Thank you for contacting our 24/7 emergency response service. We understand this is a stressful time, and we're here to help.</p>
+    <p>Thank you for lodging your request with Disaster Recovery. Your contractor confirms timing for your area. We understand this is a stressful time, and we're here to help.</p>
     
     <h3>Your Request Details</h3>
     <p><strong>Reference Number:</strong> ${data.referenceNumber}</p>

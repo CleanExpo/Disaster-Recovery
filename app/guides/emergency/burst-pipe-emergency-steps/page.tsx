@@ -256,9 +256,7 @@ export default function BurstPipeEmergencyStepsPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  We bill you directly so emergency restoration begins immediately. Your contractor
-                  provides a full documentation pack — photos, moisture maps, drying logs, and
-                  scope of works — to support your insurance reimbursement.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </>
             ),

@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Emergency Board Up Services After Storm Damage',
-  description: 'Expert answers and solutions for "emergency board up services after storm". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "emergency board up services after storm". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'emergency board up services after storm, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/emergency/emergency-board-up-storm-damage' },
 };
@@ -27,7 +27,7 @@ const faqSchema = {
       name: 'Do I need my insurer\u2019s approval before getting emergency board-up?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Under Australian insurance law, you have a duty to take reasonable steps to mitigate further damage. Emergency board-up is a clear example of this obligation. Through Disaster Recovery, we bill you directly so board-up work begins immediately without waiting for insurer approval. Full claims documentation is provided \u2014 your contractor photographs the damage before and during board-up, giving your insurer the evidence they need to process your reimbursement.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor to photograph the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -35,7 +35,7 @@ const faqSchema = {
       name: 'How quickly can a board-up crew be dispatched after a storm?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Through Disaster Recovery, your claim is processed 24/7 and contractor matching begins immediately upon submission. Response times vary based on location and demand \u2014 during major storm events, multiple properties may need assistance simultaneously. Metropolitan areas typically see faster response than regional locations. Submit your claim as early as possible, even during the storm event, to secure your place in the queue.',
+        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. During major storm events, many properties may need help at the same time, so lodge your claim as early as possible.',
       },
     },
     {
@@ -68,7 +68,6 @@ export default function EmergencyBoardUpStormDamagePage() {
       <AgGuidePageTemplate
       category="Emergency"
       title="Emergency Board Up Services After Storm Damage"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Siren className="h-10 w-10" />}
       breadcrumbs={[
@@ -171,21 +170,10 @@ export default function EmergencyBoardUpStormDamagePage() {
                 is covered, but the preventable water damage may not be.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                This is why acting quickly matters. Through Disaster Recovery, we bill you
-                directly so emergency board-up begins immediately — you do not need to wait for
-                insurer approval to fulfil your duty to mitigate. Your contractor documents the
-                storm damage before boarding up, providing full claims documentation including
-                photos, scope of works, and a written assessment to support your insurance
-                reimbursement.
-              </p>
-              <p style={{ marginTop: '1rem' }}>
-                After the emergency make-safe (including board-up), your contractor provides a
-                formal contract with terms and conditions for the full repair and restoration
-                scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance outcome.
+                Act quickly to limit further damage. Your IICRC-certified contractor bills you
+                directly, not your insurer. Ask your contractor to photograph the damage before
+                and during board-up. Ask your contractor for a written scope of works and an
+                itemised invoice to send to your insurer.
               </p>
             </>
           ),
@@ -245,9 +233,9 @@ export default function EmergencyBoardUpStormDamagePage() {
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>24/7 claim submission:</strong> Submit your claim online at any time.
-                  There are no phone queues, no voicemail, and no waiting for business hours. The
-                  platform accepts claims around the clock, including during active storm events.
+                  <strong>Online claim submission:</strong> Lodge a claim online at
+                  disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor
+                  will contact you. The contractor confirms timing for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>Location-based matching:</strong> The system matches you with an
@@ -261,10 +249,9 @@ export default function EmergencyBoardUpStormDamagePage() {
                   equipment ready to secure the building envelope.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Transparent billing:</strong> We bill you directly — the client, not
-                  your insurer. This means work starts immediately without waiting for insurer
-                  approval or scope negotiations. You control the process and receive full claims
-                  documentation to support your insurance reimbursement.
+                  <strong>Who bills you:</strong> Your IICRC-certified contractor bills you
+                  directly, not your insurer. Ask your contractor for a written scope of works and
+                  an itemised invoice to send to your insurer.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>National coverage:</strong> From inner-city terrace houses to rural
@@ -286,12 +273,12 @@ export default function EmergencyBoardUpStormDamagePage() {
         {
           question: 'Do I need my insurer\'s approval before getting emergency board-up?',
           answer:
-            'No. Under Australian insurance law, you have a duty to take reasonable steps to mitigate further damage. Emergency board-up is a clear example of this obligation. Through Disaster Recovery, we bill you directly so board-up work begins immediately without waiting for insurer approval. Full claims documentation is provided — your contractor photographs the damage before and during board-up, giving your insurer the evidence they need to process your reimbursement.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor to photograph the damage before and during board-up. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'How quickly can a board-up crew be dispatched after a storm?',
           answer:
-            'Through Disaster Recovery, your claim is processed 24/7 and contractor matching begins immediately upon submission. Response times vary based on location and demand — during major storm events, multiple properties may need assistance simultaneously. Metropolitan areas typically see faster response than regional locations. Submit your claim as early as possible, even during the storm event, to secure your place in the queue.',
+            'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. During major storm events, many properties may need help at the same time, so lodge your claim as early as possible.',
         },
         {
           question: 'What is the difference between board-up and temporary tarping?',

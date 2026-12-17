@@ -53,7 +53,7 @@ const faqSchema = {
       name: 'Is storm damage covered by home insurance on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 most standard home insurance policies cover sudden storm damage including wind, hail, and rain ingress through a breached roof or wall. Lodge as \u2018storm damage\u2019 and \u2018water ingress\u2019 separately to maximise your coverage position. Gradual damage from maintenance failures is typically excluded.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -61,7 +61,7 @@ const faqSchema = {
       name: 'Does Ex-TC Alfred damage qualify for an insurance claim on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 damage caused by Ex-TC Alfred in March 2026 is a covered event under most standard home insurance policies. Lodge as \u2018storm damage\u2019 referencing the March 2026 event. NRPG provides full documentation packs to support claim lodgement across northern Gold Coast suburbs.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -69,7 +69,7 @@ const faqSchema = {
       name: 'How quickly can NRPG respond to storm damage on the Gold Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG contractors are available 24/7 across the Gold Coast LGA. Lodge your claim at disasterrecovery.com.au/claim and we dispatch for emergency make-safe including roof tarping and water extraction. Response times vary by event severity and suburb location.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
       },
     },
     {
@@ -200,8 +200,7 @@ export default function StormDamageRestorationGoldCoastPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  We bill you directly — not your insurer. This means work begins immediately without waiting for insurer
-                  approval, scope disputes, or panel contractor availability. You control the process from day one.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </>
             ),
@@ -281,11 +280,11 @@ export default function StormDamageRestorationGoldCoastPage() {
           },
           {
             question: 'How quickly can a storm damage contractor respond on the Gold Coast?',
-            answer: 'NRPG contractors across the Gold Coast respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim and you are instantly matched with the nearest available IICRC-certified contractor. The service operates 24 hours a day, 7 days a week, including public holidays.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
           },
           {
             question: 'Does insurance cover storm damage restoration on the Gold Coast?',
-            answer: 'Most Australian home and contents insurance policies cover storm damage including wind, hail, and storm-related water ingress. Flood cover from rising water is typically a separate add-on. We bill you directly so work begins immediately, and provide full claims documentation — timestamped photos, detailed scope of works, and progress reports — to support your insurance reimbursement.',
+            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'What should I do immediately after storm damage to my Gold Coast property?',
@@ -304,7 +303,6 @@ export default function StormDamageRestorationGoldCoastPage() {
           { title: 'Storm Damage Restoration Cost Guide Australia 2026', href: '/guides/cost-guides/how-much-storm-damage-restoration-cost', description: 'Detailed cost breakdown for storm damage repair by severity and damage type.' },
           { title: 'How to Document Storm Damage for Insurance', href: '/guides/insurance/document-water-damage-insurance', description: 'Step-by-step guide to documenting storm damage for a successful insurance claim.' },
           { title: 'Emergency Roof Tarping and Make-Safe Guide', href: '/guides/emergency/emergency-board-up-storm-damage', description: 'What emergency make-safe involves and why it must happen within hours of a storm event.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers from make-safe to rebuild.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

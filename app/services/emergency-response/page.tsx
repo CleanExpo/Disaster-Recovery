@@ -18,11 +18,11 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
-  title: '24/7 Emergency Response | 1-Hour Response',
-  description: 'Professional 24/7 emergency response services for disaster recovery. Water damage, fire damage, storm damage emergency mitigation. 1-hour response time nationwide.',
+  title: 'Emergency Response | Request Help Online 24/7',
+  description: 'Emergency response for disaster recovery: water damage, fire damage and storm damage mitigation. Request help online 24/7; the contractor confirms timing for your area.',
   keywords: [
     'emergency response services',
-    '24/7 emergency response',
+    'online emergency request',
     'disaster emergency response',
     'emergency mitigation',
     'emergency restoration',
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     'disaster mitigation'
   ],
   openGraph: {
-    title: '24/7 Online Emergency Response Services | 1-Hour Response Time',
-    description: 'Professional 24/7 emergency response for disaster recovery. Rapid response team available for water, fire, and storm damage emergencies.',
+    title: 'Emergency Response Services | Request Help Online 24/7',
+    description: 'Emergency response for water, fire and storm damage. Request help online 24/7; the contractor confirms timing for your area.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '24/7 Online Emergency Response Services',
-    description: 'Professional emergency response team available 24/7. 1-hour response time for disaster recovery emergencies.',
+    title: 'Emergency Response Services | Request Help Online 24/7',
+    description: 'Request help online 24/7. The contractor confirms timing for your area.',
   },
   alternates: {
     canonical: '/services/emergency-services' },

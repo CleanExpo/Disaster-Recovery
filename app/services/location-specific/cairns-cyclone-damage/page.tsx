@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Cairns Cyclone Recovery',
-  description: 'Professional cairns cyclone recovery services in Queensland. 24/7 emergency response for tropical damage, FNQ restoration.',
+  description: 'Professional cairns cyclone recovery services in Queensland. Request help online 24/7 for tropical damage, FNQ restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/cairns-cyclone-damage',
   },

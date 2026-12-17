@@ -265,8 +265,7 @@ export default function StructuralDryingEquipmentCostPage() {
                 All moisture monitoring data is included in the claims documentation that we provide. This data demonstrates to your insurer that drying was performed to industry standards and that the structure achieved its verified dry standard before restoration proceeded.
               </p>
               <p>
-                We bill you directly, so work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p className="mt-4">
                 <Link href="/claim" className="text-blue-400 hover:underline font-medium">

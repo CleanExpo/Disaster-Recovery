@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency Power Solutions',
-  description: 'Professional emergency power solutions services across Australia. 24/7 emergency response for generators, temporary power.',
+  description: 'Professional emergency power solutions services across Australia. Request help online 24/7 for generators, temporary power.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/emergency-power',
   },

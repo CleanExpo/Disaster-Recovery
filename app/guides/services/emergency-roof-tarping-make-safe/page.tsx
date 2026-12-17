@@ -22,7 +22,7 @@ const faqSchema = {
       name: 'Is emergency roof tarping covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Emergency roof tarping is covered as an emergency make-safe measure under most Australian home insurance policies. Your policy requires you to take reasonable steps to prevent further damage after an insured event — roof tarping fulfils this obligation and is reimbursable. Through the Disaster Recovery platform, we bill you directly so tarping begins immediately without waiting for insurer approval. Your contractor provides full documentation for reimbursement.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -78,7 +78,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
       <AgGuidePageTemplate
         category="Services"
         title="Emergency Roof Tarping and Make-Safe After Storm Damage"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #0C2340 0%, #1565C0 100%)"
         icon={<Wrench className="h-10 w-10" />}
         breadcrumbs={[
@@ -130,11 +129,9 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     unsafe to access until the situation is assessed.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>NRPG dispatch timing:</strong> NRPG emergency contractors are
-                    dispatched as soon as a certified contractor is confirmed for your area of storm clearance for roof tarping and
-                    emergency board-up. Submit your claim through the Disaster Recovery
-                    platform before the storm has fully passed to secure your place in
-                    the dispatch queue.
+                    <strong>Timing:</strong> The contractor confirms timing for your area.
+                    Lodge your claim through the Disaster Recovery platform as early as
+                    possible.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
@@ -171,11 +168,10 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     Once emergency services give the all-clear, the clock starts.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>You do not need insurer approval first:</strong> Emergency make-safe
-                    works — including roof tarping — do not require insurer pre-approval. You
-                    have the right to engage a contractor immediately to fulfil your duty to
-                    mitigate. Through the Disaster Recovery platform, we bill you directly so
-                    work begins without delay.
+                    <strong>Check whether you need approval:</strong> Check your policy or ask your
+                    insurer whether you need approval before make-safe work, including roof
+                    tarping. Your IICRC-certified contractor bills you directly, not your
+                    insurer.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Documentation is critical:</strong> Your contractor photographs all
@@ -246,17 +242,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
                     penetration.
                   </li>
                 </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  Payment plans are available through{' '}
-                  <a
-                    href="https://equippedcf.com.au"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Equipped Commercial Finance
-                  </a>{' '}
-                  to help manage costs while you await your insurance outcome.
-                </p>
               </>
             ),
           },
@@ -265,7 +250,7 @@ export default function EmergencyRoofTarpingMakeSafePage() {
           {
             question: 'Is emergency roof tarping covered by insurance?',
             answer:
-              'Yes. Emergency roof tarping is covered as an emergency make-safe measure under most Australian home insurance policies. Your policy requires you to take reasonable steps to prevent further damage after an insured event — roof tarping fulfils this obligation and is reimbursable. Through the Disaster Recovery platform, we bill you directly so tarping begins immediately without waiting for insurer approval. Your contractor provides full documentation for reimbursement.',
+              'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
           },
           {
             question: 'How quickly should I get my roof tarped after storm damage?',
@@ -298,11 +283,6 @@ export default function EmergencyRoofTarpingMakeSafePage() {
             title: 'Insurance Claim Denial Rights',
             href: '/guides/insurance/insurance-claim-denial-rights',
             description: 'Your rights when an insurer denies or reduces a claim — and how to respond.',
-          },
-          {
-            title: 'What Disaster Recovery Includes',
-            href: '/guides/services/what-disaster-recovery-includes',
-            description: 'The full scope of services available through the Disaster Recovery platform.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}

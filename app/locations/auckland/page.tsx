@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 import { LocationSchemaWrapper } from '@/components/seo/LocationSchemaWrapper';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Auckland | 24/7',
+  title: 'Disaster Recovery Auckland | Request Help Online 24/7',
   description: 'Disaster recovery services for Auckland, New Zealand. IICRC-certified contractors for water damage, fire damage, mould remediation. Services supplied to NZ consumers are subject to the Consumer Guarantees Act 1993.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/auckland',

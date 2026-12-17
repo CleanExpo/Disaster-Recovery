@@ -6,10 +6,10 @@ import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Rockhampton | Fitzroy River Recovery',
-  description: 'Flood damage restoration across Rockhampton. Fitzroy River flood recovery specialists. IICRC S500:2025 certified Cat 3 decontamination. priority response 24/7.',
+  description: 'Flood damage restoration across Rockhampton. Fitzroy River flood recovery specialists. IICRC S500:2025 certified Cat 3 decontamination. Lodge your claim online 24/7.',
   openGraph: {
     title: 'Flood Damage Restoration Rockhampton | Fitzroy River Recovery',
-    description: 'Flood damage restoration across Rockhampton. Fitzroy River flood recovery specialists. IICRC S500:2025 certified Cat 3 decontamination. priority response 24/7.',
+    description: 'Flood damage restoration across Rockhampton. Fitzroy River flood recovery specialists. IICRC S500:2025 certified Cat 3 decontamination. Lodge your claim online 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Flood Damage Restoration')}&city=${encodeURIComponent('Rockhampton')}&service=flood-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },

@@ -79,7 +79,6 @@ export default function AgedCareFacilityWaterDamagePage() {
       <AgGuidePageTemplate
         category="Commercial Restoration"
         title="Aged Care Facility Water Damage Restoration — Compliance and Response"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #1A237E 0%, #1565C0 100%)"
         icon={<Building2 className="h-10 w-10" />}
         lastReviewed={lastReviewed}

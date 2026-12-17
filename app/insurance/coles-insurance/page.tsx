@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Coles Insurance Insurance Claims',
-  description: 'Preferred Coles Insurance insurance restoration provider. Full claims documentation, flexible payment options, and 24/7 claims assistance.',
+  description: 'Preferred Coles Insurance insurance restoration provider. Full claims documentation, flexible payment options, and online claim lodgement 24/7.',
   alternates: { canonical: 'https://disasterrecovery.com.au/insurance/coles-insurance' },
 };
 

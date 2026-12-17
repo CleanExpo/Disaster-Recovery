@@ -14,11 +14,11 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Ipswich | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Ipswich | IICRC Certified',
   description: 'Professional water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Ex-TC Alfred and Bremer River flood recovery. Lodge 24/7.',
   keywords: 'water damage restoration ipswich, water damage ipswich, flood damage ipswich, bremer river flood, burst pipe ipswich, IICRC ipswich, alfred water damage ipswich, springfield water damage',
   openGraph: {
-    title: 'Water Damage Restoration Ipswich | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Ipswich | Request Help Online 24/7',
     description: 'Emergency water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Alfred and Bremer River flood recovery.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Ipswich')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

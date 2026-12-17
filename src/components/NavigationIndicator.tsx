@@ -18,7 +18,7 @@ const navigationStructure: NavItem[] = [
       { label: 'Water Damage', href: '/services/water-damage' },
       { label: 'Fire & Smoke', href: '/services/fire-damage' },
       { label: 'Mould Remediation', href: '/services/mould-remediation' },
-      { label: 'Biohazard Cleaning', href: '/services/biohazard' },
+      { label: 'Biohazard Cleaning', href: '/services/biohazard-cleaning' },
       { label: 'Storm Damage', href: '/services/storm-damage' },
     ]
   },

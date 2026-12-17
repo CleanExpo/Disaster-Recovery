@@ -61,7 +61,7 @@ const faqSchema = {
       name: 'How quickly can you respond to water damage in Melbourne?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG contractors across Melbourne metro respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim for instant contractor matching. The service operates 24 hours a day, 7 days a week, including public holidays.',
+        text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
       },
     },
     {
@@ -69,7 +69,7 @@ const faqSchema = {
       name: 'Does insurance cover water damage in Melbourne apartments?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most home and contents insurance policies cover sudden water damage from burst pipes, appliance failures, and storms. Building defects in newer apartments may be covered under the builder warranty or body corporate insurance. We bill you directly so work begins immediately, and provide full claims documentation to support your insurance reimbursement.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     },
     {
@@ -204,8 +204,7 @@ export default function WaterDamageRestorationMelbournePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  We bill you directly — not your insurer. Work begins immediately without waiting for insurer approval,
-                  scope disputes, or panel contractor availability. You control the process from day one.
+                  Your IICRC-certified contractor bills you directly.
                 </p>
               </>
             ),
@@ -286,11 +285,11 @@ export default function WaterDamageRestorationMelbournePage() {
           },
           {
             question: 'How quickly can you respond to water damage in Melbourne?',
-            answer: 'NRPG contractors across Melbourne metro respond as soon as a certified contractor is confirmed for your area of claim lodgement. Lodge your claim online at disasterrecovery.com.au/claim for instant contractor matching. The service operates 24 hours a day, 7 days a week, including public holidays.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. You can lodge a claim online at any hour, including weekends and public holidays.',
           },
           {
             question: 'Does insurance cover water damage in Melbourne apartments?',
-            answer: 'Most home and contents insurance policies cover sudden water damage from burst pipes, appliance failures, and storms. Building defects in newer apartments may be covered under the builder warranty or body corporate insurance. We bill you directly so work begins immediately, and provide full claims documentation to support your insurance reimbursement.',
+            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'What Melbourne suburbs do you cover?',
@@ -309,7 +308,6 @@ export default function WaterDamageRestorationMelbournePage() {
           { title: 'Water Damage Restoration Cost Guide Australia 2026', href: '/guides/cost-guides/how-much-water-damage-restoration-cost', description: 'Detailed cost breakdown by damage class and water category.' },
           { title: 'Melbourne Apartment Flood Restoration', href: '/guides/locations/melbourne/melbourne-apartment-flood-restoration', description: 'Specific guide for apartment water damage in Melbourne.' },
           { title: 'How to Document Water Damage for Insurance', href: '/guides/insurance/document-water-damage-insurance', description: 'Step-by-step documentation guide for insurance claims.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

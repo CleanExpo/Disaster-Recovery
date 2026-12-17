@@ -141,8 +141,7 @@ const tierSections = [
       <>
         <p>
           We work with all major Australian residential insurers. Whether your home, unit, or
-          investment property has suffered water, fire, storm, or mould damage — we provide full
-          claims documentation to support your reimbursement.
+          investment property has suffered water, fire, storm, or mould damage — your IICRC-certified contractor bills you directly.
         </p>
         <ProviderGrid providers={residentialProviders} />
       </>

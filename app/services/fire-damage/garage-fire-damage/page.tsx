@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Garage Fire Restoration',
-  description: 'Professional garage fire restoration services across Australia. 24/7 emergency response for vehicle fire, garage smoke damage.',
+  description: 'Professional garage fire restoration services across Australia. Request help online 24/7 for vehicle fire, garage smoke damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/garage-fire-damage',
   },

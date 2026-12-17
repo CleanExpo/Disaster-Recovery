@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Immediate Steps After Flood Damage: Emergency Guide',
-  description: 'Expert answers and solutions for "what to do immediately after flood damage". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "what to do immediately after flood damage". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'what to do immediately after flood damage, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/emergency-guides/what-to-do-after-flood-damage' },
 };
@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'Does my insurance cover flood damage restoration?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. We bill you directly so work can begin immediately \u2014 no waiting for insurer approval. We provide full documentation including photos, moisture readings, and itemised invoices to support your reimbursement claim.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -68,7 +68,6 @@ export default function WhatToDoAfterFloodDamagePage() {
       <AgGuidePageTemplate
       category="Emergency Guides"
       title="Immediate Steps After Flood Damage: Emergency Guide"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Siren className="h-10 w-10" />}
       breadcrumbs={[
@@ -144,9 +143,7 @@ export default function WhatToDoAfterFloodDamagePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                Professional restoration teams work around the clock during this critical window. The
-                faster drying begins, the more materials can be saved and the lower the overall
-                restoration cost.
+                Starting drying sooner can limit the damage.
               </p>
             </>
           ),
@@ -198,8 +195,8 @@ export default function WhatToDoAfterFloodDamagePage() {
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>DIY may be appropriate for:</strong> Small spills on hard surfaces (less than
-                  2 square metres), minor appliance leaks caught within minutes, surface water on tiles
+                  <strong>DIY may be appropriate for:</strong> Small spills on a small area of hard
+                  surface, minor appliance leaks caught early, surface water on tiles
                   that has not reached walls or underlay. Use fans, towels, and a household dehumidifier.
                   Monitor for 48 hours for any signs of lingering moisture or odour.
                 </li>
@@ -245,7 +242,7 @@ export default function WhatToDoAfterFloodDamagePage() {
         {
           question: 'Does my insurance cover flood damage restoration?',
           answer:
-            'Most Australian home and contents insurance policies cover sudden water damage from burst pipes, storms, and appliance failures. Flood cover (riverine flooding) is included in many policies but check your Product Disclosure Statement (PDS) as some policies exclude it or have specific conditions. We bill you directly so work can begin immediately — no waiting for insurer approval. We provide full documentation including photos, moisture readings, and itemised invoices to support your reimbursement claim.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Can I stay in my home during flood damage restoration?',

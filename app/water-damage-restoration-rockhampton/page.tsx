@@ -10,13 +10,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Rockhampton | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Rockhampton | IICRC Certified',
   description:
     'Professional water damage restoration across Rockhampton and Central Queensland. IICRC S500:2025 certified. Fitzroy River flood recovery. priority emergency response.',
   keywords:
     'water damage restoration rockhampton, water damage rockhampton, fitzroy river flood, burst pipe rockhampton, storm flooding rockhampton, IICRC rockhampton central queensland',
   openGraph: {
-    title: 'Water Damage Restoration Rockhampton | 24/7 IICRC Certified',
+    title: 'Water Damage Restoration Rockhampton | IICRC Certified',
     description:
       'Emergency water damage restoration across Rockhampton and Central Queensland. IICRC S500:2025 certified. Fitzroy River flood recovery. priority response.',
     images: [

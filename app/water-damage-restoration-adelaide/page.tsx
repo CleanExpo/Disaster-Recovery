@@ -14,13 +14,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Adelaide | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Adelaide | IICRC Certified',
   description:
     'Professional water damage restoration across Adelaide and South Australia. IICRC S500:2025 certified. priority response. Burst pipes, storm flooding, insurance claim support. Lodge 24/7.',
   keywords:
     'water damage restoration adelaide, water damage adelaide, burst pipe adelaide, flood damage adelaide, water damage repair adelaide, IICRC adelaide, structural drying adelaide, insurance claim adelaide',
   openGraph: {
-    title: 'Water Damage Restoration Adelaide | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Adelaide | Request Help Online 24/7',
     description:
       'Emergency water damage restoration across all Adelaide suburbs. IICRC S500:2025 certified. priority response. Insurance claim support.',
     images: [

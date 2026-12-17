@@ -5,7 +5,7 @@ import { MapPin } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery NSW | 24/7 Emergency Services New South Wales',
+  title: 'Disaster Recovery NSW | Emergency Restoration Services New South Wales',
   description:
     'IICRC-certified disaster recovery across New South Wales. Flood, storm, fire and water damage restoration in Sydney, Newcastle, Wollongong and all NSW regions. Lodge a claim online 24/7.',
   keywords: [
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'mould remediation NSW',
     'insurance claim restoration New South Wales',
     'IICRC certified NSW',
-    '24/7 emergency disaster recovery NSW',
+    'emergency disaster recovery NSW',
     'bushfire restoration New South Wales',
   ],
   alternates: {

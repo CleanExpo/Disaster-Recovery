@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { DollarSign } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Fire Damage Restoration Cost Guide Australia 2026 | NRPG',
@@ -32,7 +33,7 @@ const faqSchema = {
       name: 'Does insurance cover fire damage restoration costs in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Fire is covered as a standard insured peril under virtually all Australian home building and contents insurance policies. This includes structural repair, smoke and soot cleaning, contents restoration, and temporary accommodation (ALE) while the property is uninhabitable. We bill you directly and provide full IICRC S700-standard documentation \u2014 including scope of works, photo evidence, and itemised invoices \u2014 to support your insurance reimbursement claim.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -69,7 +70,6 @@ export default function HowMuchFireDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Fire Damage Restoration Cost Guide Australia 2026"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7c1d1d 0%, #dc2626 100%)"
       icon={<DollarSign className="h-10 w-10" />}
       breadcrumbs={[
@@ -283,35 +283,7 @@ export default function HowMuchFireDamageRestorationCostPage() {
           heading: 'Platform Pricing — How Disaster Recovery Works',
           body: (
             <>
-              <p>
-                Disaster Recovery connects you with IICRC S700-certified fire restoration
-                contractors through a transparent, fixed-fee platform model. There are no hidden
-                charges or surprise invoices.
-              </p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> Covers your claim lodgement, contractor
-                  matching, documentation pack, and ongoing support throughout the restoration
-                  process.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 contractor credit:</strong> Held in trust and applied directly to
-                  your restoration works. Your contractor provides a formal contract with full
-                  terms and conditions after the initial make-safe assessment.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,750 total initial commitment:</strong> This gets your project started
-                  with emergency make-safe and a detailed scope of works. Additional restoration
-                  costs are quoted transparently by your assigned contractor.
-                </li>
-              </ul>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you await your insurance reimbursement.
-              </p>
+              <p>{CALLOUT_FEE_EXPLAINER}</p>
             </>
           ),
         },
@@ -325,7 +297,7 @@ export default function HowMuchFireDamageRestorationCostPage() {
         {
           question: 'Does insurance cover fire damage restoration costs in Australia?',
           answer:
-            'Yes. Fire is covered as a standard insured peril under virtually all Australian home building and contents insurance policies. This includes structural repair, smoke and soot cleaning, contents restoration, and temporary accommodation (ALE) while the property is uninhabitable. We bill you directly and provide full IICRC S700-standard documentation — including scope of works, photo evidence, and itemised invoices — to support your insurance reimbursement claim.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'What does smoke damage restoration involve?',

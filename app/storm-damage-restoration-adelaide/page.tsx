@@ -5,13 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Adelaide | Hail, Wind & Roof Damage 24/7',
+  title: 'Storm Damage Restoration Adelaide | Hail, Wind & Roof Damage',
   description:
     'Emergency storm damage restoration across Adelaide and South Australia. IICRC-certified contractors for hail damage, roof repairs, wind damage, and structural make-safe. Adelaide Thunderstorm Alley specialists. Lodge your claim 24/7.',
   keywords:
     'storm damage restoration adelaide, storm damage adelaide, hail damage adelaide, roof damage adelaide, wind damage adelaide SA, storm restoration south australia, storm damage repair adelaide',
   openGraph: {
-    title: 'Storm Damage Restoration Adelaide | Hail, Wind & Roof Damage 24/7',
+    title: 'Storm Damage Restoration Adelaide | Hail, Wind & Roof Damage',
     description:
       'Emergency storm damage restoration across Adelaide and South Australia. IICRC-certified contractors for hail damage, roof repairs, wind damage, and structural make-safe. Adelaide Thunderstorm Alley specialists. Lodge your claim 24/7.',
     images: [

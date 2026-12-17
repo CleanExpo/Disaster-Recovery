@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Toowoomba Water Damage',
-  description: 'Professional toowoomba water damage services in Queensland. 24/7 emergency response for highlands flooding, mountain damage.',
+  description: 'Professional toowoomba water damage services in Queensland. Request help online 24/7 for highlands flooding, mountain damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/toowoomba-water-damage',
   },

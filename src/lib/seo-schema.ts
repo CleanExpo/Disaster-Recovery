@@ -4,9 +4,9 @@ export const generateLocationServiceSchema = (location: string, postalCode: stri
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `https://disasterrecovery.com.au/locations/${location.toLowerCase()}/#service`,
-  name: `Disaster Recovery ${location} - 24/7 Emergency Restoration`,
+  name: `Disaster Recovery ${location} - Emergency Restoration`,
   url: `https://disasterrecovery.com.au/locations/${location.toLowerCase()}`,
-  description: `Professional disaster recovery and emergency restoration services in ${location}. IICRC-certified contractors available 24/7 for water damage, fire damage, mould remediation, and storm damage.`,
+  description: `Professional disaster recovery and emergency restoration services in ${location}. IICRC-certified contractors for water damage, fire damage, mould remediation, and storm damage. Request help online 24/7.`,
   serviceType: 'Damage Restoration Service',
   provider: {
     '@id': 'https://disasterrecovery.com.au/#organization',
@@ -35,7 +35,7 @@ export const generateLocationServiceSchema = (location: string, postalCode: stri
           '@type': 'Service',
           name: 'Water Damage Restoration',
           description:
-            '24/7 emergency water extraction, structural drying, flood damage restoration',
+            'Emergency water extraction, structural drying, flood damage restoration',
         },
       },
       {
@@ -61,7 +61,7 @@ export const generateLocationServiceSchema = (location: string, postalCode: stri
 export const generateEmergencyServiceSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'EmergencyService',
-  name: 'Disaster Recovery - 24/7 Emergency Response',
+  name: 'Disaster Recovery - Emergency Response',
   serviceType: 'Property Damage Restoration',
   areaServed: {
     '@type': 'Country',
@@ -89,7 +89,7 @@ export const generateFAQSchema = () => ({
       name: 'How quickly can you respond to water damage emergencies?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'NRPG targets rapid on-site response for emergency water damage across all major Australian cities. The network of IICRC-certified contractors ensures availability 24/7.',
+        text: 'Timing depends on your location and conditions; the IICRC-certified contractor confirms timing for your area. You can lodge your request online 24/7.',
       },
     },
     {

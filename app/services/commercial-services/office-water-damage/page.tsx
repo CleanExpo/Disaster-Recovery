@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Office Water Damage Restoration',
-  description: 'Professional office water damage restoration services across Australia. 24/7 emergency response for commercial flooding, workplace water.',
+  description: 'Professional office water damage restoration services across Australia. Request help online 24/7 for commercial flooding, workplace water.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/commercial-services/office-water-damage',
   },

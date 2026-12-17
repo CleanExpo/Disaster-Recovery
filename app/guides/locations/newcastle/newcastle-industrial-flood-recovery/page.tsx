@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Newcastle Industrial Flood Recovery Services',
-  description: 'Specialist industrial flood recovery in Newcastle. Hunter River flood zones, port industrial areas, Kooragang Island, heavy industry restoration, IICRC certified 24/7.',
+  description: 'Specialist industrial flood recovery in Newcastle. Hunter River flood zones, port industrial areas, Kooragang Island, heavy industry restoration, IICRC certified. Lodge your claim online 24/7.',
   keywords: 'newcastle industrial flood recovery, hunter river flooding, kooragang island flood, newcastle port water damage, industrial restoration newcastle, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/newcastle/newcastle-industrial-flood-recovery' },
 };
@@ -52,7 +52,7 @@ export default function NewcastleIndustrialFloodRecoveryPage() {
         name: 'How is billing handled for industrial flood recovery in Newcastle?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly \u2014 the facility owner or operator \u2014 so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, equipment losses, stock losses, hazardous material management, environmental compliance, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          text: 'Your IICRC-certified contractor bills you directly.',
         },
       },
     ],
@@ -171,9 +171,6 @@ export default function NewcastleIndustrialFloodRecoveryPage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7. Safety assessment, hazard identification, and emergency water removal begin immediately. If access is flood-affected (Kooragang Island, Hexham), the contractor coordinates with SES and emergency services for site access. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the full scope of facility decontamination, equipment assessment, structural repairs, and restoration timeline. We bill you directly — the facility owner or operator.
-                </li>
-                <li>
                   <strong>Recovery and restoration</strong> — Systematic decontamination, equipment recovery, structural drying, and facility restoration proceed with ongoing safety monitoring. The contractor coordinates with your operations team to prioritise critical areas and equipment.
                 </li>
                 <li>
@@ -206,7 +203,7 @@ export default function NewcastleIndustrialFloodRecoveryPage() {
         },
         {
           question: 'How is billing handled for industrial flood recovery in Newcastle?',
-          answer: 'We bill you directly — the facility owner or operator — so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, equipment losses, stock losses, hazardous material management, environmental compliance, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

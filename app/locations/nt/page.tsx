@@ -5,7 +5,7 @@ import { getLocationSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Northern Territory | 24/7',
+  title: 'Disaster Recovery Northern Territory | Request Help Online 24/7',
   description: 'Leading disaster recovery services across Northern Territory. Emergency response for Cyclones, Flooding, Bushfires, Extreme Heat. Serving Darwin, Palmerston, Alice Springs, Katherine and all NT regions. Lodge a claim online 24/7.',
   keywords: [
     'disaster recovery Northern Territory',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'fire damage restoration Darwin',
     ...['Sydney', 'Melbourne', 'Brisbane'].map((city: string) => `${city.toLowerCase()} disaster recovery`),
     'insurance restoration Northern Territory',
-    '24/7 emergency NT'
+    'emergency restoration NT'
   ],
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/nt',

@@ -5,13 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Geelong | Bay Exposure & Heritage Buildings 24/7',
+  title: 'Water Damage Restoration Geelong | Bay Exposure & Heritage Buildings',
   description:
     'Emergency water damage restoration across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC S500:2025-certified contractors for westerly storm water ingress, heritage wool store conversions, and Surf Coast holiday homes. Lodge your claim 24/7.',
   keywords:
     'water damage restoration geelong, water damage geelong, water ingress geelong, heritage building water damage geelong, surf coast holiday home water damage, bellarine peninsula water damage, corio water damage, geelong water damage cost',
   openGraph: {
-    title: 'Water Damage Restoration Geelong | Bay Exposure & Heritage Buildings 24/7',
+    title: 'Water Damage Restoration Geelong | Bay Exposure & Heritage Buildings',
     description:
       'Emergency water damage restoration across Geelong, the Bellarine Peninsula, and Surf Coast. IICRC S500:2025-certified contractors for westerly storm water ingress, heritage wool store conversions, and Surf Coast holiday homes.',
     images: [

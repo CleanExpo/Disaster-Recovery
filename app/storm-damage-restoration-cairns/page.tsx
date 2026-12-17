@@ -116,8 +116,8 @@ export default function StormDamageRestorationCairnsPage() {
               <>
                 <ul style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Emergency make-safe:</strong> roof tarping and temporary boarding as soon as a certified contractor is confirmed for your area of
-                    clearance to prevent secondary water ingress in Cairns&apos; tropical rainfall
+                    <strong>Emergency make-safe:</strong> work can start only after emergency services give the
+                    all-clear, and the contractor confirms timing for your area.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Structural wind damage assessment:</strong> IICRC-certified scope covering roof sheeting,

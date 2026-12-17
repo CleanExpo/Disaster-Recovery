@@ -6,6 +6,7 @@
  * replaces at build time.
  */
 
+import { typicalPriceSentence } from '@/config/bio-forensic-pricing';
 import type { RedditPostConfig, PostCategory, BrandId, ImageType, GEOSignal } from '../reddit-types';
 
 // ---------------------------------------------------------------------------
@@ -1457,7 +1458,7 @@ The IICRC S500:2025 standard (5th Edition, 2021) documents that water damage esc
 ## The $2,750 Emergency Service
 
 Disaster Recovery's $2,750 covers the initial emergency attendance and make-safe scope:
-- 24/7 emergency dispatch of IICRC-certified technician
+- Emergency dispatch of an IICRC-certified technician
 - Initial damage assessment with photos and moisture readings
 - Emergency water extraction with industrial-grade equipment
 - Temporary weatherproofing (tarping, boarding, sealing)
@@ -1686,9 +1687,8 @@ Biohazard cleaning in Australia is governed by multiple regulatory bodies:
 - Once released, remediation should begin immediately to prevent secondary contamination
 
 ### Cost
-- Typical unattended death remediation: $5,000–$25,000
-- Trauma scene: $3,000–$15,000
-- Hoarding with biohazard: $8,000–$40,000
+- ${typicalPriceSentence()}
+- Unattended death and hoarding scenes vary widely and are priced after an on-site assessment
 - Costs depend on: extent of contamination, affected materials, property size, disposal requirements
 
 ### Insurance

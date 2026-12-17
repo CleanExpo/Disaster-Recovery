@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Wall Cavity Mould Removal',
-  description: 'Professional wall cavity mould removal services across Australia. 24/7 emergency response for inside wall mould, hidden mould.',
+  description: 'Professional wall cavity mould removal services across Australia. Request help online 24/7 for inside wall mould, hidden mould.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/mould-remediation/wall-cavity-mould',
   },

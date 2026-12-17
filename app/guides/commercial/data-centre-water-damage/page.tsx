@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Data Centre Water Damage Recovery Services',
-  description: 'Expert answers and solutions for "data centre water damage recovery". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "data centre water damage recovery". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'data centre water damage recovery, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/commercial/data-centre-water-damage' },
 };
@@ -17,7 +17,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How quickly can a restoration contractor respond to a data centre water emergency?',
-      acceptedAnswer: { '@type': 'Answer', text: 'NRPG\u2019s network provides a priority emergency response across major Australian cities, 24/7. For data centre emergencies, initial phone consultation often begins within minutes of lodging your claim online, allowing your on-site team to begin containment actions immediately while the contractor mobilises.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Ask them what containment actions your on-site team can safely take before they arrive.' },
     },
     {
       '@type': 'Question',
@@ -32,7 +32,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How is billing handled for commercial data centre restoration?',
-      acceptedAnswer: { '@type': 'Answer', text: "We bill you directly \u2014 the data centre operator or property owner \u2014 so work begins immediately without waiting for insurer approval. You control the process and the timeline. We provide full claims documentation so you can claim reimbursement from your insurer. Payment plans are available through Equipped Commercial Finance for high-value restorations." },
+      acceptedAnswer: { '@type': 'Answer', text: "The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender." },
     },
     {
       '@type': 'Question',
@@ -49,7 +49,6 @@ export default function DataCentreWaterDamagePage() {
       <AgGuidePageTemplate
       category="Commercial"
       title="Data Centre Water Damage Recovery Services"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1E293B 0%, #334155 100%)"
       icon={<Building2 className="h-10 w-10" />}
       breadcrumbs={[
@@ -65,7 +64,7 @@ export default function DataCentreWaterDamagePage() {
           body: (
             <div className="space-y-4">
               <p>
-                Data centres are among the most vulnerable commercial environments when it comes to water damage. The combination of precision cooling systems, raised access floors, dense cable trays, and high-value electronic equipment creates a scenario where even a minor water event can cause catastrophic losses within minutes.
+                Data centres face particular water damage risks. The combination of precision cooling systems, raised access floors, dense cable trays, and high-value electronic equipment means that even a minor water event can affect critical equipment.
               </p>
               <p>
                 <strong>Cooling system failures</strong> are the leading cause of data centre water damage in Australia. Computer Room Air Conditioning (CRAC) units, chilled water loops, and in-row cooling systems all rely on water or refrigerant circulation. A failed fitting, corroded pipe, or condensate overflow can release hundreds of litres of water directly onto or beneath server racks. In facilities with overhead chilled water distribution, a single joint failure can cascade water across an entire server hall.
@@ -95,7 +94,7 @@ export default function DataCentreWaterDamagePage() {
                   <strong>Power isolation assessment</strong> &mdash; Water and electricity are a lethal combination. The first priority is determining whether power must be isolated to affected zones. This decision involves the facility manager, electrical engineer, and restoration contractor working together. Partial isolation (individual PDUs or circuits) is preferred over full shutdown where safely achievable, as it minimises business interruption.
                 </li>
                 <li>
-                  <strong>Water source identification and containment</strong> &mdash; Identify the source (cooling system, roof leak, pipe failure, fire suppression discharge) and stop it if possible. Deploy containment barriers, plastic sheeting, and water diversion to protect unaffected equipment. In raised floor environments, sub-floor extraction must begin immediately to prevent water migration.
+                  <strong>Water source identification and containment</strong> &mdash; Identify the source (cooling system, roof leak, pipe failure, fire suppression discharge) and stop it if possible. Deploy containment barriers, plastic sheeting, and water diversion to protect unaffected equipment. In raised floor environments, sub-floor extraction should start as soon as it is safe to do so, to help limit water migration.
                 </li>
                 <li>
                   <strong>Emergency extraction</strong> &mdash; Commercial-grade extraction equipment removes standing water from the sub-floor plenum, cable trays, and equipment areas. Specialist low-moisture extraction techniques are used around energised equipment where power cannot be safely isolated.
@@ -164,23 +163,23 @@ export default function DataCentreWaterDamagePage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with the location, nature of the water event, and any known details about affected equipment. NRPG instantly matches you with contractors experienced in data centre restoration within your selected radius.
+                  <strong>Lodge your claim online</strong> &mdash; Submit your emergency through <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> with the location, nature of the water event, and any known details about affected equipment.
                 </li>
                 <li>
-                  <strong>priority emergency response</strong> &mdash; Matched contractors respond as soon as a certified contractor is confirmed for your area, 24 hours a day, 7 days a week. For data centre emergencies, initial phone consultation often begins within minutes to guide your team on immediate containment actions before the contractor arrives on site.
+                  <strong>Contractor contact</strong> &mdash; A qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Ask them what containment actions your team can safely take before they arrive on site.
                 </li>
                 <li>
                   <strong>Make-safe and containment</strong> &mdash; The contractor performs emergency make-safe &mdash; water extraction, power isolation guidance, equipment protection, and containment of the affected zone. This phase focuses on stopping the damage from spreading.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> &mdash; After make-safe, the contractor provides a formal contract with full terms and conditions, including a detailed scope of works and timeline. We bill you directly so work begins immediately without waiting for insurer approval. You control the process and claim reimbursement from your insurer using the full claims documentation we provide.
+                  <strong>Written scope of works</strong> &mdash; The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.
                 </li>
                 <li>
                   <strong>Specialist restoration and verification</strong> &mdash; The full drying and restoration programme is executed with ongoing monitoring and documentation. Final verification confirms the environment meets operational standards before equipment is re-energised or replaced.
                 </li>
               </ol>
               <p className="mt-4">
-                Payment plans are available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a> for high-value commercial restorations.
+                Businesses may be able to apply for finance through a referral to <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>. Disaster Recovery is a referrer, not the lender.
               </p>
             </div>
           ),
@@ -189,7 +188,7 @@ export default function DataCentreWaterDamagePage() {
       faqs={[
         {
           question: 'How quickly can a restoration contractor respond to a data centre water emergency?',
-          answer: 'NRPG\'s network provides a priority emergency response across major Australian cities, 24/7. For data centre emergencies, initial phone consultation often begins within minutes of lodging your claim online, allowing your on-site team to begin containment actions immediately while the contractor mobilises.',
+          answer: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Ask them what containment actions your on-site team can safely take before they arrive.',
         },
         {
           question: 'Can server equipment be restored after water damage?',
@@ -201,7 +200,7 @@ export default function DataCentreWaterDamagePage() {
         },
         {
           question: 'How is billing handled for commercial data centre restoration?',
-          answer: 'We bill you directly — the data centre operator or property owner — so work begins immediately without waiting for insurer approval. You control the process and the timeline. We provide full claims documentation so you can claim reimbursement from your insurer. Payment plans are available through Equipped Commercial Finance for high-value restorations.',
+          answer: 'The contractor bills you (the data centre operator or property owner) directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer. Businesses may be able to apply for finance through a referral to Equipped Commercial Finance. Disaster Recovery is a referrer, not the lender.',
         },
         {
           question: 'Will the restoration team work around our operational requirements?',
@@ -222,7 +221,7 @@ export default function DataCentreWaterDamagePage() {
         {
           title: 'Find 24-Hour Emergency Restoration Services',
           href: '/guides/emergency/find-24-hour-emergency-restoration',
-          description: 'How to access emergency restoration services around the clock across Australia.',
+          description: 'How to find emergency restoration services across Australia.',
         },
       ]}
     />

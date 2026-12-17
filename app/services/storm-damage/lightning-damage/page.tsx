@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Lightning Strike Damage',
-  description: 'Professional lightning strike damage services across Australia. 24/7 emergency response for electrical surge, lightning fire.',
+  description: 'Professional lightning strike damage services across Australia. Request help online 24/7 for electrical surge, lightning fire.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/lightning-damage',
   },

@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Townsville Flood Restoration',
-  description: 'Professional townsville flood restoration services in Queensland. 24/7 emergency response for north QLD flooding, tropical recovery.',
+  description: 'Professional townsville flood restoration services in Queensland. Request help online 24/7 for north QLD flooding, tropical recovery.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/townsville-flood-restoration',
   },

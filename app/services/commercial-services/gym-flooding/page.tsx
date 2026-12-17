@@ -39,7 +39,7 @@ const faqSchema = JSON.stringify({
       name: 'Does business insurance cover gym flood damage and lost membership revenue?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Commercial property insurance covers the physical damage to the facility. Business interruption insurance may cover lost membership revenue and ongoing fixed costs during restoration. We provide full documentation to support both streams of your insurance claim.',
+        text: 'Cover depends on your policies, so check them with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],

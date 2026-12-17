@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Hobart | Southern Ocean & Heritage Property 24/7',
+  title: 'Storm Damage Restoration Hobart | Southern Ocean & Heritage Property',
   description: 'Emergency storm damage restoration across Hobart and Tasmania. IICRC-certified contractors for Southern Ocean wind events, heritage stone building restoration, and Derwent River flooding. Lodge your claim 24/7.',
   keywords: 'storm damage restoration hobart, storm damage hobart, heritage property storm damage tasmania, southern ocean storm hobart, wind damage hobart, storm restoration tasmania, derwent river flooding',
   openGraph: {
-    title: 'Storm Damage Restoration Hobart | Southern Ocean & Heritage Property 24/7',
+    title: 'Storm Damage Restoration Hobart | Southern Ocean & Heritage Property',
     description: 'Emergency storm damage restoration across Hobart and Tasmania. IICRC-certified contractors for Southern Ocean wind events, heritage stone building restoration, and Derwent River flooding. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Hobart')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

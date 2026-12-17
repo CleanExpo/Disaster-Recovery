@@ -275,7 +275,7 @@ function generateWhyChooseUsContent(service: typeof SERVICE_TYPES[0], propertyTy
       <div>
         <h4 class="font-semibold mb-3">🛡️ Insurance Expertise</h4>
         <ul class="space-y-1">
-          <li>• We Bill You Directly</li>
+          <li>• Your contractor bills you directly</li>
           <li>• Full Claims Documentation</li>
           <li>• Insurance Reimbursement Support</li>
           <li>• IICRC-Certified Contractor Network</li>

@@ -62,7 +62,7 @@ export function getEmergencySections({ emergencyType, context }: EmergencySectio
             <li><strong>On-site arrival (within 60 minutes)</strong> — Our technician arrives with emergency equipment, secures the property, and stops any ongoing damage.</li>
             <li><strong>Emergency stabilisation</strong> — This may include water extraction, emergency board-up, tarping, power restoration, or containment of hazardous materials.</li>
             <li><strong>Assessment and documentation</strong> — We document the damage, provide you with an initial assessment, and prepare all documentation you need to lodge your insurance claim.</li>
-            <li><strong>Restoration plan</strong> — Within 24 hours, you receive a detailed restoration plan with timeline and costs. For insured events, we provide all documentation you need to submit your claim.</li>
+            <li><strong>Restoration plan</strong> — ask your contractor to confirm scope, timing and costs.</li>
           </ul>
         </>
       ),
@@ -81,7 +81,7 @@ export function getEmergencySections({ emergencyType, context }: EmergencySectio
             <li><strong>Transparent pricing</strong> — Normal contractor rate of $85/hr ($120/hr for emergency callouts) plus materials.</li>
             <li><strong>No after-hours surcharge</strong> — Same rates 24/7, 365 days a year.</li>
             <li><strong>No weekend or public holiday penalties</strong> — Disasters do not take holidays, and neither do our pricing commitments.</li>
-            <li><strong>Insurance claims support</strong> — We provide all documentation your insurer requires. Payment plans available through <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.</li>
+            <li><strong>Billing</strong> — your IICRC-certified contractor bills you directly.</li>
           </ul>
           <p>
             This no-surcharge policy applies to all emergency callouts Australia-wide, across all

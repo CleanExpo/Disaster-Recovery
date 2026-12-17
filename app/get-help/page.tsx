@@ -4,7 +4,7 @@ import { AgContentPageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: "Get Emergency Help",
-  description: "Get instant help from IICRC certified disaster recovery contractors in your area. 24/7 emergency response, IICRC-certified.",
+  description: "Get instant help from IICRC certified disaster recovery contractors in your area. IICRC-certified. Request help online 24/7.",
   alternates: {
     canonical: 'https://disasterrecovery.com.au/get-help',
   },

@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Heritage Buildings Disaster Recovery',
-  description: 'Specialised disaster recovery for heritage buildings. Protected and historical properties. IICRC-certified, 24/7 response.',
+  description: 'Specialised disaster recovery for heritage buildings. Protected and historical properties. IICRC-certified. Lodge your claim online 24/7.',
   alternates: { canonical: 'https://disasterrecovery.com.au/property-types/heritage' },
 };
 

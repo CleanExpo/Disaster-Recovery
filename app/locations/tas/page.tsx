@@ -5,7 +5,7 @@ import { getLocationSections } from '@/lib/content-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Disaster Recovery Tasmania | 24/7 Emergency Services',
+  title: 'Disaster Recovery Tasmania | Emergency Restoration Services',
   description: 'Leading disaster recovery services across Tasmania. Emergency response for Bushfires, Flooding, Severe Storms, Landslides. Serving Hobart, Launceston, Devonport, Burnie and all TAS regions. Lodge a claim online 24/7.',
   keywords: [
     'disaster recovery Tasmania',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'fire damage restoration Hobart',
     ...['Sydney', 'Melbourne', 'Brisbane'].map((city: string) => `${city.toLowerCase()} disaster recovery`),
     'insurance restoration Tasmania',
-    '24/7 emergency TAS'
+    'emergency restoration TAS'
   ],
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/tas',

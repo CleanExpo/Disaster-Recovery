@@ -83,10 +83,7 @@ export function getServiceChildSections({ serviceName, parentCategory, context }
           </p>
           <h3>Is this covered by insurance?</h3>
           <p>
-            {serviceName} is typically covered under home and contents or commercial property
-            insurance policies when the damage results from a sudden or accidental event. We
-            provide full documentation to support your claim, and our contractors bill you
-            directly — you then claim reimbursement from your insurer.
+            Check your policy with your insurer. Your IICRC-certified contractor bills you directly.
           </p>
           <h3>What certifications do your technicians hold?</h3>
           <p>

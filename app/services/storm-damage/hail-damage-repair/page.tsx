@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Hail Damage Restoration',
-  description: 'Professional hail damage restoration services across Australia. 24/7 emergency response for hailstorm damage, ice damage repair.',
+  description: 'Professional hail damage restoration services across Australia. Request help online 24/7 for hailstorm damage, ice damage repair.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/hail-damage-repair',
   },

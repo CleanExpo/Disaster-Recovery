@@ -5,12 +5,12 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Newcastle | Hail, Wind & ECL Repairs 24/7',
-  description: 'Emergency storm damage restoration across Newcastle and the Hunter Valley. IICRC-certified contractors for east coast low damage, hail damage, roof repairs, Hunter River flooding, and structural make-safe. 24/7 response.',
+  title: 'Storm Damage Restoration Newcastle | Hail, Wind & ECL Repairs',
+  description: 'Emergency storm damage restoration across Newcastle and the Hunter Valley. IICRC-certified contractors for east coast low damage, hail damage, roof repairs, Hunter River flooding, and structural make-safe. Lodge your claim online 24/7.',
   keywords: 'storm damage restoration newcastle, storm damage newcastle, hail damage newcastle, east coast low damage newcastle, hunter valley flooding, wind damage newcastle, roof damage newcastle, storm restoration hunter valley',
   openGraph: {
-    title: 'Storm Damage Restoration Newcastle | Hail, Wind & ECL Repairs 24/7',
-    description: 'Emergency storm damage restoration across Newcastle and the Hunter Valley. IICRC-certified contractors for east coast low damage, hail damage, roof repairs, Hunter River flooding, and structural make-safe. 24/7 response.',
+    title: 'Storm Damage Restoration Newcastle | Hail, Wind & ECL Repairs',
+    description: 'Emergency storm damage restoration across Newcastle and the Hunter Valley. IICRC-certified contractors for east coast low damage, hail damage, roof repairs, Hunter River flooding, and structural make-safe. Lodge your claim online 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Newcastle')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },

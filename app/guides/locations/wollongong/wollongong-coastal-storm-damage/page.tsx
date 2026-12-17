@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Wollongong Coastal Property Storm Damage Repair',
-  description: 'Expert guide to coastal storm damage repair in Wollongong. Illawarra escarpment weather, East Coast Lows, salt spray damage, Wollongong to Kiama coverage, IICRC certified 24/7.',
+  description: 'Expert guide to coastal storm damage repair in Wollongong. Illawarra escarpment weather, East Coast Lows, salt spray damage, Wollongong to Kiama coverage, IICRC certified. Lodge your claim online 24/7.',
   keywords: 'wollongong coastal storm damage, illawarra storm damage, east coast low wollongong, salt spray damage wollongong, shellharbour storm repair, kiama storm damage, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/wollongong/wollongong-coastal-storm-damage' },
 };
@@ -52,7 +52,7 @@ export default function WollongongCoastalStormDamagePage() {
         name: 'How is billing handled for storm damage restoration in the Illawarra?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly so work begins immediately without waiting for insurer approval. You control the process and timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories, emergency make-safe, restoration works, and salt/mould remediation to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          text: 'Your IICRC-certified contractor bills you directly.',
         },
       },
     ],
@@ -169,9 +169,6 @@ export default function WollongongCoastalStormDamagePage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across the Illawarra from Helensburgh to Kiama. Emergency tarping, board-up, tree removal from structures, and water extraction begin immediately when safe to do so. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the full scope of roof repair, decontamination, drying, salt remediation, and structural restoration. We bill you directly so you control the process and timeline.
-                </li>
-                <li>
                   <strong>Restoration</strong> — Permanent roof repairs, structural drying, mould prevention, salt remediation, and all interior and exterior restoration works are completed with ongoing documentation and moisture monitoring.
                 </li>
                 <li>
@@ -204,7 +201,7 @@ export default function WollongongCoastalStormDamagePage() {
         },
         {
           question: 'How is billing handled for storm damage restoration in the Illawarra?',
-          answer: 'We bill you directly so work begins immediately without waiting for insurer approval. You control the process and timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering all damage categories, emergency make-safe, restoration works, and salt/mould remediation to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

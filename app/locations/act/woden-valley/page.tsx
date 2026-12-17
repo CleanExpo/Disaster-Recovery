@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Disaster Recovery Woden Valley',
-  description: '24/7 disaster recovery in Woden Valley, Australian Capital Territory. Water damage, fire restoration, mould removal. Lodge a claim online 24/7.' ,
+  description: 'Disaster recovery in Woden Valley, Australian Capital Territory. Water damage, fire restoration, mould removal. Lodge a claim online 24/7.' ,
   alternates: {
     canonical: 'https://disasterrecovery.com.au/locations/act/woden-valley',
   },

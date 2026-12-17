@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Smoke Damage Cleaning After House Fire',
-  description: 'Expert answers and solutions for "smoke damage cleaning after house fire". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "smoke damage cleaning after house fire". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'smoke damage cleaning after house fire, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/fire-damage/smoke-damage-cleaning-guide' },
 };
@@ -44,7 +44,7 @@ export default function SmokeDamageCleaningGuidePage() {
         name: 'How much does smoke damage cleaning cost in Australia?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs vary depending on the extent of damage, residue type and property size. Minor kitchen fire cleanup may start from a few thousand dollars, while whole-house restoration after a structural fire can run to tens of thousands. We bill you directly with a transparent scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided for your insurance claim.',
+          text: 'Costs vary depending on the extent of damage, residue type and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       },
       {
@@ -68,7 +68,6 @@ export default function SmokeDamageCleaningGuidePage() {
       <AgGuidePageTemplate
       category="Fire Damage"
       title="Smoke Damage Cleaning After House Fire"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Flame className="h-10 w-10" />}
       breadcrumbs={[
@@ -252,12 +251,7 @@ export default function SmokeDamageCleaningGuidePage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — no waiting for insurer approval means work begins
-                immediately. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>
-                .
+                Your IICRC-certified contractor bills you directly, not your insurer.
               </p>
             </>
           ),
@@ -282,7 +276,7 @@ export default function SmokeDamageCleaningGuidePage() {
         {
           question: 'How much does smoke damage cleaning cost in Australia?',
           answer:
-            'Costs vary depending on the extent of damage, residue type and property size. Minor kitchen fire cleanup may start from a few thousand dollars, while whole-house restoration after a structural fire can run to tens of thousands. We bill you directly with a transparent scope of works, and payment plans are available through Equipped Commercial Finance (equippedcf.com.au). Full documentation is provided for your insurance claim.',
+            'Costs vary depending on the extent of damage, residue type and property size. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'Should I try to clean smoke damage myself before the professionals arrive?',

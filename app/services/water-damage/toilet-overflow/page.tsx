@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Toilet Overflow Cleanup',
-  description: 'Professional toilet overflow cleanup services across Australia. 24/7 emergency response for toilet flooding, bathroom water damage.',
+  description: 'Professional toilet overflow cleanup services across Australia. Request help online 24/7 for toilet flooding, bathroom water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/toilet-overflow',
   },

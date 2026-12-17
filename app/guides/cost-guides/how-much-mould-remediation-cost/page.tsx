@@ -6,7 +6,7 @@ import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Cost Guide Australia 2026',
-  description: 'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'how much does mould remediation cost in australia, mould remediation, mould removal cost, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: `${NAP.url}/guides/cost-guides/how-much-mould-remediation-cost` },
 };
@@ -73,7 +73,6 @@ export default function HowMuchMouldRemediationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Mould Remediation Cost Guide Australia 2026"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)"
         icon={<Shield className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -191,12 +190,6 @@ export default function HowMuchMouldRemediationCostPage() {
                     water damage with secondary mould development rather than a standalone mould claim.
                     Mould-specific exclusions are more commonly triggered when mould is the primary
                     described event. Document the original water ingress with timestamped photos.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>IICRC S520 documentation:</strong> A remediation report produced under IICRC
-                    S520 — including condition assessment, scope of works, and clearance certificate —
-                    gives your insurer the technical evidence needed to process the claim. We provide this
-                    documentation as part of our standard service.
                   </li>
                 </ul>
               </>

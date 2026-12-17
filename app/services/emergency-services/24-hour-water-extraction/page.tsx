@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: '24 Hour Water Extraction',
-  description: 'Professional 24 hour water extraction services across Australia. 24/7 emergency response for emergency pumping, rapid extraction.',
+  description: 'Professional 24 hour water extraction services across Australia. Request help online 24/7 for emergency pumping, rapid extraction.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/24-hour-water-extraction',
   },

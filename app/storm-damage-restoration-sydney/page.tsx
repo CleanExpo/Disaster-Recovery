@@ -116,8 +116,7 @@ export default function StormDamageRestorationSydneyPage() {
               <>
                 <ul style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Emergency response:</strong> Roof tarping and temporary boarding as soon as a certified contractor is confirmed for your area of call for
-                    properties with structural breaches.
+                    <strong>Emergency make-safe:</strong> the contractor confirms timing for your area.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Structural assessment:</strong> IICRC-certified technicians assess roof, wall, window, and

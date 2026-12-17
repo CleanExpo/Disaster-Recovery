@@ -5,13 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Flood Damage Restoration Geelong | Barwon River & Corio Bay 24/7',
+  title: 'Flood Damage Restoration Geelong | Barwon River & Corio Bay',
   description:
     'Emergency flood damage restoration across Geelong, the Barwon River catchment, and Bellarine Peninsula. IICRC S500:2025 Category 2–3 certified contractors for Barwon River flooding, Corio industrial flash floods, and Barwon Heads tidal events. Lodge your claim 24/7.',
   keywords:
     'flood damage restoration geelong, flood damage geelong, barwon river flooding, corio flooding, barwon heads tidal flooding, norlane flood damage, geelong flood, bellarine peninsula flooding, geelong flood restoration cost',
   openGraph: {
-    title: 'Flood Damage Restoration Geelong | Barwon River & Corio Bay 24/7',
+    title: 'Flood Damage Restoration Geelong | Barwon River & Corio Bay',
     description:
       'Emergency flood damage restoration across Geelong, the Barwon River catchment, and Bellarine Peninsula. IICRC S500:2025 Category 2–3 certified contractors for Barwon River flooding, Corio industrial flash floods, and Barwon Heads tidal events.',
     images: [

@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Canberra Government Building Restoration Services',
-  description: 'Specialist government and institutional building restoration in Canberra. Heritage compliance, security clearance protocols, IICRC certified contractors available 24/7.',
+  description: 'Specialist government and institutional building restoration in Canberra. Heritage compliance, security clearance protocols, IICRC certified contractors. Request help online 24/7.',
   keywords: 'canberra government building restoration, institutional restoration canberra, heritage building restoration ACT, government property damage, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/canberra/canberra-government-restoration' },
 };
@@ -36,7 +36,7 @@ export default function CanberraGovernmentRestorationPage() {
         name: 'How are government building restorations billed?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly \u2014 the department, agency, or property manager \u2014 so work begins immediately without waiting for insurer or departmental procurement approval for emergency works. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support Comcover claims, private insurance, or departmental procurement acquittal. Payment plans are available through Equipped Commercial Finance.',
+          text: 'Your IICRC-certified contractor bills you directly.',
         },
       },
       {
@@ -160,9 +160,6 @@ export default function CanberraGovernmentRestorationPage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across the ACT. Emergency water extraction, containment, tarping, and make-safe measures begin immediately. Work begins immediately without waiting for insurer or departmental procurement approval for emergency works.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the restoration scope, heritage compliance requirements, security protocols, and timeline. We bill you directly — the department, agency, or property manager.
-                </li>
-                <li>
                   <strong>Restoration</strong> — Full restoration proceeds in compliance with heritage requirements, security protocols, and operational constraints. The contractor coordinates with facilities management, security, and heritage advisers throughout.
                 </li>
                 <li>
@@ -187,7 +184,7 @@ export default function CanberraGovernmentRestorationPage() {
         },
         {
           question: 'How are government building restorations billed?',
-          answer: 'We bill you directly — the department, agency, or property manager — so work begins immediately without waiting for insurer or departmental procurement approval for emergency works. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided to support Comcover claims, private insurance, or departmental procurement acquittal. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
         {
           question: 'How does Canberra\'s climate affect building damage risk?',

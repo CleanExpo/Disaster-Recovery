@@ -19,7 +19,7 @@ const serviceSchema = {
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Services | IICRC S520:2025 Certified',
-  description: 'Professional mould remediation services following IICRC S520:2025 standards. Black mould removal, toxic mould cleanup, mould testing & inspection. Licensed technicians available 24/7.',
+  description: 'Professional mould remediation services following IICRC S520:2025 standards. Black mould removal, toxic mould cleanup, mould testing & inspection. Licensed technicians. Request help online 24/7.',
   keywords: [
     'mould remediation',
     'black mould removal',
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Professional Mould Remediation | IICRC S520:2025 Certified Specialists',
-    description: 'Expert mould remediation services following IICRC S520:2025 standards. Comprehensive black mould removal and toxic mould cleanup with 24/7 emergency response.',
+    description: 'Expert mould remediation services following IICRC S520:2025 standards. Comprehensive black mould removal and toxic mould cleanup Request help online 24/7.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mould Remediation Services | IICRC S520:2025 Certified',
-    description: 'Expert mould remediation services. IICRC S520:2025 certified technicians. Professional black mould removal available 24/7.',
+    description: 'Expert mould remediation services. IICRC S520:2025 certified technicians. Professional black mould removal. Request help online 24/7.',
   },
   alternates: {
     canonical: '/services/mould-remediation' },

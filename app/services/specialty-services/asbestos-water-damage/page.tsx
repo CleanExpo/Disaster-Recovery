@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Asbestos Water Damage',
-  description: 'Professional asbestos water damage services across Australia. 24/7 emergency response for wet asbestos, contaminated materials.',
+  description: 'Professional asbestos water damage services across Australia. Request help online 24/7 for wet asbestos, contaminated materials.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/asbestos-water-damage',
   },

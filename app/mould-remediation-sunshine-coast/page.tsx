@@ -18,13 +18,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Mould Remediation Sunshine Coast | IICRC-Certified 24/7 Emergency',
+  title: 'Mould Remediation Sunshine Coast | IICRC-Certified Contractors',
   description:
     'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-Alfred, post-flood, and post-water damage mould. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
   keywords:
     'mould remediation sunshine coast, mould removal sunshine coast, black mould sunshine coast, mould after flooding sunshine coast, alfred mould sunshine coast, mould inspection noosa, mould remediation maroochydore, mould remediation caloundra',
   openGraph: {
-    title: 'Mould Remediation Sunshine Coast | IICRC-Certified 24/7 Emergency',
+    title: 'Mould Remediation Sunshine Coast | IICRC-Certified Contractors',
     description:
       'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-Alfred, post-flood, and post-water damage mould. HEPA remediation, 48-hour response.',
     images: [

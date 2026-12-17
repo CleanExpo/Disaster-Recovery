@@ -873,12 +873,15 @@ function BookServicePageOriginal() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Upload Photos (Optional)
+                    Damage photos (optional, kept on your device)
                   </label>
                   <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colours">
                     <Camera className="h-12 w-12 text-gray-700 mx-auto mb-3" />
                     <p className="text-sm text-gray-700">
                       Drag & drop photos here, or click to select
+                    </p>
+                    <p className="text-xs text-gray-700 mt-1">
+                      Photos stay on your device and are not sent with this booking. Show them to your contractor.
                     </p>
                     <input
                       type="file"

@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Septic Tank Overflow Cleanup',
-  description: 'Professional septic tank overflow cleanup services across Australia. 24/7 emergency response for septic backup, tank overflow.',
+  description: 'Professional septic tank overflow cleanup services across Australia. Request help online 24/7 for septic backup, tank overflow.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/sewage-cleanup/septic-overflow',
   },

@@ -1,7 +1,7 @@
 {
   "name": "Disaster Recovery",
   "short_name": "DR",
-  "description": "24/7 Emergency Disaster Recovery and Restoration Services",
+  "description": "Emergency Disaster Recovery and Restoration Services. Request help online 24/7.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -65,7 +65,7 @@
     {
       "name": "Emergency Services",
       "short_name": "Emergency",
-      "description": "24/7 Online Emergency Response",
+      "description": "Request emergency help online 24/7",
       "url": "/emergency",
       "icons": [{ "src": "/icon-96x96.png", "sizes": "96x96" }]
     },

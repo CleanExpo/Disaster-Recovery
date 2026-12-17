@@ -2,12 +2,15 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { AlertTriangle } from 'lucide-react';
 import { AgContentPageTemplate } from '@/components/antigravity';
-import { getServiceChildSections } from '@/lib/content-sections';
+import { getSceneContent } from '@/lib/bio-forensic/scene-content';
+import { getBioSceneSections } from '@/lib/bio-forensic/scene-sections';
 import { getRelatedPages } from '@/lib/internal-links';
 
+const scene = getSceneContent('suicide-cleanup');
+
 export const metadata: Metadata = {
-  title: 'Suicide Cleanup Services',
-  description: 'Professional suicide cleanup services services across Australia. 24/7 emergency response for trauma cleaning, compassionate cleanup.',
+  title: scene.title,
+  description: scene.description,
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/biohazard-cleaning/suicide-cleanup',
   },
@@ -39,7 +42,7 @@ const faqSchema = JSON.stringify({
       name: 'Is suicide scene cleanup covered by insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Most Australian home and property insurance policies cover biohazard cleanup costs following a traumatic event at the property, including suicide, as part of the property damage claim. We provide full documentation — scope of works, disposal manifests, clearance certificates — for your insurer. Contact us and your insurer simultaneously — do not delay cleanup as decomposition rapidly escalates the restoration scope.',
+        text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
       },
     }
   ],
@@ -54,8 +57,8 @@ export default function SuicideCleanupServicesPage() {
         gradient: 'linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%)',
         heroImage: '/images/generated/disaster-recovery/hero-biohazard.webp',
         icon: <AlertTriangle className="h-12 w-12" />,
-        title: 'Suicide Cleanup Services',
-        subtitle: 'Professional suicide cleanup services services across Australia. 24/7 emergency response for trauma cleaning, compassionate cleanup.',
+        title: scene.serviceName,
+        subtitle: scene.heroSubtitle,
       }}
       cta={{ text: 'Get Emergency Help', href: '/claim' }}
       ctaImage="/images/generated/disaster-recovery/cta-biohazard.webp"
@@ -65,7 +68,7 @@ export default function SuicideCleanupServicesPage() {
         { label: 'Biohazard Cleaning', href: '/services/biohazard-cleaning' },
         { label: 'Suicide Cleanup Services' },
       ]}
-      sections={getServiceChildSections({ serviceName: 'Suicide Cleanup Services', parentCategory: 'Biohazard Cleaning', context: 'trauma cleaning and compassionate scene remediation' })}
+      sections={getBioSceneSections('suicide-cleanup')}
       relatedPages={getRelatedPages('biohazard')}
     />
     </>

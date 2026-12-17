@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Sunshine Coast Water Damage',
-  description: 'Professional sunshine coast water damage services in Queensland. 24/7 emergency response for coastal damage, beach restoration.',
+  description: 'Professional sunshine coast water damage services in Queensland. Request help online 24/7 for coastal damage, beach restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/sunshine-coast-water-damage',
   },

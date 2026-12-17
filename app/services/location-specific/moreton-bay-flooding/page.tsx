@@ -7,7 +7,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Moreton Bay Flood Services',
-  description: 'Professional moreton bay flood services services in Queensland. 24/7 emergency response for northern flooding, bay area.',
+  description: 'Professional moreton bay flood services services in Queensland. Request help online 24/7 for northern flooding, bay area.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/location-specific/moreton-bay-flooding',
   },

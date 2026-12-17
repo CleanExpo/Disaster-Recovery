@@ -5,8 +5,8 @@ import { AgContentPageTemplate } from '@/components/antigravity';
 import ServiceChildLinks from '@/components/seo/ServiceChildLinks';
 
 export const metadata: Metadata = {
-  title: 'Sewage Cleanup Services | 24/7 Response',
-  description: 'Professional sewage cleanup and sanitisation across Australia. 24/7 emergency response for sewage backup, overflow cleanup, contamination removal. IICRC-certified technicians.',
+  title: 'Sewage Cleanup Services | Request Help Online 24/7',
+  description: 'Professional sewage cleanup and sanitisation across Australia. Request help online 24/7 for sewage backup, overflow cleanup, contamination removal. IICRC-certified technicians.',
   keywords: [
     'sewage cleanup',
     'sewage overflow cleanup',

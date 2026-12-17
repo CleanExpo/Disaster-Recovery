@@ -14,11 +14,11 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Ballarat | 24/7 IICRC Certified',
+  title: 'Water Damage Restoration Ballarat | IICRC Certified',
   description: 'Professional water damage restoration across Ballarat and regional Victoria. IICRC S500:2025 certified. priority response. Burst pipes, storm flooding, heritage restoration. Lodge 24/7.',
   keywords: 'water damage restoration ballarat, water damage ballarat, burst pipe ballarat, flood damage ballarat, heritage restoration ballarat, IICRC ballarat, water damage repair ballarat, structural drying ballarat',
   openGraph: {
-    title: 'Water Damage Restoration Ballarat | 24/7 Emergency Response',
+    title: 'Water Damage Restoration Ballarat | Request Help Online 24/7',
     description: 'Emergency water damage restoration across Ballarat and regional Victoria. IICRC S500:2025 certified. priority response. Heritage building specialists.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Ballarat')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

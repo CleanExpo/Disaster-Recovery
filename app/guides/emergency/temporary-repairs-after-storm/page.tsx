@@ -78,7 +78,6 @@ export default function TemporaryRepairsAfterStormPage() {
       <AgGuidePageTemplate
         category="Emergency"
         title="Temporary Repairs After a Storm — What Your Insurance Covers"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)"
         icon={<AlertTriangle className="h-10 w-10" />}
         breadcrumbs={[
@@ -279,12 +278,9 @@ export default function TemporaryRepairsAfterStormPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Through the Disaster Recovery platform, our IICRC-certified contractors
-                  attend promptly after storm events and provide full documentation —
-                  pre-works photographs, scope of works, and a completion report — giving
-                  your insurer everything they need to process your claim efficiently.
-                  We bill you directly so work begins immediately without waiting for
-                  claim approval.
+                  Your IICRC-certified contractor bills you directly, not your insurer.
+                  Ask your contractor for a written scope of works and an itemised invoice
+                  to send to your insurer.
                 </p>
               </>
             ),

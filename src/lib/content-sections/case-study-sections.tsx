@@ -142,9 +142,8 @@ export function getCaseStudySections({ incidentName, details }: CaseStudySection
       body: (
         <>
           <p>
-            If your property has been affected by a disaster event, our team is ready to help 24/7.
-            We respond to emergencies within 60 minutes, work with all major Australian insurers,
-            and bill you directly — meaning work begins immediately. We provide all documentation for your insurance reimbursement claim.
+            If your property has been affected by a disaster event, you can lodge a claim online at any hour.
+            Your IICRC-certified contractor bills you directly.
           </p>
           <p>
             Whether it is a single property or a large-scale event, our nationwide contractor

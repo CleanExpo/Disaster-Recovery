@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Emergency Roof Tarping',
-  description: 'Professional emergency roof tarping services across Australia. 24/7 emergency response for temporary roof, tarp installation.',
+  description: 'Professional emergency roof tarping services across Australia. Request help online 24/7 for temporary roof, tarp installation.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/emergency-tarping',
   },

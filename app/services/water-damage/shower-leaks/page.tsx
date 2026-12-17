@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Shower Leak Water Damage',
-  description: 'Professional shower leak water damage services across Australia. 24/7 emergency response for shower pan leak, bathroom flooding.',
+  description: 'Professional shower leak water damage services across Australia. Request help online 24/7 for shower pan leak, bathroom flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/shower-leaks',
   },

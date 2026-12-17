@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Burst Pipe Ceiling Damage: Repair Costs & Process',
-  description: 'Expert answers and solutions for "burst pipe water damage ceiling repair cost". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "burst pipe water damage ceiling repair cost". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'burst pipe water damage ceiling repair cost, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/water-damage/burst-pipe-ceiling-repair-cost' },
 };
@@ -190,7 +190,7 @@ export default function BurstPipeCeilingRepairCostPage() {
                 <li>Damage that occurred because you did not take reasonable steps to mitigate after discovering the burst</li>
               </ul>
               <p>
-                <strong>The NRPG advantage:</strong> We bill you directly so work begins immediately without waiting for insurer approval — critical when every hour of delay increases damage and cost. Full claims documentation is provided — photos, moisture readings, drying logs, and a detailed scope of works — giving you everything your insurer needs for reimbursement. After the make-safe phase, the contractor provides a formal contract with terms and conditions.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p>
                 Payment plans are available through{' '}

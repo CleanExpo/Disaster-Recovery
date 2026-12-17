@@ -35,7 +35,7 @@ export function generateSEO(config: SEOConfig): Metadata {
           url: `${baseUrl}/images/disaster-recovery-og.jpg`,
           width: 1200,
           height: 630,
-          alt: 'Disaster Recovery - 24/7 Online Emergency Response',
+          alt: 'Disaster Recovery - Request Help Online 24/7',
         },
       ],
       locale: 'en_AU',
@@ -88,7 +88,7 @@ export const generateLocalBusinessSchema = (businessInfo: BusinessLocationInfo) 
     height: 60,
   },
   image: NAP.ogImage,
-  description: `${businessInfo.city}, ${businessInfo.stateFullName}'s trusted 24/7 emergency disaster recovery and restoration specialists. Water damage, fire damage, mould remediation, and biohazard cleaning services.`,
+  description: `${businessInfo.city}, ${businessInfo.stateFullName}'s trusted emergency disaster recovery and restoration specialists. Water damage, fire damage, mould remediation, and biohazard cleaning services.`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: businessInfo.streetAddress,

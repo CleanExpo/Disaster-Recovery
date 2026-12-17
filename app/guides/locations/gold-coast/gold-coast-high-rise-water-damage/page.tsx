@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Gold Coast High Rise Water Damage Specialists',
-  description: 'Expert guide to high-rise water damage on the Gold Coast. Strata and body corporate complexities, salt air corrosion, Surfers Paradise tower restoration, IICRC certified 24/7.',
+  description: 'Expert guide to high-rise water damage on the Gold Coast. Strata and body corporate complexities, salt air corrosion, Surfers Paradise tower restoration, IICRC certified. Lodge your claim online 24/7.',
   keywords: 'gold coast high rise water damage, surfers paradise water damage, strata water damage gold coast, body corporate restoration, high rise flood gold coast, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/gold-coast/gold-coast-high-rise-water-damage' },
 };
@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'How is billing handled for multi-unit high-rise water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We bill you directly \u2014 the body corporate, strata manager, or individual lot owner depending on who engages the service \u2014 so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\u2019 insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Your IICRC-certified contractor bills you directly.',
       },
     },
   ],
@@ -163,9 +163,6 @@ export default function GoldCoastHighRiseWaterDamagePage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across the Gold Coast. Emergency water extraction begins on all affected levels simultaneously. The water source is isolated (working with building management to shut down risers if necessary). Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the full multi-unit restoration scope. We bill you directly — the body corporate, lot owner, or strata manager — so the restoration is not delayed by insurance processing.
-                </li>
-                <li>
                   <strong>Coordinated multi-unit restoration</strong> — Drying equipment is deployed across all affected units and common areas as a coordinated program. Daily moisture monitoring tracks progress on each level. The contractor coordinates access with all affected owners and tenants.
                 </li>
                 <li>
@@ -198,7 +195,7 @@ export default function GoldCoastHighRiseWaterDamagePage() {
         },
         {
           question: 'How is billing handled for multi-unit high-rise water damage?',
-          answer: 'We bill you directly — the body corporate, strata manager, or individual lot owner depending on who engages the service — so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided, separated by common property and lot property ownership, to support all parties\' insurance claims for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

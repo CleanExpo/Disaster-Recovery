@@ -1,3 +1,4 @@
+import { BIO_FORENSIC_PRICING, addGst, formatAud } from '../config/bio-forensic-pricing';
 // Business Constants
 export const BUSINESS_NAME = 'Disaster Recovery';
 export const BUSINESS_SHORT_NAME = 'Disaster Recovery';
@@ -55,7 +56,8 @@ export const NAP = {
   url: 'https://disasterrecovery.com.au',
   email: 'contractors@disasterrecovery.com.au',
   abn: '85 151 794 142',
-  priceRange: '$2,200+',
+  // Minimum bio-forensic charge, GST-inclusive, from the single pricing config.
+  priceRange: `${formatAud(addGst(BIO_FORENSIC_PRICING.minimumExGst))}+`,
   logo: 'https://disasterrecovery.com.au/logos/3D%20Disaster%20Recovery%20Logo%20Image.png',
   ogImage: 'https://disasterrecovery.com.au/images/disaster-recovery-og.jpg',
   sameAs: [

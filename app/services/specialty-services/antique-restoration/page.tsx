@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Antique Water Damage Restoration',
-  description: 'Professional antique water damage restoration services across Australia. 24/7 emergency response for heritage items, valuable restoration.',
+  description: 'Professional antique water damage restoration services across Australia. Request help online 24/7 for heritage items, valuable restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/antique-restoration',
   },

@@ -209,7 +209,7 @@ export default function EstimatePage() {
     <div className="mx-auto max-w-3xl p-8">
       <h1 className="mb-4 text-3xl font-bold">Cost Estimate</h1>
       <p className="mb-6 text-sm text-gray-600">
-        Indicative pricing only. Work begins immediately, and we bill you directly with full claims documentation for insurer reimbursement.
+        Indicative pricing only. Your IICRC-certified contractor bills you directly.
       </p>
 
       {step === 1 && <JobTypeSelector onSelect={handleSelectJobType} />}

@@ -6,7 +6,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Education & Schools Disaster Recovery',
-  description: 'School and university disaster recovery with minimal disruption to learning. 24/7 emergency response, IICRC-certified, rapid, IICRC-certified restoration.',
+  description: 'School and university disaster recovery with minimal disruption to learning. IICRC-certified restoration. Request help online 24/7.',
   keywords: ["school disaster recovery","university restoration","education facility cleanup"],
   alternates: { canonical: 'https://disasterrecovery.com.au/industries/education-schools' },
 };

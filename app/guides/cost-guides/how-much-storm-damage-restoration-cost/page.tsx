@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { DollarSign } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Storm Damage Restoration Cost Guide Australia 2026 | NRPG',
@@ -32,7 +33,7 @@ const faqSchema = {
       name: 'Does insurance cover storm damage restoration costs in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Damage caused by storm wind, hail, lightning, and falling trees is covered under virtually all Australian home building insurance policies. Flood damage (rising water from external sources) requires a separate flood extension. Emergency make-safe costs are typically included in the initial claim. We bill you directly and provide full IICRC-standard documentation \u2014 photos, scope of works, and itemised invoices \u2014 so you can submit to your insurer for reimbursement.',
+        text: 'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -69,7 +70,6 @@ export default function HowMuchStormDamageRestorationCostPage() {
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Storm Damage Restoration Cost Guide Australia 2026"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%)"
       icon={<DollarSign className="h-10 w-10" />}
       breadcrumbs={[
@@ -271,35 +271,7 @@ export default function HowMuchStormDamageRestorationCostPage() {
           heading: 'Platform Pricing — How Disaster Recovery Works',
           body: (
             <>
-              <p>
-                Disaster Recovery connects you with IICRC-certified restoration contractors through
-                a transparent, fixed-fee platform model. There are no hidden charges or surprise
-                invoices.
-              </p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> Covers your claim lodgement, contractor
-                  matching, documentation pack, and ongoing support throughout the restoration
-                  process.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 contractor credit:</strong> Held in trust and applied directly to
-                  your restoration works. Your contractor provides a formal contract with full terms
-                  and conditions after the initial make-safe assessment.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,750 total initial commitment:</strong> This gets your project started
-                  with emergency make-safe and a detailed scope of works. Additional restoration
-                  costs are quoted transparently by your assigned contractor.
-                </li>
-              </ul>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage the upfront cost while you wait for your insurance reimbursement.
-              </p>
+              <p>{CALLOUT_FEE_EXPLAINER}</p>
             </>
           ),
         },
@@ -313,7 +285,7 @@ export default function HowMuchStormDamageRestorationCostPage() {
         {
           question: 'Does insurance cover storm damage restoration costs in Australia?',
           answer:
-            'Yes. Damage caused by storm wind, hail, lightning, and falling trees is covered under virtually all Australian home building insurance policies. Flood damage (rising water from external sources) requires a separate flood extension. Emergency make-safe costs are typically included in the initial claim. We bill you directly and provide full IICRC-standard documentation — photos, scope of works, and itemised invoices — so you can submit to your insurer for reimbursement.',
+            'Check your policy or Product Disclosure Statement, or ask your insurer, about what is covered. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'What is the difference between storm damage and flood damage for insurance purposes?',

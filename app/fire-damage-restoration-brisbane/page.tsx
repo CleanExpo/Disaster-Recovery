@@ -66,7 +66,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'Does insurance cover fire damage restoration in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Most Australian home and contents policies cover fire damage restoration, including emergency board-up, structural repair, contents cleaning, and temporary accommodation. We bill you directly so work starts immediately without waiting for insurer approval. We provide comprehensive claims documentation including photos, structural reports, contents inventories, and itemised invoicing.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.' },
     },
     {
       '@type': 'Question',
@@ -76,7 +76,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How quickly can you respond to a house fire in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'NRPG contractors across Brisbane respond as soon as a certified contractor is confirmed for your area of claim lodgement for emergency board-up and make-safe. Lodge your claim at disasterrecovery.com.au/claim. Note that fire-damaged properties must be cleared by Queensland Fire and Emergency Services before any restoration work can begin.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Work can start only after emergency services give the all-clear.' },
     },
   ],
 };
@@ -280,7 +280,7 @@ export default function FireDamageRestorationBrisbanePage() {
           },
           {
             question: 'Does insurance cover fire damage restoration in Brisbane?',
-            answer: 'Most Australian home and contents policies cover fire damage restoration, including emergency board-up, structural repair, contents cleaning, and temporary accommodation. We bill you directly so work starts immediately without waiting for insurer approval. We provide comprehensive claims documentation including photos, structural reports, contents inventories, and itemised invoicing.',
+            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
           },
           {
             question: 'What about asbestos after a fire in a Brisbane home?',
@@ -288,14 +288,13 @@ export default function FireDamageRestorationBrisbanePage() {
           },
           {
             question: 'How quickly can you respond to a house fire in Brisbane?',
-            answer: 'NRPG contractors across Brisbane respond as soon as a certified contractor is confirmed for your area of claim lodgement for emergency board-up and make-safe. Lodge your claim at disasterrecovery.com.au/claim. Note that fire-damaged properties must be cleared by Queensland Fire and Emergency Services before any restoration work can begin.',
+            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Work can start only after emergency services give the all-clear.',
           },
         ]}
         relatedGuides={[
           { title: 'Fire Damage Restoration Guide', href: '/guides/fire-damage', description: 'Complete guide to the fire damage restoration process from make-safe to rebuild.' },
           { title: 'Smoke Damage Cleaning Guide', href: '/guides/fire-damage/smoke-damage-cleaning-guide', description: 'Detailed guide to professional smoke and soot removal techniques.' },
           { title: 'Brisbane Commercial Water Damage', href: '/guides/locations/brisbane/brisbane-commercial-water-damage', description: 'Brisbane-specific guide for commercial property restoration.' },
-          { title: 'What Does Disaster Recovery Include?', href: '/guides/services/what-disaster-recovery-includes', description: 'Full breakdown of what our restoration service covers.' },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

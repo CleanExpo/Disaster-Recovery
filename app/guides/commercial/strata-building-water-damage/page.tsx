@@ -79,7 +79,6 @@ export default function StrataBuildingWaterDamagePage() {
       <AgGuidePageTemplate
         category="Commercial Restoration"
         title="Strata Building Water Damage — Body Corporate Response Guide"
-        subtitle="Expert answers and solutions for"
         gradient="linear-gradient(135deg, #37474F 0%, #546E7A 100%)"
         icon={<Building2 className="h-10 w-10" />}
         lastReviewed={lastReviewed}

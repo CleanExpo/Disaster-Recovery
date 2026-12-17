@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Caravan Water Damage',
-  description: 'Professional caravan water damage services across Australia. 24/7 emergency response for RV flooding, mobile home water.',
+  description: 'Professional caravan water damage services across Australia. Request help online 24/7 for RV flooding, mobile home water.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/caravan-water-damage',
   },

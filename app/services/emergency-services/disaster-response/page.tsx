@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Natural Disaster Response',
-  description: 'Professional natural disaster response services across Australia. 24/7 emergency response for catastrophe response, major event.',
+  description: 'Professional natural disaster response services across Australia. Request help online 24/7 for catastrophe response, major event.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/emergency-services/disaster-response',
   },

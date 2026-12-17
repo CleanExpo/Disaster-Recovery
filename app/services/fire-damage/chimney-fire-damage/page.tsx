@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Chimney Fire Damage Cleanup',
-  description: 'Professional chimney fire damage cleanup services across Australia. 24/7 emergency response for flue fire, chimney restoration.',
+  description: 'Professional chimney fire damage cleanup services across Australia. Request help online 24/7 for flue fire, chimney restoration.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/fire-damage/chimney-fire-damage',
   },

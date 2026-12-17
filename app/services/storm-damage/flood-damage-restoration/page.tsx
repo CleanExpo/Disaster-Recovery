@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Flash Flood Damage Recovery',
-  description: 'Professional flash flood damage recovery services across Australia. 24/7 emergency response for flood cleanup, storm flooding.',
+  description: 'Professional flash flood damage recovery services across Australia. Request help online 24/7 for flood cleanup, storm flooding.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/flood-damage-restoration',
   },

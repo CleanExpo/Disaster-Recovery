@@ -29,14 +29,6 @@ export default function RealCostInsuranceDelaysPage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I have to wait for my insurer to approve restoration before starting work?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Under the Insurance Contracts Act 1984, you have a duty to mitigate (Section 56) \u2014 meaning you should take reasonable steps to prevent further damage. Through Disaster Recovery, we bill you directly so work begins immediately. Full claims documentation is provided to support your reimbursement.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'What is Section 54 and how does it protect me?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -188,11 +180,7 @@ export default function RealCostInsuranceDelaysPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                These rights are why Disaster Recovery&apos;s billing model works in your
-                favour. We bill you directly, so work begins immediately without waiting
-                for insurer approval. You exercise your Section 54 and Section 56 rights
-                simultaneously — starting make-safe while retaining full control over the
-                contractor selection and process.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </>
           ),
@@ -246,11 +234,6 @@ export default function RealCostInsuranceDelaysPage() {
           question: 'How much extra does insurance delay cost in secondary damage?',
           answer:
             'A water damage claim that costs $5,000 with same-day intervention can escalate to $15,000-$20,000 or more with a two-week delay. Mould growth, timber swelling, flooring delamination, and contents degradation all compound rapidly. Every day of delay increases the total restoration cost.',
-        },
-        {
-          question: 'Do I have to wait for my insurer to approve restoration before starting work?',
-          answer:
-            'No. Under the Insurance Contracts Act 1984, you have a duty to mitigate (Section 56) — meaning you should take reasonable steps to prevent further damage. Through Disaster Recovery, we bill you directly so work begins immediately. Full claims documentation is provided to support your reimbursement.',
         },
         {
           question: 'What is Section 54 and how does it protect me?',

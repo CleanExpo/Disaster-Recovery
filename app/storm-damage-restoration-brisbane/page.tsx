@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage 24/7',
+  title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage',
   description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Ex-TC Alfred recovery support. Lodge your claim 24/7.',
   keywords: 'storm damage restoration brisbane, storm damage brisbane, hail damage brisbane, roof damage brisbane, wind damage brisbane, alfred storm damage brisbane, storm damage repair brisbane',
   openGraph: {
-    title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage 24/7',
+    title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage',
     description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Ex-TC Alfred recovery support. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Brisbane')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

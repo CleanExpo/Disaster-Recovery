@@ -224,8 +224,7 @@ export default function WhyHireIicrcCertifiedPage() {
                 When you lodge a claim through Disaster Recovery, you are matched with a contractor whose credentials have already been verified. You do not need to check IICRC certificates yourself, verify insurance coverage, or assess competency — that due diligence is done before the contractor enters the network.
               </p>
               <p>
-                We bill you directly, so work begins immediately without waiting for insurer approval. After make-safe, your contractor provides a formal contract with full terms and conditions. Full claims documentation — including photos, moisture logs, scope of works, and completion reports — is provided to support your insurance reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p className="mt-4">
                 <Link href="/claim" className="text-blue-400 hover:underline font-medium">

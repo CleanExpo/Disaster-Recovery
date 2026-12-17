@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Emergency Storm Damage Roof Leak Repairs',
-  description: 'Expert answers and solutions for "storm damage roof leak emergency repair". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "storm damage roof leak emergency repair". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'storm damage roof leak emergency repair, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/storm-damage/storm-damage-roof-leak-repair' },
 };
@@ -204,9 +204,7 @@ export default function StormDamageRoofLeakRepairPage() {
                 </li>
               </ol>
               <p>
-                <strong>The NRPG advantage:</strong> We bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided — photos, moisture readings, scope of works, and treatment records — giving you everything your insurer needs for reimbursement. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Equipped Commercial Finance</a>{' '}
-                if you need to manage cash flow during the claims process.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </div>
           ),
@@ -220,7 +218,7 @@ export default function StormDamageRoofLeakRepairPage() {
               </p>
               <ol className="list-decimal pl-6 space-y-3">
                 <li>
-                  <strong>Lodge your claim online</strong> at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> — describe the storm damage, upload photos if safe to take them, and confirm your location.
+                  <strong>Lodge your claim online</strong> at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> — describe the storm damage and confirm your location. Keep your photos on your phone to show the contractor.
                 </li>
                 <li>
                   <strong>Instant matching</strong> — NRPG matches you with the nearest available IICRC-certified contractor within your selected radius (20&ndash;100 km) who has storm damage and water restoration capabilities.

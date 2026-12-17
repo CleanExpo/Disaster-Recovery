@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Water Damaged Art Restoration',
-  description: 'Professional water damaged art restoration services across Australia. 24/7 emergency response for painting restoration, artwork recovery.',
+  description: 'Professional water damaged art restoration services across Australia. Request help online 24/7 for painting restoration, artwork recovery.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/specialty-services/art-restoration',
   },

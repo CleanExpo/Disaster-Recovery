@@ -41,14 +41,6 @@ export default function NewYearsEveDisasterRecoveryPage() {
       },
       {
         '@type': 'Question',
-        name: 'Do I need insurer approval before starting restoration on New Year\u2019s Day?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Most insurers run skeleton staff over the New Year period. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'How much does New Year\u2019s Eve emergency restoration cost?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -180,10 +172,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. Full claims documentation is provided — photos, moisture or smoke
-                damage reports, and scope of works — giving your insurer everything they need
-                to process your reimbursement.
+                Your IICRC-certified contractor bills you directly.
               </p>
             </>
           ),
@@ -199,11 +188,7 @@ export default function NewYearsEveDisasterRecoveryPage() {
                 December 31 or midday on a regular Wednesday.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly — the client, not the insurer. This is particularly
-                valuable over the New Year period when insurance companies are running reduced
-                staff and claims processing slows significantly. You control the process, your
-                contractor begins work immediately, and full claims documentation is assembled
-                for your insurer at their convenience.
+                Your IICRC-certified contractor bills you directly.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 Payment plans are available through{' '}
@@ -231,11 +216,6 @@ export default function NewYearsEveDisasterRecoveryPage() {
           question: 'What should I do if fireworks cause a fire on my property?',
           answer:
             'Evacuate everyone immediately and call 000. Do not re-enter the property until the fire service clears it. Once safe, photograph all damage and lodge your claim at disasterrecovery.com.au/claim for IICRC certified fire damage restoration — available overnight on New Year\'s Eve.',
-        },
-        {
-          question: "Do I need insurer approval before starting restoration on New Year's Day?",
-          answer:
-            "No. Most insurers run skeleton staff over the New Year period. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement once your insurer is back to normal operations.",
         },
         {
           question: "How much does New Year's Eve emergency restoration cost?",

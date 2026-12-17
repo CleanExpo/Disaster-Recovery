@@ -122,7 +122,7 @@ export const videoConfig: VideoConfig[] = [
   {
     youtubeId: 'PLACEHOLDER_INSURANCE',
     title: 'Insurance Claims After Property Damage — Your Step-by-Step Guide',
-    description: 'Understand the insurance claims process after water, fire, storm, or flood damage in Australia. We bill you directly and provide full documentation for your insurer.',
+    description: 'Understand the insurance claims process after water, fire, storm, or flood damage in Australia. Your IICRC-certified contractor bills you directly.',
     duration: 'PT3M00S',
     uploadDate: '2026-01-01T00:00:00+10:00',
     pages: ['/insurance', '/is-it-covered', '/guides/insurance'],

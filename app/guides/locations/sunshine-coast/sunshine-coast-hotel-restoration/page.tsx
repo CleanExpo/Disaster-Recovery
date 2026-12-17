@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Sunshine Coast Hotel Water Damage Restoration',
-  description: 'Specialist hotel and resort restoration on the Sunshine Coast. Minimising guest disruption, cyclone and storm recovery, Noosa to Caloundra coverage, IICRC certified 24/7.',
+  description: 'Specialist hotel and resort restoration on the Sunshine Coast. Minimising guest disruption, cyclone and storm recovery, Noosa to Caloundra coverage, IICRC certified. Lodge your claim online 24/7.',
   keywords: 'sunshine coast hotel restoration, resort water damage noosa, hotel storm damage sunshine coast, tourism restoration, mooloolaba hotel flood, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/sunshine-coast/sunshine-coast-hotel-restoration' },
 };
@@ -52,7 +52,7 @@ export default function SunshineCoastHotelRestorationPage() {
         name: 'How is billing handled for hotel and resort restoration?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'We bill you directly \u2014 the hotel owner, management company, or body corporate \u2014 so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, FF&E losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          text: 'Your IICRC-certified contractor bills you directly.',
         },
       },
     ],
@@ -163,9 +163,6 @@ export default function SunshineCoastHotelRestorationPage() {
                   <strong>Emergency response and make-safe</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across the Sunshine Coast from Caloundra to Noosa. Emergency water extraction, tarping, and containment begin immediately. Work begins immediately without waiting for insurer approval — critical for minimising the number of room-nights lost.
                 </li>
                 <li>
-                  <strong>Formal contract and restoration plan</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including a phased restoration plan developed with hotel management to minimise guest disruption. We bill you directly — the hotel owner, management company, or body corporate.
-                </li>
-                <li>
                   <strong>Phased restoration</strong> — Restoration proceeds wing by wing, floor by floor, with continuous communication to hotel management. Common areas and high-revenue rooms are prioritised. Noisy work is scheduled for low-impact periods.
                 </li>
                 <li>
@@ -198,7 +195,7 @@ export default function SunshineCoastHotelRestorationPage() {
         },
         {
           question: 'How is billing handled for hotel and resort restoration?',
-          answer: 'We bill you directly — the hotel owner, management company, or body corporate — so work begins immediately without waiting for insurer approval. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering building damage, FF&E losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

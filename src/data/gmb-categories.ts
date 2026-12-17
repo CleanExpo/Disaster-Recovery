@@ -26,7 +26,7 @@ export const GMB_CATEGORIES: GMBCategory[] = [
     name: 'Water Damage Restoration Service',
     slug: 'water-damage-restoration',
     primary: true,
-    description: 'Professional water damage restoration and flood recovery services available 24/7 across Australia',
+    description: 'Professional water damage restoration and flood recovery services across Australia. Request help online 24/7',
     keywords: [
       'water damage restoration',
       'flood damage repair',
@@ -268,7 +268,7 @@ export const GMB_CATEGORIES: GMBCategory[] = [
     name: 'Emergency Response Service',
     slug: 'emergency-response',
     primary: false,
-    description: '24/7 emergency disaster response and mitigation services',
+    description: 'Emergency disaster response and mitigation services. Request help online 24/7',
     keywords: [
       'emergency response',
       '24 hour emergency service',
@@ -280,7 +280,7 @@ export const GMB_CATEGORIES: GMBCategory[] = [
       'immediate response'
     ],
     services: [
-      '24/7 Response',
+      'Online Requests 24/7',
       'Emergency Assessment',
       'Immediate Mitigation',
       'Emergency Power',
@@ -412,7 +412,7 @@ export const generateLocationCategories = (location: string) => {
 export const generateCategoryTitle = (category: GMBCategory, location?: string) => {
   const baseTitle = category.name.replace(' Service', '');
   if (location) {
-    return `${baseTitle} ${location} | 24/7 Online Emergency Response`;
+    return `${baseTitle} ${location} | Request Help Online 24/7`;
   }
   return `${baseTitle} Australia | Disaster Recovery Services`;
 };
@@ -420,7 +420,7 @@ export const generateCategoryTitle = (category: GMBCategory, location?: string) 
 // Meta description generators
 export const generateCategoryDescription = (category: GMBCategory, location?: string) => {
   const locationText = location ? `in ${location}` : 'across Australia';
-  return `Professional ${category.name.toLowerCase()} ${locationText}. 24/7 emergency response, IICRC-certified contractors. Lodge a claim online for immediate assistance.`;
+  return `Professional ${category.name.toLowerCase()} ${locationText}. IICRC-certified contractors. Lodge a claim online 24/7; the contractor confirms timing for your area.`;
 };
 
 // Schema markup generator
@@ -435,7 +435,7 @@ export const generateCategorySchema = (category: GMBCategory, location?: string)
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: 'https://disasterrecovery.com.au',
-      servicePhone: '24/7 Emergency Line',
+      servicePhone: 'Online requests 24/7',
       availableLanguage: 'English'
     },
     provider: {

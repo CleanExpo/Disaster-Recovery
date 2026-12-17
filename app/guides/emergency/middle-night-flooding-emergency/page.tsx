@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Middle of Night Flooding: Emergency Response',
-  description: 'Expert answers and solutions for "middle of night flooding emergency help". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "middle of night flooding emergency help". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'middle of night flooding emergency help, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/emergency/middle-night-flooding-emergency' },
 };
@@ -27,7 +27,7 @@ const faqSchema = {
       name: 'Can I get a restoration crew dispatched at midnight in Australia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Disaster Recovery operates a 24/7 online claim platform with IICRC-certified contractors rostered for after-hours response across Australia. Submit your claim at any hour and contractor matching begins immediately. Metropolitan areas typically see faster response times than regional locations.',
+        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
       },
     },
     {
@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before starting overnight flood cleanup?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Australian insurance policies generally require you to take reasonable steps to mitigate further damage \u2014 delaying extraction can worsen damage and potentially jeopardise your claim. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
   ],
@@ -68,7 +68,6 @@ export default function MiddleNightFloodingEmergencyPage() {
       <AgGuidePageTemplate
       category="Emergency"
       title="Middle of Night Flooding: Emergency Response"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Siren className="h-10 w-10" />}
       breadcrumbs={[
@@ -200,41 +199,33 @@ export default function MiddleNightFloodingEmergencyPage() {
           body: (
             <>
               <p>
-                Disaster Recovery&apos;s claim platform operates 24 hours a day, 7 days a week — no
-                answering machines, no callbacks. Here is what happens when you submit a claim at
-                midnight:
+                Lodge a claim online at disasterrecovery.com.au/claim and a qualified local
+                IICRC-certified contractor will contact you. Here is what happens after you submit
+                a claim:
               </p>
               <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Immediate matching:</strong> The system identifies available
-                  IICRC-certified contractors in your area who are rostered for after-hours
-                  response. Matching is based on location, damage type, and availability.
+                  <strong>Matching:</strong> Your claim is matched with an IICRC-certified
+                  contractor based on location, damage type and urgency.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Contractor dispatch:</strong> Your matched contractor is notified and
-                  contacts you directly to confirm arrival time and access details. Metropolitan
-                  response is typically within a few hours; regional areas may take longer.
+                  <strong>Contractor contact:</strong> Your matched contractor contacts you to
+                  arrange access. The contractor confirms timing for your area.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Emergency make-safe begins:</strong> On arrival, the crew begins water
-                  extraction, deploys drying equipment, takes moisture readings, and starts
-                  documenting the damage — all while you try to get some rest.
+                  <strong>Emergency make-safe:</strong> The crew can begin water extraction, deploy
+                  drying equipment, take moisture readings, and document the damage. Your contractor
+                  confirms the scope for your property.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>Full documentation:</strong> Your contractor produces a comprehensive
-                  documentation pack including photos, moisture maps, and scope of works. This is
-                  provided to you to support your insurance claim.
+                  <strong>Documentation:</strong> Ask your contractor for photos and moisture
+                  readings to support your insurance claim.
                 </li>
               </ul>
               <p style={{ marginTop: '1rem' }}>
-                We bill you directly, so work begins immediately without waiting for insurer
-                approval. You control the process from start to finish. After the make-safe is
-                complete, your contractor provides a formal contract with terms and conditions for
-                the full restoration scope. Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance reimbursement.
+                Your IICRC-certified contractor bills you directly, not your insurer. Ask your
+                contractor for a written scope of works and an itemised invoice to send to your
+                insurer.
               </p>
             </>
           ),
@@ -299,7 +290,7 @@ export default function MiddleNightFloodingEmergencyPage() {
         {
           question: 'Can I get a restoration crew dispatched at midnight in Australia?',
           answer:
-            'Yes. Disaster Recovery operates a 24/7 online claim platform with IICRC-certified contractors rostered for after-hours response across Australia. Submit your claim at any hour and contractor matching begins immediately. Metropolitan areas typically see faster response times than regional locations.',
+            'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area.',
         },
         {
           question: 'Should I call the SES or a restoration company for overnight flooding?',
@@ -314,14 +305,14 @@ export default function MiddleNightFloodingEmergencyPage() {
         {
           question: 'Do I need to wait for my insurer before starting overnight flood cleanup?',
           answer:
-            'No. Australian insurance policies generally require you to take reasonable steps to mitigate further damage — delaying extraction can worsen damage and potentially jeopardise your claim. Through Disaster Recovery, we bill you directly so work begins immediately without waiting for insurer approval. Full claims documentation is provided to support your insurance reimbursement. Payment plans are available through Equipped Commercial Finance.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
       ]}
       relatedGuides={[
         {
           title: 'Find 24-Hour Emergency Restoration',
           href: '/guides/emergency/find-24-hour-emergency-restoration',
-          description: 'How to identify genuine 24/7 restoration services and avoid common traps.',
+          description: 'What to check when choosing an after-hours restoration service.',
         },
         {
           title: 'How to Document Water Damage for Insurance',

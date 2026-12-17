@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Fallen Tree Damage Cleanup',
-  description: 'Professional fallen tree damage cleanup services across Australia. 24/7 emergency response for tree removal, storm tree damage.',
+  description: 'Professional fallen tree damage cleanup services across Australia. Request help online 24/7 for tree removal, storm tree damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/storm-damage/tree-damage-cleanup',
   },

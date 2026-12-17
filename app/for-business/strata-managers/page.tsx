@@ -33,7 +33,7 @@ const faqs: { question: string; answer: string }[] = [
     question:
       'How does body corporate insurance work for disaster restoration?',
     answer:
-      'Body corporate insurance (also called strata insurance or building insurance) covers the building structure, common property, and sometimes fixtures within lots as originally installed. When common property is damaged, the body corporate lodges a claim with its insurer. The policy will have an excess (deductible), which for commercial strata can range from $1,000 to $20,000 or more depending on the policy and the type of event. Disaster Recovery bills the body corporate directly so restoration work begins immediately — there is no waiting for insurer approval. We then provide full documentation including damage assessments, scope of works, moisture readings, progress reports, and completion certificates, giving the body corporate everything needed to submit a complete insurance claim for reimbursement.',
+      'Cover and excess depend on the body corporate policy, so check it with the insurer. Your IICRC-certified contractor bills the body corporate directly.',
   },
   {
     question:
@@ -49,9 +49,9 @@ const faqs: { question: string; answer: string }[] = [
   },
   {
     question:
-      'What documentation do you provide for body corporate records?',
+      'What records should the body corporate ask for?',
     answer:
-      'We provide comprehensive documentation suitable for body corporate records, committee meetings, and insurance claim submissions. This includes: initial damage assessment with photographic evidence; moisture mapping and readings for each affected area; a detailed scope of works with methodology; per-lot damage reports separating common property from lot-specific damage; daily progress updates; final completion certificates with before-and-after photos; and a full cost breakdown. All documentation is formatted for easy inclusion in committee meeting packs and annual general meeting reports.',
+      'Ask your IICRC-certified contractor which job records they will give the body corporate, such as photos, moisture readings and the scope of works.',
   },
   {
     question: 'What is the emergency make-safe fee and how is it paid?',
@@ -178,10 +178,8 @@ export default function StrataManagersPage() {
                 <p>
                   As a strata manager, you need a restoration partner who
                   understands these distinctions and documents damage accordingly.
-                  We provide separate documentation for common property damage and
-                  lot-specific damage, so the body corporate and individual lot
-                  owners each have what they need for their respective insurance
-                  claims.
+                  Ask the contractor whether they can record common property damage and
+                  lot-specific damage separately.
                 </p>
               </div>
             ),
@@ -321,20 +319,10 @@ export default function StrataManagersPage() {
                   expectations and assess whether small claims are worth lodging.
                 </p>
 
-                <h3>We bill the body corporate directly</h3>
+                <h3>The contractor bills the body corporate</h3>
                 <p>
-                  Disaster Recovery bills the body corporate (owners corporation)
-                  directly. We do not bill insurers and we do not wait for insurer
-                  approval before commencing work. This means restoration begins
-                  immediately — as soon as a certified contractor is confirmed for your area of your call — rather than days
-                  or weeks into an insurance approval process. You control the
-                  process, not the insurer.
-                </p>
-                <p>
-                  We provide the body corporate with full documentation — damage
-                  assessment, scope of works, moisture readings, progress reports,
-                  and completion certificates — everything the insurer needs to
-                  process the body corporate&apos;s reimbursement claim.
+                  Your IICRC-certified contractor bills the body corporate (owners
+                  corporation) directly.
                 </p>
 
                 <h3>Timeline: restoration vs insurance</h3>
@@ -344,10 +332,7 @@ export default function StrataManagersPage() {
                   weeks depending on the extent of damage. Insurance claims can take
                   weeks to months to settle, particularly for larger strata claims
                   where loss adjusters are appointed and multiple parties are
-                  involved. Because we bill the body corporate directly, restoration
-                  is never held up by insurance timelines. The body corporate pays
-                  for restoration, then claims reimbursement from the insurer —
-                  keeping the two processes entirely separate.
+                  involved.
                 </p>
               </div>
             ),
@@ -519,47 +504,19 @@ export default function StrataManagersPage() {
             body: (
               <div className="prose prose-lg max-w-none">
                 <p>
-                  Insurance is critical for strata — but it should not dictate the
-                  speed of your emergency response. Our billing model is designed to
-                  keep restoration and insurance as two separate, parallel
-                  processes. The building gets restored immediately. The insurance
-                  claim runs in the background.
+                  The insurance claim is between the body corporate and its insurer; Disaster
+                  Recovery is not a party to it.
                 </p>
 
-                <h3>We bill the body corporate, not the insurer</h3>
+                <h3>The contractor bills the body corporate</h3>
                 <p>
-                  We bill the body corporate (owners corporation) directly for all
-                  restoration work. We do not bill insurers, we do not wait for
-                  insurer pre-approval, and we do not negotiate scope with loss
-                  adjusters before starting work. This is by design. It means the
-                  body corporate controls the restoration — you choose the scope,
-                  the timeline, and the contractor. There is no insurer-appointed
-                  project manager overriding your decisions or reducing scope to
-                  minimise the insurer&apos;s payout.
+                  Your IICRC-certified contractor bills the body corporate directly.
                 </p>
 
-                <h3>Faster response, no approval delays</h3>
+                <h3>Records for your claim</h3>
                 <p>
-                  When a strata building has a burst pipe at 2am on a Saturday, the
-                  insurer&apos;s claims line may not even be staffed. Even during
-                  business hours, getting insurer approval for emergency works can
-                  take days. Our model means restoration begins as soon as a certified contractor is confirmed for your area
-                  of your call — because the only approval needed is yours. The
-                  body corporate engages us directly, we respond immediately, and
-                  the insurance claim is lodged afterwards with full supporting
-                  documentation.
-                </p>
-
-                <h3>Complete claims documentation</h3>
-                <p>
-                  We provide everything the body corporate needs to submit a
-                  thorough insurance claim: initial damage assessment and cause
-                  analysis, photographic evidence at every stage, moisture readings
-                  and mapping, detailed scope of works, itemised invoicing,
-                  progress reports, and final completion certificates. This
-                  documentation package is specifically designed for insurance
-                  submission — it answers the questions loss adjusters ask before
-                  they ask them.
+                  Ask the contractor which job records they will give the body corporate,
+                  such as photos, moisture readings and the scope of works.
                 </p>
 
                 <h3>Loss adjusters — what to expect</h3>

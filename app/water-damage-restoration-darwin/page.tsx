@@ -14,13 +14,13 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Darwin | IICRC-Certified 24/7 Emergency',
+  title: 'Water Damage Restoration Darwin | IICRC-Certified Contractors',
   description:
     'Professional water damage restoration in Darwin and the NT. IICRC S500:2025 certified contractors, priority response. TC Maila watch zone — Darwin contractors pre-positioned. Post-cyclone and Wet Season water damage recovery. Lodge your claim 24/7.',
   keywords:
     'water damage restoration darwin, water damage darwin, darwin wet season water damage, cyclone water damage darwin, TC Maila darwin, darwin flood damage, post-cyclone water damage NT, ARPC cyclone pool darwin',
   openGraph: {
-    title: 'Water Damage Restoration Darwin | IICRC-Certified 24/7 Emergency',
+    title: 'Water Damage Restoration Darwin | IICRC-Certified Contractors',
     description:
       'Emergency water damage restoration across Darwin and the NT. IICRC S500:2025 certified. priority response. TC Maila watch zone — Darwin contractors pre-positioned now.',
     images: [

@@ -15,11 +15,11 @@ import { NAP } from '@/lib/constants';
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Cairns | IICRC-Certified 24/7 Emergency',
+  title: 'Water Damage Restoration Cairns | IICRC-Certified Contractors',
   description: 'Professional water damage restoration in Cairns and Far North Queensland. IICRC S500:2025 certified contractors, priority response. TC Maila water damage recovery. Lodge your claim 24/7.',
   keywords: 'water damage restoration cairns, water damage cairns, FNQ water damage, cyclone water damage cairns, burst pipe cairns, TC Maila water damage, flood damage cairns FNQ',
   openGraph: {
-    title: 'Water Damage Restoration Cairns | IICRC-Certified 24/7 Emergency',
+    title: 'Water Damage Restoration Cairns | IICRC-Certified Contractors',
     description: 'Emergency water damage restoration across Cairns and Far North Queensland. IICRC S500:2025 certified. priority response. TC Maila water damage recovery available now.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Cairns')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

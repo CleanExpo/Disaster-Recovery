@@ -59,14 +59,6 @@ export default function InsuranceApprovedContractorsPage() {
           text: 'Document the pressure in writing (email is ideal). Politely but firmly state that you are exercising your right under Section 54 of the Insurance Contracts Act to choose your own qualified contractor. If the pressure continues, lodge a complaint through the insurer\u2019s internal dispute resolution process. If that does not resolve it, escalate to AFCA (Australian Financial Complaints Authority) at afca.org.au.',
         },
       },
-      {
-        '@type': 'Question',
-        name: 'How does Disaster Recovery handle the insurance claim documentation?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Disaster Recovery contractors provide full claims documentation including photographic evidence, moisture mapping data, thermal imaging reports, detailed scope of works, daily progress reports, and a comprehensive final report. This documentation is provided directly to you \u2014 the property owner \u2014 so you can submit it to your insurer to support your claim for reimbursement. We bill you directly, and you claim back from your insurer.',
-        },
-      },
     ],
   };
 
@@ -225,7 +217,7 @@ export default function InsuranceApprovedContractorsPage() {
                   <strong>Full claims documentation</strong> — Your contractor provides complete documentation: photographic evidence, moisture readings, scope of works, daily progress reports, and a detailed final report. This is everything your insurer needs to process the claim.
                 </li>
                 <li>
-                  <strong>We bill you directly</strong> — You receive the invoice and you claim reimbursement from your insurer using the documentation provided. This puts you in control of the process. No scope disputes between contractor and insurer. No delays waiting for insurer sign-off on each stage.
+                  <strong>Your IICRC-certified contractor bills you directly.</strong>
                 </li>
               </ol>
               <p>
@@ -251,10 +243,6 @@ export default function InsuranceApprovedContractorsPage() {
         {
           question: 'What if my insurer pressures me to use their contractor?',
           answer: 'Document the pressure in writing (email is ideal). Politely but firmly state that you are exercising your right under Section 54 of the Insurance Contracts Act to choose your own qualified contractor. If the pressure continues, lodge a complaint through the insurer\'s internal dispute resolution process. If that does not resolve it, escalate to AFCA (Australian Financial Complaints Authority) at afca.org.au.',
-        },
-        {
-          question: 'How does Disaster Recovery handle the insurance claim documentation?',
-          answer: 'Disaster Recovery contractors provide full claims documentation including photographic evidence, moisture mapping data, thermal imaging reports, detailed scope of works, daily progress reports, and a comprehensive final report. This documentation is provided directly to you — the property owner — so you can submit it to your insurer to support your claim for reimbursement. We bill you directly, and you claim back from your insurer.',
         },
       ]}
       relatedGuides={[

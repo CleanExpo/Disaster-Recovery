@@ -66,7 +66,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How quickly will NRPG contractors respond after a Darwin cyclone?',
-      acceptedAnswer: { '@type': 'Answer', text: 'NRPG contractors dispatch as soon as a certified contractor is confirmed for your area of emergency services issuing the all-clear for your area following a cyclone event. Lodge your claim at disasterrecovery.com.au/claim in advance \u2014 we queue assignments and dispatch the moment clearance is confirmed for your suburb.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'After a cyclone, work can start only after emergency services give the all-clear. Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.' },
     },
   ],
 };
@@ -178,7 +178,7 @@ export default function CycloneWaterDamageRestorationDarwinPage() {
           },
           {
             question: 'How quickly will NRPG contractors respond after a Darwin cyclone?',
-            answer: 'NRPG contractors dispatch as soon as a certified contractor is confirmed for your area of emergency services issuing the all-clear for your area following a cyclone event. Lodge your claim at disasterrecovery.com.au/claim in advance — we queue assignments and dispatch the moment clearance is confirmed for your suburb.',
+            answer: 'After a cyclone, work can start only after emergency services give the all-clear. Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area.',
           },
         ]}
         relatedGuides={[

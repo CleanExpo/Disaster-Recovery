@@ -2,10 +2,11 @@ import { Metadata } from 'next';
 import { Siren } from 'lucide-react';
 import Script from 'next/script';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Emergency Water Damage: Who to Call First',
-  description: 'Expert answers and solutions for "who to call for emergency water damage". IICRC certified professionals available 24/7 nationwide.',
+  description: 'Expert answers and solutions for "who to call for emergency water damage". IICRC certified professionals nationwide. Request help online 24/7.',
   keywords: 'who to call for emergency water damage, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/emergency-guides/who-to-call-water-damage-emergency' },
 };
@@ -27,7 +28,7 @@ const faqSchema = {
       name: 'Do I need to wait for my insurer before starting cleanup?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage. Delaying extraction and drying can significantly increase damage and costs. Lodge your claim with your insurer as soon as practical, but do not delay emergency make-safe works. We bill you directly so work begins immediately, and we provide full documentation to support your insurance reimbursement.',
+        text: 'Check your policy or ask your insurer whether you need approval before make-safe work. Lodge your claim with your insurer as soon as practical. Starting extraction and drying sooner can limit the damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
       },
     },
     {
@@ -35,7 +36,7 @@ const faqSchema = {
       name: 'How quickly can a restoration company respond to water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Through Disaster Recovery, IICRC-certified contractors are typically matched and dispatched within hours of claim submission. Response times vary by location \u2014 metropolitan areas generally have faster response than regional or remote locations. The critical target is to begin water extraction within the first 6 hours and have drying equipment operational within 24 hours to prevent mould growth.',
+        text: 'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying sooner can help limit the risk of mould growth.',
       },
     },
     {
@@ -43,7 +44,7 @@ const faqSchema = {
       name: 'What does emergency make-safe include for water damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Emergency make-safe includes water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and comprehensive photo and written documentation. Through the Disaster Recovery platform, this is covered by your $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit).',
+        text: 'Emergency make-safe can include water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and photo and written documentation. Your contractor confirms the scope for your property.',
       },
     },
     {
@@ -68,7 +69,6 @@ export default function WhoToCallWaterDamageEmergencyPage() {
       <AgGuidePageTemplate
       category="Emergency Guides"
       title="Emergency Water Damage: Who to Call First"
-      subtitle="Expert answers and solutions for"
       gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
       icon={<Siren className="h-10 w-10" />}
       breadcrumbs={[
@@ -104,8 +104,8 @@ export default function WhoToCallWaterDamageEmergencyPage() {
                   <strong>3. Restoration company (for extraction and drying):</strong> Once the water
                   source is stopped or the storm has passed, a professional restoration company should
                   begin water extraction and structural drying as soon as possible. Disaster Recovery
-                  connects you with IICRC-certified contractors — submit a claim through our platform
-                  to get matched within hours.
+                  connects you with IICRC-certified contractors — lodge a claim online at
+                  disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                   <strong>4. Your insurer (to lodge a claim):</strong> Contact your insurance company to
@@ -159,33 +159,13 @@ export default function WhoToCallWaterDamageEmergencyPage() {
                 purpose is to stop the damage from getting worse, stabilise the property, and protect
                 occupants and contents.
               </p>
+              <p style={{ marginTop: '1rem' }}>{CALLOUT_FEE_EXPLAINER}</p>
               <p style={{ marginTop: '1rem' }}>
-                Through the Disaster Recovery platform, the make-safe process is funded by your initial
-                $2,750 commitment:
-              </p>
-              <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$550 platform fee:</strong> Covers claim lodgement, contractor matching,
-                  documentation pack, and ongoing support throughout the project.
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  <strong>$2,200 contractor credit:</strong> Applied directly to your emergency make-safe
-                  works including water extraction, initial drying setup, and damage assessment.
-                </li>
-              </ul>
-              <p style={{ marginTop: '1rem' }}>
-                During make-safe, your IICRC-certified contractor will extract standing water, deploy
+                During make-safe, your IICRC-certified contractor can extract standing water, deploy
                 drying equipment (air movers and dehumidifiers), take moisture readings to map the
-                extent of damage, apply antimicrobial treatment where required, and document everything
-                with photos and reports. After the make-safe, they will provide a formal contract with
-                full terms and conditions for the remaining restoration scope.
-              </p>
-              <p style={{ marginTop: '1rem' }}>
-                Payment plans are available through{' '}
-                <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
-                  Equipped Commercial Finance
-                </a>{' '}
-                to help manage costs while you await your insurance reimbursement.
+                extent of damage and apply antimicrobial treatment where required. Your contractor
+                confirms the scope for your property. Ask your contractor for a written scope of works
+                and an itemised invoice to send to your insurer.
               </p>
             </>
           ),
@@ -235,17 +215,17 @@ export default function WhoToCallWaterDamageEmergencyPage() {
         {
           question: 'Do I need to wait for my insurer before starting cleanup?',
           answer:
-            'No. Most Australian insurance policies require you to take reasonable steps to mitigate further damage. Delaying extraction and drying can significantly increase damage and costs. Lodge your claim with your insurer as soon as practical, but do not delay emergency make-safe works. We bill you directly so work begins immediately, and we provide full documentation to support your insurance reimbursement.',
+            'Check your policy or ask your insurer whether you need approval before make-safe work. Lodge your claim with your insurer as soon as practical. Starting extraction and drying sooner can limit the damage. Your IICRC-certified contractor bills you directly, not your insurer. Ask your contractor for a written scope of works and an itemised invoice to send to your insurer.',
         },
         {
           question: 'How quickly can a restoration company respond to water damage?',
           answer:
-            'Through Disaster Recovery, IICRC-certified contractors are typically matched and dispatched within hours of claim submission. Response times vary by location — metropolitan areas generally have faster response than regional or remote locations. The critical target is to begin water extraction within the first 6 hours and have drying equipment operational within 24 hours to prevent mould growth.',
+            'Lodge a claim online at disasterrecovery.com.au/claim and a qualified local IICRC-certified contractor will contact you. The contractor confirms timing for your area. Starting water extraction and drying sooner can help limit the risk of mould growth.',
         },
         {
           question: 'What does emergency make-safe include for water damage?',
           answer:
-            'Emergency make-safe includes water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and comprehensive photo and written documentation. Through the Disaster Recovery platform, this is covered by your $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit).',
+            'Emergency make-safe can include water extraction using commercial pumps and wet vacuums, deployment of air movers and dehumidifiers for structural drying, moisture mapping to determine the full extent of damage, antimicrobial treatment where required, and photo and written documentation. Your contractor confirms the scope for your property.',
         },
         {
           question: 'What information do I need when calling about water damage?',

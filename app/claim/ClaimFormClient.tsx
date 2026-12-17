@@ -1160,8 +1160,8 @@ function OnlineClaimPageOriginal() {
               <AlertDescription>
                 <strong>Important:</strong> Disaster Recovery connects you with certified NRPG
                 contractors who handle all work, communication, and service delivery. Your
-                contractor bills you directly — Disaster Recovery does not hold client funds or
-                invoice for restoration.
+                contractor bills you directly — Disaster Recovery does not invoice for restoration
+                or hold client funds.
               </AlertDescription>
             </Alert>
 
@@ -1710,7 +1710,7 @@ function OnlineClaimPageOriginal() {
                           I understand that Disaster Recovery is a network orchestrator that
                           connects me with certified NRPG contractors. My matched contractor will
                           quote and bill me directly for restoration work — Disaster Recovery does
-                          not hold client funds or invoice me for that work.
+                          not invoice me for that work or hold client funds.
                         </Label>
                       </div>
                       <div className="flex items-start gap-3 py-1">

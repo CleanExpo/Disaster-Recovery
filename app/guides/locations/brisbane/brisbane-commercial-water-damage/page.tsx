@@ -5,7 +5,7 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Brisbane Commercial Water Damage Restoration',
-  description: 'Expert guide to commercial water damage restoration in Brisbane. Subtropical storm risks, CBD and Fortitude Valley flood zones, 24/7 IICRC certified response.',
+  description: 'Expert guide to commercial water damage restoration in Brisbane. Subtropical storm risks, CBD and Fortitude Valley flood zones, IICRC certified contractors. Lodge your claim online 24/7.',
   keywords: 'brisbane commercial water damage restoration, brisbane CBD flood, fortitude valley water damage, commercial restoration brisbane, IICRC certified',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/locations/brisbane/brisbane-commercial-water-damage' },
 };
@@ -32,14 +32,6 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Will my commercial insurance cover flood damage in Brisbane?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Standard commercial property insurance typically covers sudden water damage (burst pipes, sprinkler failures, storm damage). Flood cover \u2014 specifically riverine flooding from the Brisbane River or creek systems \u2014 is often a separate policy endorsement that must be specifically purchased. After the 2022 floods, many Brisbane policies were amended or repriced. Check your policy wording for the distinction between \u201cstorm damage\u201d and \u201cflood.\u201d We provide full claims documentation to support your claim regardless of the event type.',
-      },
-    },
-    {
-      '@type': 'Question',
       name: 'Can commercial restoration work be done after hours to avoid disrupting our business?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -51,7 +43,7 @@ const faqSchema = {
       name: 'How is billing handled for commercial water damage in Brisbane?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We bill you directly \u2014 the business owner, tenant, or body corporate \u2014 so work begins immediately without waiting for insurer approval. You control the process and timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering structural damage, contents, stock losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance for large restorations.',
+        text: 'Your IICRC-certified contractor bills you directly.',
       },
     },
   ],
@@ -163,9 +155,6 @@ export default function BrisbaneCommercialWaterDamagePage() {
                   <strong>Emergency response</strong> — Contractors respond as soon as a certified contractor is confirmed for your area, 24/7, across greater Brisbane. Emergency water extraction, containment, and make-safe measures begin immediately. Work begins immediately without waiting for insurer approval.
                 </li>
                 <li>
-                  <strong>Formal contract and scope</strong> — After make-safe, the contractor provides a formal contract with full terms and conditions, including the restoration scope, timeline, after-hours scheduling requirements, and cost. We bill you directly — the business owner, tenant, or body corporate — so you control the process and timeline.
-                </li>
-                <li>
                   <strong>Restoration and monitoring</strong> — Industrial-scale drying, antimicrobial treatment, and restoration proceed with daily moisture monitoring and progress updates. The contractor works around your business operations to minimise disruption.
                 </li>
                 <li>
@@ -189,16 +178,12 @@ export default function BrisbaneCommercialWaterDamagePage() {
           answer: 'Timelines depend on the scale of damage and water category. A localised burst pipe in a single office suite typically requires 3–5 days of structural drying in Brisbane\'s humid climate. Multi-floor damage from a fire sprinkler failure or roof leak can take 2–4 weeks for full drying and restoration. Brisbane\'s high humidity (60–70% average) extends drying times compared to drier climates. The contractor provides an estimated timeline from day one with daily moisture monitoring updates.',
         },
         {
-          question: 'Will my commercial insurance cover flood damage in Brisbane?',
-          answer: 'Standard commercial property insurance typically covers sudden water damage (burst pipes, sprinkler failures, storm damage). Flood cover — specifically riverine flooding from the Brisbane River or creek systems — is often a separate policy endorsement that must be specifically purchased. After the 2022 floods, many Brisbane policies were amended or repriced. Check your policy wording for the distinction between "storm damage" and "flood." We provide full claims documentation to support your claim regardless of the event type.',
-        },
-        {
           question: 'Can commercial restoration work be done after hours to avoid disrupting our business?',
           answer: 'Yes. Many Brisbane CBD and Fortitude Valley businesses specifically request after-hours restoration. Water extraction, equipment setup, and demolition can be scheduled for evenings and weekends. Drying equipment runs continuously but operates quietly once deployed. The contractor coordinates access, security, and building management requirements for after-hours work.',
         },
         {
           question: 'How is billing handled for commercial water damage in Brisbane?',
-          answer: 'We bill you directly — the business owner, tenant, or body corporate — so work begins immediately without waiting for insurer approval. You control the process and timeline. After make-safe, the contractor provides a formal contract with full terms and conditions. Full claims documentation is provided covering structural damage, contents, stock losses, and business interruption to support your insurance claim for reimbursement. Payment plans are available through Equipped Commercial Finance for large restorations.',
+          answer: 'Your IICRC-certified contractor bills you directly.',
         },
       ]}
       relatedGuides={[

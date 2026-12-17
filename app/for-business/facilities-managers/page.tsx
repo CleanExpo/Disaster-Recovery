@@ -110,13 +110,9 @@ export default function FacilitiesManagersPage() {
                 obligations, not one who returns calls &quot;during business hours.&quot;
               </p>
               <p>
-                Our standard emergency SLA targets contractor contact as soon as a certified contractor is confirmed for your area
-                of claim lodgement, with on-site attendance within the hour — 24 hours a
-                day, 7 days a week, 365 days a year. This applies Australia-wide, including
-                after hours, weekends, and public holidays. There is no additional surcharge
-                for after-hours emergency dispatch. Our NRPG contractor network has IICRC-certified
-                technicians rostered around the clock in every major metro area and most
-                regional centres.
+                Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms
+                timing for your area. You can lodge a claim online at any hour, including
+                weekends and public holidays.
               </p>
               <p>
                 For portfolio and enterprise clients, we offer escalation procedures
@@ -242,10 +238,7 @@ export default function FacilitiesManagersPage() {
                   lodge a claim online
                 </Link>
                 , our system immediately matches your building with an IICRC-certified
-                contractor from the NRPG network in your area. The contractor contacts you
-                as soon as a certified contractor is confirmed for your area and can be on-site within the hour. The process is
-                identical at midday on a Monday or midnight on Christmas Eve. There is no
-                after-hours surcharge on the emergency make-safe fee.
+                contractor from the NRPG network. The contractor confirms timing for your area.
               </p>
               <p>
                 For buildings with concierge, security, or building management staff on

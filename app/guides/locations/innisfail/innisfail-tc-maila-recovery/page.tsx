@@ -203,7 +203,7 @@ export default function InnisfailTCMailaRecoveryPage() {
                 </p>
                 <ol className="list-decimal pl-6 space-y-3">
                   <li>
-                    <strong>All-clear and immediate make-safe.</strong> NRPG deploys as soon as a certified contractor is confirmed for your area of Queensland SES area clearance. Roof tarping, structural securing, boarding of openings. Mould prevention treatment applied to all wet surfaces at the point of make-safe — not deferred to later in the program.
+                    <strong>All-clear and make-safe.</strong> The contractor confirms timing for your area. Roof tarping, structural securing, boarding of openings.
                   </li>
                   <li>
                     <strong>Hours 1&ndash;24: Water extraction and drying deployment.</strong> Industrial extraction from all affected areas, including subfloor spaces. Deployment of structural drying and dehumidification equipment. Initial moisture mapping. In Innisfail&rsquo;s climate, equipment deployment within the first 24 hours is critical — drying that starts in 48 hours costs significantly more than drying that starts in 12.

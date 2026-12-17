@@ -5,11 +5,11 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Fire Damage Restoration Sydney | IICRC S700:2025 Certified 24/7',
+  title: 'Fire Damage Restoration Sydney | IICRC S700:2025 Certified',
   description: 'Emergency fire damage restoration across all Sydney suburbs. IICRC S700:2025 certified contractors for fire, smoke, and soot damage. Structural make-safe, odour removal, contents restoration. Lodge your claim 24/7.',
   keywords: 'fire damage restoration sydney, fire damage sydney, smoke damage sydney, soot damage sydney, fire restoration sydney, house fire sydney, IICRC fire restoration sydney',
   openGraph: {
-    title: 'Fire Damage Restoration Sydney | IICRC S700:2025 Certified 24/7',
+    title: 'Fire Damage Restoration Sydney | IICRC S700:2025 Certified',
     description: 'Emergency fire damage restoration across all Sydney suburbs. IICRC S700:2025 certified contractors for fire, smoke, and soot damage. Structural make-safe, odour removal, contents restoration. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Fire Damage Restoration')}&city=${encodeURIComponent('Sydney')}&service=fire-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',

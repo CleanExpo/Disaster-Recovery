@@ -3,23 +3,26 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 /**
  * DR-475: Water Damage Restoration Brisbane
  *
  * Created: 9 April 2026
- * Context: Brisbane is the largest single market for Ex-TC Alfred claims.
- * Major market gap — Elite has no dedicated Brisbane water damage page.
+ * DR-1028 (14 December 2026): unsupported claims removed (client fee, price
+ * ranges, standards wording, insurance advice, Alfred date and figures,
+ * 24/7 response, risk-profile and moisture copy, provider schema). What happens after a claim is lodged now quotes the
+ * founder-approved call-out fee notice instead of restating it.
  * ACL s18 compliant.
  */
 
 export const metadata: Metadata = {
-  title: 'Water Damage Restoration Brisbane | 24/7 IICRC Certified',
-  description: 'Professional water damage restoration across all Brisbane suburbs. IICRC S500:2025 certified contractors respond as quickly as possible. Burst pipes, storm flooding, Alfred recovery support. Lodge your claim 24/7.',
-  keywords: 'water damage restoration brisbane, water damage brisbane, flood damage brisbane, burst pipe brisbane, water damage repair brisbane, IICRC brisbane, alfred water damage brisbane, structural drying brisbane',
+  title: 'Water Damage Restoration Brisbane | IICRC-Certified Contractors',
+  description: 'Water damage restoration across Brisbane suburbs. Lodge a claim online and a qualified local IICRC-certified contractor will contact you, tell you their call-out fee, make the property safe and inspect the damage.',
+  keywords: 'water damage restoration brisbane, water damage brisbane, flood damage brisbane, burst pipe brisbane, water damage repair brisbane, structural drying brisbane',
   openGraph: {
-    title: 'Water Damage Restoration Brisbane | 24/7 Emergency Response',
-    description: 'Emergency water damage restoration across all Brisbane suburbs. IICRC S500:2025 certified. priority response. Alfred and storm flood claim support.',
+    title: 'Water Damage Restoration Brisbane | IICRC-Certified Contractors',
+    description: 'Lodge a claim online and a qualified local IICRC-certified contractor will contact you about water damage to your Brisbane property.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Brisbane')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },
@@ -34,93 +37,46 @@ const localBusinessSchema = {
   '@id': `${NAP.url}/water-damage-restoration-brisbane/#localbusiness`,
   name: `${NAP.name} Brisbane`,
   url: `${NAP.url}/water-damage-restoration-brisbane`,
-  description: 'IICRC-certified water damage restoration contractors serving all Brisbane suburbs 24/7. Water extraction, structural drying, mould prevention, and full insurance documentation.',
+  description: 'Connects Brisbane property owners with qualified local IICRC-certified contractors for water damage restoration.',
   image: NAP.ogImage,
-  priceRange: NAP.priceRange,
   areaServed: { '@type': 'City', name: 'Brisbane', containedInPlace: { '@type': 'State', name: 'Queensland' } },
-  address: { '@type': 'PostalAddress', addressLocality: 'Brisbane', addressRegion: 'QLD', addressCountry: 'AU' },
-  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
   parentOrganization: { '@id': `${NAP.url}/#organization` },
 };
 
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Water Damage Restoration Brisbane',
-  provider: { '@type': 'Organization', name: NAP.name, '@id': `${NAP.url}/#organization` },
-  areaServed: { '@type': 'City', name: 'Brisbane' },
-  serviceType: 'Water Damage Restoration',
-  description: 'Professional water damage restoration in Brisbane: emergency water extraction, structural drying to IICRC S500:2025, mould prevention, contents protection, and full insurance claim documentation.',
-};
+// One list feeds both the visible FAQ and the FAQPage schema, so they cannot drift apart.
+const faqs = [
+  {
+    question: 'Who can dry out my flooded or water-damaged home in Brisbane?',
+    answer: 'Lodge a claim at disasterrecovery.com.au/claim. A qualified local IICRC-certified contractor from the NRPG network will contact you to make the property safe and inspect the damage.',
+  },
+  {
+    question: 'What happens on the first visit?',
+    answer: CALLOUT_FEE_EXPLAINER,
+  },
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How quickly should water damage be treated in Brisbane?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Within 24\u201348 hours. Brisbane\u2019s subtropical climate means mould establishes rapidly in water-affected materials. The longer water remains in wall cavities and subfloor, the more extensive and costly the damage becomes. Lodge at disasterrecovery.com.au/claim for priority emergency dispatch.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is my Alfred flood damage still claimable in 2026?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes \u2014 most insurers do not have strict time limits if you can demonstrate the damage occurred during the Alfred event. If your claim was underpaid or you have secondary damage (mould, structural), you can lodge a supplementary claim or escalate to AFCA. NRPG provides full documentation to support late or supplementary lodgements.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the difference between water damage and flood damage for Brisbane claims?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Water damage covers sudden water loss from internal sources (burst pipes, appliance overflow) and storm water entering through breached building elements. Flood damage specifically refers to inundation from external water bodies (rivers, overland flow). Most standard policies cover the former; flood often requires a specific extension. NRPG helps categorise your damage correctly to maximise claim outcomes.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do I know if my Brisbane property still has hidden moisture?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Signs include musty odour, soft or bubbling plasterboard, condensation on windows, and mould appearing weeks after apparent drying. NRPG technicians use thermal imaging cameras and calibrated moisture meters to detect moisture in wall cavities and subfloor that dried surfaces conceal.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What does IICRC S500:2025 mean for my water damage claim?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'ANSI/IICRC S500:2025 is the Australian standard for water damage restoration. It governs how extraction, drying, and documentation must be performed. Insurers require psychrometric drying logs that only IICRC-certified contractors can produce. Non-certified work may leave you unable to substantiate the restoration for claim sign-off.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does water damage restoration cost in Brisbane?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Water damage restoration in Brisbane ranges from $3,000 for minor burst pipe losses to $60,000+ for cyclone flooding inundation. The Disaster Recovery platform charges a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency works.',
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
 };
 
 export default function WaterDamageRestorationBrisbanePage() {
   return (
     <>
       <Script id="wdrbne-localbusiness" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <Script id="wdrbne-service" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Script id="wdrbne-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <AgGuidePageTemplate
         category="Water Damage"
         title="Water Damage Restoration Brisbane"
-        subtitle="Emergency water damage restoration across all Brisbane suburbs. IICRC S500:2025 certified technicians. priority response, 24 hours a day. Ex-TC Alfred recovery support available."
+        subtitle="Water damage restoration across Brisbane suburbs. Lodge a claim online and a qualified local IICRC-certified contractor will contact you."
         gradient="linear-gradient(135deg, #0F2942 0%, #1565C0 100%)"
         icon={<Droplets className="h-10 w-10" />}
-        lastReviewed="2026-04-09"
+        lastReviewed="2026-12-14"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
@@ -129,82 +85,14 @@ export default function WaterDamageRestorationBrisbanePage() {
         ]}
         sections={[
           {
-            heading: 'Water Damage in Brisbane — The Risk Profile',
-            body: (
-              <>
-                <p>
-                  Brisbane&apos;s geography — a river city surrounded by low-lying flood plains, with a subtropical
-                  climate delivering annual rainfall exceeding 1,000 mm — creates a persistent water damage risk across
-                  large parts of the LGA. The Brisbane River catchment extends into suburbs well inland from the CBD,
-                  and storm events regularly generate flash flooding across creek corridors including Kedron Brook,
-                  Bulimba Creek, and Oxley Creek.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Ex-Tropical Cyclone Alfred in March 2026 produced unprecedented rainfall across SEQ, with Brisbane
-                  recording over 400 mm in 48 hours in some catchments. The ICA declared Alfred a catastrophe, with
-                  over 132,000 claims across Queensland and northern NSW. PERILS has confirmed a final insured loss
-                  of AU$1.877 billion — the largest insured cyclone loss since Cyclone Debbie (2017). Many Brisbane
-                  property owners are still in active restoration or dealing with secondary issues including mould,
-                  incomplete drying, and insurer disputes.
-                </p>
-              </>
-            ),
+            heading: 'What happens after you lodge a claim',
+            body: <p>{CALLOUT_FEE_EXPLAINER}</p>,
           },
           {
-            heading: 'Ex-TC Alfred — Brisbane Recovery Support',
+            heading: 'Lodging a Claim from Any Brisbane Suburb',
             body: (
               <>
-                <p>
-                  If your Brisbane property sustained water damage from Ex-TC Alfred and your claim is stalled,
-                  disputed, or showing secondary mould issues, NRPG can step in at any stage:
-                </p>
-                <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Underpaid claim:</strong> Independent IICRC-certified scope assessment to identify what
-                    was missed or undervalued. Full documentation for AFCA lodgement if required.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Mould appearing after drying:</strong> A sign of incomplete remediation. NRPG performs
-                    post-drying moisture mapping and IICRC-compliant re-remediation with insurer documentation.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Insurer communication breakdown:</strong> NRPG manages all insurer correspondence,
-                    escalating directly to senior claims teams when standard channels fail.
-                  </li>
-                </ul>
-              </>
-            ),
-          },
-          {
-            heading: 'Water Damage Restoration Cost Estimates — Brisbane 2026',
-            body: (
-              <>
-                <ul style={{ paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Burst pipe or appliance overflow (Cat 1):</strong> $3,000–$12,000. Water extraction,
-                    drying, plasterboard and flooring repair.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Storm water ingress (Cat 2):</strong> $5,000–$20,000. Moisture mapping, commercial
-                    drying, antimicrobial treatment, structural repairs.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Sewage or floodwater inundation (Cat 3):</strong> $15,000–$60,000+. Decontamination,
-                    subfloor treatment, full restoration to pre-loss condition.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Post-cyclone multi-trade loss:</strong> $20,000–$100,000+. Project-managed restoration
-                    across structural, water, and mould trades.
-                  </li>
-                </ul>
-              </>
-            ),
-          },
-          {
-            heading: 'Brisbane Suburbs We Cover',
-            body: (
-              <>
-                <p>priority emergency response across all Brisbane suburbs:</p>
+                <p>The online claim form accepts property addresses from every Brisbane suburb, including:</p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>Inner City / South Bank:</strong> Brisbane CBD, South Brisbane, Kangaroo Point, Fortitude
                   Valley, Spring Hill, Newstead, Teneriffe, New Farm
@@ -219,7 +107,7 @@ export default function WaterDamageRestorationBrisbanePage() {
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
                   <strong>Eastern Suburbs:</strong> Bulimba, Hawthorne, Balmoral, Morningside, Norman Park,
-                  Camp Hill, Coorparoo, Greenslopes, Seven Hills
+                  Camp Hill, Coorparoo, Seven Hills
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
                   <strong>Western Suburbs:</strong> Toowong, Auchenflower, Milton, Taringa, Indooroopilly,
@@ -237,39 +125,14 @@ export default function WaterDamageRestorationBrisbanePage() {
             ),
           },
         ]}
-        faqs={[
-          {
-            question: 'How quickly should water damage be treated in Brisbane?',
-            answer: "Within 24–48 hours. Brisbane's subtropical climate means mould establishes rapidly in water-affected materials. The longer water remains in wall cavities and subfloor, the more extensive and costly the damage becomes. Lodge at disasterrecovery.com.au/claim for priority emergency dispatch.",
-          },
-          {
-            question: 'Is my Alfred flood damage still claimable in 2026?',
-            answer: "Yes — most insurers do not have strict time limits if you can demonstrate the damage occurred during the Alfred event. If your claim was underpaid or you have secondary damage (mould, structural), you can lodge a supplementary claim or escalate to AFCA. NRPG provides full documentation to support late or supplementary lodgements.",
-          },
-          {
-            question: 'What is the difference between water damage and flood damage for Brisbane claims?',
-            answer: "Water damage covers sudden water loss from internal sources (burst pipes, appliance overflow) and storm water entering through breached building elements. Flood damage specifically refers to inundation from external water bodies (rivers, overland flow). Most standard policies cover the former; flood often requires a specific extension. NRPG helps categorise your damage correctly to maximise claim outcomes.",
-          },
-          {
-            question: 'How do I know if my Brisbane property still has hidden moisture?',
-            answer: "Signs include musty odour, soft or bubbling plasterboard, condensation on windows, and mould appearing weeks after apparent drying. NRPG technicians use thermal imaging cameras and calibrated moisture meters to detect moisture in wall cavities and subfloor that dried surfaces conceal.",
-          },
-          {
-            question: 'What does IICRC S500:2025 mean for my water damage claim?',
-            answer: "ANSI/IICRC S500:2025 is the Australian standard for water damage restoration. It governs how extraction, drying, and documentation must be performed. Insurers require psychrometric drying logs that only IICRC-certified contractors can produce. Non-certified work may leave you unable to substantiate the restoration for claim sign-off.",
-          },
-          {
-            question: 'How much does water damage restoration cost in Brisbane?',
-            answer: "Water damage restoration in Brisbane ranges from $3,000 for minor burst pipe losses to $60,000+ for cyclone flooding inundation. The Disaster Recovery platform charges a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency works.",
-          },
-        ]}
+        faqs={faqs}
         relatedGuides={[
-          { title: 'Ex-TC Alfred Recovery — Disputed Claims Guide', href: '/events/ex-cyclone-alfred-recovery', description: 'If your Alfred claim is stuck or underpaid, NRPG can escalate.' },
-          { title: 'Water Damage Restoration Melbourne', href: '/water-damage-restoration-melbourne', description: 'Our Melbourne water damage restoration service.' },
-          { title: 'Water Damage Restoration Sydney', href: '/water-damage-restoration-sydney', description: 'Our Sydney water damage restoration service.' },
-          { title: 'Mould Remediation Brisbane', href: '/services/mould-remediation', description: 'Prevent and remediate mould after water damage.' },
+          { title: 'Ex-TC Alfred Recovery Guide', href: '/events/ex-cyclone-alfred-recovery', description: 'For property owners still dealing with Ex-TC Alfred damage.' },
+          { title: 'Water Damage Restoration Melbourne', href: '/water-damage-restoration-melbourne', description: 'Lodging a water damage claim in Melbourne.' },
+          { title: 'Water Damage Restoration Sydney', href: '/water-damage-restoration-sydney', description: 'Lodging a water damage claim in Sydney.' },
+          { title: 'Mould Remediation Brisbane', href: '/services/mould-remediation', description: 'Guide to mould after water damage.' },
         ]}
-        cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
+        cta={{ text: 'Lodge a Claim', href: '/claim' }}
       />
     </>
   );

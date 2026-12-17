@@ -7,7 +7,7 @@ import { getRelatedPages } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Pool Leak Property Damage',
-  description: 'Professional pool leak property damage services across Australia. 24/7 emergency response for swimming pool leak, pool water damage.',
+  description: 'Professional pool leak property damage services across Australia. Request help online 24/7 for swimming pool leak, pool water damage.',
   alternates: {
     canonical: 'https://disasterrecovery.com.au/services/water-damage/pool-leak-damage',
   },
