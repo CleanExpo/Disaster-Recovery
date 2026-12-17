@@ -196,7 +196,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 1 — Confirm It Is Safe Before Entering',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>{SAFE_TO_RETURN}</p>
                 <p>{STRUCTURE_AND_ASBESTOS}</p>
                 <p>{GAS_SAFETY}</p>
@@ -212,7 +212,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 2 — Photograph the Damage Before Cleaning Up',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   Before removing water, lifting carpet, or cleaning up, photograph and video every
                   affected room. Walk through the whole property, and capture ceilings, walls,
@@ -225,11 +225,11 @@ export default function WhatToDoAfterFloodPage() {
                     borderRadius: '0.5rem',
                     padding: '1rem',
                     fontSize: '0.875rem',
-                    color: '#93c5fd',
+                    color: 'var(--ag-secondary-blue)',
                   }}
                 >
                   <strong>Documentation checklist:</strong>
-                  <ul className="mt-2 space-y-1 list-disc list-inside text-gray-300">
+                  <ul className="mt-2 space-y-1 list-disc list-inside text-[color:var(--ag-text-muted)]">
                     <li>Photograph all four walls of every affected room from floor to ceiling.</li>
                     <li>Photograph flooring including any visible waterline marks.</li>
                     <li>Record the water level reached (mark on wall with tape if possible).</li>
@@ -245,7 +245,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 3 — Notify Your Insurer',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   Contact your insurer as soon as practicable after discovering flood damage, and
                   check whether your policy requires prompt notification. Ask whether the insurer
@@ -265,7 +265,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 4 — Arrange Emergency Water Extraction and Drying',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   {EPA_DRY_WITHIN} Request emergency water extraction and drying from an
                   IICRC-certified restoration contractor as soon as it is safe.
@@ -276,7 +276,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 5 — Do Not Close Up Until Drying Is Confirmed',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   Ask your contractor which areas, if any, need checking for hidden moisture, such
                   as walls, subfloors or ceilings, how they will check them, and how long they
@@ -292,7 +292,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 6 — Cleaning, Treatment and Removal',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   Ask your contractor whether surfaces that contacted floodwater need cleaning or
                   antimicrobial treatment, and whether any materials need to be removed rather than
@@ -304,7 +304,7 @@ export default function WhatToDoAfterFloodPage() {
           {
             heading: 'Step 7 — Watch for Mould and Manage Your Claim',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   In the weeks after restoration, tell your contractor if you see mould or notice a
                   musty smell.

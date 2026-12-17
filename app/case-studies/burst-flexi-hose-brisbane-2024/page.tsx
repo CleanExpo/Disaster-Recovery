@@ -136,10 +136,10 @@ const moistureReadings: MoistureReading[] = [
 ];
 
 const statusColour: Record<MoistureReading['status'], string> = {
-  Wet: '#ef4444',
-  Elevated: '#f97316',
-  Acceptable: '#eab308',
-  Dry: '#22c55e',
+  Wet: '#b91c1c',
+  Elevated: '#9a3412',
+  Acceptable: '#854d0e',
+  Dry: '#166534',
 };
 
 export default function BurstFlexiHoseCaseStudyPage() {
@@ -168,7 +168,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Incident Overview',
             body: (
-              <div className="space-y-4 text-gray-300">
+              <div className="space-y-4 text-[color:var(--ag-text-muted)]">
                 <div
                   style={{
                     display: 'grid',
@@ -200,11 +200,11 @@ export default function BurstFlexiHoseCaseStudyPage() {
                       }}
                     >
                       <div
-                        style={{ color: '#94a3b8', fontSize: '0.75rem', marginBottom: '0.25rem' }}
+                        style={{ color: 'var(--ag-text-muted)', fontSize: '0.75rem', marginBottom: '0.25rem' }}
                       >
                         {item.label}
                       </div>
-                      <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
+                      <div style={{ color: 'var(--ag-primary-blue)', fontWeight: 600, fontSize: '0.9rem' }}>
                         {item.value}
                       </div>
                     </div>
@@ -220,7 +220,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
                   Because the event occurred overnight, the water had 18 hours to penetrate carpet
                   backing, subfloor timber, and the base of plasterboard walls before extraction
                   began. The standing water was classified{' '}
-                  <strong className="text-white">Category 2 (grey water)</strong> — not clean water
+                  <strong className="text-[color:var(--ag-primary-blue)]">Category 2 (grey water)</strong> — not clean water
                   — due to contact with contaminants inside the vanity cabinet and 18-hour
                   stagnation period.
                 </p>
@@ -230,9 +230,9 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Day 0 — Emergency Response and Extraction',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
-                  <strong className="text-white">Dispatch time:</strong> 47 minutes from claim
+                  <strong className="text-[color:var(--ag-primary-blue)]">Dispatch time:</strong> 47 minutes from claim
                   lodgement to on-site.
                 </p>
                 <p>
@@ -241,8 +241,8 @@ export default function BurstFlexiHoseCaseStudyPage() {
                   Category 2 classification was confirmed and containment protocols initiated.
                 </p>
                 <div className="space-y-2">
-                  <strong className="text-white block">Extraction and initial readings:</strong>
-                  <ul className="text-sm list-disc list-inside space-y-1 text-gray-400">
+                  <strong className="text-[color:var(--ag-primary-blue)] block">Extraction and initial readings:</strong>
+                  <ul className="text-sm list-disc list-inside space-y-1 text-[color:var(--ag-text-muted)]">
                     <li>
                       Weighted extraction rover deployed across all carpet zones — approximately 340
                       litres removed from carpet and pad.
@@ -277,7 +277,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
             heading: 'Drying Timeline — Moisture Readings by Day',
             body: (
               <div>
-                <p className="text-gray-300 text-sm mb-4">
+                <p className="text-[color:var(--ag-text-muted)] text-sm mb-4">
                   All readings taken using a penetrometer calibrated per IICRC S500:2025
                   requirements. Target: return to pre-loss baseline (&lt;16% moisture content for
                   timber substrates).
@@ -292,7 +292,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
                             style={{
                               padding: '0.6rem 0.75rem',
                               textAlign: 'left',
-                              color: '#cbd5e1',
+                              color: 'var(--ag-text-muted)',
                               fontWeight: 600,
                               borderBottom: '1px solid rgba(255,255,255,0.1)',
                             }}
@@ -305,14 +305,14 @@ export default function BurstFlexiHoseCaseStudyPage() {
                     <tbody>
                       {moistureReadings.map((row, i) => (
                         <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                          <td style={{ padding: '0.5rem 0.75rem', color: '#94a3b8' }}>{row.day}</td>
-                          <td style={{ padding: '0.5rem 0.75rem', color: '#e2e8f0' }}>
+                          <td style={{ padding: '0.5rem 0.75rem', color: 'var(--ag-text-muted)' }}>{row.day}</td>
+                          <td style={{ padding: '0.5rem 0.75rem', color: 'var(--ag-text-muted)' }}>
                             {row.location}
                           </td>
-                          <td style={{ padding: '0.5rem 0.75rem', color: '#fff', fontWeight: 600 }}>
+                          <td style={{ padding: '0.5rem 0.75rem', color: 'var(--ag-primary-blue)', fontWeight: 600 }}>
                             {row.reading}
                           </td>
-                          <td style={{ padding: '0.5rem 0.75rem', color: '#94a3b8' }}>
+                          <td style={{ padding: '0.5rem 0.75rem', color: 'var(--ag-text-muted)' }}>
                             {row.target}
                           </td>
                           <td style={{ padding: '0.5rem 0.75rem' }}>
@@ -341,7 +341,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Day 4 — Final Clearance and Antimicrobial Treatment',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   All penetrometer readings returned to pre-loss baseline on Day 4 (11–14% across
                   all locations). Equipment removed after final photo documentation of moisture
@@ -354,9 +354,9 @@ export default function BurstFlexiHoseCaseStudyPage() {
                   2 baseboard and lower wall framing.
                 </p>
                 <p>
-                  <strong className="text-white">Scope of repairs recommended post-drying:</strong>
+                  <strong className="text-[color:var(--ag-primary-blue)]">Scope of repairs recommended post-drying:</strong>
                 </p>
-                <ul className="text-sm list-disc list-inside space-y-1 text-gray-400">
+                <ul className="text-sm list-disc list-inside space-y-1 text-[color:var(--ag-text-muted)]">
                   <li>
                     Replace hallway carpet and pad (non-restorable — contaminated and removed Day
                     0).
@@ -377,7 +377,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Insurance Outcome',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   The homeowner&apos;s insurer accepted the claim as a sudden and accidental event.
                   The IICRC-certified drying logs, scope of works, and photographic documentation
@@ -391,8 +391,8 @@ export default function BurstFlexiHoseCaseStudyPage() {
                     padding: '1rem',
                   }}
                 >
-                  <strong className="text-white block mb-2">Claim outcome:</strong>
-                  <ul className="text-sm space-y-1 list-disc list-inside text-gray-300">
+                  <strong className="text-[color:var(--ag-primary-blue)] block mb-2">Claim outcome:</strong>
+                  <ul className="text-sm space-y-1 list-disc list-inside text-[color:var(--ag-text-muted)]">
                     <li>Emergency extraction and drying: Approved in full.</li>
                     <li>Carpet replacement (hallway): Approved.</li>
                     <li>Plasterboard replacement (Bedroom 2): Approved.</li>
@@ -404,7 +404,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
                     <li>Total restoration claim settled within 18 business days of lodgement.</li>
                   </ul>
                 </div>
-                <p className="text-sm text-gray-400 mt-2">
+                <p className="text-sm text-[color:var(--ag-text-muted)] mt-2">
                   The homeowner also had all remaining braided steel flexi hoses in the property
                   replaced by a plumber after this event. Braided flexi hoses have an approximate
                   10-year lifespan and are a leading cause of residential water damage in Australia.
@@ -415,7 +415,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Key Lessons',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <ul className="space-y-3">
                   {[
                     'Braided steel flexi hoses are the leading cause of sudden residential water damage events in Australia. Any flexi hose older than 10 years should be replaced proactively.',
@@ -439,7 +439,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
                       <span
                         style={{
                           flexShrink: 0,
-                          color: '#22c55e',
+                          color: '#166534',
                           fontWeight: 700,
                           fontSize: '1rem',
                           marginTop: '0.1rem',
@@ -457,7 +457,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
           {
             heading: 'Experienced a Burst Pipe?',
             body: (
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
                 <p>
                   Shut off the main water supply, photograph all damage before touching anything,
                   and lodge an emergency claim immediately. Every hour of delay increases the risk
@@ -485,7 +485,7 @@ export default function BurstFlexiHoseCaseStudyPage() {
                       display: 'inline-block',
                       padding: '0.875rem 1.75rem',
                       background: 'rgba(255,255,255,0.08)',
-                      color: '#93c5fd',
+                      color: 'var(--ag-secondary-blue)',
                       borderRadius: '0.5rem',
                       fontWeight: 600,
                       textDecoration: 'none',

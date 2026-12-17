@@ -202,7 +202,7 @@ export default function EmergencyWaterExtractionPage() {
           {
             heading: 'Why Rapid Extraction Matters',
             body: (
-              <div className="space-y-4 text-gray-300">
+              <div className="space-y-4 text-[color:var(--ag-text-muted)]">
                 <p>
                   Water damage behaves progressively. Clean Category 1 water from a burst pipe
                   degrades into highly contaminated Category 3 within 48 hours as it contacts
@@ -231,10 +231,10 @@ export default function EmergencyWaterExtractionPage() {
                         textAlign: 'center',
                       }}
                     >
-                      <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#38BDF8' }}>
+                      <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--ag-secondary-blue)' }}>
                         {item.stat}
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--ag-text-muted)', marginTop: '0.25rem' }}>
                         {item.label}
                       </div>
                     </div>
@@ -314,10 +314,10 @@ export default function EmergencyWaterExtractionPage() {
                       {item.step}
                     </span>
                     <div>
-                      <strong style={{ color: '#fff', display: 'block', marginBottom: '0.2rem' }}>
+                      <strong style={{ color: 'var(--ag-primary-blue)', display: 'block', marginBottom: '0.2rem' }}>
                         {item.title}
                       </strong>
-                      <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>{item.detail}</span>
+                      <span style={{ color: 'var(--ag-text-muted)', fontSize: '0.9rem' }}>{item.detail}</span>
                     </div>
                   </li>
                 ))}
@@ -327,8 +327,8 @@ export default function EmergencyWaterExtractionPage() {
           {
             heading: 'What to Do Right Now',
             body: (
-              <div className="space-y-3 text-gray-300">
-                <p className="font-semibold text-white">
+              <div className="space-y-3 text-[color:var(--ag-text-muted)]">
+                <p className="font-semibold text-[color:var(--ag-primary-blue)]">
                   Follow these steps in the first 60 minutes:
                 </p>
                 <ol className="space-y-2 list-decimal list-inside text-sm">
@@ -389,7 +389,7 @@ export default function EmergencyWaterExtractionPage() {
                   >
                     <summary
                       style={{
-                        color: '#fff',
+                        color: 'var(--ag-primary-blue)',
                         fontWeight: 600,
                         cursor: 'pointer',
                         fontSize: '0.95rem',
@@ -399,7 +399,7 @@ export default function EmergencyWaterExtractionPage() {
                     </summary>
                     <p
                       style={{
-                        color: '#94a3b8',
+                        color: 'var(--ag-text-muted)',
                         fontSize: '0.875rem',
                         marginTop: '0.75rem',
                         lineHeight: 1.6,
@@ -452,7 +452,7 @@ export default function EmergencyWaterExtractionPage() {
                   >
                     <span
                       style={{
-                        color: '#93c5fd',
+                        color: 'var(--ag-secondary-blue)',
                         fontWeight: 600,
                         fontSize: '0.9rem',
                         display: 'block',
@@ -461,7 +461,7 @@ export default function EmergencyWaterExtractionPage() {
                     >
                       {guide.title}
                     </span>
-                    <span style={{ color: '#94a3b8', fontSize: '0.8rem' }}>{guide.desc}</span>
+                    <span style={{ color: 'var(--ag-text-muted)', fontSize: '0.8rem' }}>{guide.desc}</span>
                   </Link>
                 ))}
               </div>

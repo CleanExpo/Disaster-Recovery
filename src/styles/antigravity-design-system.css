@@ -3232,6 +3232,25 @@ details.ag-accordion-item > summary::marker {
   margin: 2.5rem 0;
 }
 
+/* Text in a dark section (DR-1042). Tags with a light background of their own keep dark text. */
+.ag-prose.ag-prose--dark,
+.ag-prose.ag-prose--dark h2,
+.ag-prose.ag-prose--dark h3,
+.ag-prose.ag-prose--dark h4,
+.ag-prose.ag-prose--dark p,
+.ag-prose.ag-prose--dark li,
+.ag-prose.ag-prose--dark li::marker,
+.ag-prose.ag-prose--dark a {
+  color: var(--ag-surface-white);
+}
+
+.ag-prose.ag-prose--dark blockquote,
+.ag-prose.ag-prose--dark blockquote p,
+.ag-prose.ag-prose--dark :not(pre) > code,
+.ag-prose.ag-prose--dark table th {
+  color: var(--ag-text-dark);
+}
+
 .ag-prose code {
   background: var(--ag-background-light);
   padding: 0.2em 0.4em;

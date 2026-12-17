@@ -49,7 +49,7 @@ function CityPricingGrid({ service }: { service: { slug: string; label: string }
             border: '1px solid rgba(255,255,255,0.08)',
           }}
         >
-          <span className="text-white font-semibold text-sm group-hover:text-blue-400 transition-colors">
+          <span className="text-[color:var(--ag-primary-blue)] font-semibold text-sm group-hover:text-blue-700 transition-colors">
             {cityLabels[city]}
           </span>
         </Link>
