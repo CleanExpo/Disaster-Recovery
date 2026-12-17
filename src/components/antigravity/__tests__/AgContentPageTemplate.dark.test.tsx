@@ -29,7 +29,7 @@ function proseClasses(background?: 'light' | 'dark'): string[] {
   return (/class="(ag-prose[^"]*)"/.exec(html)?.[1] ?? '').split(' ');
 }
 
-describe('dark sections on the content template', () => {
+describe('dark sections on the content and guide templates', () => {
   it('marks the text of a dark section, and only that one', () => {
     expect(proseClasses('dark')).toEqual(['ag-prose', 'ag-prose--dark']);
     expect(proseClasses('light')).toEqual(['ag-prose']);
@@ -40,21 +40,25 @@ describe('dark sections on the content template', () => {
     const css = readFileSync(
       join(process.cwd(), 'src/styles/antigravity-design-system.css'),
       'utf8',
-    );
-    const coloured = [...css.matchAll(/^\.ag-prose ([a-z0-9]+)(?::hover)? \{([^}]*)\}/gm)]
+    ).replace(/\/\*[\s\S]*?\*\//g, '');
+    const coloured = [
+      ...css.matchAll(/^\.ag-prose ((?:[a-z0-9]+ )*[a-z0-9]+)(?::hover)? \{([^}]*)\}/gm),
+    ]
       // A tag with a background of its own does not sit on the dark section.
       .filter((m) => /(^|[\s;])color:/.test(m[2]) && !/background:/.test(m[2]))
       .map((m) => m[1]);
-    expect(coloured).toEqual(expect.arrayContaining(['h2', 'h3', 'h4', 'p', 'a', 'li']));
+    expect(coloured).toEqual(
+      expect.arrayContaining(['h2', 'h3', 'h4', 'p', 'a', 'li', 'table td']),
+    );
 
-    const rule =
-      /((?:^\.ag-prose\.ag-prose--dark[^{,]*,?\s*)+)\{\s*color: var\(--ag-surface-white\);\s*\}/m.exec(
-        css,
-      );
-    const light = (rule?.[1] ?? '').split(',').map((s) => s.trim());
-    expect(light).toContain('.ag-prose.ag-prose--dark');
-    for (const tag of new Set(coloured)) {
-      expect(light).toContain(`.ag-prose.ag-prose--dark ${tag}`);
+    const light = [...css.matchAll(/^([^{}@]+)\{\s*color: var\(--ag-surface-white\);[^}]*\}/gm)]
+      .flatMap((m) => m[1].split(','))
+      .map((s) => s.trim());
+    for (const section of ['.ag-prose.ag-prose--dark', '.ag-guide-section--dark .ag-prose']) {
+      expect(light).toContain(section);
+      for (const tag of new Set(coloured)) {
+        expect(light).toContain(`${section} ${tag}`);
+      }
     }
   });
 });

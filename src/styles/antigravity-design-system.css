@@ -3240,6 +3240,7 @@ details.ag-accordion-item > summary::marker {
 .ag-prose.ag-prose--dark p,
 .ag-prose.ag-prose--dark li,
 .ag-prose.ag-prose--dark li::marker,
+.ag-prose.ag-prose--dark table td,
 .ag-prose.ag-prose--dark a {
   color: var(--ag-surface-white);
 }
@@ -4040,6 +4041,7 @@ details.ag-accordion-item > summary::marker {
 .ag-guide-section--dark .ag-prose h4,
 .ag-guide-section--dark .ag-prose p,
 .ag-guide-section--dark .ag-prose li,
+.ag-guide-section--dark .ag-prose table td,
 .ag-guide-section--dark .ag-prose strong {
   color: var(--ag-surface-white);
 }

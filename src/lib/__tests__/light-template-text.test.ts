@@ -32,11 +32,13 @@ const TOKENS = new Map(
 );
 const LIGHT = TOKENS.get('--ag-background-light')!; // the darker of the two light backgrounds
 const DARK = TOKENS.get('--ag-primary-blue')!; // used by background: 'dark'
+const WHITE = TOKENS.get('--ag-surface-white')!; // .ag-prose--dark text
 const MINIMUM = 3;
 
 // .ag-prose sets the colour of these tags and beats a Tailwind class on them.
-// An inline style still wins, so only classes are skipped.
-const SET_BY_TEMPLATE = new Set(['a', 'Link', 'p', 'li', 'h2', 'h3', 'h4']);
+// An inline style still wins, so only classes are skipped. In a dark section the template
+// sets these tags white, so a white card placed there would hide them.
+const SET_BY_TEMPLATE = new Set(['a', 'Link', 'p', 'li', 'h2', 'h3', 'h4', 'td']);
 
 function luminance(hex: string): number {
   const full = hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex;
@@ -52,16 +54,42 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** The colour a class such as text-gray-300 or bg-blue-600 sets, ignoring hover: and friends. */
-function classColour(classes: string, kind: 'text' | 'bg'): string | undefined {
+/** What the eye sees when a part see-through colour is drawn on a solid one. */
+function blend(colour: string, behind: string, opacity: number): string {
+  const parts = (hex: string) => {
+    const full = hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex;
+    return [1, 3, 5].map((i) => parseInt(full.slice(i, i + 2), 16));
+  };
+  const under = parts(behind);
+  const mixed = parts(colour).map((v, i) => Math.round(v * opacity + under[i] * (1 - opacity)));
+  return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** The colour a name such as gray-300, [#fff] or [color:var(--ag-text-muted)] stands for. */
+function namedColour(name: string): string | undefined {
+  const own = /^\[(?:color:)?(.+)\]$/.exec(name);
+  if (own) return solid(own[1]);
+  const match = /^([a-z]+)(?:-(\d+))?$/.exec(name);
+  const entry = match && (colors as unknown as Record<string, unknown>)[match[1]];
+  const value = match?.[2] ? (entry as Record<string, string> | undefined)?.[match[2]] : entry;
+  return typeof value === 'string' && value.startsWith('#') ? value : undefined;
+}
+
+/**
+ * The colour a class such as text-gray-300, text-white/90 or bg-[#0369A1] sets, ignoring
+ * hover: and friends. Part see-through text is mixed with what is behind it. A part
+ * see-through background is skipped, as an inline one is.
+ */
+function classColour(classes: string, kind: 'text' | 'bg', behind?: string): string | undefined {
   for (const name of classes.split(/\s+/)) {
-    const token = new RegExp(`^${kind}-\\[(?:color:)?var\\((--ag-[a-z-]+)\\)\\]$`).exec(name);
-    if (token) return TOKENS.get(token[1]);
-    const match = new RegExp(`^${kind}-(white|black|[a-z]+)(?:-(\\d+))?$`).exec(name);
-    if (!match) continue;
-    const entry = (colors as unknown as Record<string, unknown>)[match[1]];
-    const value = match[2] ? (entry as Record<string, string> | undefined)?.[match[2]] : entry;
-    if (typeof value === 'string' && value.startsWith('#')) return value;
+    const match = new RegExp(`^${kind}-([^/]+)(?:/(?:(\\d+)|\\[([\\d.]+)(%?)\\]))?$`).exec(name);
+    const colour = match && namedColour(match[1]);
+    if (!colour) continue;
+    const opacity = match[2]
+      ? Number(match[2]) / 100
+      : Number(match[3] ?? 1) / (match[4] ? 100 : 1);
+    if (opacity >= 1) return colour;
+    if (behind) return blend(colour, behind, opacity);
   }
   return undefined;
 }
@@ -89,11 +117,14 @@ function paleText(source: string, name = 'page.tsx'): string[] {
   const file = ts.createSourceFile(name, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const found: string[] = [];
 
-  function visit(node: ts.Node, background: string): void {
+  function visit(node: ts.Node, background: string, inDark: boolean): void {
     let behind = background;
+    let dark = inDark;
 
-    if (ts.isObjectLiteralExpression(node) && property(node, 'background') === 'dark')
+    if (ts.isObjectLiteralExpression(node) && property(node, 'background') === 'dark') {
       behind = DARK;
+      dark = true;
+    }
 
     // A self-closing element, such as an icon, holds no text.
     if (ts.isJsxElement(node)) {
@@ -101,8 +132,9 @@ function paleText(source: string, name = 'page.tsx'): string[] {
       behind = ownBackground(classes, style) ?? behind;
       const tag = node.openingElement.tagName.getText();
       const inline = solid(style && property(style, 'color'));
-      const fromClass = SET_BY_TEMPLATE.has(tag) ? undefined : classColour(classes, 'text');
-      const colour = inline ?? fromClass;
+      const fromTemplate = dark ? WHITE : undefined;
+      const colour =
+        inline ?? (SET_BY_TEMPLATE.has(tag) ? fromTemplate : classColour(classes, 'text', behind));
       if (colour && contrast(colour, behind) < MINIMUM) {
         const line = file.getLineAndCharacterOfPosition(node.getStart()).line + 1;
         found.push(
@@ -110,10 +142,10 @@ function paleText(source: string, name = 'page.tsx'): string[] {
         );
       }
     }
-    ts.forEachChild(node, (child) => visit(child, behind));
+    ts.forEachChild(node, (child) => visit(child, behind, dark));
   }
 
-  visit(file, LIGHT);
+  visit(file, LIGHT, false);
   return found;
 }
 
@@ -164,6 +196,23 @@ describe('text on light template pages', () => {
       body(`<b style={{ background: '#0369A1', color: 'var(--ag-primary-blue)' }}>1</b>`),
     ).toBe(1);
 
+    expect(body('<b className="text-[#fff]">Text</b>')).toBe(1);
+    expect(body('<b className="text-[color:#FFFFFF]">Text</b>')).toBe(1);
+    expect(body('<b className="text-white/90">Text</b>')).toBe(1);
+    expect(body('<b className="text-black/10">Text</b>')).toBe(1);
+    expect(body('<b className="text-black/[0.1]">Text</b>')).toBe(1);
+    expect(body('<b className="text-black/[10%]">Text</b>')).toBe(1);
+    const dark = `background: 'dark' as const,`;
+    expect(body('<div className="bg-white"><p>White on white</p></div>', dark)).toBe(1);
+    expect(body('<a className="bg-[#fff]">White on white</a>', dark)).toBe(1);
+
+    expect(body('<b className="text-[#111]">Text</b>')).toBe(0);
+    expect(body('<b className="text-black/90">Text</b>')).toBe(0);
+    expect(body('<b className="text-[14px]">A size, not a colour</b>')).toBe(0);
+    expect(body('<b className="bg-[#0369A1] text-white">Text</b>')).toBe(0);
+    expect(body('<b className="text-white/90">Text</b>', dark)).toBe(0);
+    expect(body('<p>White on dark blue</p>', dark)).toBe(0);
+    expect(body(`<p className="bg-white" style={{ color: '#111' }}>Text</p>`, dark)).toBe(0);
     expect(body('<span className="text-gray-700">Text</span>')).toBe(0);
     expect(body('<span className="text-[color:var(--ag-text-muted)]">Text</span>')).toBe(0);
     expect(body(`<b style={{ color: 'var(--ag-primary-blue)' }}>Text</b>`)).toBe(0);
