@@ -1,3 +1,14 @@
+---
+paths:
+  - "app/api/**"
+  - "src/lib/**"
+  - "lib/**"
+  - "prisma/**"
+  - "app/**/quote*/**"
+  - "app/**/pricing*/**"
+  - "app/**/contractor*/**"
+---
+
 # Business Rules — Disaster Recovery
 
 > How the business actually works — billing, pricing, quoting, who can
