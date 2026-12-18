@@ -202,7 +202,7 @@ export function AgContentPageTemplate({
                   {section.heading}
                 </h2>
               )}
-              <div className="ag-prose">
+              <div className={section.background === 'dark' ? 'ag-prose ag-prose--dark' : 'ag-prose'}>
                 {section.body}
               </div>
             </div>

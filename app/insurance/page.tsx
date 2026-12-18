@@ -126,8 +126,8 @@ function ProviderGrid({ providers }: { providers: { name: string; href: string; 
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
       {providers.map((p) => (
         <Link key={p.href} href={p.href} style={{ display: 'block', padding: '1rem 1.25rem', background: 'rgba(255,255,255,0.05)', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.1)', textDecoration: 'none', color: 'inherit' }}>
-          <strong style={{ color: '#60a5fa' }}>{p.name}</strong>
-          {p.desc && <span style={{ display: 'block', fontSize: '0.875rem', color: '#9ca3af', marginTop: '0.25rem' }}>{p.desc}</span>}
+          <strong style={{ color: 'var(--ag-secondary-blue)' }}>{p.name}</strong>
+          {p.desc && <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--ag-text-muted)', marginTop: '0.25rem' }}>{p.desc}</span>}
         </Link>
       ))}
     </div>

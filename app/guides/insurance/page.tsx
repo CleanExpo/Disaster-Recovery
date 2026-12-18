@@ -74,7 +74,7 @@ export default function InsuranceGuidesPage() {
         {
           heading: 'Know Your Rights',
           body: (
-            <div className="space-y-4 text-gray-300">
+            <div className="space-y-4 text-[color:var(--ag-text-muted)]">
               <p>
                 Under Australian Consumer Law and the Insurance Contracts Act 1984, you have specific rights when making a property damage claim. These include the right to choose your own contractor, the right to dispute insurer decisions through the Australian Financial Complaints Authority (AFCA), and protection against unfair claim denials under Section 54.
               </p>

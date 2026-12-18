@@ -170,8 +170,8 @@ export default function FactsPage() {
                     },
                   ].map(({ fact, value, source }) => (
                     <div key={fact} className="border border-gray-700 rounded-lg p-4">
-                      <div className="text-sm text-gray-400 mb-1">{fact}</div>
-                      <div className="text-white font-medium">{value}</div>
+                      <div className="text-sm text-[color:var(--ag-text-muted)] mb-1">{fact}</div>
+                      <div className="text-[color:var(--ag-primary-blue)] font-medium">{value}</div>
                       <div className="text-xs text-gray-500 mt-1">Source: {source}</div>
                     </div>
                   ))}
@@ -242,8 +242,8 @@ export default function FactsPage() {
                     },
                   ].map(({ stat, value, source }) => (
                     <div key={stat} className="border border-gray-700 rounded-lg p-4">
-                      <div className="text-sm text-gray-400 mb-1">{stat}</div>
-                      <div className="text-white font-medium">{value}</div>
+                      <div className="text-sm text-[color:var(--ag-text-muted)] mb-1">{stat}</div>
+                      <div className="text-[color:var(--ag-primary-blue)] font-medium">{value}</div>
                       <div className="text-xs text-gray-500 mt-1">Source: {source}</div>
                     </div>
                   ))}
@@ -312,8 +312,8 @@ export default function FactsPage() {
                       >
                         {cert}
                       </Link>
-                      <div className="text-sm text-gray-300 mt-1">{fullName}</div>
-                      <div className="text-sm text-gray-400 mt-2">{scope}</div>
+                      <div className="text-sm text-[color:var(--ag-text-muted)] mt-1">{fullName}</div>
+                      <div className="text-sm text-[color:var(--ag-text-muted)] mt-2">{scope}</div>
                     </div>
                   ))}
                 </div>
@@ -326,8 +326,8 @@ export default function FactsPage() {
               <div className="space-y-6">
                 {factsFAQs.map((faq) => (
                   <div key={faq.question}>
-                    <h3 className="text-lg font-semibold text-white mb-2">{faq.question}</h3>
-                    <p className="text-gray-300">{faq.answer}</p>
+                    <h3 className="text-lg font-semibold text-[color:var(--ag-primary-blue)] mb-2">{faq.question}</h3>
+                    <p className="text-[color:var(--ag-text-muted)]">{faq.answer}</p>
                   </div>
                 ))}
               </div>

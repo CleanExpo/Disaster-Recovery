@@ -64,7 +64,7 @@ export default function FloodDamageGuidesPage() {
         {
           heading: 'Flood Damage in Australia',
           body: (
-            <div className="space-y-4 text-gray-300">
+            <div className="space-y-4 text-[color:var(--ag-text-muted)]">
               <p>
                 Flooding is the costliest natural disaster in Australia, causing an average of $8.8 billion in damage annually (Insurance Council of Australia). From the 2022 Lismore floods to annual monsoonal events in North Queensland, flood damage requires specialist restoration techniques that differ significantly from standard water damage.
               </p>

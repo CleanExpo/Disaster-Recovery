@@ -64,7 +64,7 @@ export default function EquipmentGuidesPage() {
         {
           heading: 'Why Equipment Matters',
           body: (
-            <div className="space-y-4 text-gray-300">
+            <div className="space-y-4 text-[color:var(--ag-text-muted)]">
               <p>
                 The difference between a DIY attempt and professional restoration often comes down to equipment. Commercial-grade dehumidifiers remove 10-20 times more moisture than household units. Infrared thermal cameras detect hidden moisture behind walls that a visual inspection would miss. Hydroxyl generators neutralise odour at a molecular level rather than masking it.
               </p>

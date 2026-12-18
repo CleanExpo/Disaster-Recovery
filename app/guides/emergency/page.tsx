@@ -69,7 +69,7 @@ export default function EmergencyGuidesPage() {
         {
           heading: 'The First 60 Minutes Matter Most',
           body: (
-            <div className="space-y-4 text-gray-300">
+            <div className="space-y-4 text-[color:var(--ag-text-muted)]">
               <p>
                 The actions you take in the first hour after property damage can significantly affect the total restoration cost and outcome. Water damage escalates from Category 1 (clean) to Category 3 (contaminated) within 48 hours. Mould can begin colonising within 24 hours in humid conditions. Fire soot becomes permanently bonded to surfaces if not treated quickly.
               </p>

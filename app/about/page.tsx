@@ -434,8 +434,8 @@ export default function AboutPage() {
                     { metric: 'Platform Type', value: '100% Digital' },
                   ].map(({ metric, value }) => (
                     <div key={metric} className="border border-gray-700 rounded-lg p-3">
-                      <div className="text-lg font-bold text-white">{value}</div>
-                      <div className="text-sm text-gray-400">{metric}</div>
+                      <div className="text-lg font-bold text-[color:var(--ag-primary-blue)]">{value}</div>
+                      <div className="text-sm text-[color:var(--ag-text-muted)]">{metric}</div>
                     </div>
                   ))}
                 </div>
@@ -449,8 +449,8 @@ export default function AboutPage() {
               <div className="space-y-6">
                 {aboutFAQs.map((faq) => (
                   <div key={faq.question}>
-                    <h3 className="text-lg font-semibold text-white mb-2">{faq.question}</h3>
-                    <p className="text-gray-300">{faq.answer}</p>
+                    <h3 className="text-lg font-semibold text-[color:var(--ag-primary-blue)] mb-2">{faq.question}</h3>
+                    <p className="text-[color:var(--ag-text-muted)]">{faq.answer}</p>
                   </div>
                 ))}
               </div>
