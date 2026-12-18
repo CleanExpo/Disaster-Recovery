@@ -1,3 +1,13 @@
+---
+paths:
+  - "app/**"
+  - "src/**"
+  - "components/**"
+  - "data/**"
+  - "public/**/*.json"
+  - "docs/**/*.md"
+---
+
 # Australian English — Disaster Recovery
 
 > The rule is en-AU. Everywhere. Code comments, docs, commits, UI copy,

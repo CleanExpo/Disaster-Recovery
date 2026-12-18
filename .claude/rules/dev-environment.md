@@ -1,3 +1,17 @@
+---
+paths:
+  - "package.json"
+  - "package-lock.json"
+  - ".npmrc"
+  - "next.config.*"
+  - "prisma/**"
+  - ".github/**"
+  - "scripts/**"
+  - ".husky/**"
+  - "vercel.json"
+  - "tsconfig*.json"
+---
+
 # Dev Environment — Disaster Recovery
 
 > Build quirks, tooling expectations, and the things that will burn an
