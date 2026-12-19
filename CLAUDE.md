@@ -20,6 +20,10 @@
   the rule file / ADR wins — raise an ADR if the rule itself should change.
 -->
 
+## Act on the request
+
+When Phill asks for something, deliver the whole thing, not the smallest version of it: research how the best teams do it, then design it, build the back end, wire it up and test it end to end. Go past the literal ask. Add what he hasn't thought of, and show him what is possible that he didn't know about. Never ask whether to do the next step of something he has already asked for. Stop and ask only before you spend money, change production or live data, use or create a secret, delete something, or merge. If a detail is missing, pick the sensible default, say which one in one line, and keep going.
+
 ## Identity (SSOT)
 **Canonical name:** Disaster-Recovery
 **Aliases:** "DR", "Disaster Recovery"
@@ -128,16 +132,15 @@ npm run test:e2e         # playwright
 
 ## 2. Think Before Coding
 
-**Don't assume. Don't guess.** State assumptions explicitly. If uncertain, ask.
+**Don't guess silently.** When something is unclear, pick the sensible default, state it in one line, and keep going.
 
-- If multiple interpretations exist, present them — don't silently pick one.
+- If several readings fit, pick the one that best serves what Phill asked for and say which.
 - Match the existing code style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it — don't delete it.
 - Transform tasks into verifiable steps before writing code.
 - Don't claim something is done until it's verified (lint + typecheck + tests
   + commitlint all green — enforced via Husky, see ADR-007 and
-  `.claude/rules/dev-environment.md` §7). When in doubt, stop and ask for
-  clarification rather than guessing.
+  `.claude/rules/dev-environment.md` §7). Ask only before money, production, secrets, deleting or merging.
 
 ---
 

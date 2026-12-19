@@ -126,16 +126,15 @@ npm run test:e2e         # playwright
 
 ## 2. Think Before Coding
 
-**Don't assume. Don't guess.** State assumptions explicitly. If uncertain, ask.
+**Don't guess silently.** When something is unclear, pick the sensible default, state it in one line, and keep going.
 
-- If multiple interpretations exist, present them — don't silently pick one.
+- If several readings fit, pick the one that best serves what Phill asked for and say which.
 - Match the existing code style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it — don't delete it.
 - Transform tasks into verifiable steps before writing code.
 - Don't claim something is done until it's verified (lint + typecheck + tests
   + commitlint all green — enforced via Husky, see ADR-007 and
-  @.Codex/rules/dev-environment.md §7). When in doubt, stop and ask for
-  clarification rather than guessing.
+  @.Codex/rules/dev-environment.md §7). Ask only before money, production, secrets, deleting or merging.
 
 ---
 
