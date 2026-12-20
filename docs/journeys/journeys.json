@@ -1,0 +1,3786 @@
+{
+ "app": "Disaster-Recovery",
+ "health_url": "TODO: the production URL that reports the deployed commit",
+ "roles": [],
+ "journeys": [
+  {
+   "id": "area-about",
+   "title": "Draft: everything a customer does in about",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/about",
+     "/about/nrpg-expertise",
+     "/about/who-we-are-not"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-accessibility",
+   "title": "Draft: everything a customer does in accessibility",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/accessibility"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-account",
+   "title": "Draft: everything a customer does in account",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/account",
+     "/account/security"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-admin",
+   "title": "Draft: everything a customer does in admin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/admin",
+     "/admin/applications",
+     "/admin/applications/[id]",
+     "/admin/finance-referrals",
+     "/admin/fraud-detection",
+     "/admin/leads",
+     "/admin/proof-of-work",
+     "/admin/semrush-dashboard",
+     "/admin/seo-pages",
+     "/admin/site-audit"
+    ],
+    "api_routes": [
+     "/api/admin/contractor-applications",
+     "/api/admin/contractor-applications/[id]",
+     "/api/admin/contractor-applications/stats",
+     "/api/admin/leads",
+     "/api/admin/leads/stats",
+     "/api/admin/users",
+     "/api/admin/voice/kill-switch",
+     "/api/admin/voice/status"
+    ]
+   }
+  },
+  {
+   "id": "area-agents",
+   "title": "Draft: everything a customer does in agents",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/agents/research"
+    ]
+   }
+  },
+  {
+   "id": "area-analytics",
+   "title": "Draft: everything a customer does in analytics",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/analytics/compliance",
+     "/api/analytics/kpi"
+    ]
+   }
+  },
+  {
+   "id": "area-audit",
+   "title": "Draft: everything a customer does in audit",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/audit/log"
+    ]
+   }
+  },
+  {
+   "id": "area-auth",
+   "title": "Draft: everything a customer does in auth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/auth/[...nextauth]",
+     "/api/auth/change-password",
+     "/api/auth/current-user",
+     "/api/auth/forgot-password",
+     "/api/auth/login",
+     "/api/auth/logout",
+     "/api/auth/me",
+     "/api/auth/refresh",
+     "/api/auth/reset-password",
+     "/api/auth/signup",
+     "/api/auth/verify",
+     "/api/auth/verify-email"
+    ]
+   }
+  },
+  {
+   "id": "area-blog",
+   "title": "Draft: everything a customer does in blog",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/blog"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-book-service",
+   "title": "Draft: everything a customer does in book-service",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/book-service",
+     "/book-service/error",
+     "/book-service/payment",
+     "/book-service/success"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-bookings",
+   "title": "Draft: everything a customer does in bookings",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/bookings/availability",
+     "/api/bookings/create"
+    ]
+   }
+  },
+  {
+   "id": "area-calculate",
+   "title": "Draft: everything a customer does in calculate",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/calculate"
+    ]
+   }
+  },
+  {
+   "id": "area-careers",
+   "title": "Draft: everything a customer does in careers",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/careers"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-case-studies",
+   "title": "Draft: everything a customer does in case-studies",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/case-studies",
+     "/case-studies/black-summer-bushfires",
+     "/case-studies/brisbane-floods-2022",
+     "/case-studies/burst-flexi-hose-brisbane-2024",
+     "/case-studies/cyclone-debbie-recovery",
+     "/case-studies/sydney-storms-2021",
+     "/case-studies/townsville-floods-2019"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-certifications",
+   "title": "Draft: everything a customer does in certifications",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/certifications",
+     "/certifications/asbestos-licensed",
+     "/certifications/australian-standards",
+     "/certifications/hazmat-certified",
+     "/certifications/iicrc-certified",
+     "/certifications/iso-certified",
+     "/certifications/minimum-training-requirements",
+     "/certifications/worksafe-certified"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-claim",
+   "title": "Draft: everything a customer does in claim",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/claim",
+     "/claim/[claimId]/support",
+     "/claim/start"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-claims",
+   "title": "Draft: everything a customer does in claims",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/claims/submit"
+    ]
+   }
+  },
+  {
+   "id": "area-client",
+   "title": "Draft: everything a customer does in client",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/client"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-client-portal",
+   "title": "Draft: everything a customer does in client-portal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/client-portal",
+     "/client-portal/claims",
+     "/client-portal/dashboard",
+     "/client-portal/documents",
+     "/client-portal/messages"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-coming-soon",
+   "title": "Draft: everything a customer does in coming-soon",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/coming-soon"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-commercial-cyclone-damage-restoration",
+   "title": "Draft: everything a customer does in commercial-cyclone-damage-restoration",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/commercial-cyclone-damage-restoration"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-compare",
+   "title": "Draft: everything a customer does in compare",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/compare",
+     "/compare/cheap-vs-quality",
+     "/compare/diy-vs-professional",
+     "/compare/emergency-vs-scheduled",
+     "/compare/insurance-vs-cash",
+     "/compare/local-vs-national",
+     "/compare/professional-vs-diy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-contact",
+   "title": "Draft: everything a customer does in contact",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/contact"
+    ],
+    "api_routes": [
+     "/api/contact/submit"
+    ]
+   }
+  },
+  {
+   "id": "area-contractor",
+   "title": "Draft: everything a customer does in contractor",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/contractor",
+     "/contractor/activate",
+     "/contractor/application-success",
+     "/contractor/apply",
+     "/contractor/dashboard",
+     "/contractor/equipment-finance",
+     "/contractor/job-offers/[offerId]",
+     "/contractor/kpi-tracking",
+     "/contractor/login",
+     "/contractor/onboarding",
+     "/contractor/onboarding/day/[day]",
+     "/contractor/onboarding/payment-success",
+     "/contractor/portal",
+     "/contractor/training/demo"
+    ],
+    "api_routes": [
+     "/api/contractor/activate",
+     "/api/contractor/analytics",
+     "/api/contractor/dashboard",
+     "/api/contractor/jobs",
+     "/api/contractor/jobs/[id]",
+     "/api/contractor/leads",
+     "/api/contractor/login",
+     "/api/contractor/onboarding/progress",
+     "/api/contractor/onboarding/submit",
+     "/api/contractor/profile",
+     "/api/contractor/register",
+     "/api/contractor/sub-contractors",
+     "/api/contractor/sub-contractors/engagements",
+     "/api/contractor/subscription/cancel",
+     "/api/contractor/validate"
+    ]
+   }
+  },
+  {
+   "id": "area-contractor-portal",
+   "title": "Draft: everything a customer does in contractor-portal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/contractor-portal",
+     "/contractor-portal/dashboard",
+     "/contractor-portal/earnings",
+     "/contractor-portal/jobs",
+     "/contractor-portal/resources",
+     "/contractor-portal/training",
+     "/contractor-portal/training/courses",
+     "/contractor-portal/training/courses/customer",
+     "/contractor-portal/training/courses/wrt",
+     "/contractor-portal/vision-board"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-contractors",
+   "title": "Draft: everything a customer does in contractors",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/contractors",
+     "/contractors/apply"
+    ],
+    "api_routes": [
+     "/api/contractors/distribute-job",
+     "/api/contractors/job-offer/[offerId]"
+    ]
+   }
+  },
+  {
+   "id": "area-cookies",
+   "title": "Draft: everything a customer does in cookies",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cookies"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cost",
+   "title": "Draft: everything a customer does in cost",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cost",
+     "/cost/adelaide-fire-damage",
+     "/cost/adelaide-flood-restoration",
+     "/cost/adelaide-mould-removal",
+     "/cost/adelaide-storm-damage",
+     "/cost/adelaide-water-damage",
+     "/cost/brisbane-fire-damage",
+     "/cost/brisbane-flood-restoration",
+     "/cost/brisbane-mould-removal",
+     "/cost/brisbane-storm-damage",
+     "/cost/brisbane-water-damage",
+     "/cost/canberra-fire-damage",
+     "/cost/canberra-flood-restoration",
+     "/cost/canberra-mould-removal",
+     "/cost/canberra-storm-damage",
+     "/cost/canberra-water-damage",
+     "/cost/gold-coast-fire-damage",
+     "/cost/gold-coast-flood-restoration",
+     "/cost/gold-coast-mould-removal",
+     "/cost/gold-coast-storm-damage",
+     "/cost/gold-coast-water-damage",
+     "/cost/melbourne-fire-damage",
+     "/cost/melbourne-flood-restoration",
+     "/cost/melbourne-mould-removal",
+     "/cost/melbourne-storm-damage",
+     "/cost/melbourne-water-damage",
+     "/cost/newcastle-fire-damage",
+     "/cost/newcastle-flood-restoration",
+     "/cost/newcastle-mould-removal",
+     "/cost/newcastle-storm-damage",
+     "/cost/newcastle-water-damage",
+     "/cost/perth-fire-damage",
+     "/cost/perth-flood-restoration",
+     "/cost/perth-mould-removal",
+     "/cost/perth-storm-damage",
+     "/cost/perth-water-damage",
+     "/cost/sunshine-coast-fire-damage",
+     "/cost/sunshine-coast-flood-restoration",
+     "/cost/sunshine-coast-mould-removal",
+     "/cost/sunshine-coast-storm-damage",
+     "/cost/sunshine-coast-water-damage",
+     "/cost/sydney-fire-damage",
+     "/cost/sydney-flood-restoration",
+     "/cost/sydney-mould-removal",
+     "/cost/sydney-storm-damage",
+     "/cost/sydney-water-damage",
+     "/cost/wollongong-fire-damage",
+     "/cost/wollongong-flood-restoration",
+     "/cost/wollongong-mould-removal",
+     "/cost/wollongong-storm-damage",
+     "/cost/wollongong-water-damage"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cost-estimate",
+   "title": "Draft: everything a customer does in cost-estimate",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cost-estimate"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-crm",
+   "title": "Draft: everything a customer does in crm",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/crm",
+     "/crm/contractors"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cron",
+   "title": "Draft: everything a customer does in cron",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/cron/bond-forfeit",
+     "/api/cron/expire-job-offers",
+     "/api/cron/gbp-poster",
+     "/api/cron/kpi-rollup",
+     "/api/cron/reddit-orchestrator",
+     "/api/cron/reddit-performance",
+     "/api/cron/voice-retention"
+    ]
+   }
+  },
+  {
+   "id": "area-cyclone-alfred-queensland-2026",
+   "title": "Draft: everything a customer does in cyclone-alfred-queensland-2026",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-alfred-queensland-2026"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-broome",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-broome",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-broome"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-cairns",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-carnarvon",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-carnarvon",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-carnarvon"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-exmouth",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-exmouth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-exmouth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-innisfail",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-innisfail",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-innisfail"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-karratha",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-karratha",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-karratha"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-mackay",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-port-hedland",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-port-hedland",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-port-hedland"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-rockhampton",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-damage-restoration-townsville",
+   "title": "Draft: everything a customer does in cyclone-damage-restoration-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-damage-restoration-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cyclone-water-damage-restoration-darwin",
+   "title": "Draft: everything a customer does in cyclone-water-damage-restoration-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/cyclone-water-damage-restoration-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-dashboard",
+   "title": "Draft: everything a customer does in dashboard",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/dashboard"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-demo",
+   "title": "Draft: everything a customer does in demo",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/demo",
+     "/demo/credentials",
+     "/demo/forms",
+     "/demo/investor-pitch",
+     "/demo/investor-pitch-pro",
+     "/demo/pitch-production",
+     "/demo/workflow"
+    ],
+    "api_routes": [
+     "/api/demo/workflow"
+    ]
+   }
+  },
+  {
+   "id": "area-disasters",
+   "title": "Draft: everything a customer does in disasters",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/disasters",
+     "/disasters/bushfire-restoration",
+     "/disasters/coastal-erosion",
+     "/disasters/cyclone-response",
+     "/disasters/flood-recovery",
+     "/disasters/storm-damage"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-disclaimer",
+   "title": "Draft: everything a customer does in disclaimer",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/disclaimer"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-disputes",
+   "title": "Draft: everything a customer does in disputes",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/disputes"
+    ]
+   }
+  },
+  {
+   "id": "area-elevenlabs",
+   "title": "Draft: everything a customer does in elevenlabs",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/elevenlabs/narrate"
+    ]
+   }
+  },
+  {
+   "id": "area-elevenlabs-tts",
+   "title": "Draft: everything a customer does in elevenlabs-tts",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/elevenlabs-tts"
+    ]
+   }
+  },
+  {
+   "id": "area-email",
+   "title": "Draft: everything a customer does in email",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/email/test"
+    ]
+   }
+  },
+  {
+   "id": "area-emergency",
+   "title": "Draft: everything a customer does in emergency",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/emergency",
+     "/emergency/after-hours",
+     "/emergency/after-hours-emergency",
+     "/emergency/anzac-day",
+     "/emergency/checklists",
+     "/emergency/checklists/fire-damage",
+     "/emergency/checklists/general",
+     "/emergency/checklists/mould",
+     "/emergency/checklists/sewage",
+     "/emergency/checklists/storm-damage",
+     "/emergency/checklists/water-damage",
+     "/emergency/christmas",
+     "/emergency/christmas-emergency",
+     "/emergency/early-morning",
+     "/emergency/early-morning-emergency",
+     "/emergency/easter",
+     "/emergency/late-night",
+     "/emergency/midnight",
+     "/emergency/midnight-emergency",
+     "/emergency/new-year",
+     "/emergency/new-year-emergency",
+     "/emergency/public-holiday",
+     "/emergency/public-holiday-emergency",
+     "/emergency/sunday-night-emergency",
+     "/emergency/weekend",
+     "/emergency/weekend-emergency"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-emergency-guide",
+   "title": "Draft: everything a customer does in emergency-guide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/emergency-guide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-equipment",
+   "title": "Draft: everything a customer does in equipment",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/equipment",
+     "/equipment/air-scrubbers",
+     "/equipment/catalog",
+     "/equipment/drone-inspection",
+     "/equipment/hydroxyl-generators",
+     "/equipment/industrial-dehumidifiers",
+     "/equipment/infrared-drying",
+     "/equipment/moisture-meters",
+     "/equipment/negative-air-machines",
+     "/equipment/ozone-generators",
+     "/equipment/specifications/[id]",
+     "/equipment/thermal-imaging",
+     "/equipment/ultrasonic-cleaning"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-events",
+   "title": "Draft: everything a customer does in events",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/events",
+     "/events/april-13-convergence-2026",
+     "/events/cyclone-alfred-fnq-2026",
+     "/events/cyclone-alfred-queensland-2025",
+     "/events/cyclone-maila-cape-york-fnq-2026",
+     "/events/cyclone-maila-queensland-2026",
+     "/events/cyclone-narelle-wa",
+     "/events/cyclone-narelle-western-australia-2026",
+     "/events/ex-cyclone-alfred-recovery",
+     "/events/gallery",
+     "/events/november-2025-storms",
+     "/events/nsw-storms-april-2026",
+     "/events/qld-nsw-storms-november-2025",
+     "/events/queensland-floods-2025",
+     "/events/queensland-floods-2026",
+     "/events/tc-maila-fnq-2026",
+     "/events/tc-maila-recovery-2026",
+     "/events/victoria-bushfires-2025",
+     "/events/victoria-bushfires-2026"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-facts",
+   "title": "Draft: everything a customer does in facts",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/facts"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-faq",
+   "title": "Draft: everything a customer does in faq",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/faq",
+     "/faq/biohazard-cleanup",
+     "/faq/carpet-drying",
+     "/faq/ceiling-repairs",
+     "/faq/contents-restoration",
+     "/faq/document-drying",
+     "/faq/electronics-restoration",
+     "/faq/emergency-plumbing",
+     "/faq/emergency-response",
+     "/faq/fire-damage",
+     "/faq/flood-restoration",
+     "/faq/general",
+     "/faq/insurance-claims",
+     "/faq/mould-removal",
+     "/faq/odour-removal",
+     "/faq/sewage-cleanup",
+     "/faq/storm-damage",
+     "/faq/water-damage"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-finance",
+   "title": "Draft: everything a customer does in finance",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/finance",
+     "/finance/handoff",
+     "/finance/referral",
+     "/finance/thank-you"
+    ],
+    "api_routes": [
+     "/api/finance/referral",
+     "/api/finance/status"
+    ]
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-adelaide",
+   "title": "Draft: everything a customer does in fire-damage-restoration-adelaide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-adelaide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-brisbane",
+   "title": "Draft: everything a customer does in fire-damage-restoration-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-cairns",
+   "title": "Draft: everything a customer does in fire-damage-restoration-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-canberra",
+   "title": "Draft: everything a customer does in fire-damage-restoration-canberra",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-canberra"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-darwin",
+   "title": "Draft: everything a customer does in fire-damage-restoration-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-geelong",
+   "title": "Draft: everything a customer does in fire-damage-restoration-geelong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-geelong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-gold-coast",
+   "title": "Draft: everything a customer does in fire-damage-restoration-gold-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-gold-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-hobart",
+   "title": "Draft: everything a customer does in fire-damage-restoration-hobart",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-hobart"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-innisfail",
+   "title": "Draft: everything a customer does in fire-damage-restoration-innisfail",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-innisfail"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-mackay",
+   "title": "Draft: everything a customer does in fire-damage-restoration-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-melbourne",
+   "title": "Draft: everything a customer does in fire-damage-restoration-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-newcastle",
+   "title": "Draft: everything a customer does in fire-damage-restoration-newcastle",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-newcastle"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-perth",
+   "title": "Draft: everything a customer does in fire-damage-restoration-perth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-perth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-rockhampton",
+   "title": "Draft: everything a customer does in fire-damage-restoration-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-sunshine-coast",
+   "title": "Draft: everything a customer does in fire-damage-restoration-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-sydney",
+   "title": "Draft: everything a customer does in fire-damage-restoration-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-townsville",
+   "title": "Draft: everything a customer does in fire-damage-restoration-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fire-damage-restoration-wollongong",
+   "title": "Draft: everything a customer does in fire-damage-restoration-wollongong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/fire-damage-restoration-wollongong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-adelaide",
+   "title": "Draft: everything a customer does in flood-damage-restoration-adelaide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-adelaide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-brisbane",
+   "title": "Draft: everything a customer does in flood-damage-restoration-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-cairns",
+   "title": "Draft: everything a customer does in flood-damage-restoration-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-canberra",
+   "title": "Draft: everything a customer does in flood-damage-restoration-canberra",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-canberra"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-darwin",
+   "title": "Draft: everything a customer does in flood-damage-restoration-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-geelong",
+   "title": "Draft: everything a customer does in flood-damage-restoration-geelong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-geelong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-gold-coast",
+   "title": "Draft: everything a customer does in flood-damage-restoration-gold-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-gold-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-hobart",
+   "title": "Draft: everything a customer does in flood-damage-restoration-hobart",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-hobart"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-mackay",
+   "title": "Draft: everything a customer does in flood-damage-restoration-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-melbourne",
+   "title": "Draft: everything a customer does in flood-damage-restoration-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-newcastle",
+   "title": "Draft: everything a customer does in flood-damage-restoration-newcastle",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-newcastle"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-perth",
+   "title": "Draft: everything a customer does in flood-damage-restoration-perth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-perth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-rockhampton",
+   "title": "Draft: everything a customer does in flood-damage-restoration-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-sunshine-coast",
+   "title": "Draft: everything a customer does in flood-damage-restoration-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-sydney",
+   "title": "Draft: everything a customer does in flood-damage-restoration-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-townsville",
+   "title": "Draft: everything a customer does in flood-damage-restoration-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-flood-damage-restoration-wollongong",
+   "title": "Draft: everything a customer does in flood-damage-restoration-wollongong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/flood-damage-restoration-wollongong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-for-business",
+   "title": "Draft: everything a customer does in for-business",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/for-business",
+     "/for-business/business-owners",
+     "/for-business/commercial-cleaners",
+     "/for-business/councils",
+     "/for-business/facilities-managers",
+     "/for-business/property-managers",
+     "/for-business/strata-managers"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-forgot-password",
+   "title": "Draft: everything a customer does in forgot-password",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/forgot-password"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-fraud-detection",
+   "title": "Draft: everything a customer does in fraud-detection",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/fraud-detection/analyze"
+    ]
+   }
+  },
+  {
+   "id": "area-get-help",
+   "title": "Draft: everything a customer does in get-help",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/get-help"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-government-funding",
+   "title": "Draft: everything a customer does in government-funding",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/government-funding"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-guides",
+   "title": "Draft: everything a customer does in guides",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/guides",
+     "/guides/avian-influenza-readiness",
+     "/guides/biohazard/sewage-backup-health-risks",
+     "/guides/certifications/why-hire-iicrc-certified",
+     "/guides/commercial/aged-care-facility-water-damage",
+     "/guides/commercial/data-centre-water-damage",
+     "/guides/commercial/office-water-damage-business-interruption",
+     "/guides/commercial/restaurant-fire-damage-restoration",
+     "/guides/commercial/retail-flood-inventory-recovery",
+     "/guides/commercial/school-university-flood-damage",
+     "/guides/commercial/strata-building-water-damage",
+     "/guides/commercial/warehouse-roof-leak-restoration",
+     "/guides/compliance/accc-claims-intake-audit",
+     "/guides/compliance/accc-s28b-unfair-trading-practices",
+     "/guides/cost-guides/how-much-fire-damage-restoration-cost",
+     "/guides/cost-guides/how-much-flood-damage-restoration-cost",
+     "/guides/cost-guides/how-much-mould-remediation-cost",
+     "/guides/cost-guides/how-much-storm-damage-restoration-cost",
+     "/guides/cost-guides/how-much-water-damage-restoration-cost",
+     "/guides/emergency",
+     "/guides/emergency-guides/what-to-do-after-cyclone",
+     "/guides/emergency-guides/what-to-do-after-fire-damage",
+     "/guides/emergency-guides/what-to-do-after-flood-damage",
+     "/guides/emergency-guides/what-to-do-after-mould-discovery",
+     "/guides/emergency-guides/who-to-call-water-damage-emergency",
+     "/guides/emergency/burst-pipe-emergency-steps",
+     "/guides/emergency/christmas-emergency-water-damage",
+     "/guides/emergency/cyclone-preparation-checklist",
+     "/guides/emergency/easter-weekend-emergency-restoration",
+     "/guides/emergency/emergency-board-up-storm-damage",
+     "/guides/emergency/find-24-hour-emergency-restoration",
+     "/guides/emergency/middle-night-flooding-emergency",
+     "/guides/emergency/new-years-eve-disaster-recovery",
+     "/guides/emergency/storm-damage-emergency-checklist",
+     "/guides/emergency/temporary-repairs-after-storm",
+     "/guides/equipment",
+     "/guides/equipment/structural-drying-equipment-cost",
+     "/guides/fire-damage",
+     "/guides/fire-damage/smoke-damage-cleaning-guide",
+     "/guides/fire-smoke/iicrc-s700-fire-smoke-restoration-standard",
+     "/guides/fire-smoke/smoke-odour-removal-methods",
+     "/guides/flood-damage",
+     "/guides/flood-damage/flood-damage-hardwood-floors",
+     "/guides/flood-damage/what-to-do-after-a-flood-australia",
+     "/guides/floor-coverings/iicrc-s220-floor-coverings-inspection-standard",
+     "/guides/guides/best-restoration-company-australia",
+     "/guides/guides/how-long-fire-damage-restoration",
+     "/guides/guides/when-to-call-disaster-restoration",
+     "/guides/how-to-make-an-insurance-claim-australia",
+     "/guides/iicrc/s220-floor-covering-restoration",
+     "/guides/iicrc/s500-2025-water-damage-restoration",
+     "/guides/iicrc/s520-2025-mould-remediation",
+     "/guides/iicrc/s700-2025-fire-smoke-restoration",
+     "/guides/industry-problems/invoice-shock-epidemic",
+     "/guides/insurance",
+     "/guides/insurance-claim-rejected-what-to-do",
+     "/guides/insurance-guides/mould-removal-insurance-coverage",
+     "/guides/insurance/afca-complaint-guide",
+     "/guides/insurance/affordability-anxiety-2026",
+     "/guides/insurance/arpc-cyclone-reinsurance-pool",
+     "/guides/insurance/asic-insurance-enforcement-australia",
+     "/guides/insurance/burst-pipe-insurance-claim",
+     "/guides/insurance/category-3-water-damage-insurance",
+     "/guides/insurance/contents-insurance-disaster-claims",
+     "/guides/insurance/cyclone-insurance-claim-process",
+     "/guides/insurance/document-fire-damage-insurance",
+     "/guides/insurance/document-storm-damage-insurance",
+     "/guides/insurance/document-water-damage-insurance",
+     "/guides/insurance/fire-damage-insurance-claim-process",
+     "/guides/insurance/general-insurance-code-of-practice",
+     "/guides/insurance/how-to-document-property-damage",
+     "/guides/insurance/human-advocate-vs-insurer-assigned-builder",
+     "/guides/insurance/iag-afca-89k-resolution",
+     "/guides/insurance/insurance-affordability-australia",
+     "/guides/insurance/insurance-approved-contractors",
+     "/guides/insurance/insurance-approved-vs-preferred-contractor",
+     "/guides/insurance/insurance-claim-denial-rights",
+     "/guides/insurance/insurance-depreciation-water-damage",
+     "/guides/insurance/insurer-delays-your-claim",
+     "/guides/insurance/loss-assessor-vs-contractor",
+     "/guides/insurance/make-safe-insurance-coverage",
+     "/guides/insurance/mould-insurance-coverage",
+     "/guides/insurance/real-cost-insurance-delays",
+     "/guides/insurance/section-54-contractor-rights",
+     "/guides/insurance/should-i-take-a-payout",
+     "/guides/insurance/storm-damage-insurance-claim-process",
+     "/guides/insurance/temporary-accommodation-insurance",
+     "/guides/insurance/total-loss-vs-partial-loss-insurance",
+     "/guides/insurance/underinsurance-australia",
+     "/guides/insurance/water-damage-insurance-claim-process",
+     "/guides/insurance/youi-storm-damage-ruling",
+     "/guides/locations/adelaide/adelaide-rental-mould-remediation",
+     "/guides/locations/brisbane/brisbane-commercial-water-damage",
+     "/guides/locations/cairns/cairns-cyclone-mould-response",
+     "/guides/locations/cairns/cairns-tc-maila-recovery",
+     "/guides/locations/canberra/canberra-government-restoration",
+     "/guides/locations/darwin/darwin-wet-season-water-damage",
+     "/guides/locations/gold-coast/gold-coast-high-rise-water-damage",
+     "/guides/locations/gold-coast/gold-coast-storm-flooding",
+     "/guides/locations/innisfail/innisfail-tc-maila-recovery",
+     "/guides/locations/mackay/mackay-tc-maila-recovery",
+     "/guides/locations/melbourne/melbourne-apartment-flood-restoration",
+     "/guides/locations/newcastle/newcastle-industrial-flood-recovery",
+     "/guides/locations/perth/perth-storm-damage-emergency",
+     "/guides/locations/perth/perth-summer-storm-damage",
+     "/guides/locations/port-douglas/port-douglas-tc-maila-recovery",
+     "/guides/locations/sunshine-coast/sunshine-coast-hotel-restoration",
+     "/guides/locations/sydney/sydney-cbd-emergency-water-extraction",
+     "/guides/locations/townsville/townsville-tc-maila-recovery",
+     "/guides/locations/wollongong/wollongong-coastal-storm-damage",
+     "/guides/mould",
+     "/guides/mould/black-mould-bathroom-ceiling",
+     "/guides/mould/iicrc-s520-mould-remediation-standard",
+     "/guides/mould/mould-health-effects-australia",
+     "/guides/mould/why-mould-returns-6-months",
+     "/guides/professional/builder-vs-restorer-difference",
+     "/guides/professional/contents-pack-out-when-needed",
+     "/guides/professional/how-to-choose-restoration-company",
+     "/guides/professional/nrp-best-practices-guide",
+     "/guides/professional/restoration-timeline-expectations",
+     "/guides/property/heritage-building-restoration",
+     "/guides/property/investment-property-disaster-recovery",
+     "/guides/property/rental-property-water-damage",
+     "/guides/property/strata-water-damage",
+     "/guides/services/art-antique-restoration",
+     "/guides/services/contents-pack-out-storage",
+     "/guides/services/document-recovery",
+     "/guides/services/electronics-recovery",
+     "/guides/services/emergency-roof-tarping-make-safe",
+     "/guides/services/mould-testing-air-quality",
+     "/guides/services/structural-drying-process",
+     "/guides/services/water-extraction-emergency-response",
+     "/guides/storm-damage",
+     "/guides/storm-damage/storm-damage-roof-leak-repair",
+     "/guides/water-damage",
+     "/guides/water-damage/burst-pipe-ceiling-repair-cost",
+     "/guides/water-damage/how-long-does-water-damage-restoration-take",
+     "/guides/water-damage/iicrc-s500-water-damage-restoration-standard",
+     "/guides/water-damage/subfloor-drying-moisture-management"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-home",
+   "title": "Draft: everything a customer does in home",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-how-it-works",
+   "title": "Draft: everything a customer does in how-it-works",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/how-it-works"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-image-optimizer",
+   "title": "Draft: everything a customer does in image-optimizer",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/image-optimizer"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-image-stats",
+   "title": "Draft: everything a customer does in image-stats",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/image-stats"
+    ]
+   }
+  },
+  {
+   "id": "area-industries",
+   "title": "Draft: everything a customer does in industries",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/industries",
+     "/industries/agriculture-farming",
+     "/industries/education-schools",
+     "/industries/healthcare-medical",
+     "/industries/hospitality-tourism",
+     "/industries/mining-resources",
+     "/industries/retail-shopping"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-inspection-reports",
+   "title": "Draft: everything a customer does in inspection-reports",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/inspection-reports/submit"
+    ]
+   }
+  },
+  {
+   "id": "area-insurance",
+   "title": "Draft: everything a customer does in insurance",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/insurance",
+     "/insurance/360-underwriting",
+     "/insurance/aami",
+     "/insurance/aig",
+     "/insurance/aig-aerospace",
+     "/insurance/allianz",
+     "/insurance/allianz-aviation",
+     "/insurance/allianz-marine",
+     "/insurance/anz-insurance",
+     "/insurance/aon",
+     "/insurance/apia",
+     "/insurance/berkshire-hathaway",
+     "/insurance/budget-direct",
+     "/insurance/cgu",
+     "/insurance/chubb",
+     "/insurance/chubb-aviation",
+     "/insurance/chubb-marine",
+     "/insurance/coles-insurance",
+     "/insurance/comminsure",
+     "/insurance/coverforce",
+     "/insurance/elders-insurance",
+     "/insurance/emergency-make-safe-guide",
+     "/insurance/epsilon-insurance",
+     "/insurance/fm-global",
+     "/insurance/gallagher",
+     "/insurance/gio",
+     "/insurance/global-aerospace",
+     "/insurance/hdi-global",
+     "/insurance/hollard",
+     "/insurance/iag",
+     "/insurance/liberty-specialty",
+     "/insurance/lumley",
+     "/insurance/marsh",
+     "/insurance/nab-insurance",
+     "/insurance/nm-insurance",
+     "/insurance/nrma",
+     "/insurance/nti",
+     "/insurance/qbe",
+     "/insurance/qbe-aviation",
+     "/insurance/qbe-marine",
+     "/insurance/raa",
+     "/insurance/rac",
+     "/insurance/racq",
+     "/insurance/ract",
+     "/insurance/racv",
+     "/insurance/sgic",
+     "/insurance/sgio",
+     "/insurance/sgua",
+     "/insurance/shannons",
+     "/insurance/shielded-aviation",
+     "/insurance/suncorp",
+     "/insurance/terri-scheer",
+     "/insurance/tokio-marine",
+     "/insurance/vero",
+     "/insurance/westpac-insurance",
+     "/insurance/wfi",
+     "/insurance/woolworths-insurance",
+     "/insurance/youi",
+     "/insurance/zurich"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-insurance-decoder",
+   "title": "Draft: everything a customer does in insurance-decoder",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/insurance-decoder",
+     "/insurance-decoder/fire-damage",
+     "/insurance-decoder/mould",
+     "/insurance-decoder/storm-damage",
+     "/insurance-decoder/water-damage"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-internal",
+   "title": "Draft: everything a customer does in internal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/internal/push-dispatch"
+    ]
+   }
+  },
+  {
+   "id": "area-investors",
+   "title": "Draft: everything a customer does in investors",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/investors"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-is-it-covered",
+   "title": "Draft: everything a customer does in is-it-covered",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/is-it-covered"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-knowledge",
+   "title": "Draft: everything a customer does in knowledge",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/knowledge",
+     "/knowledge/biohazard-trauma-cleaning-standards",
+     "/knowledge/commercial-vs-residential-restoration",
+     "/knowledge/emergency-response-protocols",
+     "/knowledge/fire-damage-restoration-process",
+     "/knowledge/iicrc-certification-standards",
+     "/knowledge/insurance-claims-process-australia",
+     "/knowledge/insurance-payout-settlement",
+     "/knowledge/make-safe-forensic-assessment",
+     "/knowledge/mould-remediation-standards",
+     "/knowledge/psychrometric-science-restoration",
+     "/knowledge/storm-flood-damage-recovery",
+     "/knowledge/toxins-contamination",
+     "/knowledge/water-damage-restoration-science"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-kpi",
+   "title": "Draft: everything a customer does in kpi",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/kpi/job-outcomes"
+    ]
+   }
+  },
+  {
+   "id": "area-leads",
+   "title": "Draft: everything a customer does in leads",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/leads/capture"
+    ]
+   }
+  },
+  {
+   "id": "area-legal",
+   "title": "Draft: everything a customer does in legal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/legal",
+     "/legal/affiliate-marketing",
+     "/legal/client-facing",
+     "/legal/compliance-industry",
+     "/legal/contractor-network",
+     "/legal/core-business",
+     "/legal/documents",
+     "/legal/financial-payment",
+     "/legal/forms/advisory-board",
+     "/legal/forms/api-terms",
+     "/legal/forms/background-check",
+     "/legal/forms/background-performing",
+     "/legal/forms/building-code-compliance",
+     "/legal/forms/conflict-interest",
+     "/legal/forms/consultant-contractor",
+     "/legal/forms/consumer-law-compliance",
+     "/legal/forms/cybersecurity-protocols",
+     "/legal/forms/data-usage",
+     "/legal/forms/director-officer",
+     "/legal/forms/dispute-resolution",
+     "/legal/forms/emergency-response",
+     "/legal/forms/employment-contracts",
+     "/legal/forms/environmental-safety",
+     "/legal/forms/equipment-agreements",
+     "/legal/forms/escrow-management",
+     "/legal/forms/fee-structure",
+     "/legal/forms/insurance-claims-assistance",
+     "/legal/forms/insurance-requirements",
+     "/legal/forms/ip-license",
+     "/legal/forms/late-payment",
+     "/legal/forms/lead-generation",
+     "/legal/forms/liability-limitation",
+     "/legal/forms/marketing-compliance",
+     "/legal/forms/master-service-agreement",
+     "/legal/forms/non-compete",
+     "/legal/forms/non-disclosure",
+     "/legal/forms/operating-agreement",
+     "/legal/forms/partnership-agreements",
+     "/legal/forms/payment-processing",
+     "/legal/forms/performance-standards",
+     "/legal/forms/privacy-policy",
+     "/legal/forms/property-access",
+     "/legal/forms/public-liability",
+     "/legal/forms/quality-assurance",
+     "/legal/forms/referral-partners",
+     "/legal/forms/refund-chargeback",
+     "/legal/forms/service-level-agreements",
+     "/legal/forms/shareholder-agreements",
+     "/legal/forms/software-license",
+     "/legal/forms/termination-procedures",
+     "/legal/forms/terms-of-service",
+     "/legal/forms/territory-agreements",
+     "/legal/forms/third-party-integration",
+     "/legal/forms/training-certification",
+     "/legal/forms/warranty-guarantee",
+     "/legal/forms/website-terms",
+     "/legal/forms/workers-compensation",
+     "/legal/governance",
+     "/legal/platform-technology"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-lighthouse-report",
+   "title": "Draft: everything a customer does in lighthouse-report",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/lighthouse-report"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-locations",
+   "title": "Draft: everything a customer does in locations",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/locations",
+     "/locations/[city]/[...slug]",
+     "/locations/act",
+     "/locations/act/belconnen",
+     "/locations/act/gungahlin",
+     "/locations/act/tuggeranong",
+     "/locations/act/weston-creek",
+     "/locations/act/woden-valley",
+     "/locations/adelaide",
+     "/locations/auckland",
+     "/locations/brisbane",
+     "/locations/gold-coast",
+     "/locations/melbourne",
+     "/locations/newcastle",
+     "/locations/nsw",
+     "/locations/nsw/blacktown",
+     "/locations/nsw/central-coast",
+     "/locations/nsw/liverpool",
+     "/locations/nsw/newcastle",
+     "/locations/nsw/parramatta",
+     "/locations/nsw/penrith",
+     "/locations/nsw/wollongong",
+     "/locations/nt",
+     "/locations/nt/alice-springs",
+     "/locations/nt/katherine",
+     "/locations/nt/nhulunbuy",
+     "/locations/nt/palmerston",
+     "/locations/nt/tennant-creek",
+     "/locations/perth",
+     "/locations/qld",
+     "/locations/qld/cairns",
+     "/locations/qld/gold-coast",
+     "/locations/qld/mackay",
+     "/locations/qld/rockhampton",
+     "/locations/qld/sunshine-coast",
+     "/locations/qld/toowoomba",
+     "/locations/qld/townsville",
+     "/locations/sa",
+     "/locations/sa/gawler",
+     "/locations/sa/mount-gambier",
+     "/locations/sa/murray-bridge",
+     "/locations/sa/port-augusta",
+     "/locations/sa/port-lincoln",
+     "/locations/sa/whyalla",
+     "/locations/sydney",
+     "/locations/tas",
+     "/locations/tas/bridgewater",
+     "/locations/tas/burnie",
+     "/locations/tas/devonport",
+     "/locations/tas/kingston",
+     "/locations/tas/launceston",
+     "/locations/tas/ulverstone",
+     "/locations/vic",
+     "/locations/vic/ballarat",
+     "/locations/vic/bendigo",
+     "/locations/vic/cranbourne",
+     "/locations/vic/dandenong",
+     "/locations/vic/frankston",
+     "/locations/vic/geelong",
+     "/locations/vic/shepparton",
+     "/locations/wa",
+     "/locations/wa/armadale",
+     "/locations/wa/bunbury",
+     "/locations/wa/fremantle",
+     "/locations/wa/joondalup",
+     "/locations/wa/mandurah",
+     "/locations/wa/midland",
+     "/locations/wa/rockingham"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-log-error",
+   "title": "Draft: everything a customer does in log-error",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/log-error"
+    ]
+   }
+  },
+  {
+   "id": "area-login",
+   "title": "Draft: everything a customer does in login",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/login"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-media",
+   "title": "Draft: everything a customer does in media",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/media"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-minimal",
+   "title": "Draft: everything a customer does in minimal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/minimal"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-adelaide",
+   "title": "Draft: everything a customer does in mould-remediation-adelaide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-adelaide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-brisbane",
+   "title": "Draft: everything a customer does in mould-remediation-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-cairns",
+   "title": "Draft: everything a customer does in mould-remediation-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-canberra",
+   "title": "Draft: everything a customer does in mould-remediation-canberra",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-canberra"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-darwin",
+   "title": "Draft: everything a customer does in mould-remediation-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-geelong",
+   "title": "Draft: everything a customer does in mould-remediation-geelong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-geelong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-gold-coast",
+   "title": "Draft: everything a customer does in mould-remediation-gold-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-gold-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-hobart",
+   "title": "Draft: everything a customer does in mould-remediation-hobart",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-hobart"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-innisfail",
+   "title": "Draft: everything a customer does in mould-remediation-innisfail",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-innisfail"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-mackay",
+   "title": "Draft: everything a customer does in mould-remediation-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-melbourne",
+   "title": "Draft: everything a customer does in mould-remediation-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-newcastle",
+   "title": "Draft: everything a customer does in mould-remediation-newcastle",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-newcastle"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-perth",
+   "title": "Draft: everything a customer does in mould-remediation-perth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-perth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-rockhampton",
+   "title": "Draft: everything a customer does in mould-remediation-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-sunshine-coast",
+   "title": "Draft: everything a customer does in mould-remediation-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-sydney",
+   "title": "Draft: everything a customer does in mould-remediation-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-townsville",
+   "title": "Draft: everything a customer does in mould-remediation-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-mould-remediation-wollongong",
+   "title": "Draft: everything a customer does in mould-remediation-wollongong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mould-remediation-wollongong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-native",
+   "title": "Draft: everything a customer does in native",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/native/claim-photo-upload",
+     "/api/native/device-token"
+    ]
+   }
+  },
+  {
+   "id": "area-nexus",
+   "title": "Draft: everything a customer does in nexus",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/nexus/agents",
+     "/api/nexus/agents/[id]/trigger"
+    ]
+   }
+  },
+  {
+   "id": "area-notifications",
+   "title": "Draft: everything a customer does in notifications",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/notifications/[claimId]",
+     "/api/notifications/register"
+    ]
+   }
+  },
+  {
+   "id": "area-nsw",
+   "title": "Draft: everything a customer does in nsw",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/nsw",
+     "/nsw/liverpool-fairfield-storm-damage-claims"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-offline",
+   "title": "Draft: everything a customer does in offline",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/offline"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-og",
+   "title": "Draft: everything a customer does in og",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/og"
+    ]
+   }
+  },
+  {
+   "id": "area-operational-excellence",
+   "title": "Draft: everything a customer does in operational-excellence",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/operational-excellence",
+     "/operational-excellence/chemical-remediation-assets",
+     "/operational-excellence/command-ecosystem",
+     "/operational-excellence/executive-partners",
+     "/operational-excellence/field-essentials",
+     "/operational-excellence/safety-ppe"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-partner-portal",
+   "title": "Draft: everything a customer does in partner-portal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/partner-portal"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-partners",
+   "title": "Draft: everything a customer does in partners",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/partners",
+     "/partners/clean-claims",
+     "/partners/nrma",
+     "/partners/suncorp"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-payments",
+   "title": "Draft: everything a customer does in payments",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/payments/create-session",
+     "/api/payments/refund"
+    ]
+   }
+  },
+  {
+   "id": "area-pitch",
+   "title": "Draft: everything a customer does in pitch",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/pitch",
+     "/pitch/client",
+     "/pitch/contractor",
+     "/pitch/investor"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-portal",
+   "title": "Draft: everything a customer does in portal",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/portal",
+     "/portal/leads",
+     "/portal/training",
+     "/portal/training/modules/day-1",
+     "/portal/training/modules/day-10",
+     "/portal/training/modules/day-11",
+     "/portal/training/modules/day-12",
+     "/portal/training/modules/day-13",
+     "/portal/training/modules/day-14",
+     "/portal/training/modules/day-2",
+     "/portal/training/modules/day-3",
+     "/portal/training/modules/day-4",
+     "/portal/training/modules/day-5",
+     "/portal/training/modules/day-6",
+     "/portal/training/modules/day-7",
+     "/portal/training/modules/day-8",
+     "/portal/training/modules/day-9"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-premium-demo",
+   "title": "Draft: everything a customer does in premium-demo",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/premium-demo"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-preview",
+   "title": "Draft: everything a customer does in preview",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/preview"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-pricing",
+   "title": "Draft: everything a customer does in pricing",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/pricing",
+     "/pricing/adelaide/fire-damage",
+     "/pricing/adelaide/flood-recovery",
+     "/pricing/adelaide/mould-removal",
+     "/pricing/adelaide/storm-damage",
+     "/pricing/adelaide/water-damage",
+     "/pricing/brisbane/fire-damage",
+     "/pricing/brisbane/flood-recovery",
+     "/pricing/brisbane/mould-removal",
+     "/pricing/brisbane/storm-damage",
+     "/pricing/brisbane/water-damage",
+     "/pricing/canberra/fire-damage",
+     "/pricing/canberra/flood-recovery",
+     "/pricing/canberra/mould-removal",
+     "/pricing/canberra/storm-damage",
+     "/pricing/canberra/water-damage",
+     "/pricing/gold-coast/fire-damage",
+     "/pricing/gold-coast/flood-recovery",
+     "/pricing/gold-coast/mould-removal",
+     "/pricing/gold-coast/storm-damage",
+     "/pricing/gold-coast/water-damage",
+     "/pricing/melbourne/fire-damage",
+     "/pricing/melbourne/flood-recovery",
+     "/pricing/melbourne/mould-removal",
+     "/pricing/melbourne/storm-damage",
+     "/pricing/melbourne/water-damage",
+     "/pricing/minimum-callout",
+     "/pricing/newcastle/fire-damage",
+     "/pricing/newcastle/flood-recovery",
+     "/pricing/newcastle/mould-removal",
+     "/pricing/newcastle/storm-damage",
+     "/pricing/newcastle/water-damage",
+     "/pricing/perth/fire-damage",
+     "/pricing/perth/flood-recovery",
+     "/pricing/perth/mould-removal",
+     "/pricing/perth/storm-damage",
+     "/pricing/perth/water-damage",
+     "/pricing/sunshine-coast/fire-damage",
+     "/pricing/sunshine-coast/flood-recovery",
+     "/pricing/sunshine-coast/mould-removal",
+     "/pricing/sunshine-coast/storm-damage",
+     "/pricing/sunshine-coast/water-damage",
+     "/pricing/sydney/fire-damage",
+     "/pricing/sydney/flood-recovery",
+     "/pricing/sydney/mould-removal",
+     "/pricing/sydney/storm-damage",
+     "/pricing/sydney/water-damage",
+     "/pricing/wollongong/fire-damage",
+     "/pricing/wollongong/flood-recovery",
+     "/pricing/wollongong/mould-removal",
+     "/pricing/wollongong/storm-damage",
+     "/pricing/wollongong/water-damage"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-privacy",
+   "title": "Draft: everything a customer does in privacy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/privacy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-privacy-policy",
+   "title": "Draft: everything a customer does in privacy-policy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/privacy-policy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-proof-of-work",
+   "title": "Draft: everything a customer does in proof-of-work",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/proof-of-work/submit",
+     "/api/proof-of-work/verify"
+    ]
+   }
+  },
+  {
+   "id": "area-property",
+   "title": "Draft: everything a customer does in property",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/property/commercial",
+     "/property/industrial",
+     "/property/residential"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-property-types",
+   "title": "Draft: everything a customer does in property-types",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/property-types",
+     "/property-types/apartment-units",
+     "/property-types/commercial",
+     "/property-types/commercial-offices",
+     "/property-types/government",
+     "/property-types/government-facilities",
+     "/property-types/healthcare-facilities",
+     "/property-types/heritage",
+     "/property-types/high-rise",
+     "/property-types/hotels-accommodation",
+     "/property-types/industrial",
+     "/property-types/luxury",
+     "/property-types/rental",
+     "/property-types/residential",
+     "/property-types/residential-homes",
+     "/property-types/retail-stores",
+     "/property-types/rural",
+     "/property-types/schools-education",
+     "/property-types/strata",
+     "/property-types/strata-properties",
+     "/property-types/warehouses"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-protected",
+   "title": "Draft: everything a customer does in protected",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/protected/dashboard"
+    ]
+   }
+  },
+  {
+   "id": "area-public",
+   "title": "Draft: everything a customer does in public",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/public/claims/submit-basic",
+     "/api/public/reverse-geocode"
+    ]
+   }
+  },
+  {
+   "id": "area-qld",
+   "title": "Draft: everything a customer does in qld",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/qld",
+     "/qld/bundaberg-flood-damage-claims"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-quote",
+   "title": "Draft: everything a customer does in quote",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/quote"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-r6-demo",
+   "title": "Draft: everything a customer does in r6-demo",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/r6-demo"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-rates",
+   "title": "Draft: everything a customer does in rates",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/rates"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-rating",
+   "title": "Draft: everything a customer does in rating",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/rating"
+    ]
+   }
+  },
+  {
+   "id": "area-reddit",
+   "title": "Draft: everything a customer does in reddit",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/reddit/orchestrator",
+     "/api/reddit/post",
+     "/api/reddit/review",
+     "/api/reddit/seed",
+     "/api/reddit/status"
+    ]
+   }
+  },
+  {
+   "id": "area-reset-password",
+   "title": "Draft: everything a customer does in reset-password",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/reset-password"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-resources",
+   "title": "Draft: everything a customer does in resources",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/resources",
+     "/resources/fuel-surcharge-guide-2026"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-restoreassist",
+   "title": "Draft: everything a customer does in restoreassist",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/restoreassist/delete-account",
+     "/restoreassist/privacy-policy"
+    ],
+    "api_routes": [
+     "/api/restoreassist/delete-account"
+    ]
+   }
+  },
+  {
+   "id": "area-reviews",
+   "title": "Draft: everything a customer does in reviews",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/reviews/submit"
+    ],
+    "api_routes": [
+     "/api/reviews/submit"
+    ]
+   }
+  },
+  {
+   "id": "area-sa",
+   "title": "Draft: everything a customer does in sa",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/sa"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-schedule",
+   "title": "Draft: everything a customer does in schedule",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/schedule"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-search",
+   "title": "Draft: everything a customer does in search",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/search"
+    ],
+    "api_routes": [
+     "/api/search"
+    ]
+   }
+  },
+  {
+   "id": "area-semrush",
+   "title": "Draft: everything a customer does in semrush",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/semrush/test"
+    ]
+   }
+  },
+  {
+   "id": "area-seo",
+   "title": "Draft: everything a customer does in seo",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/seo/generate-pages"
+    ]
+   }
+  },
+  {
+   "id": "area-services",
+   "title": "Draft: everything a customer does in services",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/services",
+     "/services/[...slug]",
+     "/services/[category]",
+     "/services/biohazard-cleaning",
+     "/services/biohazard-cleaning/animal-waste",
+     "/services/biohazard-cleaning/blood-cleanup",
+     "/services/biohazard-cleaning/bodily-fluids",
+     "/services/biohazard-cleaning/brisbane",
+     "/services/biohazard-cleaning/crime-scene-cleanup",
+     "/services/biohazard-cleaning/drug-lab-cleanup",
+     "/services/biohazard-cleaning/gold-coast",
+     "/services/biohazard-cleaning/hoarding-cleanup",
+     "/services/biohazard-cleaning/infectious-disease",
+     "/services/biohazard-cleaning/sharps-disposal",
+     "/services/biohazard-cleaning/suicide-cleanup",
+     "/services/biohazard-cleaning/sunshine-coast",
+     "/services/biohazard-cleaning/toowoomba",
+     "/services/biohazard-cleaning/unattended-death",
+     "/services/bushfire-damage-restoration",
+     "/services/commercial",
+     "/services/commercial-services",
+     "/services/commercial-services/data-center-flooding",
+     "/services/commercial-services/factory-water-damage",
+     "/services/commercial-services/gym-flooding",
+     "/services/commercial-services/hospital-water-damage",
+     "/services/commercial-services/hotel-flood-recovery",
+     "/services/commercial-services/office-water-damage",
+     "/services/commercial-services/restaurant-water-damage",
+     "/services/commercial-services/retail-flood-damage",
+     "/services/commercial-services/school-water-damage",
+     "/services/commercial-services/warehouse-flooding",
+     "/services/cyclone-damage-restoration",
+     "/services/emergency-response",
+     "/services/emergency-services",
+     "/services/emergency-services/24-hour-water-extraction",
+     "/services/emergency-services/after-hours-response",
+     "/services/emergency-services/disaster-response",
+     "/services/emergency-services/emergency-board-up",
+     "/services/emergency-services/emergency-drying",
+     "/services/emergency-services/emergency-plumbing",
+     "/services/emergency-services/emergency-power",
+     "/services/emergency-services/emergency-sanitization",
+     "/services/emergency-services/emergency-tarping",
+     "/services/emergency-services/priority-response",
+     "/services/emergency-water-extraction",
+     "/services/fire-damage",
+     "/services/fire-damage-restoration",
+     "/services/fire-damage/bushfire-smoke-damage",
+     "/services/fire-damage/chimney-fire-damage",
+     "/services/fire-damage/commercial-fire-damage",
+     "/services/fire-damage/contents-restoration",
+     "/services/fire-damage/electrical-fire-damage",
+     "/services/fire-damage/garage-fire-damage",
+     "/services/fire-damage/kitchen-fire-damage",
+     "/services/fire-damage/smoke-odour-removal",
+     "/services/fire-damage/soot-damage-cleanup",
+     "/services/fire-damage/structural-fire-damage",
+     "/services/flood-damage-restoration",
+     "/services/human-advocate-vs-ai-claims",
+     "/services/indoor-environmental-professional",
+     "/services/laser-cleaning",
+     "/services/location-specific",
+     "/services/location-specific/brisbane-cbd-water-damage",
+     "/services/location-specific/cairns-cyclone-damage",
+     "/services/location-specific/gold-coast-flood-restoration",
+     "/services/location-specific/ipswich-flood-recovery",
+     "/services/location-specific/logan-water-damage",
+     "/services/location-specific/moreton-bay-flooding",
+     "/services/location-specific/redlands-storm-damage",
+     "/services/location-specific/sunshine-coast-water-damage",
+     "/services/location-specific/toowoomba-water-damage",
+     "/services/location-specific/townsville-flood-restoration",
+     "/services/meth-lab-decontamination",
+     "/services/mold-remediation",
+     "/services/mould-remediation",
+     "/services/mould-remediation/attic-mould",
+     "/services/mould-remediation/bathroom-mould",
+     "/services/mould-remediation/bedroom-mould",
+     "/services/mould-remediation/black-mould-removal",
+     "/services/mould-remediation/carpet-mould",
+     "/services/mould-remediation/commercial-mould",
+     "/services/mould-remediation/crawl-space-mould",
+     "/services/mould-remediation/hvac-mould",
+     "/services/mould-remediation/timber-mould",
+     "/services/mould-remediation/wall-cavity-mould",
+     "/services/new-south-wales",
+     "/services/northern-territory",
+     "/services/queensland",
+     "/services/sewage-cleanup",
+     "/services/sewage-cleanup/basement-sewage",
+     "/services/sewage-cleanup/black-water-cleanup",
+     "/services/sewage-cleanup/commercial-sewage",
+     "/services/sewage-cleanup/grease-trap-overflow",
+     "/services/sewage-cleanup/grey-water-cleanup",
+     "/services/sewage-cleanup/main-line-backup",
+     "/services/sewage-cleanup/septic-overflow",
+     "/services/sewage-cleanup/sewage-decontamination",
+     "/services/sewage-cleanup/storm-drain-backup",
+     "/services/sewage-cleanup/toilet-backup",
+     "/services/south-australia",
+     "/services/specialty-services",
+     "/services/specialty-services/antique-restoration",
+     "/services/specialty-services/art-restoration",
+     "/services/specialty-services/asbestos-water-damage",
+     "/services/specialty-services/boat-water-damage",
+     "/services/specialty-services/caravan-water-damage",
+     "/services/specialty-services/document-drying",
+     "/services/specialty-services/electronics-water-damage",
+     "/services/specialty-services/piano-water-damage",
+     "/services/specialty-services/solar-panel-water-damage",
+     "/services/specialty-services/wine-cellar-flooding",
+     "/services/storm-damage",
+     "/services/storm-damage-restoration",
+     "/services/storm-damage/cyclone-damage",
+     "/services/storm-damage/fence-storm-damage",
+     "/services/storm-damage/flood-damage-restoration",
+     "/services/storm-damage/hail-damage-repair",
+     "/services/storm-damage/lightning-damage",
+     "/services/storm-damage/storm-surge-damage",
+     "/services/storm-damage/tornado-damage",
+     "/services/storm-damage/tree-damage-cleanup",
+     "/services/storm-damage/wind-damage-repair",
+     "/services/storm-damage/window-storm-damage",
+     "/services/structural-drying",
+     "/services/technical-assessment",
+     "/services/trauma-cleanup",
+     "/services/trauma-cleanup/biohazard-cleanup",
+     "/services/victoria",
+     "/services/water-damage",
+     "/services/water-damage-restoration",
+     "/services/water-damage/basement-flooding",
+     "/services/water-damage/burst-pipes",
+     "/services/water-damage/ceiling-water-damage",
+     "/services/water-damage/concrete-water-damage",
+     "/services/water-damage/crawl-space-flooding",
+     "/services/water-damage/dishwasher-leaks",
+     "/services/water-damage/garage-flooding",
+     "/services/water-damage/hot-water-system-burst",
+     "/services/water-damage/pool-leak-damage",
+     "/services/water-damage/roof-leak-damage",
+     "/services/water-damage/shower-leaks",
+     "/services/water-damage/toilet-overflow",
+     "/services/water-damage/washing-machine-flooding",
+     "/services/western-australia"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-settings",
+   "title": "Draft: everything a customer does in settings",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/settings/language"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-signup",
+   "title": "Draft: everything a customer does in signup",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/signup"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-simple",
+   "title": "Draft: everything a customer does in simple",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/simple"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-sitemap",
+   "title": "Draft: everything a customer does in sitemap",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/sitemap"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-sitemap-page",
+   "title": "Draft: everything a customer does in sitemap-page",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/sitemap-page"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-sitemap-xml-backup",
+   "title": "Draft: everything a customer does in sitemap-xml-backup",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/sitemap.xml.backup"
+    ]
+   }
+  },
+  {
+   "id": "area-standards",
+   "title": "Draft: everything a customer does in standards",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/standards/iicrc-s500-water-damage",
+     "/standards/iicrc-s520-mold-remediation",
+     "/standards/iicrc-s700-fire-smoke"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-adelaide",
+   "title": "Draft: everything a customer does in storm-damage-restoration-adelaide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-adelaide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-brisbane",
+   "title": "Draft: everything a customer does in storm-damage-restoration-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-cairns",
+   "title": "Draft: everything a customer does in storm-damage-restoration-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-canberra",
+   "title": "Draft: everything a customer does in storm-damage-restoration-canberra",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-canberra"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-darwin",
+   "title": "Draft: everything a customer does in storm-damage-restoration-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-geelong",
+   "title": "Draft: everything a customer does in storm-damage-restoration-geelong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-geelong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-gold-coast",
+   "title": "Draft: everything a customer does in storm-damage-restoration-gold-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-gold-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-hobart",
+   "title": "Draft: everything a customer does in storm-damage-restoration-hobart",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-hobart"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-mackay",
+   "title": "Draft: everything a customer does in storm-damage-restoration-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-melbourne",
+   "title": "Draft: everything a customer does in storm-damage-restoration-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-newcastle",
+   "title": "Draft: everything a customer does in storm-damage-restoration-newcastle",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-newcastle"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-perth",
+   "title": "Draft: everything a customer does in storm-damage-restoration-perth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-perth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-port-douglas",
+   "title": "Draft: everything a customer does in storm-damage-restoration-port-douglas",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-port-douglas"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-rockhampton",
+   "title": "Draft: everything a customer does in storm-damage-restoration-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-sunshine-coast",
+   "title": "Draft: everything a customer does in storm-damage-restoration-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-sydney",
+   "title": "Draft: everything a customer does in storm-damage-restoration-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-townsville",
+   "title": "Draft: everything a customer does in storm-damage-restoration-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-damage-restoration-wollongong",
+   "title": "Draft: everything a customer does in storm-damage-restoration-wollongong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-damage-restoration-wollongong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-storm-water-damage-restoration-sunshine-coast",
+   "title": "Draft: everything a customer does in storm-water-damage-restoration-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/storm-water-damage-restoration-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-stripe",
+   "title": "Draft: everything a customer does in stripe",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/stripe/create-payment",
+     "/api/stripe/verify-payment",
+     "/api/stripe/webhook"
+    ]
+   }
+  },
+  {
+   "id": "area-technology",
+   "title": "Draft: everything a customer does in technology",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/technology",
+     "/technology/ai",
+     "/technology/hepa",
+     "/technology/thermal"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-terms",
+   "title": "Draft: everything a customer does in terms",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/terms"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-testimonials",
+   "title": "Draft: everything a customer does in testimonials",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/testimonials"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-tickets",
+   "title": "Draft: everything a customer does in tickets",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/tickets/create"
+    ]
+   }
+  },
+  {
+   "id": "area-tools",
+   "title": "Draft: everything a customer does in tools",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/tools",
+     "/tools/cost-estimator"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-track",
+   "title": "Draft: everything a customer does in track",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/track/[claimId]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-translate",
+   "title": "Draft: everything a customer does in translate",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/translate",
+     "/api/translate/supported-languages"
+    ]
+   }
+  },
+  {
+   "id": "area-upload",
+   "title": "Draft: everything a customer does in upload",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/upload"
+    ]
+   }
+  },
+  {
+   "id": "area-v1",
+   "title": "Draft: everything a customer does in v1",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/v1/connections/status"
+    ]
+   }
+  },
+  {
+   "id": "area-verify-email",
+   "title": "Draft: everything a customer does in verify-email",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/verify-email"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-vic",
+   "title": "Draft: everything a customer does in vic",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/vic",
+     "/vic/yarra-ranges-bushfire-damage-claims"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-voice",
+   "title": "Draft: everything a customer does in voice",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/voice/elevenlabs/webhook",
+     "/api/voice/tools/create-draft-claim",
+     "/api/voice/tools/escalate-to-human",
+     "/api/voice/tools/lookup-coverage",
+     "/api/voice/tools/send-signature-link",
+     "/api/voice/twilio-consent",
+     "/api/voice/twilio-consent/handle",
+     "/api/voice/twilio-consent/human-transfer",
+     "/api/voice/widget-consent"
+    ]
+   }
+  },
+  {
+   "id": "area-wa",
+   "title": "Draft: everything a customer does in wa",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/wa",
+     "/wa/carnarvon-cyclone-narelle-claims"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-adelaide",
+   "title": "Draft: everything a customer does in water-damage-restoration-adelaide",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-adelaide"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-ballarat",
+   "title": "Draft: everything a customer does in water-damage-restoration-ballarat",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-ballarat"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-brisbane",
+   "title": "Draft: everything a customer does in water-damage-restoration-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-cairns",
+   "title": "Draft: everything a customer does in water-damage-restoration-cairns",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-cairns"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-canberra",
+   "title": "Draft: everything a customer does in water-damage-restoration-canberra",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-canberra"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-darwin",
+   "title": "Draft: everything a customer does in water-damage-restoration-darwin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-darwin"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-geelong",
+   "title": "Draft: everything a customer does in water-damage-restoration-geelong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-geelong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-gold-coast",
+   "title": "Draft: everything a customer does in water-damage-restoration-gold-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-gold-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-hobart",
+   "title": "Draft: everything a customer does in water-damage-restoration-hobart",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-hobart"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-ipswich",
+   "title": "Draft: everything a customer does in water-damage-restoration-ipswich",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-ipswich"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-mackay",
+   "title": "Draft: everything a customer does in water-damage-restoration-mackay",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-mackay"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-melbourne",
+   "title": "Draft: everything a customer does in water-damage-restoration-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-newcastle",
+   "title": "Draft: everything a customer does in water-damage-restoration-newcastle",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-newcastle"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-perth",
+   "title": "Draft: everything a customer does in water-damage-restoration-perth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-perth"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-rockhampton",
+   "title": "Draft: everything a customer does in water-damage-restoration-rockhampton",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-rockhampton"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-sunshine-coast",
+   "title": "Draft: everything a customer does in water-damage-restoration-sunshine-coast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-sunshine-coast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-sydney",
+   "title": "Draft: everything a customer does in water-damage-restoration-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-toowoomba",
+   "title": "Draft: everything a customer does in water-damage-restoration-toowoomba",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-toowoomba"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-townsville",
+   "title": "Draft: everything a customer does in water-damage-restoration-townsville",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-townsville"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-water-damage-restoration-wollongong",
+   "title": "Draft: everything a customer does in water-damage-restoration-wollongong",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/water-damage-restoration-wollongong"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-whos-first",
+   "title": "Draft: everything a customer does in whos-first",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/whos-first",
+     "/whos-first/[scenario]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-why-first",
+   "title": "Draft: everything a customer does in why-first",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/why-first"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-why-human-advocacy",
+   "title": "Draft: everything a customer does in why-human-advocacy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/why-human-advocacy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-why-independent-professionals",
+   "title": "Draft: everything a customer does in why-independent-professionals",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/why-independent-professionals"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-workflow-demo",
+   "title": "Draft: everything a customer does in workflow-demo",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/workflow-demo"
+    ],
+    "api_routes": []
+   }
+  }
+ ]
+}
