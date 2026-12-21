@@ -1,5 +1,5 @@
 /** What the booking page sends is saved as written, at the right moment for where the property is. */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const { create, sendEmail } = vi.hoisted(() => ({ create: vi.fn(), sendEmail: vi.fn() }));
@@ -52,7 +52,9 @@ const book = (change: Record<string, unknown> = {}) =>
     }),
   );
 
+afterEach(() => vi.useRealTimers());
 beforeEach(() => {
+  vi.useFakeTimers({ now: new Date('2026-12-21T00:00:00Z'), toFake: ['Date'] });
   afterReply.length = 0;
   sendEmail.mockReset().mockResolvedValue(true);
   create
@@ -89,6 +91,32 @@ describe('POST /api/bookings/create', () => {
     const [, copy] = sendEmail.mock.calls.find(([to]) => to === 'sam@example.test')!;
     expect(copy.html).toContain('within 24 hours where possible');
     expect(copy.html).not.toMatch(/30 minutes|hours<|on the way/i);
+  });
+
+  it('confirms no time that a contractor has not agreed to, however urgent it is', async () => {
+    const res = await book({ urgency: 'emergency' });
+    expect((await res.json()).booking.status).toBe('pending_confirmation');
+    expect(create.mock.calls[0][0].data).toMatchObject({
+      status: 'PENDING',
+      emergencyResponseLevel: 'EMERGENCY',
+    });
+  });
+
+  it('keeps the damage range the customer chose, not only a number made from it', async () => {
+    await book({ estimatedDamage: '25000-50000' });
+    await book({ estimatedDamage: '50000+' });
+    const [first, second] = create.mock.calls.map(([{ data }]) => data.description);
+    expect(first).toContain('Estimated damage: 25000-50000');
+    expect(second).toContain('Estimated damage: 50000+');
+  });
+
+  it('refuses a time that has passed on the clock at the property', async () => {
+    vi.setSystemTime(new Date('2026-12-21T20:30:00Z')); // 9:30am on 22/12 in Auckland, 6:30am in Brisbane
+    const late = await book();
+    expect(late.status).toBe(400);
+    expect((await late.json()).message).toMatch(/time has already passed/);
+    expect(create).not.toHaveBeenCalled();
+    expect((await book({ state: 'QLD', postcode: '4064' })).status).toBe(201);
   });
 
   it('names a bad answer and saves nothing', async () => {
