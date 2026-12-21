@@ -1,20 +1,29 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import path from 'node:path';
 
-import { expect, test as base, type APIRequestContext, type Locator, type Page, type Response } from '@playwright/test';
+import {
+  expect,
+  test as base,
+  type APIRequestContext,
+  type Locator,
+  type Page,
+  type Response,
+} from '@playwright/test';
 import { Client } from 'pg';
 
 import { localDatabase } from './isolated-env';
 
 /** Words a customer must never be shown: server field names, codes and log lines. */
-export const SERVER_WORDS = /[a-z]_[a-z]|failed to|validation error|invalid request|internal server|undefined|null|exception|\b(http|status|code|error) [45]\d\d\b/i;
+export const SERVER_WORDS =
+  /[a-z]_[a-z]|failed to|validation error|invalid request|internal server|undefined|null|exception|\b(http|status|code|error) [45]\d\d\b/i;
 
 export type Row = Record<string, unknown>;
 
 export class Database {
   constructor(private readonly client: Client) {}
   async rows(table: string, column: string, value: string): Promise<Row[]> {
-    return (await this.client.query(`SELECT * FROM "${table}" WHERE "${column}" = $1`, [value])).rows;
+    return (await this.client.query(`SELECT * FROM "${table}" WHERE "${column}" = $1`, [value]))
+      .rows;
   }
   /** The compliance ledger's entries for one saved record. */
   async ledger(id: unknown): Promise<Row[]> {
@@ -23,7 +32,9 @@ export class Database {
   }
   /** The database refuses any row holding this marker until heal() is called with it. */
   async fail(marker: string) {
-    await this.client.query('INSERT INTO journey.outage VALUES ($1) ON CONFLICT DO NOTHING', [marker]);
+    await this.client.query('INSERT INTO journey.outage VALUES ($1) ON CONFLICT DO NOTHING', [
+      marker,
+    ]);
   }
   async heal(marker: string) {
     await this.client.query('DELETE FROM journey.outage WHERE marker = $1', [marker]);
@@ -33,7 +44,9 @@ export class Database {
 export class Mailbox {
   constructor(private readonly request: APIRequestContext) {}
   async to(address: string): Promise<{ subject: string; html: string }[]> {
-    const res = await this.request.get(`http://127.0.0.1:54497/__mail?to=${encodeURIComponent(address)}`);
+    const res = await this.request.get(
+      `http://127.0.0.1:54497/__mail?to=${encodeURIComponent(address)}`,
+    );
     expect(res.ok()).toBeTruthy();
     return res.json();
   }
@@ -75,7 +88,9 @@ export async function ready(target: Locator) {
   // While a page streams in, a hidden second copy of it is there for an instant.
   await expect(target.page().locator('div[hidden][id^="S:"]')).toHaveCount(0);
   await expect
-    .poll(() => target.first().evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps'))))
+    .poll(() =>
+      target.first().evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps'))),
+    )
     .toBe(true);
 }
 
@@ -89,7 +104,9 @@ export async function pressTwiceAtOnce(button: Locator) {
 
 /** The API reply to the next submit. */
 export function replyFrom(page: Page, apiPath: string): Promise<Response> {
-  return page.waitForResponse((r) => new URL(r.url()).pathname === apiPath && r.request().method() === 'POST');
+  return page.waitForResponse(
+    (r) => new URL(r.url()).pathname === apiPath && r.request().method() === 'POST',
+  );
 }
 
 /** Counts posts to an API, to prove a refused form sent nothing. */
@@ -108,12 +125,15 @@ export async function seenWithoutScrolling(target: Locator) {
 }
 
 export async function noSidewaysScroll(page: Page) {
-  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
   expect(extra, 'page scrolls sideways').toBeLessThanOrEqual(0);
 }
 
 /** Saves the matrix cell's picture when AUDIT_EVIDENCE_DIR is set. */
 export async function evidence(page: Page, cell: string) {
   const dir = process.env.AUDIT_EVIDENCE_DIR;
-  if (dir) await page.screenshot({ path: path.join(dir, `${cell}.jpg`), type: 'jpeg', quality: 60 });
+  if (dir)
+    await page.screenshot({ path: path.join(dir, `${cell}.jpg`), type: 'jpeg', quality: 60 });
 }

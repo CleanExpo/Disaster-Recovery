@@ -13,7 +13,10 @@ vi.mock('@/lib/observability', () => ({
   requestLogger: () => ({ requestId: 'r', info: vi.fn(), warn: vi.fn(), error: vi.fn() }),
   captureException: vi.fn(),
 }));
-vi.mock('@/lib/compliance/events', () => ({ logComplianceEvent: vi.fn(), hashIdentifier: () => 'hash' }));
+vi.mock('@/lib/compliance/events', () => ({
+  logComplianceEvent: vi.fn(),
+  hashIdentifier: () => 'hash',
+}));
 vi.mock('@/lib/email', async (original) => ({
   ...(await original<typeof import('@/lib/email')>()),
   sendEmail,
@@ -73,7 +76,8 @@ describe('POST /api/auth/forgot-password', () => {
 
   it('stops one caller trying many addresses', async () => {
     const statuses = [];
-    for (let i = 0; i < 6; i += 1) statuses.push((await ask(`many-${i}@example.test`, '198.51.100.7')).status);
+    for (let i = 0; i < 6; i += 1)
+      statuses.push((await ask(`many-${i}@example.test`, '198.51.100.7')).status);
     expect(statuses.at(-1)).toBe(429);
   });
 });

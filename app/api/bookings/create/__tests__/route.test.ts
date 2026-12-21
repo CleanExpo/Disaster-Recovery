@@ -55,7 +55,9 @@ const book = (change: Record<string, unknown> = {}) =>
 beforeEach(() => {
   afterReply.length = 0;
   sendEmail.mockReset().mockResolvedValue(true);
-  create.mockReset().mockImplementation(async ({ data }) => ({ ...data, id: 'b-1', createdAt: new Date() }));
+  create
+    .mockReset()
+    .mockImplementation(async ({ data }) => ({ ...data, id: 'b-1', createdAt: new Date() }));
 });
 
 describe('POST /api/bookings/create', () => {

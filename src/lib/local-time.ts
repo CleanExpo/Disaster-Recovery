@@ -29,7 +29,8 @@ function offsetAt(moment: Date, timeZone: string): number {
 
 /** The moment a clock in that state shows this date and time, or null when they are not a date and a time. */
 export function momentIn(state: string, date: string, time: string): Date | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !TIME_ZONES[state]) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !TIME_ZONES[state])
+    return null;
   const asUtc = new Date(`${date}T${time}:00Z`);
   if (Number.isNaN(asUtc.getTime())) return null;
   const guess = new Date(asUtc.getTime() - offsetAt(asUtc, TIME_ZONES[state]) * 60_000);

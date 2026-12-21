@@ -9,9 +9,14 @@ vi.mock('@/lib/observability', () => ({
   captureException: vi.fn(),
 }));
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: vi.fn().mockResolvedValue({ allowed: true }) }));
-vi.mock('@/lib/compliance/events', () => ({ logComplianceEvent: vi.fn(), hashIdentifier: () => 'hash' }));
+vi.mock('@/lib/compliance/events', () => ({
+  logComplianceEvent: vi.fn(),
+  hashIdentifier: () => 'hash',
+}));
 vi.mock('@/lib/claims/enquiry-fallback', () => ({
-  writeEnquiryFromClaimBody: vi.fn().mockResolvedValue({ enquiryId: 'enq-1', writtenAt: '2026-12-21T00:00:00Z' }),
+  writeEnquiryFromClaimBody: vi
+    .fn()
+    .mockResolvedValue({ enquiryId: 'enq-1', writtenAt: '2026-12-21T00:00:00Z' }),
 }));
 vi.mock('@/lib/auth/require-session', () => ({
   getCallerIdentity: vi.fn().mockResolvedValue({ role: 'anonymous' }),

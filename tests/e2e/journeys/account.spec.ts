@@ -1,7 +1,17 @@
 // J5 open an account and sign in, J6 reset a forgotten password (UNI-4216). Each test is one matrix cell.
 import type { Page } from '@playwright/test';
 
-import { evidence, expect, noSidewaysScroll, pressTwiceAtOnce, ready, replyFrom, seenWithoutScrolling, SERVER_WORDS, test } from './helpers';
+import {
+  evidence,
+  expect,
+  noSidewaysScroll,
+  pressTwiceAtOnce,
+  ready,
+  replyFrom,
+  seenWithoutScrolling,
+  SERVER_WORDS,
+  test,
+} from './helpers';
 
 const firstPassword = (unique: string) => `first-${unique}-Pass1`;
 const nextPassword = (unique: string) => `next-${unique}-Pass2`;
@@ -24,18 +34,27 @@ async function signIn(page: Page, email: string, password: string) {
 }
 
 async function createAccount(page: Page, email: string, password: string) {
-  const res = await page.request.post('/api/auth/signup', { data: { name: "Sam O'Brien", email, password } });
+  const res = await page.request.post('/api/auth/signup', {
+    data: { name: "Sam O'Brien", email, password },
+  });
   expect(res.ok()).toBeTruthy();
 }
 
 /** The path of the first link in this customer's email that starts with the given path. */
 function linkIn(html: string, path: string): string {
-  const found = html.replace(/&amp;/g, '&').match(new RegExp(`https?://[^"'\\s]+(${path}[^"'\\s<]*)`));
+  const found = html
+    .replace(/&amp;/g, '&')
+    .match(new RegExp(`https?://[^"'\\s]+(${path}[^"'\\s<]*)`));
   expect(found, `the email links to ${path}`).not.toBeNull();
   return found![1];
 }
 
-test('J5 homeowner happy: open an account, confirm the email, sign in and see it', async ({ page, db, mailbox, unique }, info) => {
+test('J5 homeowner happy: open an account, confirm the email, sign in and see it', async ({
+  page,
+  db,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j5-${unique}@example.test`;
   await fillSignUp(page, email, firstPassword(unique));
   await noSidewaysScroll(page);
@@ -46,7 +65,9 @@ test('J5 homeowner happy: open an account, confirm the email, sign in and see it
 
   await expect.poll(async () => (await mailbox.to(email)).length).toBe(1);
   await page.goto(linkIn((await mailbox.to(email))[0].html, '/verify-email'));
-  await expect.poll(async () => (await db.rows('users', 'email', email))[0].isEmailVerified).toBe(true);
+  await expect
+    .poll(async () => (await db.rows('users', 'email', email))[0].isEmailVerified)
+    .toBe(true);
 
   await signIn(page, email, firstPassword(unique));
   await expect(page).toHaveURL(/\/account$/);
@@ -56,7 +77,10 @@ test('J5 homeowner happy: open an account, confirm the email, sign in and see it
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
 });
 
-test('J5 homeowner persistence: after signing out, the same sign-in opens the same account', async ({ page, unique }, info) => {
+test('J5 homeowner persistence: after signing out, the same sign-in opens the same account', async ({
+  page,
+  unique,
+}, info) => {
   const email = `j5p-${unique}@example.test`;
   await createAccount(page, email, firstPassword(unique));
   await signIn(page, email, firstPassword(unique));
@@ -72,7 +96,11 @@ test('J5 homeowner persistence: after signing out, the same sign-in opens the sa
   await evidence(page, `J5-homeowner-${info.project.name}-persistence`);
 });
 
-test('J5 homeowner invalid: mismatched and wrong passwords are refused in plain words', async ({ page, db, unique }, info) => {
+test('J5 homeowner invalid: mismatched and wrong passwords are refused in plain words', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j5i-${unique}@example.test`;
   await fillSignUp(page, email, firstPassword(unique), nextPassword(unique));
   await page.getByRole('button', { name: 'Create account' }).click();
@@ -88,7 +116,11 @@ test('J5 homeowner invalid: mismatched and wrong passwords are refused in plain 
   await expect(page).toHaveURL(/\/login/);
 });
 
-test('J5 homeowner unexpected: an outage says so, keeps the answers and works on retry', async ({ page, db, unique }, info) => {
+test('J5 homeowner unexpected: an outage says so, keeps the answers and works on retry', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j5u-${unique}@example.test`;
   await fillSignUp(page, email, firstPassword(unique));
   await db.fail(email);
@@ -113,12 +145,17 @@ async function askForReset(page: Page, email: string) {
   await page.getByRole('button', { name: 'Send reset link' }).click();
 }
 
-test('J6 homeowner happy: the reset email arrives, sets a new password and works once', async ({ page, mailbox, unique }, info) => {
+test('J6 homeowner happy: the reset email arrives, sets a new password and works once', async ({
+  page,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j6-${unique}@example.test`;
   await createAccount(page, email, firstPassword(unique));
   await askForReset(page, email);
   await seenWithoutScrolling(page.getByRole('status').filter({ hasText: /if an account exists/i }));
-  const resets = async () => (await mailbox.to(email)).filter((m) => m.html.includes('/reset-password'));
+  const resets = async () =>
+    (await mailbox.to(email)).filter((m) => m.html.includes('/reset-password'));
   await expect.poll(async () => (await resets()).length, 'the email the page promises').toBe(1);
   const link = linkIn((await resets())[0].html, '/reset-password');
 
@@ -134,12 +171,19 @@ test('J6 homeowner happy: the reset email arrives, sets a new password and works
   await expect(page).toHaveURL(/\/account$/);
 
   const again = await page.request.post('/api/auth/reset-password', {
-    data: { token: new URL(link, 'http://localhost').searchParams.get('token'), password: firstPassword(unique) },
+    data: {
+      token: new URL(link, 'http://localhost').searchParams.get('token'),
+      password: firstPassword(unique),
+    },
   });
   expect(again.status(), 'a link works once').toBe(400);
 });
 
-test('J6 homeowner invalid: an unknown address learns nothing and a bad link is refused', async ({ page, mailbox, unique }, info) => {
+test('J6 homeowner invalid: an unknown address learns nothing and a bad link is refused', async ({
+  page,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j6i-${unique}@example.test`;
   await askForReset(page, email);
   await expect(page.getByRole('status').filter({ hasText: /if an account exists/i })).toBeVisible();
@@ -155,7 +199,11 @@ test('J6 homeowner invalid: an unknown address learns nothing and a bad link is 
   await expect(alert).not.toContainText(SERVER_WORDS);
 });
 
-test('J6 homeowner unexpected: an outage is not reported as a sent email', async ({ page, db, unique }, info) => {
+test('J6 homeowner unexpected: an outage is not reported as a sent email', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j6u-${unique}@example.test`;
   await createAccount(page, email, firstPassword(unique));
   await db.fail(email);
@@ -166,6 +214,8 @@ test('J6 homeowner unexpected: an outage is not reported as a sent email', async
   await seenWithoutScrolling(alert);
   await evidence(page, `J6-homeowner-${info.project.name}-unexpected`);
   await expect(alert).not.toContainText(SERVER_WORDS);
-  await expect(page.getByRole('status').filter({ hasText: /if an account exists/i })).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: /if an account exists/i })).toHaveCount(
+    0,
+  );
   await db.heal(email);
 });

@@ -50,7 +50,10 @@ async function toFinalReview(page: Page) {
   await page.getByLabel('Excess Amount').fill('750');
   await page.getByRole('button', { name: 'Next Step' }).click();
   await page.locator('#authorizePropertyAccess').check();
-  await page.getByRole('checkbox', { name: /privacy|collect/i }).first().check();
+  await page
+    .getByRole('checkbox', { name: /privacy|collect/i })
+    .first()
+    .check();
   await page.locator('#understandPlatformRole').check();
   await page.locator('#acceptContractorCommunication').check();
   await page.locator('#agreeToTerms').check();
@@ -58,7 +61,12 @@ async function toFinalReview(page: Page) {
   await page.locator('#calloutFeeAcknowledged').check();
 }
 
-test('J1 homeowner happy: a claim is saved once, with every answer, and confirmed', async ({ page, db, mailbox, unique }, info) => {
+test('J1 homeowner happy: a claim is saved once, with every answer, and confirmed', async ({
+  page,
+  db,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j1-${unique}@example.test`;
   await openClaim(page);
   await fillClaimDetails(page, email);
@@ -90,11 +98,17 @@ test('J1 homeowner happy: a claim is saved once, with every answer, and confirme
     authorizeInsuranceLiaison: false,
   });
   expect((await mailbox.to(email)).length, 'the customer gets a copy').toBe(1);
-  const toStaff = (await mailbox.to('claims-desk@example.test')).filter((m) => m.html.includes(String(rows[0].id)));
+  const toStaff = (await mailbox.to('claims-desk@example.test')).filter((m) =>
+    m.html.includes(String(rows[0].id)),
+  );
   expect(toStaff, 'someone at Disaster Recovery is told').toHaveLength(1);
 });
 
-test('J1 homeowner invalid: a bad answer is named in plain words and nothing is saved', async ({ page, db, unique }, info) => {
+test('J1 homeowner invalid: a bad answer is named in plain words and nothing is saved', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j1i-${unique}@example.test`;
   await openClaim(page);
   await fillClaimDetails(page, email);
@@ -108,7 +122,11 @@ test('J1 homeowner invalid: a bad answer is named in plain words and nothing is 
   expect(await db.rows('Enquiry', 'email', email)).toHaveLength(0);
 });
 
-test('J1 homeowner unexpected: an outage says so, keeps the answers and works on retry', async ({ page, db, unique }, info) => {
+test('J1 homeowner unexpected: an outage says so, keeps the answers and works on retry', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j1u-${unique}@example.test`;
   await openClaim(page);
   await fillClaimDetails(page, email);
@@ -147,7 +165,10 @@ async function lodgeByApi(page: Page, email: string): Promise<string> {
   return (await res.json()).claimId;
 }
 
-test('J2 homeowner happy: the tracking page shows the claim and only what has happened', async ({ page, unique }, info) => {
+test('J2 homeowner happy: the tracking page shows the claim and only what has happened', async ({
+  page,
+  unique,
+}, info) => {
   const id = await lodgeByApi(page, `j2-${unique}@example.test`);
   await page.goto(`/track/${id}`);
   await seenWithoutScrolling(page.getByRole('heading', { name: 'Track Your Claim' }));
@@ -158,7 +179,10 @@ test('J2 homeowner happy: the tracking page shows the claim and only what has ha
   await evidence(page, `J2-homeowner-${info.project.name}-happy`);
 });
 
-test('J2 homeowner invalid: an unknown claim number is explained with a way forward', async ({ page, unique }, info) => {
+test('J2 homeowner invalid: an unknown claim number is explained with a way forward', async ({
+  page,
+  unique,
+}, info) => {
   await page.goto(`/track/no-such-claim-${unique}`);
   await seenWithoutScrolling(page.getByRole('heading', { name: 'Claim not found' }));
   const panel = page.getByRole('heading', { name: 'Claim not found' }).locator('..');
@@ -166,7 +190,10 @@ test('J2 homeowner invalid: an unknown claim number is explained with a way forw
   await evidence(page, `J2-homeowner-${info.project.name}-invalid`);
 });
 
-test('J2 homeowner unexpected: a lost connection says so and works on retry', async ({ page, unique }, info) => {
+test('J2 homeowner unexpected: a lost connection says so and works on retry', async ({
+  page,
+  unique,
+}, info) => {
   const id = await lodgeByApi(page, `j2u-${unique}@example.test`);
   await page.route('**/api/claims/submit?id=*', (route) => route.abort());
   await page.goto(`/track/${id}`);
@@ -177,12 +204,20 @@ test('J2 homeowner unexpected: a lost connection says so and works on retry', as
   await expect(page.getByRole('heading', { name: 'Track Your Claim' })).toBeVisible();
 });
 
-test('J2 homeowner persistence: days later, on another device, the claim is still there', async ({ page, browser, mailbox, unique }, info) => {
+test('J2 homeowner persistence: days later, on another device, the claim is still there', async ({
+  page,
+  browser,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j2p-${unique}@example.test`;
   const id = await lodgeByApi(page, email);
   await expect.poll(async () => (await mailbox.to(email)).length).toBe(1);
   expect((await mailbox.to(email))[0].html, 'the customer can find the number again').toContain(id);
-  const elsewhere = await browser.newContext({ ...info.project.use, baseURL: info.project.use.baseURL });
+  const elsewhere = await browser.newContext({
+    ...info.project.use,
+    baseURL: info.project.use.baseURL,
+  });
   const later = await elsewhere.newPage();
   await later.goto(`/track/${id}`);
   await expect(later.getByText(id)).toBeVisible();
@@ -206,7 +241,12 @@ async function fillContact(page: Page, email: string) {
   return form;
 }
 
-test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', async ({ page, db, mailbox, unique }, info) => {
+test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', async ({
+  page,
+  db,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j3-${unique}@example.test`;
   const form = await fillContact(page, email);
   await noSidewaysScroll(page);
@@ -215,7 +255,12 @@ test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', as
   await evidence(page, `J3-visitor-${info.project.name}-happy`);
   const rows = await db.rows('Enquiry', 'email', email);
   expect(rows).toHaveLength(1);
-  expect(rows[0]).toMatchObject({ name: "Sam O'Brien", phone: '0400 123 456', message: DAMAGE, source: 'contact_form' });
+  expect(rows[0]).toMatchObject({
+    name: "Sam O'Brien",
+    phone: '0400 123 456',
+    message: DAMAGE,
+    source: 'contact_form',
+  });
   expect(await db.ledger(rows[0].id), 'the compliance ledger has it').toHaveLength(1);
   const metadata = JSON.parse(String(rows[0].metadata));
   expect(metadata).toMatchObject({ service: 'water', urgency: 'quote' });
@@ -223,12 +268,18 @@ test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', as
   expect(metadata.hasInsurance, 'never asked, so never invented').toBeUndefined();
   await expect.poll(async () => (await mailbox.to(email)).length).toBe(1);
   // The team is told, without a place the customer never gave.
-  const toTeam = (await mailbox.to('team@disasterrecovery.com.au')).filter((m) => m.html.includes(email));
+  const toTeam = (await mailbox.to('team@disasterrecovery.com.au')).filter((m) =>
+    m.html.includes(email),
+  );
   expect(toTeam).toHaveLength(1);
   expect(toTeam[0].html).not.toContain('QLD 4000');
 });
 
-test('J3 visitor invalid: a bad phone number is named in plain words and nothing is saved', async ({ page, db, unique }, info) => {
+test('J3 visitor invalid: a bad phone number is named in plain words and nothing is saved', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j3i-${unique}@example.test`;
   const form = await fillContact(page, email);
   await form.locator('[name="phone"]').fill('12');
@@ -241,14 +292,20 @@ test('J3 visitor invalid: a bad phone number is named in plain words and nothing
   expect(await db.rows('Enquiry', 'email', email)).toHaveLength(0);
 });
 
-test('J3 visitor unexpected: an outage says so, keeps the answers and works on retry', async ({ page, db, unique }, info) => {
+test('J3 visitor unexpected: an outage says so, keeps the answers and works on retry', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j3u-${unique}@example.test`;
   const form = await fillContact(page, email);
   await db.fail(email);
   const failed = replyFrom(page, '/api/contact/submit');
   await form.getByRole('button', { name: 'Submit Emergency Request' }).click();
   expect((await failed).status()).toBeGreaterThanOrEqual(500);
-  const alert = page.getByRole('alert').filter({ hasText: /not (been )?s(aved|ent)|could not (save|send)/i });
+  const alert = page
+    .getByRole('alert')
+    .filter({ hasText: /not (been )?s(aved|ent)|could not (save|send)/i });
   await seenWithoutScrolling(alert);
   await evidence(page, `J3-visitor-${info.project.name}-unexpected`);
   await expect(alert).not.toContainText(SERVER_WORDS);
@@ -265,7 +322,10 @@ async function fillBooking(page: Page, email: string, phone = '0400 123 456') {
   await water.click();
   await page.getByRole('button', { name: 'Urgent' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
-  await page.getByRole('button', { name: /^(Mon|Tue|Wed|Thu|Fri)/ }).nth(3).click();
+  await page
+    .getByRole('button', { name: /^(Mon|Tue|Wed|Thu|Fri)/ })
+    .nth(3)
+    .click();
   await page.getByRole('button', { name: '09:00' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('[name="name"]').fill("Sam O'Brien");
@@ -279,7 +339,12 @@ async function fillBooking(page: Page, email: string, phone = '0400 123 456') {
   await page.locator('textarea[name="description"]').fill(DAMAGE);
 }
 
-test('J4 visitor happy: a booking is saved once, as written, and confirmed', async ({ page, db, mailbox, unique }, info) => {
+test('J4 visitor happy: a booking is saved once, as written, and confirmed', async ({
+  page,
+  db,
+  mailbox,
+  unique,
+}, info) => {
   const email = `j4-${unique}@example.test`;
   await fillBooking(page, email);
   await noSidewaysScroll(page);
@@ -302,7 +367,11 @@ test('J4 visitor happy: a booking is saved once, as written, and confirmed', asy
   await expect.poll(async () => (await mailbox.to(email)).length).toBe(1);
 });
 
-test('J4 visitor invalid: a bad phone number is named in plain words and nothing is saved', async ({ page, db, unique }, info) => {
+test('J4 visitor invalid: a bad phone number is named in plain words and nothing is saved', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j4i-${unique}@example.test`;
   const posts = countPosts(page, '/api/bookings/create');
   await page.goto('/schedule');
@@ -319,14 +388,20 @@ test('J4 visitor invalid: a bad phone number is named in plain words and nothing
   expect(await db.rows('Booking', 'clientId', email)).toHaveLength(0);
 });
 
-test('J4 visitor unexpected: an outage says so, keeps the answers and works on retry', async ({ page, db, unique }, info) => {
+test('J4 visitor unexpected: an outage says so, keeps the answers and works on retry', async ({
+  page,
+  db,
+  unique,
+}, info) => {
   const email = `j4u-${unique}@example.test`;
   await fillBooking(page, email);
   await db.fail(email);
   const failed = replyFrom(page, '/api/bookings/create');
   await page.getByRole('button', { name: 'Confirm Booking' }).click();
   expect((await failed).status()).toBeGreaterThanOrEqual(500);
-  const alert = page.getByRole('alert').filter({ hasText: /not (been )?s(aved|ent)|could not (save|send)/i });
+  const alert = page
+    .getByRole('alert')
+    .filter({ hasText: /not (been )?s(aved|ent)|could not (save|send)/i });
   await seenWithoutScrolling(alert);
   await evidence(page, `J4-visitor-${info.project.name}-unexpected`);
   await expect(alert).not.toContainText(SERVER_WORDS);

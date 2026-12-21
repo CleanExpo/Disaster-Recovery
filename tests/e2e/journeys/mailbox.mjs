@@ -14,9 +14,13 @@ http
     };
     if (url.pathname === '/__health') return send(200, { ok: true });
     if (url.pathname === '/__mail') {
-      return send(200, mail.filter((m) => m.to.includes(url.searchParams.get('to'))));
+      return send(
+        200,
+        mail.filter((m) => m.to.includes(url.searchParams.get('to'))),
+      );
     }
-    if (url.pathname !== '/emails' || req.method !== 'POST') return send(404, { message: 'not found' });
+    if (url.pathname !== '/emails' || req.method !== 'POST')
+      return send(404, { message: 'not found' });
     let raw = '';
     for await (const chunk of req) raw += chunk;
     const email = JSON.parse(raw);

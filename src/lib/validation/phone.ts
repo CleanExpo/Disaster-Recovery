@@ -23,4 +23,8 @@ export function isReachablePhone(typed: string): boolean {
 export const PHONE_MESSAGE = 'Please check the phone number, for example 0400 123 456.';
 
 /** The one phone rule for every public form. Keeps the number as the customer wrote it. */
-export const phoneSchema = z.string().trim().max(30, PHONE_MESSAGE).refine(isReachablePhone, PHONE_MESSAGE);
+export const phoneSchema = z
+  .string()
+  .trim()
+  .max(30, PHONE_MESSAGE)
+  .refine(isReachablePhone, PHONE_MESSAGE);

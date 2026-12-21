@@ -10,7 +10,8 @@ const KEEP = ['PATH', 'HOME', 'TMPDIR', 'SHELL', 'USER', 'LANG'];
  */
 export function isolatedEnv(values: Record<string, string>): Record<string, string> {
   const env: Record<string, string> = {};
-  for (const [name, value] of Object.entries(process.env)) env[name] = KEEP.includes(name) ? (value ?? '') : '';
+  for (const [name, value] of Object.entries(process.env))
+    env[name] = KEEP.includes(name) ? (value ?? '') : '';
   return { ...env, ...values };
 }
 
@@ -20,7 +21,9 @@ export function refuseEnvFiles(appDir: string) {
     existsSync(path.join(appDir, f)),
   );
   if (found.length > 0) {
-    throw new Error(`The journey tests send real forms, so they do not run beside ${found.join(', ')}. Use a clean worktree.`);
+    throw new Error(
+      `The journey tests send real forms, so they do not run beside ${found.join(', ')}. Use a clean worktree.`,
+    );
   }
 }
 
@@ -29,7 +32,9 @@ export function localDatabase(): string {
   const url = process.env.JOURNEYS_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:54498/journeys';
   const { hostname, pathname } = new URL(url);
   if (hostname !== '127.0.0.1' || pathname !== '/journeys') {
-    throw new Error('JOURNEYS_DATABASE_URL must be a throwaway database named "journeys" on 127.0.0.1');
+    throw new Error(
+      'JOURNEYS_DATABASE_URL must be a throwaway database named "journeys" on 127.0.0.1',
+    );
   }
   return url;
 }

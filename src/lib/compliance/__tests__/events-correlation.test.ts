@@ -20,7 +20,10 @@ async function written(correlationId: string) {
     metadata: { outcome: 'saved' },
   });
   const [, , correlation, ...rest] = executeRaw.mock.calls[0];
-  return { correlation, metadata: JSON.parse(rest.find((v: unknown) => String(v).startsWith('{'))) };
+  return {
+    correlation,
+    metadata: JSON.parse(rest.find((v: unknown) => String(v).startsWith('{'))),
+  };
 }
 
 beforeEach(() => executeRaw.mockResolvedValue(1));

@@ -22,12 +22,18 @@ describe('phone numbers customers type (UNI-4217)', () => {
     expect(isReachablePhone(typed)).toBe(true);
   });
 
-  it.each(['', '   ', '12', '0400 123', '0400 123 456 789 0', 'call me', '0400 123 45x', '0000000000'])(
-    'refuses %j',
-    (typed) => {
-      expect(isReachablePhone(typed)).toBe(false);
-    },
-  );
+  it.each([
+    '',
+    '   ',
+    '12',
+    '0400 123',
+    '0400 123 456 789 0',
+    'call me',
+    '0400 123 45x',
+    '0000000000',
+  ])('refuses %j', (typed) => {
+    expect(isReachablePhone(typed)).toBe(false);
+  });
 
   it('keeps the number as typed, without the spaces around it, and explains a refusal', () => {
     expect(phoneSchema.parse(' 0400 123 456 ')).toBe('0400 123 456');
