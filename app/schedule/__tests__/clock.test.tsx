@@ -71,6 +71,15 @@ it('forgets the clock when the address moves to a place with only one', async ()
   expect(JSON.parse(send.mock.calls[0][1].body)).not.toHaveProperty('clock');
 });
 
+it.each(['address', 'suburb'])('asks again when the %s changes', (name) => {
+  const container = fill(/09:00/, '2880');
+  fireEvent.change(clock()!, { target: { value: 'Australia/Broken_Hill' } });
+  fireEvent.change(container.querySelector('[name="' + name + '"]')!, {
+    target: { value: 'White Cliffs' },
+  });
+  expect(clock()).toHaveValue('');
+});
+
 it.each([
   { success: false, booking: { reference: 'old' } },
   { success: true, booking: { reference: '  ' } },

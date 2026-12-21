@@ -33,17 +33,18 @@ const NOT_OPENED: Record<Exclude<Opened, 'opened'>, string> = {
     'We could not open this claim. It is still saved on this device. Please try again, or call 1300 309 361.',
 };
 
-/** The number without its country code or leading zero, so 0412 345 678 and +61 412 345 678 are the same. */
-const digits = (value: string) =>
-  value
-    .replace(/\D/g, '')
-    .replace(/^6[14]/, '')
-    .replace(/^0/, '');
+/** The whole number with its country code. One written without a code is in the country of the claim. */
+const phoneNumber = (value: string, state: unknown) => {
+  const digits = value.replace(/\D/g, '').replace(/^00(?=6[14])/, '');
+  const abroad = /^(6[14])0?(\d{7,})$/.exec(digits);
+  return abroad ? abroad[1] + abroad[2] : (state === 'NZ' ? '64' : '61') + digits.replace(/^0/, '');
+};
 
 const isTheirs = ({ payload }: QueuedClaim, contact: string) => {
   const given = contact.trim().toLowerCase();
   if (given.includes('@')) return given === text(payload.email).toLowerCase();
-  return digits(given).length >= 6 && digits(given) === digits(text(payload.phone));
+  const number = phoneNumber(given, payload.state);
+  return number.length >= 8 && number === phoneNumber(text(payload.phone), payload.state);
 };
 
 interface Props {

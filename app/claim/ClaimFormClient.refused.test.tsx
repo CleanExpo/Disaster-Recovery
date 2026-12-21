@@ -47,7 +47,8 @@ const queue = vi.hoisted(() => ({
   refused: [] as QueuedClaim[],
   enqueueClaim: vi.fn(),
   online: false,
-  removeRefusedClaim: vi.fn(),
+  takeRefusedClaim: vi.fn(),
+  retireClaim: vi.fn(),
   replay: vi.fn(),
   listeners: new Set<(event: QueueEvent) => void>(),
 }));
@@ -55,7 +56,8 @@ vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => true,
   readRefusedClaims: async () => ({ ok: true, items: queue.refused }),
   enqueueClaim: queue.enqueueClaim,
-  removeRefusedClaim: queue.removeRefusedClaim,
+  takeRefusedClaim: queue.takeRefusedClaim,
+  retireClaim: queue.retireClaim,
   replayQueue: async () => {
     queue.replay((event: QueueEvent) => queue.listeners.forEach((listener) => listener(event)));
     return { successes: 0, failures: 0, deadLettered: 0, held: 0 };
@@ -111,11 +113,15 @@ beforeEach(() => {
   vi.mocked(clearDraft).mockReset().mockResolvedValue('removed');
   queue.refused = [];
   queue.enqueueClaim.mockReset().mockResolvedValue({ ok: true, id: 'q_new' });
-  queue.removeRefusedClaim.mockReset().mockImplementation(async (id: string) => {
-    queue.refused = [];
-    queue.listeners.forEach((listener) => listener({ type: 'removed', id, remaining: 0 }));
-    return true;
-  });
+  queue.takeRefusedClaim
+    .mockReset()
+    .mockImplementation(async (id: string, keep: () => Promise<void>) => {
+      await keep();
+      queue.refused = [];
+      queue.listeners.forEach((listener) => listener({ type: 'removed', id, remaining: 0 }));
+      return 'taken';
+    });
+  queue.retireClaim.mockReset().mockResolvedValue(undefined);
   queue.online = false;
   queue.replay.mockReset();
   queue.listeners.clear();
@@ -181,6 +187,23 @@ describe('a claim waiting on this device', () => {
     expect(screen.queryByText(/send it automatically/)).toBeNull();
     expect(screen.getByText(/has to be corrected before we can send it/)).toBeVisible();
   });
+
+  it('no longer says it is saved once it has left this device', async () => {
+    await submitDraft('');
+    await tell({ type: 'removed', id: 'q_new', remaining: 0 });
+    expect(screen.queryByText(/saved on this device/i)).toBeNull();
+    expect(screen.getByText(/no longer waiting here/)).toBeVisible();
+  });
+
+  it.each([
+    { type: 'removed', id: 'q_new', remaining: 0 },
+    { type: 'replay-deadletter', id: 'q_new', error: 'HTTP 400' },
+  ] as const)('keeps the receipt whatever comes after it: $type', async (later) => {
+    await submitDraft('');
+    await tell({ type: 'replay-success', id: 'q_new', remaining: 0, claimId: 'claim-2' });
+    await tell(later);
+    expect(sent()).toBeVisible();
+  });
 });
 
 describe('a claim the server refused', () => {
@@ -195,17 +218,10 @@ describe('a claim the server refused', () => {
     await press('Correct this claim');
   }
 
-  it('becomes the draft on this device before it leaves the refused claims, then is sent like any other', async () => {
-    const order: string[] = [];
-    vi.mocked(saveDraft).mockImplementation(async () => void order.push('saved'));
-    const take = queue.removeRefusedClaim.getMockImplementation()!;
-    queue.removeRefusedClaim.mockImplementation((id: string) => {
-      order.push('taken');
-      return take(id);
-    });
+  it('becomes the draft on this device, which says where it came from, then is sent like any other', async () => {
     await correct();
-    expect(order.slice(0, 2)).toEqual(['saved', 'taken']);
     expect(vi.mocked(saveDraft).mock.calls[0][0].formData).toMatchObject(answers);
+    expect(vi.mocked(saveDraft).mock.calls[0][0].from).toBe('q_1');
     const box = screen.getByLabelText(/Assessor Details/);
     expect(box).toHaveValue('a'.repeat(1001));
     expect(screen.getByText(/Please shorten the assessor details/)).toBeVisible();
@@ -223,20 +239,57 @@ describe('a claim the server refused', () => {
     const [, request] = send.mock.calls[0] as unknown as [string, RequestInit];
     expect(JSON.parse(String(request.body))).toMatchObject({ assessorDetails: 'Alex, Tuesday' });
     expect(clearDraft).toHaveBeenCalled();
+    // Whatever stopped the refused copy leaving earlier, it must not be offered after the receipt.
+    expect(queue.retireClaim).toHaveBeenCalledWith('q_1');
+  });
+
+  it('keeps where it came from on every later save', async () => {
+    await correct();
+    fireEvent.change(screen.getByLabelText(/Assessor Details/), { target: { value: 'Alex' } });
+    await waitFor(() => expect(vi.mocked(saveDraft).mock.calls.length).toBeGreaterThan(1));
+    for (const [draft] of vi.mocked(saveDraft).mock.calls) expect(draft.from).toBe('q_1');
+  });
+
+  it('closed half way through: the saved draft is the claim, so its refused copy goes', async () => {
+    vi.mocked(loadDraft).mockResolvedValue({
+      id: 'current',
+      formData: answers,
+      step: 2,
+      savedAt: Date.now(),
+      synced: false,
+      from: 'q_1',
+    });
+    render(<ClaimFormClient />);
+    expect(await screen.findByRole('button', { name: 'Resume' })).toBeVisible();
+    expect(queue.retireClaim).toHaveBeenCalledWith('q_1');
+  });
+
+  it('a draft too old to offer never takes the refused claim with it', async () => {
+    vi.mocked(loadDraft).mockResolvedValue({
+      id: 'current',
+      formData: answers,
+      step: 2,
+      savedAt: 1,
+      synced: false,
+      from: 'q_1',
+    });
+    render(<ClaimFormClient />);
+    await screen.findByLabelText('Full Name *');
+    expect(queue.retireClaim).not.toHaveBeenCalled();
   });
 
   it('stays with the refused claims when the draft could not be saved', async () => {
     vi.mocked(saveDraft).mockRejectedValue(new Error('full'));
     await correct();
-    expect(queue.removeRefusedClaim).not.toHaveBeenCalled();
+    expect(queue.refused).toHaveLength(1);
     expect(screen.getByText(/could not open this claim/)).toBeVisible();
     expect(screen.getByLabelText('Full Name *')).toHaveValue('');
   });
 
   it('is not opened twice: another tab took it first', async () => {
-    queue.removeRefusedClaim.mockResolvedValue(false);
+    queue.takeRefusedClaim.mockResolvedValue('gone');
     await correct();
-    expect(clearDraft).toHaveBeenCalled();
+    expect(saveDraft).not.toHaveBeenCalled();
     expect(screen.getByText(/opened, sent or removed in another tab/)).toBeVisible();
     expect(screen.getByLabelText('Full Name *')).toHaveValue('');
   });

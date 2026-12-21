@@ -180,7 +180,7 @@ function SchedulePageOriginal() {
       setFormData({ ...formData, [name]: checked });
     } else {
       // Which clock was an answer about one address only.
-      const moved = name === 'postcode' || name === 'state';
+      const moved = ['address', 'suburb', 'postcode', 'state'].includes(name);
       setFormData({ ...formData, ...(moved && { clock: '' }), [name]: value });
     }
   };

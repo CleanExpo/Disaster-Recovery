@@ -12,6 +12,7 @@ export interface ClaimDraft {
   savedAt: number; // unix timestamp ms
   synced: boolean;
   owner?: string; // page that last wrote the slot (absent on drafts saved before DR-966)
+  from?: string; // the refused claim in the offline queue that this draft replaces
 }
 
 /**
@@ -110,6 +111,7 @@ async function writeDraft(
       savedAt: draft.savedAt ?? Date.now(),
       synced: draft.synced ?? false,
       owner: guard.me,
+      ...(draft.from && { from: draft.from }),
     };
 
     const get = store.get('current');

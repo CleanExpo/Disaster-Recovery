@@ -52,7 +52,8 @@ import {
   enqueueClaim,
   isOfflineQueueEnabled,
   onQueueEvent,
-  removeRefusedClaim,
+  retireClaim,
+  takeRefusedClaim,
   replayQueue,
   type QueuedClaim,
 } from '@/lib/offline-queue';
@@ -261,14 +262,18 @@ function OnlineClaimPageOriginal() {
   const [replayToast, setReplayToast] = useState<string | null>(null);
   // The claim saved here to be sent later, and what became of each queued claim while this page was open.
   const [waitingFor, setWaitingFor] = useState<string | null>(null);
-  const [became, setBecame] = useState<Record<string, { claimId?: string }>>({});
+  const [became, setBecame] = useState<Record<string, { claimId?: string; left?: boolean }>>({});
   useEffect(
     () =>
       onQueueEvent((event) => {
-        if (event.type === 'replay-success')
-          setBecame((all) => ({ ...all, [event.id]: { claimId: event.claimId } }));
-        else if (event.type === 'replay-deadletter')
-          setBecame((all) => ({ ...all, [event.id]: {} }));
+        const now =
+          event.type === 'replay-success'
+            ? { id: event.id, claimId: event.claimId }
+            : event.type === 'replay-deadletter' || event.type === 'removed'
+              ? { id: event.id, left: event.type === 'removed' }
+              : null;
+        // A receipt stands whatever comes after it.
+        if (now) setBecame((all) => (all[now.id]?.claimId ? all : { ...all, [now.id]: now }));
       }),
     [],
   );
@@ -367,6 +372,8 @@ function OnlineClaimPageOriginal() {
     `page_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`,
   );
   const expectRef = useRef<string | null>(null);
+  // The refused claim the answers in the form came from: they replace it, so its copy in the queue goes.
+  const fromRef = useRef<string | undefined>(undefined);
   const lookupRef = useRef(0);
   // Form and step when the slot became owned. Autosave writes only after a change
   // from this, so an untouched visit never creates or overwrites a draft.
@@ -404,6 +411,8 @@ function OnlineClaimPageOriginal() {
   const offerDraft = useCallback(
     (draft: ClaimDraft) => {
       offeredDraftRef.current = draft;
+      // The page was closed between saving this draft and letting its refused copy go.
+      if (draft.from) void retireClaim(draft.from).catch(() => undefined);
       setOfferedSavedAt(draft.savedAt);
       setSlot('offered');
     },
@@ -533,6 +542,7 @@ function OnlineClaimPageOriginal() {
           step,
           savedAt: Date.now(),
           synced: false,
+          from: fromRef.current,
         },
         { me: pageIdRef.current, expect: () => expectRef.current },
       )
@@ -566,6 +576,7 @@ function OnlineClaimPageOriginal() {
     setOfferedSavedAt(null);
     if (draft) {
       expectRef.current = draftOwner(draft);
+      fromRef.current = draft.from;
       setFormData((prev) => ({ ...prev, ...draft.formData }));
       setStep(draft.step);
     }
@@ -576,7 +587,8 @@ function OnlineClaimPageOriginal() {
 
   /**
    * A refused claim becomes the draft on this device, then leaves the refused claims. In that order, so closing the page
-   * in between can never lose it. From here it is an ordinary draft: saved, sent and queued like any other.
+   * in between can never lose it; the draft names the claim it came from, so that copy is never offered again. From here
+   * it is an ordinary draft: saved, sent and queued like any other.
    */
   const correctClaim = async (claim: QueuedClaim): Promise<Opened> => {
     const free =
@@ -591,11 +603,11 @@ function OnlineClaimPageOriginal() {
     const me = pageIdRef.current;
     const holder = slotRef.current === 'closed' ? null : expectRef.current;
     try {
-      await saveDraft({ formData: answers, step: openAt }, { me, expect: () => holder });
-      if (!(await removeRefusedClaim(claim.id))) {
-        await clearDraft({ me, expect: () => me }).catch(() => undefined);
-        return 'gone';
-      }
+      const draft = { formData: answers, step: openAt, from: claim.id };
+      const taken = await takeRefusedClaim(claim.id, () =>
+        saveDraft(draft, { me, expect: () => holder }),
+      );
+      if (taken === 'gone') return 'gone';
     } catch (err) {
       return err instanceof Error && err.name === 'DraftConflictError' ? 'busy' : 'failed';
     } finally {
@@ -603,6 +615,7 @@ function OnlineClaimPageOriginal() {
       setSubmitting(false);
     }
     expectRef.current = me;
+    fromRef.current = claim.id;
     baselineRef.current = null;
     saveOnDeviceRef.current = true;
     setSaveOnDevice(true);
@@ -679,6 +692,8 @@ function OnlineClaimPageOriginal() {
   const closeSlot = () => {
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     setSlot('closed');
+    if (fromRef.current) void retireClaim(fromRef.current).catch(() => undefined);
+    fromRef.current = undefined;
     // A form opened with "Continue without saving" never wrote the slot, and
     // the saved claim there is not this one: leave it for the homeowner.
     if (!saveOnDeviceRef.current) return;
@@ -871,13 +886,17 @@ function OnlineClaimPageOriginal() {
     return (
       <div className="ag-page-elevated">
         <div className="ag-container py-12 max-w-2xl mx-auto px-4">
-          <AgFormShell title="Claim saved on this device">
+          <AgFormShell
+            title={outcome?.left ? 'Claim no longer waiting' : 'Claim saved on this device'}
+          >
             <Alert role="status" className="bg-blue-50 border-blue-200">
               <Info className="h-4 w-4 text-blue-600" />
               <AlertDescription className="text-blue-900">
-                {outcome
-                  ? 'Your claim was not sent. It is saved on this device, and has to be corrected before we can send it. If it\u2019s urgent, call 1300 309 361.'
-                  : 'Your claim has not been sent yet. Your claim is saved on this device, and we\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361.'}
+                {outcome?.left
+                  ? 'Your claim is no longer waiting here and will not be sent from this page. It was removed, or opened in another tab to be corrected. To make a claim, reload the page or call 1300 309 361.'
+                  : outcome
+                    ? 'Your claim was not sent. It is saved on this device, and has to be corrected before we can send it. If it\u2019s urgent, call 1300 309 361.'
+                    : 'Your claim has not been sent yet. Your claim is saved on this device, and we\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361.'}
               </AlertDescription>
             </Alert>
             <div className="mt-4">

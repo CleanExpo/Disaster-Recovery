@@ -56,18 +56,39 @@ it('shows nobody whose claim it is until they give the email or phone number on 
   expect(screen.queryByRole('button', { name: 'Remove from this device' })).toBeNull();
 });
 
-it.each(['joe@example.test', ' JOE@Example.test ', '0412 345 678', '+61 412 345 678'])(
-  '%s opens it: why it was not sent, and a way to correct it',
-  async (contact) => {
-    const onCorrect = vi.fn(async () => 'opened' as const);
-    render(<RefusedClaimsPanel onCorrect={onCorrect} />);
-    await claimant(contact);
-    expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
-    await waitFor(() => expect(onCorrect).toHaveBeenCalledWith(older));
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  },
-);
+it.each([
+  ['0212345678', 'NSW', '+64 2 1234 5678'],
+  ['+64 21 234 567', 'NZ', '021 234 567', 'opens'],
+  ['021 234 567', 'NZ', '+61 21 234 567'],
+])('the country is part of the number: %s in %s, given %s', async (phone, state, given, opens?) => {
+  q.read.mockResolvedValue({
+    ok: true,
+    items: [{ ...older, payload: { ...older.payload, phone, state } }],
+  });
+  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  await claimant(given);
+  expect(screen.queryAllByRole('button', { name: 'Correct this claim' })).toHaveLength(
+    opens ? 1 : 0,
+  );
+});
+
+it.each([
+  'joe@example.test',
+  ' JOE@Example.test ',
+  '0412 345 678',
+  '+61 412 345 678',
+  '+61 (0)412 345 678',
+  '0061 412 345 678',
+  '61412345678',
+])('%s opens it: why it was not sent, and a way to correct it', async (contact) => {
+  const onCorrect = vi.fn(async () => 'opened' as const);
+  render(<RefusedClaimsPanel onCorrect={onCorrect} />);
+  await claimant(contact);
+  expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
+  await waitFor(() => expect(onCorrect).toHaveBeenCalledWith(older));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
 
 it.each([
   ['busy', /finish the other claim on this device first/],

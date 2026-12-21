@@ -11,7 +11,8 @@ export async function sendQueuedClaim(id: string): Promise<Sent> {
   const off = onQueueEvent((event: QueueEvent) => {
     if (!('id' in event) || event.id !== id) return;
     if (event.type === 'replay-success') result = { outcome: 'sent', claimId: event.claimId };
-    else if (event.type === 'replay-deadletter')
+    // A receipt stands whatever comes after it.
+    else if (event.type === 'replay-deadletter' && result.outcome !== 'sent')
       result = { outcome: 'not-accepted', reason: event.refusal };
   });
   try {

@@ -95,7 +95,7 @@ export default defineConfig({
       timeout: 15_000,
     },
     {
-      command: `${build}npx prisma db push --skip-generate --accept-data-loss && node --require ./tests/e2e/journeys/only-this-machine.cjs node_modules/next/dist/bin/next start -H 127.0.0.1 -p ${WEB_PORT}`,
+      command: `node tests/e2e/journeys/throwaway.mjs && ${build}npx prisma db push --skip-generate --accept-data-loss && node --require ./tests/e2e/journeys/only-this-machine.cjs node_modules/next/dist/bin/next start -H 127.0.0.1 -p ${WEB_PORT}`,
       cwd: APP_DIR,
       url: `http://localhost:${WEB_PORT}/contact`,
       env,

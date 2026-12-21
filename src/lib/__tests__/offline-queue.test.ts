@@ -194,6 +194,18 @@ async function loadQueue() {
   return await import('../offline-queue');
 }
 
+/** One request straight to the device's storage, past the queue's own rules. */
+const inStore = <T>(name: string, run: (s: IDBObjectStore) => IDBRequest<T>) =>
+  new Promise<T>((resolve) => {
+    const open = indexedDB.open('dr-offline-queue', 1);
+    open.onsuccess = () => {
+      const t = open.result.transaction(name, 'readwrite');
+      const request = run(t.objectStore(name));
+      t.oncomplete = () => resolve(request.result);
+    };
+  });
+const rows = (name: string) => inStore(name, (s) => s.getAll());
+
 describe('offline-queue', () => {
   it('enqueueClaim returns flag-off when the feature flag is disabled', async () => {
     vi.stubEnv('NEXT_PUBLIC_IOS_NATIVE_BRIDGE_ENABLED', 'false');
@@ -350,8 +362,92 @@ describe('offline-queue', () => {
   it('two tabs cannot both take the same refused claim', async () => {
     const mod = await loadQueue();
     const { id } = await refusedOne(mod, { fullName: 'Once' });
-    const taken = await Promise.all([mod.removeRefusedClaim(id), mod.removeRefusedClaim(id)]);
-    expect(taken.sort()).toEqual([false, true]);
+    const keep = vi.fn(async () => {});
+    const taken = await Promise.all([
+      mod.takeRefusedClaim(id, keep),
+      mod.takeRefusedClaim(id, keep),
+    ]);
+    expect(taken.sort()).toEqual(['gone', 'taken']);
+    expect(keep).toHaveBeenCalledTimes(1);
+  });
+
+  it('a refused claim stays when it could not be kept elsewhere', async () => {
+    const mod = await loadQueue();
+    const { id } = await refusedOne(mod, { fullName: 'Stay' });
+    const keep = () => Promise.reject(new Error('full'));
+    await expect(mod.takeRefusedClaim(id, keep)).rejects.toThrow('full');
+    const read = await mod.readRefusedClaims();
+    expect(read.ok && read.items.map((i) => i.id)).toEqual([id]);
+  });
+
+  it('a claim taken is not offered again when its refused copy could not be deleted, nor after a reload', async () => {
+    const mod = await loadQueue();
+    const { id } = await refusedOne(mod, { fullName: 'Taken' });
+    faults.delete = true;
+    expect(await mod.takeRefusedClaim(id, async () => {})).toBe('taken');
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    vi.resetModules();
+    const reloaded = await loadQueue();
+    const fetchImpl = vi.fn();
+    await reloaded.replayQueue({ fetchImpl });
+    expect(await reloaded.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    faults.delete = false;
+    await reloaded.replayQueue({ fetchImpl });
+    expect(await rows('deadletter')).toEqual([]);
+    expect(localStorage.getItem('dr-offline-queue-accepted')).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  // Browsers without Web Locks: two tabs can send the same claim and get different answers.
+  const accepted = async () => Response.json({ success: true, claimId: 'claim-1' });
+  async function twoTabs(first: () => Promise<Response>, second: () => Promise<Response>) {
+    const one = await loadQueue();
+    await one.enqueueClaim({ fullName: 'Twice', ...ACK });
+    vi.resetModules();
+    const two = await loadQueue();
+    let answerOne = () => {};
+    let answerTwo = () => {};
+    const heard: string[] = [];
+    two.onQueueEvent((event) => heard.push(event.type));
+    const a = one.replayQueue({
+      fetchImpl: () => new Promise((done) => (answerOne = () => done(first()))),
+    });
+    const b = two.replayQueue({
+      fetchImpl: () => new Promise((done) => (answerTwo = () => done(second()))),
+    });
+    await vi.waitFor(() => expect(heard).toContain('replay-start'));
+    await new Promise((done) => setTimeout(done, 20));
+    answerOne();
+    await a;
+    answerTwo();
+    return { result: await b, heard, queue: two };
+  }
+
+  it('a refusal that arrives after the claim was accepted changes nothing', async () => {
+    const { result, heard, queue } = await twoTabs(accepted, refusal());
+    expect(result.deadLettered).toBe(0);
+    expect(heard).not.toContain('replay-deadletter');
+    expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('a claim accepted after another tab was refused is no longer offered for correction', async () => {
+    const { result, queue } = await twoTabs(refusal(), accepted);
+    expect(result.successes).toBe(1);
+    expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    expect(await rows('deadletter')).toEqual([]);
+  });
+
+  it('a claim still waiting to be sent is not also offered for correction, and one receipt clears both copies', async () => {
+    const mod = await loadQueue();
+    // Older versions of the queue could leave a claim in both places.
+    const { id } = await refusedOne(mod, { fullName: 'Both' });
+    const [copy] = await rows('deadletter');
+    await inStore('pending', (s) => s.put(copy));
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    await mod.replayQueue({ fetchImpl: accepted });
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    expect([...(await rows('pending')), ...(await rows('deadletter'))]).toEqual([]);
+    expect(id).toBe((copy as { id: string }).id);
   });
 
   it('a claim sent by another tab is announced in this one', async () => {

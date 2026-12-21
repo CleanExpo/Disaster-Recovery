@@ -19,6 +19,8 @@ export default async function outageSwitch() {
   const db = new Client({ connectionString: localDatabase() });
   await db.connect();
   try {
+    // First, before anything is changed: the schema exists only in a database throwaway.mjs has checked and marked.
+    await db.query('CREATE TABLE IF NOT EXISTS journey.outage (marker text PRIMARY KEY)');
     // The compliance ledger is not in schema.prisma, so `db push` never makes it. Use the real migration, with the
     // roles Supabase provides, so a write the live table would refuse is refused here too.
     for (const role of ['anon', 'authenticated', 'service_role']) {
@@ -28,9 +30,6 @@ export default async function outageSwitch() {
     }
     await db.query('DROP TABLE IF EXISTS compliance_events');
     await db.query(readFileSync(LEDGER, 'utf8'));
-    // Its own schema, so loading the app's schema again never sees it.
-    await db.query('CREATE SCHEMA IF NOT EXISTS journey');
-    await db.query('CREATE TABLE IF NOT EXISTS journey.outage (marker text PRIMARY KEY)');
     await db.query('DELETE FROM journey.outage');
     await db.query(`
       CREATE OR REPLACE FUNCTION journey.refuse() RETURNS trigger LANGUAGE plpgsql AS $$
