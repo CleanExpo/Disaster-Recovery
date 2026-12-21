@@ -90,4 +90,23 @@ describe('claimSubmitSchema — audit invariants', () => {
     // Pending: replace `z.array(z.string().max(100))` with
     // `z.array(z.enum(['water','fire','mould','storm','flood','biohazard','sewage','vehicle_impact','trauma']))`.
   });
+
+  it.each(['-100', 'Infinity', '1e9', 'lots', '1.234'])('refuses the excess %s', (excessAmount) => {
+    expect(claimSubmitSchema.safeParse({ ...validClaim, excessAmount }).success).toBe(false);
+  });
+
+  it.each(['', '0', '750', '1250.50'])('accepts the excess %j', (excessAmount) => {
+    expect(claimSubmitSchema.safeParse({ ...validClaim, excessAmount }).success).toBe(true);
+  });
+
+  it('refuses a day that is not on the calendar, and accepts none', () => {
+    const on = (damageDate: string) =>
+      claimSubmitSchema.safeParse({ ...validClaim, damageDate }).success;
+    expect([on('2027-02-30'), on('soon'), on('2026-12-20'), on('')]).toEqual([
+      false,
+      false,
+      true,
+      true,
+    ]);
+  });
 });

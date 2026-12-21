@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
@@ -7,26 +8,39 @@ import { encrypt, isConfigured } from '@/lib/encryption';
 import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
-import { momentIn } from '@/lib/local-time';
+import { isCalendarDay, momentIn } from '@/lib/local-time';
 import { phoneSchema } from '@/lib/validation/phone';
 import { pleaseCheck } from '@/lib/validation/please-check';
 
 // The form's choice for "as soon as possible" instead of a clock time.
 const AS_SOON_AS_POSSIBLE = 'Emergency';
 
+// The ranges the form offers, and the top of each one.
+const ESTIMATES = {
+  '0-5000': 5000,
+  '5000-10000': 10000,
+  '10000-25000': 25000,
+  '25000-50000': 50000,
+  '50000+': 50000,
+} as const;
+const estimates = Object.keys(ESTIMATES) as [keyof typeof ESTIMATES, ...(keyof typeof ESTIMATES)[]];
+
+const DATE_AND_TIME = 'Please check the date and time. That time does not exist at the property.';
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
 const bookingSchema = z.object({
   // Service Details
   serviceType: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'structural', 'biohazard', 'other']),
   urgency: z.enum(['emergency', 'urgent', 'routine', 'planning']),
   propertyType: z.enum(['residential', 'commercial', 'industrial']),
-  estimatedDamage: z.string().max(40).optional(),
+  estimatedDamage: z.enum(estimates).optional(),
 
   // Schedule
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   time: z.string().regex(/^(\d{2}:\d{2}|Emergency)$/),
 
   // Contact Information
-  firstName: z.string().min(1).max(100),
+  firstName: z.string().trim().min(1).max(100),
   // Some people have one name.
   lastName: z.string().max(100).optional(),
   company: z.string().max(200).optional(),
@@ -35,8 +49,8 @@ const bookingSchema = z.object({
   preferredContact: z.enum(['phone', 'email', 'sms', 'both']),
 
   // Address
-  streetAddress: z.string().min(5, 'Street address is required'),
-  suburb: z.string().min(2, 'Suburb is required'),
+  streetAddress: z.string().trim().min(5, 'Street address is required'),
+  suburb: z.string().trim().min(2, 'Suburb is required'),
   state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'NZ']),
   postcode: z.string().regex(/^\d{4}$/, 'Invalid postcode'),
 
@@ -57,11 +71,6 @@ function mapUrgencyToResponseLevel(urgency: string): string {
     case 'urgent': return 'URGENT';
     default: return 'STANDARD';
   }
-}
-
-// The top of the range the customer chose: "$5,000" -> 5000, "5000-10000" -> 10000, "50000+" -> 50000.
-function parseEstimatedCost(value = ''): number {
-  return Number(value.replace(/[$,\s]/g, '').match(/\d+(?:\.\d+)?/g)?.pop() ?? 0);
 }
 
 const fullName = (data: BookingInput) => [data.firstName, data.lastName].filter(Boolean).join(' ');
@@ -115,7 +124,28 @@ export async function POST(request: NextRequest) {
 
     // Validate the request body
     const validatedData = bookingSchema.parse(body);
-    const estimatedCost = parseEstimatedCost(validatedData.estimatedDamage);
+    const { state, date, time } = validatedData;
+    const asap = time === AS_SOON_AS_POSSIBLE;
+
+    // The time asked for, on the clock where the property is. None for "as soon as possible".
+    const scheduledDate = asap ? null : momentIn(state, date, time);
+    if (asap ? !isCalendarDay(date) : !scheduledDate) {
+      return NextResponse.json({ success: false, message: DATE_AND_TIME }, { status: 400 });
+    }
+    // "As soon as possible" gets a day's grace: today in Perth is already yesterday in Auckland.
+    const latest = scheduledDate?.getTime() ?? Date.parse(`${date}T23:59:59Z`) + ONE_DAY;
+    if (latest < Date.now()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'Your booking was not sent, because that time has already passed at the property. Please go back and choose a later time.',
+        },
+        { status: 400 },
+      );
+    }
+
+    const estimatedCost = validatedData.estimatedDamage ? ESTIMATES[validatedData.estimatedDamage] : 0;
 
     // Calculate lead score
     const leadScore = calculateLeadScore({
@@ -131,21 +161,8 @@ export async function POST(request: NextRequest) {
     const assignment = assignLeadToTeam(leadScore, validatedData.serviceType);
     const responseTime = getResponseTime(leadScore);
 
-    // Generate unique booking reference
-    const bookingRef = `DRA-${validatedData.state}-${Date.now().toString(36).toUpperCase()}`;
-
-    // The time asked for, on the clock where the property is. None for "as soon as possible".
-    const scheduledDate = momentIn(validatedData.state, validatedData.date, validatedData.time);
-    if (scheduledDate && scheduledDate.getTime() < Date.now()) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            'Your booking was not sent, because that time has already passed at the property. Please go back and choose a later time.',
-        },
-        { status: 400 },
-      );
-    }
+    // Two bookings can arrive in the same instant, so the time alone is not unique.
+    const bookingRef = `DRA-${state}-${Date.now().toString(36)}${randomUUID().slice(0, 4)}`.toUpperCase();
 
     // DR-390 / DR-491: Block booking creation in production if ENCRYPTION_SECRET is not set.
     // ENCRYPTION_SECRET is configured in Vercel Production (see DR-491). Dev environments

@@ -119,6 +119,48 @@ describe('POST /api/bookings/create', () => {
     expect((await book({ state: 'QLD', postcode: '4064' })).status).toBe(201);
   });
 
+  it.each([
+    ['30 February', { date: '2027-02-30' }],
+    ['month 13', { date: '2027-13-01' }],
+    ['29:90', { time: '29:90' }],
+    ['24:00', { time: '24:00' }],
+    ['month 13 as soon as possible', { date: '2027-13-01', time: 'Emergency' }],
+    ['the hour daylight saving skips', { state: 'NSW', date: '2027-10-03', time: '02:30' }],
+  ])('refuses a time that no clock shows: %s', async (_, change) => {
+    const res = await book(change);
+    expect(res.status).toBe(400);
+    expect((await res.json()).message).toMatch(/^Please check the date and time/);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('refuses "as soon as possible" for a day long gone, but not when the browser is a day behind', async () => {
+    expect((await book({ time: 'Emergency', date: '2001-01-02' })).status).toBe(400);
+    expect(create).not.toHaveBeenCalled();
+    vi.setSystemTime(new Date('2026-12-22T15:00:00Z')); // 23/12 in Auckland, still 22/12 in Perth
+    expect((await book({ time: 'Emergency' })).status).toBe(201);
+  });
+
+  it.each(['USD -12.5', '9007199254740993', '1-2', '-5'])(
+    'refuses an estimate the page never offers: %s',
+    async (estimatedDamage) => {
+      expect((await book({ estimatedDamage })).status).toBe(400);
+      expect(create).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([{ firstName: '  ' }, { suburb: '   ' }, { streetAddress: '       ' }])(
+    'refuses an answer made only of spaces: %j',
+    async (change) => {
+      expect((await book(change)).status).toBe(400);
+      expect(create).not.toHaveBeenCalled();
+    },
+  );
+
+  it('gives two bookings made in the same instant two references', async () => {
+    const [a, b] = [await (await book()).json(), await (await book()).json()];
+    expect(a.booking.reference).not.toBe(b.booking.reference);
+  });
+
   it('names a bad answer and saves nothing', async () => {
     const res = await book({ phone: '12' });
     expect(res.status).toBe(400);

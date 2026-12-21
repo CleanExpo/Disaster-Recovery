@@ -31,6 +31,8 @@ describe('phone numbers customers type (UNI-4217)', () => {
     'call me',
     '0400 123 45x',
     '0000000000',
+    '+61 9 555 5555', // a New Zealand landline behind Australia's code
+    '+64 7 5555 5555', // and the other way round
   ])('refuses %j', (typed) => {
     expect(isReachablePhone(typed)).toBe(false);
   });

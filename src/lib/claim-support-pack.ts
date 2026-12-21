@@ -354,9 +354,8 @@ export function generateClaimSupportPackEmail(data: ClaimSupportPackData): {
   const stateKey = data.state?.toUpperCase() as keyof typeof VERIFIED_CONTACTS.legalAid.websites;
   const legalAidUrl =
     VERIFIED_CONTACTS.legalAid.websites[stateKey] || VERIFIED_CONTACTS.legalAid.websites.QLD;
-  const stateConsumer =
-    STATE_CONSUMER_CONTACTS.find((c) => c.state === data.state?.toUpperCase()) ||
-    STATE_CONSUMER_CONTACTS[0];
+  // None for New Zealand: another country's office is no help there.
+  const stateConsumer = STATE_CONSUMER_CONTACTS.find((c) => c.state === data.state?.toUpperCase());
 
   const damageLabel =
     data.damageTypes?.length > 0 ? data.damageTypes.join(', ') : 'Property damage';
@@ -380,7 +379,7 @@ function buildHtmlEmail(
   data: ClaimSupportPackData,
   damageLabel: string,
   registeredDate: string,
-  stateConsumer: StateConsumerContact,
+  stateConsumer: StateConsumerContact | undefined,
   legalAidUrl: string,
 ): string {
   return `
@@ -570,18 +569,22 @@ function buildHtmlEmail(
         </td></tr>
       </table>
 
-      <!-- State Consumer Affairs -->
+${
+  stateConsumer
+    ? `      <!-- State Consumer Affairs -->
       <table width="100%" cellpadding="14" cellspacing="0" style="background:#f0f0f0;border-radius:6px;margin:10px 0;border-left:4px solid #616161;">
         <tr><td>
           <strong style="color:#333;font-size:14px;">State Consumer Affairs (for contractor disputes)</strong>
           <p style="color:#555;font-size:12px;margin:4px 0;">For disputes about the quality or conduct of restoration works:</p>
           <p style="color:#333;font-size:13px;margin:6px 0;">
-            <strong>Your state (${esc(data.state?.toUpperCase() || 'QLD')}):</strong>
+            <strong>Your state (${esc(stateConsumer.state)}):</strong>
             ${esc(stateConsumer.name)} — <strong>${esc(stateConsumer.phone)}</strong> |
             <a href="https://${stateConsumer.website}" style="color:#333;">${esc(stateConsumer.website)}</a>
           </p>
         </td></tr>
-      </table>
+      </table>`
+    : ''
+}
     </td>
   </tr>
 
@@ -683,7 +686,7 @@ function buildPlainTextEmail(
   data: ClaimSupportPackData,
   damageLabel: string,
   registeredDate: string,
-  stateConsumer: StateConsumerContact,
+  stateConsumer: StateConsumerContact | undefined,
 ): string {
   return `YOUR CLAIM SUPPORT PACK
 Disaster Recovery — Important Contacts & What to Expect Next
@@ -759,10 +762,14 @@ Insurance Council of Australia — Disaster Hotline
 Phone: ${VERIFIED_CONTACTS.ica.phone} | ${VERIFIED_CONTACTS.ica.hours}
 Web: ${VERIFIED_CONTACTS.ica.website}
 
-State Consumer Affairs (${data.state?.toUpperCase() || 'QLD'}):
+${
+  stateConsumer
+    ? `State Consumer Affairs (${stateConsumer.state}):
 ${stateConsumer.name} — ${stateConsumer.phone} | ${stateConsumer.website}
 
-============================================================
+`
+    : ''
+}============================================================
 ABOUT YOUR NRPG CONTRACTOR
 ============================================================
 

@@ -27,15 +27,25 @@ function offsetAt(moment: Date, timeZone: string): number {
   return Math.round((wall - moment.getTime()) / 60_000);
 }
 
-/** The moment a clock in that state shows this date and time, or null when they are not a date and a time. */
+/** True for a day on the calendar: 30 February and month 13 are not. */
+export function isCalendarDay(day: string): boolean {
+  const read = new Date(`${day}T00:00:00Z`);
+  return !Number.isNaN(read.getTime()) && read.toISOString().slice(0, 10) === day;
+}
+
+/**
+ * The moment a clock in that state shows this date and time, or null when no clock ever does: not a real day or time,
+ * or in the hour skipped when daylight saving starts. In the hour that repeats when it ends, the later one.
+ */
 export function momentIn(state: string, date: string, time: string): Date | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !TIME_ZONES[state])
+  if (!isCalendarDay(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !TIME_ZONES[state])
     return null;
   const asUtc = new Date(`${date}T${time}:00Z`);
-  if (Number.isNaN(asUtc.getTime())) return null;
   const guess = new Date(asUtc.getTime() - offsetAt(asUtc, TIME_ZONES[state]) * 60_000);
   // Asked again at the answer, because daylight saving can start or end in between.
-  return new Date(asUtc.getTime() - offsetAt(guess, TIME_ZONES[state]) * 60_000);
+  const offset = offsetAt(guess, TIME_ZONES[state]);
+  const moment = new Date(asUtc.getTime() - offset * 60_000);
+  return offsetAt(moment, TIME_ZONES[state]) === offset ? moment : null;
 }
 
 /** YYYY-MM-DD as the person at this screen reads it. toISOString gives yesterday's date before 10am in Brisbane. */

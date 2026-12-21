@@ -58,6 +58,14 @@ vi.mock('@/lib/native-bridge', () => ({
   isOnline: async () => queue.online,
 }));
 
+// Typed, then hidden by unticking "I have insurance".
+const HIDDEN_INSURANCE = {
+  hasInsurance: false,
+  insuranceCompany: 'Example Insurance',
+  excessAmount: '750',
+  assessorDetails: 'Alex, Tuesday',
+};
+
 const FEE_PATTERN = /2750|2,750|From ~\$/;
 
 const completeDraft = {
@@ -183,7 +191,7 @@ describe('call-out fee explainer and required tick box', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     try {
-      await resumeAtStep(4, completeDraft);
+      await resumeAtStep(4, { ...completeDraft, ...HIDDEN_INSURANCE });
       const review = screen.getByRole('region', { name: 'Final review & submit' });
       fireEvent.click(within(review).getByRole('checkbox', { name: CALLOUT_FEE_ACK_LABEL }));
       await act(async () => {
@@ -194,6 +202,7 @@ describe('call-out fee explainer and required tick box', () => {
       const body = JSON.parse(String(submitCall![1].body));
       expect(body.calloutFeeAcknowledged).toBe(true);
       expect(JSON.stringify(body)).not.toMatch(/2750/);
+      expect(JSON.stringify(body)).not.toMatch(/Example Insurance|750|Alex/);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -264,12 +273,13 @@ describe('saved-claim lifecycle', () => {
     queue.enabled = true;
     queue.online = false;
     queue.enqueueClaim.mockResolvedValue({ ok: true, id: 'q_new' });
-    await resumeAtStep(4, completeDraft);
+    await resumeAtStep(4, { ...completeDraft, ...HIDDEN_INSURANCE });
     await submitAtReview();
     expect(await screen.findByText(/your claim is saved on this device/i)).toBeVisible();
     expect(queue.enqueueClaim).toHaveBeenCalledWith(
       expect.objectContaining({ fullName: 'Joe Smith', calloutFeeAcknowledged: true }),
     );
+    expect(JSON.stringify(queue.enqueueClaim.mock.calls)).not.toMatch(/Example Insurance|750|Alex/);
     const savesAtQueue = vi.mocked(saveDraft).mock.calls.length;
     await act(async () => {
       await sleep(AUTOSAVE_WAIT_MS);

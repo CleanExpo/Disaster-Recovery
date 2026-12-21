@@ -35,8 +35,11 @@ import { localDay } from '@/lib/local-time';
 const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
 
 /** What the server said about a booking it saved. */
+// As sent, not as the form reads now.
 interface SavedBooking {
   reference: string;
+  date: string;
+  time: string;
 }
 
 interface TimeSlot {
@@ -246,7 +249,8 @@ function SchedulePageOriginal() {
           state: formData.state,
           postcode: formData.postcode.trim(),
           hasInsurance: formData.hasInsurance,
-          insuranceProvider: (formData.hasInsurance && formData.insuranceProvider?.trim()) || undefined,
+          insuranceProvider:
+            (formData.hasInsurance && formData.insuranceProvider?.trim()) || undefined,
           additionalNotes: formData.description.trim() || undefined,
         }),
       });
@@ -254,7 +258,7 @@ function SchedulePageOriginal() {
 
       // Only a reference proves the booking was saved.
       if (response.ok && data?.booking?.reference) {
-        setSaved({ reference: data.booking.reference });
+        setSaved({ reference: data.booking.reference, date: formData.date, time: formData.time });
         return;
       }
       setError((!response.ok && data?.message) || NOT_SENT);
@@ -296,9 +300,10 @@ function SchedulePageOriginal() {
     }
   };
 
+  const asked = saved ?? formData;
   const preferredTime =
-    formData.time === 'Emergency' ? 'As soon as possible' : `${formData.time}, local time`;
-  const preferredDate = formData.date.split('-').reverse().join('/');
+    asked.time === 'Emergency' ? 'As soon as possible' : `${asked.time}, local time`;
+  const preferredDate = asked.date.split('-').reverse().join('/');
 
   if (saved) {
     return (
@@ -384,20 +389,22 @@ function SchedulePageOriginal() {
 
           <Card className="p-8">
             <form onSubmit={handleSubmit}>
-              {/* Step 1: Service Details */}
-              {currentStep === 1 && (
-                <div className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">
-                      Select Service Type *
-                    </label>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {services.map((service) => (
-                        <button
-                          key={service.id}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, serviceType: service.id })}
-                          className={`
+              {/* Nothing on the page can change while it is being saved. */}
+              <fieldset disabled={isSubmitting} className="contents">
+                {/* Step 1: Service Details */}
+                {currentStep === 1 && (
+                  <div className="space-y-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">
+                        Select Service Type *
+                      </label>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {services.map((service) => (
+                          <button
+                            key={service.id}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, serviceType: service.id })}
+                            className={`
                             p-4 rounded-lg border-2 transition-all text-center
                             ${
                               formData.serviceType === service.id
@@ -405,47 +412,47 @@ function SchedulePageOriginal() {
                                 : 'border-gray-200 hover:border-gray-300'
                             }
                           `}
-                        >
-                          <div className="text-2xl mb-2">{service.icon}</div>
-                          <div className="text-sm font-medium">{service.label}</div>
-                        </button>
-                      ))}
+                          >
+                            <div className="text-2xl mb-2">{service.icon}</div>
+                            <div className="text-sm font-medium">{service.label}</div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">
-                      Urgency Level *
-                    </label>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {(
-                        [
-                          {
-                            value: 'emergency',
-                            label: 'Emergency',
-                            colour: 'red',
-                            icon: <AlertTriangle />,
-                          },
-                          { value: 'urgent', label: 'Urgent', colour: 'orange', icon: <Clock /> },
-                          {
-                            value: 'routine',
-                            label: 'Routine',
-                            colour: 'blue',
-                            icon: <Calendar />,
-                          },
-                          {
-                            value: 'planning',
-                            label: 'Planning',
-                            colour: 'gray',
-                            icon: <FileText />,
-                          },
-                        ] as const
-                      ).map((urgency) => (
-                        <button
-                          key={urgency.value}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, urgency: urgency.value })}
-                          className={`
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">
+                        Urgency Level *
+                      </label>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {(
+                          [
+                            {
+                              value: 'emergency',
+                              label: 'Emergency',
+                              colour: 'red',
+                              icon: <AlertTriangle />,
+                            },
+                            { value: 'urgent', label: 'Urgent', colour: 'orange', icon: <Clock /> },
+                            {
+                              value: 'routine',
+                              label: 'Routine',
+                              colour: 'blue',
+                              icon: <Calendar />,
+                            },
+                            {
+                              value: 'planning',
+                              label: 'Planning',
+                              colour: 'gray',
+                              icon: <FileText />,
+                            },
+                          ] as const
+                        ).map((urgency) => (
+                          <button
+                            key={urgency.value}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, urgency: urgency.value })}
+                            className={`
                             p-4 rounded-lg border-2 transition-all
                             ${
                               formData.urgency === urgency.value
@@ -453,33 +460,35 @@ function SchedulePageOriginal() {
                                 : 'border-gray-200 hover:border-gray-300'
                             }
                           `}
-                        >
-                          <div className="flex flex-col items-center">
-                            {urgency.icon}
-                            <span className="text-sm font-medium mt-2">{urgency.label}</span>
-                          </div>
-                        </button>
-                      ))}
+                          >
+                            <div className="flex flex-col items-center">
+                              {urgency.icon}
+                              <span className="text-sm font-medium mt-2">{urgency.label}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">
-                      Property Type *
-                    </label>
-                    <div className="grid grid-cols-3 gap-4">
-                      {(
-                        [
-                          { value: 'residential', label: 'Residential', icon: <Home /> },
-                          { value: 'commercial', label: 'Commercial', icon: <Building2 /> },
-                          { value: 'industrial', label: 'Industrial', icon: <Shield /> },
-                        ] as const
-                      ).map((property) => (
-                        <button
-                          key={property.value}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, propertyType: property.value })}
-                          className={`
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">
+                        Property Type *
+                      </label>
+                      <div className="grid grid-cols-3 gap-4">
+                        {(
+                          [
+                            { value: 'residential', label: 'Residential', icon: <Home /> },
+                            { value: 'commercial', label: 'Commercial', icon: <Building2 /> },
+                            { value: 'industrial', label: 'Industrial', icon: <Shield /> },
+                          ] as const
+                        ).map((property) => (
+                          <button
+                            key={property.value}
+                            type="button"
+                            onClick={() =>
+                              setFormData({ ...formData, propertyType: property.value })
+                            }
+                            className={`
                             p-4 rounded-lg border-2 transition-all
                             ${
                               formData.propertyType === property.value
@@ -487,36 +496,36 @@ function SchedulePageOriginal() {
                                 : 'border-gray-200 hover:border-gray-300'
                             }
                           `}
-                        >
-                          <div className="flex flex-col items-center">
-                            {property.icon}
-                            <span className="text-sm font-medium mt-2">{property.label}</span>
-                          </div>
-                        </button>
-                      ))}
+                          >
+                            <div className="flex flex-col items-center">
+                              {property.icon}
+                              <span className="text-sm font-medium mt-2">{property.label}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Step 2: Schedule */}
-              {currentStep === 2 && (
-                <div className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">
-                      Preferred Date *
-                    </label>
-                    <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-                      {calendarDates.map((date) => {
-                        const dateStr = localDay(date);
-                        const isSelected = dateStr === selectedDate;
+                {/* Step 2: Schedule */}
+                {currentStep === 2 && (
+                  <div className="space-y-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-3">
+                        Preferred Date *
+                      </label>
+                      <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                        {calendarDates.map((date) => {
+                          const dateStr = localDay(date);
+                          const isSelected = dateStr === selectedDate;
 
-                        return (
-                          <button
-                            key={dateStr}
-                            type="button"
-                            onClick={() => handleDateSelect(date)}
-                            className={`
+                          return (
+                            <button
+                              key={dateStr}
+                              type="button"
+                              onClick={() => handleDateSelect(date)}
+                              className={`
                               p-3 rounded-lg border text-center transition-all
                               ${
                                 isSelected
@@ -524,32 +533,32 @@ function SchedulePageOriginal() {
                                   : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                               }
                             `}
-                          >
-                            <div className="text-xs font-medium">
-                              {date.toLocaleDateString('en-AU', { weekday: 'short' })}
-                            </div>
-                            <div className="text-lg font-bold">{date.getDate()}</div>
-                            <div className="text-xs">
-                              {date.toLocaleDateString('en-AU', { month: 'short' })}
-                            </div>
-                          </button>
-                        );
-                      })}
+                            >
+                              <div className="text-xs font-medium">
+                                {date.toLocaleDateString('en-AU', { weekday: 'short' })}
+                              </div>
+                              <div className="text-lg font-bold">{date.getDate()}</div>
+                              <div className="text-xs">
+                                {date.toLocaleDateString('en-AU', { month: 'short' })}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
 
-                  {selectedDate && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-3">
-                        Preferred Time *
-                      </label>
-                      <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
-                        {timeSlots.map((slot) => (
-                          <button
-                            key={slot.time}
-                            type="button"
-                            onClick={() => setFormData({ ...formData, time: slot.time })}
-                            className={`
+                    {selectedDate && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-3">
+                          Preferred Time *
+                        </label>
+                        <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
+                          {timeSlots.map((slot) => (
+                            <button
+                              key={slot.time}
+                              type="button"
+                              onClick={() => setFormData({ ...formData, time: slot.time })}
+                              className={`
                               p-3 rounded-lg border transition-all
                               ${
                                 formData.time === slot.time
@@ -559,243 +568,243 @@ function SchedulePageOriginal() {
                                     : 'border-gray-200 hover:border-gray-300'
                               }
                             `}
-                          >
-                            <div className="flex items-center justify-center gap-2">
-                              <Clock className="h-4 w-4" />
-                              <span className="text-sm font-medium">{slot.time}</span>
-                            </div>
-                            {slot.emergency && (
-                              <Badge className="mt-1 bg-red-100 text-red-800 text-xs">
-                                As soon as possible
-                              </Badge>
-                            )}
-                          </button>
-                        ))}
+                            >
+                              <div className="flex items-center justify-center gap-2">
+                                <Clock className="h-4 w-4" />
+                                <span className="text-sm font-medium">{slot.time}</span>
+                              </div>
+                              {slot.emergency && (
+                                <Badge className="mt-1 bg-red-100 text-red-800 text-xs">
+                                  As soon as possible
+                                </Badge>
+                              )}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Step 3: Contact Information */}
+                {currentStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Company (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          name="company"
+                          value={formData.company}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        />
                       </div>
                     </div>
-                  )}
-                </div>
-              )}
 
-              {/* Step 3: Contact Information */}
-              {currentStep === 3 && (
-                <div className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Phone Number *
+                        </label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="04XX XXX XXX"
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        />
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Full Name *
+                        Property Address *
                       </label>
                       <input
                         type="text"
-                        name="name"
-                        value={formData.name}
+                        name="address"
+                        value={formData.address}
                         onChange={handleInputChange}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         required
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Company (Optional)
-                      </label>
-                      <input
-                        type="text"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
+                    <div className="grid md:grid-cols-3 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Suburb *
+                        </label>
+                        <input
+                          type="text"
+                          name="suburb"
+                          value={formData.suburb}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          State *
+                        </label>
+                        <select
+                          name="state"
+                          value={formData.state}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        >
+                          <option value="NSW">NSW</option>
+                          <option value="VIC">VIC</option>
+                          <option value="QLD">QLD</option>
+                          <option value="WA">WA</option>
+                          <option value="SA">SA</option>
+                          <option value="TAS">TAS</option>
+                          <option value="ACT">ACT</option>
+                          <option value="NT">NT</option>
+                          <option value="NZ">New Zealand</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Postcode *
+                        </label>
+                        <input
+                          type="text"
+                          name="postcode"
+                          value={formData.postcode}
+                          onChange={handleInputChange}
+                          pattern="[0-9]{4}"
+                          maxLength={4}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        />
+                      </div>
                     </div>
                   </div>
+                )}
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                {/* Step 4: Additional Information */}
+                {currentStep === 4 && (
+                  <div className="space-y-6">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Email Address *
+                        Describe the Damage (Optional)
                       </label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
+                      <textarea
+                        name="description"
+                        value={formData.description}
                         onChange={handleInputChange}
+                        rows={4}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
+                        placeholder="Please provide any additional details about the damage or special requirements..."
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Phone Number *
+                      <label className="flex items-center gap-3">
+                        <input
+                          type="checkbox"
+                          name="hasInsurance"
+                          checked={formData.hasInsurance}
+                          onChange={handleInputChange}
+                          className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                        />
+                        <span className="text-sm font-medium text-gray-700">
+                          I have insurance coverage for this damage
+                        </span>
                       </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="04XX XXX XXX"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
-                      />
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Property Address *
-                    </label>
-                    <input
-                      type="text"
-                      name="address"
-                      value={formData.address}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      required
-                    />
-                  </div>
-
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Suburb *
-                      </label>
-                      <input
-                        type="text"
-                        name="suburb"
-                        value={formData.suburb}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
-                      />
-                    </div>
+                    {formData.hasInsurance && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Insurance Provider
+                        </label>
+                        <input
+                          type="text"
+                          name="insuranceProvider"
+                          value={formData.insuranceProvider}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        />
+                      </div>
+                    )}
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        State *
+                        Estimated Damage (Optional)
                       </label>
                       <select
-                        name="state"
-                        value={formData.state}
+                        name="estimatedValue"
+                        value={formData.estimatedValue}
                         onChange={handleInputChange}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
                       >
-                        <option value="NSW">NSW</option>
-                        <option value="VIC">VIC</option>
-                        <option value="QLD">QLD</option>
-                        <option value="WA">WA</option>
-                        <option value="SA">SA</option>
-                        <option value="TAS">TAS</option>
-                        <option value="ACT">ACT</option>
-                        <option value="NT">NT</option>
-                        <option value="NZ">New Zealand</option>
+                        <option value="">Select range</option>
+                        <option value="0-5000">$0 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-25000">$10,000 - $25,000</option>
+                        <option value="25000-50000">$25,000 - $50,000</option>
+                        <option value="50000+">$50,000+</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Postcode *
+                        Preferred Contact Method
                       </label>
-                      <input
-                        type="text"
-                        name="postcode"
-                        value={formData.postcode}
-                        onChange={handleInputChange}
-                        pattern="[0-9]{4}"
-                        maxLength={4}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 4: Additional Information */}
-              {currentStep === 4 && (
-                <div className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Describe the Damage (Optional)
-                    </label>
-                    <textarea
-                      name="description"
-                      value={formData.description}
-                      onChange={handleInputChange}
-                      rows={4}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      placeholder="Please provide any additional details about the damage or special requirements..."
-                    />
-                  </div>
-
-                  <div>
-                    <label className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        name="hasInsurance"
-                        checked={formData.hasInsurance}
-                        onChange={handleInputChange}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm font-medium text-gray-700">
-                        I have insurance coverage for this damage
-                      </span>
-                    </label>
-                  </div>
-
-                  {formData.hasInsurance && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Insurance Provider
-                      </label>
-                      <input
-                        type="text"
-                        name="insuranceProvider"
-                        value={formData.insuranceProvider}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Estimated Damage (Optional)
-                    </label>
-                    <select
-                      name="estimatedValue"
-                      value={formData.estimatedValue}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    >
-                      <option value="">Select range</option>
-                      <option value="0-5000">$0 - $5,000</option>
-                      <option value="5000-10000">$5,000 - $10,000</option>
-                      <option value="10000-25000">$10,000 - $25,000</option>
-                      <option value="25000-50000">$25,000 - $50,000</option>
-                      <option value="50000+">$50,000+</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Preferred Contact Method
-                    </label>
-                    <div className="grid grid-cols-3 gap-3">
-                      {(
-                        [
-                          { value: 'phone', label: 'Phone', icon: <MessageSquare /> },
-                          { value: 'email', label: 'Email', icon: <Mail /> },
-                          { value: 'sms', label: 'SMS', icon: <Mail /> },
-                        ] as const
-                      ).map((method) => (
-                        <button
-                          key={method.value}
-                          type="button"
-                          onClick={() =>
-                            setFormData({ ...formData, contactPreference: method.value })
-                          }
-                          className={`
+                      <div className="grid grid-cols-3 gap-3">
+                        {(
+                          [
+                            { value: 'phone', label: 'Phone', icon: <MessageSquare /> },
+                            { value: 'email', label: 'Email', icon: <Mail /> },
+                            { value: 'sms', label: 'SMS', icon: <Mail /> },
+                          ] as const
+                        ).map((method) => (
+                          <button
+                            key={method.value}
+                            type="button"
+                            onClick={() =>
+                              setFormData({ ...formData, contactPreference: method.value })
+                            }
+                            className={`
                             p-3 rounded-lg border transition-all
                             ${
                               formData.contactPreference === method.value
@@ -803,99 +812,100 @@ function SchedulePageOriginal() {
                                 : 'border-gray-200 hover:border-gray-300'
                             }
                           `}
-                        >
-                          <div className="flex flex-col items-center gap-2">
-                            {method.icon}
-                            <span className="text-sm">{method.label}</span>
-                          </div>
-                        </button>
-                      ))}
+                          >
+                            <div className="flex flex-col items-center gap-2">
+                              {method.icon}
+                              <span className="text-sm">{method.label}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
+
+                    {/* Booking Summary */}
+                    <Card className="p-6 bg-blue-50 border-blue-200">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-blue-600" />
+                        Booking Summary
+                      </h3>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Service:</span>
+                          <span className="font-medium">
+                            {services.find((s) => s.id === formData.serviceType)?.label}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Date:</span>
+                          <span className="font-medium">{preferredDate}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Time:</span>
+                          <span className="font-medium">{preferredTime}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Property:</span>
+                          <span className="font-medium capitalize">{formData.propertyType}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Urgency:</span>
+                          <span className="font-medium capitalize">{formData.urgency}</span>
+                        </div>
+                      </div>
+                    </Card>
                   </div>
-
-                  {/* Booking Summary */}
-                  <Card className="p-6 bg-blue-50 border-blue-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                      <Sparkles className="h-5 w-5 text-blue-600" />
-                      Booking Summary
-                    </h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-700">Service:</span>
-                        <span className="font-medium">
-                          {services.find((s) => s.id === formData.serviceType)?.label}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-700">Date:</span>
-                        <span className="font-medium">{preferredDate}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-700">Time:</span>
-                        <span className="font-medium">{preferredTime}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-700">Property:</span>
-                        <span className="font-medium capitalize">{formData.propertyType}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-700">Urgency:</span>
-                        <span className="font-medium capitalize">{formData.urgency}</span>
-                      </div>
-                    </div>
-                  </Card>
-                </div>
-              )}
-
-              {/* Navigation Buttons */}
-              <div className="flex justify-between mt-8">
-                {currentStep > 1 && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={handlePrevious}
-                    className="flex items-center gap-2"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                    Previous
-                  </Button>
                 )}
 
-                <div className="ml-auto">
-                  {currentStep < 4 ? (
-                    // Its own key: React would otherwise turn this button into the submit button
-                    // under the finger, and a fast second press would send the form.
+                {/* Navigation Buttons */}
+                <div className="flex justify-between mt-8">
+                  {currentStep > 1 && (
                     <Button
-                      key="next"
                       type="button"
-                      onClick={handleNext}
+                      variant="outline"
+                      onClick={handlePrevious}
                       className="flex items-center gap-2"
                     >
-                      Next
-                      <ChevronRight className="h-4 w-4" />
-                    </Button>
-                  ) : (
-                    <Button
-                      key="confirm"
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        <>
-                          <CheckCircle className="h-4 w-4" />
-                          Request Booking
-                        </>
-                      )}
+                      <ChevronLeft className="h-4 w-4" />
+                      Previous
                     </Button>
                   )}
+
+                  <div className="ml-auto">
+                    {currentStep < 4 ? (
+                      // Its own key: React would otherwise turn this button into the submit button
+                      // under the finger, and a fast second press would send the form.
+                      <Button
+                        key="next"
+                        type="button"
+                        onClick={handleNext}
+                        className="flex items-center gap-2"
+                      >
+                        Next
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    ) : (
+                      <Button
+                        key="confirm"
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Submitting...
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle className="h-4 w-4" />
+                            Request Booking
+                          </>
+                        )}
+                      </Button>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </fieldset>
             </form>
           </Card>
 

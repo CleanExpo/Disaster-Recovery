@@ -10,12 +10,12 @@ import { phoneSchema } from '@/lib/validation/phone';
 import { pleaseCheck } from '@/lib/validation/please-check';
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
+  name: z.string().trim().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
   phone: phoneSchema,
   service: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'biohazard', 'other']),
   urgency: z.enum(['emergency', 'urgent', 'standard', 'quote', 'planning', 'routine']),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters'),
   propertyType: z.enum(['residential', 'commercial', 'industrial']).optional(),
   hasInsurance: z.boolean().optional(),
   preferredContact: z.enum(['phone', 'email', 'both']).optional() });

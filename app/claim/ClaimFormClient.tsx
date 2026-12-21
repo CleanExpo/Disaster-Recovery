@@ -44,9 +44,10 @@ import {
   type ClaimDraft,
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
+import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
 import { enqueueClaim, replayQueue, isOfflineQueueEnabled } from '@/lib/offline-queue';
 import { bringIntoView } from '@/lib/bring-into-view';
-import { isReachablePhone, PHONE_MESSAGE } from '@/lib/validation/phone';
+import { phoneSchema, PHONE_MESSAGE } from '@/lib/validation/phone';
 import { useSearchParams } from 'next/navigation';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { Button } from '@/components/ui/button';
@@ -630,7 +631,7 @@ function OnlineClaimPageOriginal() {
   );
 
   const leaveStep1 = () => {
-    if (!isReachablePhone(formData.phone)) {
+    if (!phoneSchema.safeParse(formData.phone).success) {
       setSubmissionError(PHONE_MESSAGE);
       return;
     }
@@ -681,6 +682,7 @@ function OnlineClaimPageOriginal() {
     sending.current = true;
     setSubmitting(true);
     setSubmissionError(null);
+    const claim = withoutHiddenInsurance(formData);
 
     // Offline-first: if the iOS native-bridge flag is on AND we detect
     // the device is offline, queue the submission for later replay
@@ -689,7 +691,7 @@ function OnlineClaimPageOriginal() {
       const online = await bridgeIsOnline();
       if (!online) {
         const enq = await enqueueClaim({
-          ...formData,
+          ...claim,
           paymentConfirmed: false,
           paymentAmount: 0,
         });
@@ -711,37 +713,37 @@ function OnlineClaimPageOriginal() {
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          fullName: formData.fullName,
-          phone: formData.phone,
-          email: formData.email,
-          propertyAddress: formData.propertyAddress,
-          suburb: formData.suburb,
-          state: formData.state,
-          postcode: formData.postcode,
-          damageTypes: formData.damageTypes,
-          damageDescription: formData.damageDescription,
-          urgencyLevel: formData.urgencyLevel || 'standard',
-          policyNumber: formData.policyNumber || undefined,
-          insuranceCompany: formData.insuranceCompany || undefined,
-          insuranceClaimNumber: formData.insuranceClaimNumber || undefined,
-          accessInstructions: formData.accessInstructions || undefined,
-          preferredContact: formData.preferredContact || undefined,
-          propertyType: formData.propertyType || undefined,
-          damageDate: formData.damageDate || undefined,
-          affectedAreas: formData.affectedAreas || undefined,
-          hazards: formData.hazards,
-          hasInsurance: formData.hasInsurance,
-          excessAmount: formData.excessAmount || undefined,
-          assessorDetails: formData.assessorDetails || undefined,
-          authorizePropertyAccess: formData.authorizePropertyAccess,
-          authorizeInsuranceLiaison: formData.authorizeInsuranceLiaison,
-          authorizeWorkCommencement: formData.authorizeWorkCommencement,
+          fullName: claim.fullName,
+          phone: claim.phone,
+          email: claim.email,
+          propertyAddress: claim.propertyAddress,
+          suburb: claim.suburb,
+          state: claim.state,
+          postcode: claim.postcode,
+          damageTypes: claim.damageTypes,
+          damageDescription: claim.damageDescription,
+          urgencyLevel: claim.urgencyLevel || 'standard',
+          policyNumber: claim.policyNumber || undefined,
+          insuranceCompany: claim.insuranceCompany || undefined,
+          insuranceClaimNumber: claim.insuranceClaimNumber || undefined,
+          accessInstructions: claim.accessInstructions || undefined,
+          preferredContact: claim.preferredContact || undefined,
+          propertyType: claim.propertyType || undefined,
+          damageDate: claim.damageDate || undefined,
+          affectedAreas: claim.affectedAreas || undefined,
+          hazards: claim.hazards,
+          hasInsurance: claim.hasInsurance,
+          excessAmount: claim.excessAmount || undefined,
+          assessorDetails: claim.assessorDetails || undefined,
+          authorizePropertyAccess: claim.authorizePropertyAccess,
+          authorizeInsuranceLiaison: claim.authorizeInsuranceLiaison,
+          authorizeWorkCommencement: claim.authorizeWorkCommencement,
           paymentConfirmed: false,
-          calloutFeeAcknowledged: formData.calloutFeeAcknowledged,
-          privacyCollectionNotice: formData.privacyCollectionNotice,
-          understandPlatformRole: formData.understandPlatformRole,
-          acceptContractorCommunication: formData.acceptContractorCommunication,
-          agreeToTerms: formData.agreeToTerms,
+          calloutFeeAcknowledged: claim.calloutFeeAcknowledged,
+          privacyCollectionNotice: claim.privacyCollectionNotice,
+          understandPlatformRole: claim.understandPlatformRole,
+          acceptContractorCommunication: claim.acceptContractorCommunication,
+          agreeToTerms: claim.agreeToTerms,
         }),
       });
 
@@ -1568,6 +1570,8 @@ function OnlineClaimPageOriginal() {
                           <Input
                             id="claim-excessAmount"
                             type="number"
+                            min="0"
+                            step="0.01"
                             value={formData.excessAmount}
                             onChange={(e) =>
                               setFormData({ ...formData, excessAmount: e.target.value })

@@ -3,6 +3,7 @@ import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
 import { pleaseCheck } from '@/lib/validation/please-check';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
+import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
 import { getCallerIdentity } from '@/lib/auth/require-session';
 import { encrypt, decrypt, isConfigured } from '@/lib/encryption';
 import { dispatchClaimStatusNotification } from '@/lib/notifications';
@@ -309,7 +310,7 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    const body = parsed.data;
+    const body = withoutHiddenInsurance(parsed.data);
     // APP 11: never log raw PII. Hash identifiers; postcode + urgency are
     // non-PII (postcode alone is not personally identifying per the privacy.md
     // taxonomy; urgency is internal classification).

@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
+import { leavePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
 import {
   AuthPageChrome,
   authInputClassName,
@@ -40,6 +41,13 @@ function ResetPasswordForm() {
         setError(data.error || 'Reset failed');
         return;
       }
+      if (data.success !== true) {
+        setError(
+          'We could not confirm that your password changed. Please try signing in with the new one.',
+        );
+        return;
+      }
+      leavePasswordChangedNotice();
       router.push('/login?reset=true');
     } catch {
       setError('Reset failed. Please try again.');

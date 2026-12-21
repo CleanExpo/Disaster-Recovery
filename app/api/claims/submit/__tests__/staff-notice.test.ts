@@ -2,7 +2,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
-const { sendEmail, logError } = vi.hoisted(() => ({ sendEmail: vi.fn(), logError: vi.fn() }));
+const { sendEmail, logError, save } = vi.hoisted(() => ({
+  sendEmail: vi.fn(),
+  logError: vi.fn(),
+  save: vi.fn(),
+}));
 
 vi.mock('@/lib/observability', () => ({
   requestLogger: () => ({ requestId: 'r', info: vi.fn(), warn: vi.fn(), error: logError }),
@@ -14,9 +18,7 @@ vi.mock('@/lib/compliance/events', () => ({
   hashIdentifier: () => 'hash',
 }));
 vi.mock('@/lib/claims/enquiry-fallback', () => ({
-  writeEnquiryFromClaimBody: vi
-    .fn()
-    .mockResolvedValue({ enquiryId: 'enq-1', writtenAt: '2026-12-21T00:00:00Z' }),
+  writeEnquiryFromClaimBody: save,
 }));
 vi.mock('@/lib/auth/require-session', () => ({
   getCallerIdentity: vi.fn().mockResolvedValue({ role: 'anonymous' }),
@@ -35,7 +37,7 @@ vi.mock('@/lib/prisma', () => ({
 
 const { POST } = await import('../route');
 
-const lodge = () =>
+const lodge = (change: Record<string, unknown> = {}) =>
   POST(
     new NextRequest('http://localhost/api/claims/submit', {
       method: 'POST',
@@ -52,6 +54,7 @@ const lodge = () =>
         damageDescription: 'Burst pipe',
         urgencyLevel: 'urgent',
         calloutFeeAcknowledged: true,
+        ...change,
       }),
     }),
   );
@@ -59,6 +62,7 @@ const lodge = () =>
 beforeEach(() => {
   sendEmail.mockReset().mockResolvedValue(true);
   logError.mockReset();
+  save.mockReset().mockResolvedValue({ enquiryId: 'enq-1', writtenAt: '2026-12-21T00:00:00Z' });
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -86,4 +90,12 @@ describe('notice of a new claim', () => {
       expect.objectContaining({ claim_id: 'enq-1' }),
     );
   });
+});
+
+it('saves no insurance answer from a claim that says it has no insurance', async () => {
+  const answers = { insuranceCompany: 'Example Insurance', excessAmount: '750' };
+  await lodge({ ...answers, hasInsurance: false });
+  expect(JSON.stringify(save.mock.calls)).not.toMatch(/Example Insurance|750/);
+  await lodge({ ...answers, hasInsurance: true });
+  expect(save.mock.calls.at(-1)).toContainEqual(expect.objectContaining(answers));
 });

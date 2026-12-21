@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
@@ -10,6 +10,7 @@ import {
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
+import { takePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
 
 function LoginForm() {
   const router = useRouter();
@@ -27,7 +28,11 @@ function LoginForm() {
   const [showRegisteredBanner, setShowRegisteredBanner] = useState(
     searchParams.get('registered') === 'true',
   );
-  const [showResetBanner, setShowResetBanner] = useState(searchParams.get('reset') === 'true');
+  const [showResetBanner, setShowResetBanner] = useState(false);
+  // The address alone proves nothing: it can be kept, shared or refreshed.
+  useEffect(() => {
+    if (takePasswordChangedNotice()) setShowResetBanner(true);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

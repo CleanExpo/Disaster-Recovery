@@ -9,6 +9,7 @@
  */
 
 import { z } from 'zod';
+import { isCalendarDay } from '../local-time';
 import { phoneSchema } from './phone';
 
 // ----- Claim submission (user-facing intake) -----
@@ -39,12 +40,19 @@ export const claimSubmitSchema = z.object({
   damageTypes: z.array(z.string().max(100)).min(1).max(20),
   damageDescription: z.string().min(1).max(5000),
   // The form asks for these, so they have to reach the contractor. An answer left blank arrives as ''.
-  damageDate: z.string().max(40).optional(),
+  damageDate: z
+    .string()
+    .refine((day) => day === '' || isCalendarDay(day))
+    .optional(),
   affectedAreas: z.string().max(2000).optional(),
   hazards: z.array(z.string().max(100)).max(20).optional(),
   urgencyLevel: z.enum(['emergency', 'urgent', 'standard']).default('standard'),
   hasInsurance: z.boolean().optional(),
-  excessAmount: z.string().max(50).optional(),
+  // Dollars and cents, as the form's number box gives them.
+  excessAmount: z
+    .string()
+    .regex(/^(\d{1,9}(\.\d{1,2})?)?$/)
+    .optional(),
   assessorDetails: z.string().max(1000).optional(),
   authorizePropertyAccess: z.boolean().optional(),
   authorizeInsuranceLiaison: z.boolean().optional(),

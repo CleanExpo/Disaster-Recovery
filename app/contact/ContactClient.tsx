@@ -426,8 +426,8 @@ function ModernContactPageOriginal() {
                     </div>
 
                     <p className="text-sm text-gray-300">
-                      This tells us which requests to pass on first. We email you a copy that says
-                      when to expect contact.
+                      This tells us which requests to pass on first. We email you a reference for your
+                      request.
                     </p>
 
                     {/* Message Field */}
@@ -557,13 +557,14 @@ function ModernContactPageOriginal() {
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">1.</span>
                       <span className="text-gray-300">
-                        We read your request and match it to an IICRC-certified contractor
+                        We read your request and reply to you
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">2.</span>
                       <span className="text-gray-300">
-                        The contractor contacts you to arrange a visit
+                        If you need work done, an IICRC-certified contractor contacts you to arrange a
+                        visit
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
