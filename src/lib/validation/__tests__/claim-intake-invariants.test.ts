@@ -44,15 +44,31 @@ describe('claimSubmitSchema — audit invariants', () => {
     }
   });
 
-  // The `phone` field on `claimSubmitSchema` is currently a generic
-  // `z.string().min(6).max(20)` — no AU mobile regex. A strict
-  // `04XXXXXXXX` / `+614XXXXXXXX` invariant would require a source
-  // change (regex on the schema). Skip until that lands.
-  it.skip('AU mobile validation accepts 04XXXXXXXX and +614XXXXXXXX, rejects bad shapes', () => {
-    // Pending: tighten `claimSubmitSchema.phone` to a regex such as
-    // /^(?:\+614|04)\d{8}$/ (with optional spacing). Currently the
-    // schema accepts any 6-20 char string, so this test would not
-    // characterise the live behaviour without modifying the source.
+  // Every shape is covered in phone.test.ts; this proves a claim uses that rule.
+  it('accepts numbers someone could ring back and refuses the rest', () => {
+    for (const good of ['0412345678', '+61 412 345 678', '(07) 3333 4444', '021 123 4567']) {
+      expect(claimSubmitSchema.safeParse({ ...validClaim, phone: good }).success, good).toBe(true);
+    }
+    for (const bad of ['123456', 'call me', '04123']) {
+      expect(claimSubmitSchema.safeParse({ ...validClaim, phone: bad }).success, bad).toBe(false);
+    }
+  });
+
+  it('keeps every answer the form asks for, and takes the ones left blank', () => {
+    const answers = {
+      preferredContact: 'phone',
+      propertyType: 'house',
+      damageDate: '2026-12-19',
+      affectedAreas: '',
+      hazards: ['Standing water'],
+      hasInsurance: true,
+      excessAmount: '750',
+      assessorDetails: '',
+      authorizePropertyAccess: true,
+      authorizeInsuranceLiaison: false,
+      authorizeWorkCommencement: false,
+    };
+    expect(claimSubmitSchema.parse({ ...validClaim, ...answers })).toMatchObject(answers);
   });
 
   // No contractor application Zod schema exists in
