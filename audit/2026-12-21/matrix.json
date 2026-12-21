@@ -1,0 +1,1864 @@
+{
+  "format": 2,
+  "product": "Disaster Recovery",
+  "environment": "local",
+  "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+  "deployment_source": "not a deployment: local production build of this commit on the MacBook, with a throwaway Postgres 16 and a stand-in for the email provider",
+  "verifiers": [
+    "claude",
+    "codex"
+  ],
+  "cells": [
+    {
+      "id": "J1-homeowner-desktop-happy",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-desktop-happy.jpg"
+          ],
+          "note": "The confirmation and claim ID are readable below the repeated header, and the test verified one claim with every answer and both emails after a double press."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-tablet-happy",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-tablet-happy.jpg"
+          ],
+          "note": "The confirmation and claim ID are readable below the repeated header, and the test verified one claim with every answer and both emails after a double press."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-phone-happy",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-phone-happy.jpg"
+          ],
+          "note": "The confirmation and claim ID are readable below the repeated header, and the test verified one claim with every answer and both emails after a double press."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-desktop-invalid",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-desktop-invalid.jpg"
+          ],
+          "note": "The warning gives a valid phone example, and the test checked that entering 12 kept every answer and saved no claim."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-tablet-invalid",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-tablet-invalid.jpg"
+          ],
+          "note": "The warning gives a valid phone example, and the test checked that entering 12 kept every answer and saved no claim."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-phone-invalid",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-phone-invalid.jpg"
+          ],
+          "note": "The phone shows the complete correction and example number, and the test checked that 12 and the other answers remained further down with no claim saved."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-desktop-unexpected",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-desktop-unexpected.jpg"
+          ],
+          "note": "The picture shows the successful retry and claim ID, and the test checked the visible failure notice, no initial save, every retained answer and one complete claim after retry."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-tablet-unexpected",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-tablet-unexpected.jpg"
+          ],
+          "note": "The picture shows the successful retry and claim ID, and the test checked the visible failure notice, no initial save, every retained answer and one complete claim after retry."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-phone-unexpected",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J1-homeowner-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J1-homeowner-phone-unexpected.jpg"
+          ],
+          "note": "The picture shows the successful retry and claim ID, and the test checked the visible failure notice, no initial save, every retained answer and one complete claim after retry."
+        }
+      }
+    },
+    {
+      "id": "J1-homeowner-all-persistence",
+      "journey": "J1 lodge a claim",
+      "role": "homeowner",
+      "device": "*",
+      "case": "persistence",
+      "na": "a lodged claim is followed on its own page, which is J2"
+    },
+    {
+      "id": "J2-homeowner-desktop-happy",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-desktop-happy.jpg"
+          ],
+          "note": "The tracker shows 13% with only Claim received highlighted, and the test matched the saved details and checked all eight stages for completion marks."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-tablet-happy",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-tablet-happy.jpg"
+          ],
+          "note": "The tracker shows 13% with only Claim received highlighted, and the test matched the saved details and checked all eight stages for completion marks."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-phone-happy",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-phone-happy.jpg"
+          ],
+          "note": "The tracker shows 13% with only Claim received highlighted, and the test matched the saved details and checked all eight stages for completion marks."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-desktop-invalid",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-desktop-invalid.jpg"
+          ],
+          "note": "The page explains where to check the missing claim ID, and the test followed Lodge a claim to the claim form."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-tablet-invalid",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-tablet-invalid.jpg"
+          ],
+          "note": "The page explains where to check the missing claim ID, and the test followed Lodge a claim to the claim form."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-phone-invalid",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-phone-invalid.jpg"
+          ],
+          "note": "The page explains where to check the missing claim ID, and the test followed Lodge a claim to the claim form."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-desktop-unexpected",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-desktop-unexpected.jpg"
+          ],
+          "note": "The network message and Try again button are clear, and the test interrupted the first request and verified that retrying loaded the same saved claim."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-tablet-unexpected",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-tablet-unexpected.jpg"
+          ],
+          "note": "The network message and Try again button are clear, and the test interrupted the first request and verified that retrying loaded the same saved claim."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-phone-unexpected",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-phone-unexpected.jpg"
+          ],
+          "note": "The network message and Try again button are clear, and the test interrupted the first request and verified that retrying loaded the same saved claim."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-desktop-persistence",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-desktop-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-desktop-persistence.jpg"
+          ],
+          "note": "The refreshed tracker shows the submitted claim, and the test matched its ID, details and progress across two devices and a reload against one saved claim."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-tablet-persistence",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-tablet-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-tablet-persistence.jpg"
+          ],
+          "note": "The refreshed tracker shows the submitted claim, and the test matched its ID, details and progress across two devices and a reload against one saved claim."
+        }
+      }
+    },
+    {
+      "id": "J2-homeowner-phone-persistence",
+      "journey": "J2 follow a claim",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J2-homeowner-phone-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J2-homeowner-phone-persistence.jpg"
+          ],
+          "note": "The refreshed tracker shows the submitted claim, and the test matched its ID, details and progress across two devices and a reload against one saved claim."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-desktop-happy",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-desktop-happy.jpg"
+          ],
+          "note": "The receipt is clear and the fainter Submit Another Request label is still readable, while the test verified one exact enquiry and a matching visitor email after a double press."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-tablet-happy",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-tablet-happy.jpg"
+          ],
+          "note": "The receipt and Submit Another Request label are readable, and the test verified that a double press saved one enquiry as written and the visitor received a matching email."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-phone-happy",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-phone-happy.jpg"
+          ],
+          "note": "The phone shows the receipt and all three words of Submit Another Request near the bottom, and the test verified one exact enquiry and a matching visitor email after a double press."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-desktop-invalid",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-desktop-invalid.jpg"
+          ],
+          "note": "The warning shows a valid phone example above the form containing 12, and the test found no saved enquiry."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-tablet-invalid",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-tablet-invalid.jpg"
+          ],
+          "note": "The warning shows a valid phone example above the form containing 12, and the test found no saved enquiry."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-phone-invalid",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-phone-invalid.jpg"
+          ],
+          "note": "The phone shows the full two-line warning and 12 in the phone field, and the test verified that no enquiry was saved."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-desktop-unexpected",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-desktop-unexpected.jpg"
+          ],
+          "note": "The retry receipt and Submit Another Request label are readable, and the test verified the unsaved warning, retained answers and one matching enquiry on retry."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-tablet-unexpected",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-tablet-unexpected.jpg"
+          ],
+          "note": "The retry receipt and Submit Another Request label are readable, and the test verified the unsaved warning, retained answers and one matching enquiry on retry."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-phone-unexpected",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4222",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J3-visitor-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J3-visitor-phone-unexpected.jpg"
+          ],
+          "note": "The phone shows the retry receipt and complete Submit Another Request label at the bottom, and the test checked the earlier warning, retained answers and single saved enquiry."
+        }
+      }
+    },
+    {
+      "id": "J3-visitor-all-persistence",
+      "journey": "J3 contact us",
+      "role": "visitor",
+      "device": "*",
+      "case": "persistence",
+      "na": "an enquiry has no page to come back to"
+    },
+    {
+      "id": "J4-visitor-desktop-happy",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-desktop-happy.jpg"
+          ],
+          "note": "The receipt says the requested time is still unconfirmed, and the test matched the choices and reference to one pending booking after a double press."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-tablet-happy",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-tablet-happy.jpg"
+          ],
+          "note": "The receipt says the requested time is still unconfirmed, and the test matched the choices and reference to one pending booking after a double press."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-phone-happy",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-phone-happy.jpg"
+          ],
+          "note": "The receipt says the requested time is still unconfirmed, and the test matched the choices and reference to one pending booking after a double press."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-desktop-invalid",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-desktop-invalid.jpg"
+          ],
+          "note": "The final step shows a clear phone correction with an example, and the test entered 12 on the previous step and verified that no booking was saved."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-tablet-invalid",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-tablet-invalid.jpg"
+          ],
+          "note": "The final step shows a clear phone correction with an example, and the test entered 12 on the previous step and verified that no booking was saved."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-phone-invalid",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-phone-invalid.jpg"
+          ],
+          "note": "The final step shows a clear phone correction with an example, and the test entered 12 on the previous step and verified that no booking was saved."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-desktop-unexpected",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-desktop-unexpected.jpg"
+          ],
+          "note": "The picture shows the request received after retry, and the test checked the unsaved warning, no initial booking, retained choices across all four steps and one matching pending booking."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-tablet-unexpected",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-tablet-unexpected.jpg"
+          ],
+          "note": "The picture shows the request received after retry, and the test checked the unsaved warning, no initial booking, retained choices across all four steps and one matching pending booking."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-phone-unexpected",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4217",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J4-visitor-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J4-visitor-phone-unexpected.jpg"
+          ],
+          "note": "The picture shows the request received after retry, and the test checked the unsaved warning, no initial booking, retained choices across all four steps and one matching pending booking."
+        }
+      }
+    },
+    {
+      "id": "J4-visitor-all-persistence",
+      "journey": "J4 book a visit",
+      "role": "visitor",
+      "device": "*",
+      "case": "persistence",
+      "na": "a request has no page to come back to"
+    },
+    {
+      "id": "J5-homeowner-desktop-happy",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-desktop-happy.jpg"
+          ],
+          "note": "The account page shows the expected profile, and the test verified one account after a double press, confirmation through the emailed link and successful sign-in."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-tablet-happy",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-tablet-happy.jpg"
+          ],
+          "note": "The account page shows the expected profile, and the test verified one account after a double press, confirmation through the emailed link and successful sign-in."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-phone-happy",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-phone-happy.jpg"
+          ],
+          "note": "The phone shows Morgan Lake on the account page, and the test checked one account after a double press, email verification and the full profile after sign-in."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-desktop-invalid",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-desktop-invalid.jpg"
+          ],
+          "note": "The picture shows the wrong-password refusal, and the test also checked the visible password mismatch warning, no account from that attempt and redirection to sign-in while signed out."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-tablet-invalid",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-tablet-invalid.jpg"
+          ],
+          "note": "The picture shows the wrong-password refusal, and the test also checked the visible password mismatch warning, no account from that attempt and redirection to sign-in while signed out."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-phone-invalid",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-phone-invalid.jpg"
+          ],
+          "note": "The picture shows the wrong-password refusal, and the test also checked the visible password mismatch warning, no account from that attempt and redirection to sign-in while signed out."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-desktop-unexpected",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-desktop-unexpected.jpg"
+          ],
+          "note": "The form clearly says account creation failed, and the test checked that the name and full email stayed in place and the retry created one account with a verification email."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-tablet-unexpected",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-tablet-unexpected.jpg"
+          ],
+          "note": "The form clearly says account creation failed, and the test checked that the name and full email stayed in place and the retry created one account with a verification email."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-phone-unexpected",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-phone-unexpected.jpg"
+          ],
+          "note": "The form clearly says account creation failed, and the test checked that the name and full email stayed in place and the retry created one account with a verification email."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-desktop-persistence",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-desktop-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-desktop-persistence.jpg"
+          ],
+          "note": "The picture shows the profile after signing back in, and the test verified sign-out, redirection to sign-in and the same email and account ID on both visits."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-tablet-persistence",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-tablet-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-tablet-persistence.jpg"
+          ],
+          "note": "The picture shows the profile after signing back in, and the test verified sign-out, redirection to sign-in and the same email and account ID on both visits."
+        }
+      }
+    },
+    {
+      "id": "J5-homeowner-phone-persistence",
+      "journey": "J5 open an account and sign in",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "persistence",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J5-homeowner-phone-persistence.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J5-homeowner-phone-persistence.jpg"
+          ],
+          "note": "The phone shows Morgan Lake above the profile details, and the test verified sign-out and matched the full email and account ID after signing back in with the same password."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-desktop-happy",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-desktop-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-desktop-happy.jpg"
+          ],
+          "note": "The picture shows the refusal to reuse the emailed link, and the test verified the first reset worked, the old password failed and the new one opened the same account."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-tablet-happy",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-tablet-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-tablet-happy.jpg"
+          ],
+          "note": "The picture shows the refusal to reuse the emailed link, and the test verified the first reset worked, the old password failed and the new one opened the same account."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-phone-happy",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "happy",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-phone-happy.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-phone-happy.jpg"
+          ],
+          "note": "The picture shows the refusal to reuse the emailed link, and the test verified the first reset worked, the old password failed and the new one opened the same account."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-desktop-invalid",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-desktop-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-desktop-invalid.jpg"
+          ],
+          "note": "The picture explains that the made-up link cannot be used and offers a replacement, and the test verified identical notices for both addresses with mail only for the registered one."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-tablet-invalid",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-tablet-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-tablet-invalid.jpg"
+          ],
+          "note": "The picture explains that the made-up link cannot be used and offers a replacement, and the test verified identical notices for both addresses with mail only for the registered one."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-phone-invalid",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "invalid",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-phone-invalid.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-phone-invalid.jpg"
+          ],
+          "note": "The picture explains that the made-up link cannot be used and offers a replacement, and the test verified identical notices for both addresses with mail only for the registered one."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-desktop-unexpected",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "desktop",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-desktop-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-desktop-unexpected.jpg"
+          ],
+          "note": "The form clearly says the reset link could not be sent, and the test checked for a false success message and found no reset email during the outage."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-tablet-unexpected",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "tablet",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-tablet-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-tablet-unexpected.jpg"
+          ],
+          "note": "The form clearly says the reset link could not be sent, and the test checked for a false success message and found no reset email during the outage."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-phone-unexpected",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "phone",
+      "case": "unexpected",
+      "linear": "UNI-4216",
+      "runs": {
+        "claude": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/claude/J6-homeowner-phone-unexpected.jpg"
+          ]
+        },
+        "codex": {
+          "result": "PASS",
+          "commit": "1eb409ab9fca66b9833a90779058baa908946b27",
+          "evidence": [
+            "evidence/codex/J6-homeowner-phone-unexpected.jpg"
+          ],
+          "note": "The form clearly says the reset link could not be sent, and the test checked for a false success message and found no reset email during the outage."
+        }
+      }
+    },
+    {
+      "id": "J6-homeowner-all-persistence",
+      "journey": "J6 reset a forgotten password",
+      "role": "homeowner",
+      "device": "*",
+      "case": "persistence",
+      "na": "the link works once, and the new sign-in is part of the happy case"
+    }
+  ],
+  "defects": [
+    {
+      "id": "UNI-4217",
+      "severity": "P0",
+      "title": "Contact and booking routes refused every real phone number",
+      "status": "fixed",
+      "fixed_by": "claude",
+      "verified_by": "codex",
+      "regression_test": "src/lib/validation/__tests__/phone.test.ts"
+    },
+    {
+      "id": "UNI-4222",
+      "severity": "P0",
+      "title": "On a phone the contact page was covered by its submit button's background",
+      "status": "fixed",
+      "fixed_by": "claude",
+      "verified_by": "codex",
+      "regression_test": "src/lib/__tests__/phone-layers.test.ts"
+    },
+    {
+      "id": "UNI-4223",
+      "severity": "P1",
+      "title": "Compliance ledger entries for claims, enquiries and bookings were not stored",
+      "status": "fixed",
+      "fixed_by": "claude",
+      "verified_by": "codex",
+      "regression_test": "src/lib/compliance/__tests__/events-correlation.test.ts"
+    },
+    {
+      "id": "UNI-4225",
+      "severity": "P1",
+      "title": "Booking, claim and password forms showed success or times that were not real, and dropped answers",
+      "status": "fixed",
+      "fixed_by": "claude",
+      "verified_by": "codex",
+      "regression_test": "tests/e2e/journeys/public.spec.ts"
+    },
+    {
+      "id": "UNI-4226",
+      "severity": "P1",
+      "title": "Unreadable text, progress shown before it happened, dropped agreements, another incident's details",
+      "status": "fixed",
+      "fixed_by": "claude",
+      "verified_by": "codex",
+      "regression_test": "src/lib/__tests__/readable-text.test.ts"
+    }
+  ],
+  "disagreements": [
+    {
+      "cell": "J1-homeowner-desktop-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J1-homeowner-tablet-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J1-homeowner-phone-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J1-homeowner-desktop-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J1-homeowner-tablet-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J1-homeowner-phone-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The four agreements a claim asks for were not stored.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The four agreements a claim asks for were not stored. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-desktop-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "A booking was shown as confirmed before anyone had accepted it.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: A booking was shown as confirmed before anyone had accepted it. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-tablet-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "A booking was shown as confirmed before anyone had accepted it.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: A booking was shown as confirmed before anyone had accepted it. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-phone-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "A booking was shown as confirmed before anyone had accepted it.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: A booking was shown as confirmed before anyone had accepted it. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-desktop-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The damage range a person chose was dropped.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The damage range a person chose was dropped. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-tablet-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The damage range a person chose was dropped.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The damage range a person chose was dropped. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-phone-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The damage range a person chose was dropped.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The damage range a person chose was dropped. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-desktop-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-tablet-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-phone-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-desktop-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-tablet-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J6-homeowner-phone-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 1,
+      "reason": "The messages did not say what the person needed to do.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The messages did not say what the person needed to do. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J3-visitor-desktop-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "Text on the contact page could not be read on a computer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: Text on the contact page could not be read on a computer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J3-visitor-desktop-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "Text on the contact page could not be read on a computer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: Text on the contact page could not be read on a computer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J3-visitor-desktop-unexpected",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "Text on the contact page could not be read on a computer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: Text on the contact page could not be read on a computer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-desktop-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The Insurance Provider box looked blank although it held an answer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The Insurance Provider box looked blank although it held an answer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-tablet-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The Insurance Provider box looked blank although it held an answer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The Insurance Provider box looked blank although it held an answer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J4-visitor-phone-invalid",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The Insurance Provider box looked blank although it held an answer.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The Insurance Provider box looked blank although it held an answer. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-desktop-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-tablet-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-phone-happy",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-desktop-persistence",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-tablet-persistence",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    },
+    {
+      "cell": "J5-homeowner-phone-persistence",
+      "claude": "PASS",
+      "codex": "FAIL",
+      "round": 2,
+      "reason": "The chosen filter or the account menu could not be read.",
+      "resolved_by": "Codex's unchanged test re-run at the final commit, recorded in the cell",
+      "outcome": "Codex was right: The chosen filter or the account menu could not be read. Fixed (UNI-4226)."
+    }
+  ]
+}
