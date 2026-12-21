@@ -26,10 +26,10 @@ NOT PROVEN
 ```
 
 60 of 60 cells passed by both auditors, from 0. The remaining problem is that this was a local run. The cells were walked on
-`1eb409ab`, the last code commit. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
+`a6dcc8cb`, the last code commit. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
 was right each time (`disagreements.md`).
 
-Other checks on `1eb409ab`: type-check and lint clean, unit tests 1,112 passed and 2 skipped, and 120 browser checks passed
+Other checks on `a6dcc8cb`: type-check and lint clean, unit tests 1,233 passed and 2 skipped, and 120 browser checks passed
 (Claude's journeys, plus the words on ten pages measured for readability, at three sizes).
 
 What was real in this run: the production build, a real Postgres 16, the real API and a real browser at three sizes. What was
@@ -52,16 +52,8 @@ a stand-in: the email provider.
 | UNI-4226 | P1 | The four agreements a claim asks for, and the damage range on a booking, were dropped. | fixed |
 | UNI-4226 | P1 | A claim could show the details of another of the same person's incidents. | fixed |
 | UNI-4226 | P2 | When a list could not be read, the account page said "No claims yet". One incident could be listed twice. A booking could be made for a time already past. | fixed |
-| UNI-4226 | P2 | The button that starts another request on the contact page was green on near-black. | fixed |
-| UNI-4216 | P1 | A booking could be saved for a time that does not exist (30 February, or the hour daylight saving skips). An odd damage estimate became an unrelated dollar amount. | fixed |
-| UNI-4216 | P1 | The booking receipt could show a different time from the one saved, if the person went back while it was sending. | fixed |
-| UNI-4216 | P1 | Insurance answers were sent and saved after the person had unticked insurance. | fixed |
-| UNI-4216 | P1 | "Password updated" showed for anyone who opened that address, with no password changed. | fixed |
-| UNI-4216 | P2 | Names and messages made only of spaces were accepted, two bookings in the same instant shared a reference, and a New Zealand claim was given an Australian state's contacts. | fixed |
-
-The last five rows came from an independent fault sweep of the finished branch: 8 serious points and 31 smaller ones. Two of
-the 8 were in the tests: one that could not fail, and one that could have been pointed at a database on another machine. All 8
-and 9 of the smaller ones are fixed, each with a test seen to fail first. Both auditors then walked every cell again.
+| UNI-4225 | P1 | A claim saved on the device to send later was not checked first. If the server then refused it, the draft was already gone. | fixed |
+| UNI-4226 | P1 | A booking at Broken Hill, Lord Howe Island, Norfolk Island, Eucla, the Chatham Islands, Christmas Island or the Cocos Islands was stored at the wrong time. | fixed |
 
 Kind table (repeated-finding rule):
 
@@ -69,10 +61,14 @@ Kind table (repeated-finding rule):
 | --- | --- |
 | Each form had its own idea of a valid phone number | One owner, `src/lib/validation/phone.ts`, used by every form and route here. |
 | Refusals in server words | One owner, `src/lib/validation/please-check.ts`, turns a refusal into a sentence that names the box as the page does. |
-| Success shown without proof | A form says "received" only when the server returned the id of the saved record. |
-| A form sent twice | Each form holds a lock from the first press until the answer. |
+| Success shown without proof | One rule, `src/lib/validation/receipt.ts`: the server said it was saved and gave the id of the record. The claim, booking and contact forms and the queue all use it. |
+| A form sent twice, or changed while it is being sent | Each form holds a lock from the first press until the answer, and nothing on it can be changed in that time. |
 | Phone styles that change the meaning of a layout class | The rule is gone, and `phone-layers.test.ts` refuses its return in any sheet every page loads. |
 | Text no one can read | Pages in `app/` now get the styles they ask for (the settings did not scan that folder). No shared sheet may colour a box or a blurred panel: `readable-text.test.ts`. Every journey, and every word on ten pages, is also measured in the browser. |
+| An answer accepted on the page that the server will refuse | One version of a claim is checked with the server's own schema before it is sent, saved or cleared. Box lengths come from the same schema. A refused claim becomes the ordinary draft, so there is one way to save, send and queue a claim. |
+| An accepted claim still on offer to be corrected | One function takes a claim out of every part of the queue, and nothing brings it back. A receipt stands whatever message comes after it. The draft names the claim it replaces. |
+| A clock guessed from the state alone | One function gives the clock from state and postcode, and a test holds it to every zone the IANA database lists for Australia, its territories and New Zealand. Where a postcode has more than one, the page asks. |
+| One person's claim shown to the next person on the same device | A refused claim shows no details until the email address or phone number on it is given. |
 | Progress shown before it happened | A step is shown only from the record of that step. A booking is always a request until someone accepts it. |
 
 ## Found and not fixed here
@@ -83,14 +79,16 @@ Kind table (repeated-finding rule):
 | UNI-4219 | Some screens call routes that do not exist. |
 | UNI-4220 | When the reply to a saved form is lost, sending it again saves a second copy. |
 | UNI-4221 | Response times and other statements with no evidence behind them, and photos that stay on the device. The claim page now says so about photos. |
-| UNI-4227 | The search page lists made-up services, a made-up contractor, ratings and response times. |
+| UNI-4235 | Smaller points from the second sweep: checks on blank answers, wording after a failed email, phone numbers written as +61 1300, and others. |
 | UNI-4226 | The booking form lets a person pick a past time before the server refuses it. The version of the wording agreed to on a claim is not stored. |
-| UNI-4228 | The smaller points from the fault sweep, most of them already on main. |
 
 ## Limits of this run
 
+- Two of the three Chatham Islands postcodes (8016 and 8944) come from unofficial lists, not NZ Post.
+- Saving a claim to send later is behind a setting that is off by default. It is covered by unit tests, not by the browser journeys.
 - It covers six journeys on 11 pages. `INVENTORY.md` lists what was not walked.
 - The outage is made by the database refusing the row, not by switching the database off.
+- The check that refuses a database holding someone's tables is proven by unit tests only. It was not tried on a real one.
 
 ## Blockers
 
