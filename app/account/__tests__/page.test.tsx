@@ -58,3 +58,32 @@ it('still shows the claims it could read', async () => {
   expect(page).toContain('Claim abcdefgh');
   expect(page).toMatch(/could not load all of your claims/i);
 });
+
+it('lists one incident once, with the reference the customer was given and its current status', async () => {
+  const createdAt = new Date();
+  claims.mockResolvedValue([
+    { id: 'insurance-1', claimNumber: null, status: 'COMPLETED', createdAt, damageDescription: '' },
+    {
+      id: 'insurance-2',
+      claimNumber: 'IAG-7',
+      status: 'SUBMITTED',
+      createdAt,
+      damageDescription: '',
+    },
+  ]);
+  enquiries.mockResolvedValue([
+    {
+      id: 'cm0000000000000000abcdefgh',
+      source: 'public_claim_submit',
+      responded: false,
+      message: 'Burst pipe',
+      metadata: JSON.stringify({ payload: {}, insuranceClaimAuId: 'insurance-1' }),
+      createdAt,
+    },
+  ]);
+  const page = await show();
+  expect(page).toContain('Claim abcdefgh');
+  expect(page).toContain('IAG-7');
+  expect(page).not.toContain('nsurance-1');
+  expect(page).toMatch(/completed/i);
+});
