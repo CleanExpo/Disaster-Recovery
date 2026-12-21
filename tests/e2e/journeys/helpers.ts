@@ -229,6 +229,12 @@ export async function evidence(page: Page, cell: string) {
   // Entrance animations fade text in, so the screen has a moment to settle.
   await expect.poll(() => unreadable(page), { timeout: 10_000 }).toEqual([]);
   const dir = process.env.AUDIT_EVIDENCE_DIR;
+  // The check above hides the words for a moment. Buttons fade theirs back in, so the picture waits for the end.
   if (dir)
-    await page.screenshot({ path: path.join(dir, `${cell}.jpg`), type: 'jpeg', quality: 60 });
+    await page.screenshot({
+      path: path.join(dir, `${cell}.jpg`),
+      type: 'jpeg',
+      quality: 60,
+      animations: 'disabled',
+    });
 }
