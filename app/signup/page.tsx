@@ -1,7 +1,7 @@
 'use client';
 
 import { AntigravityNavbar, AntigravityFooter } from '@/components/antigravity';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
@@ -21,20 +21,23 @@ function SignupForm() {
   });
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  // State changes too late to stop a second press in the same instant.
+  const sending = useRef(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
+    if (sending.current) return;
     setError('');
 
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
-      setIsLoading(false);
       return;
     }
 
+    sending.current = true;
+    setIsLoading(true);
     try {
       const response = await fetch('/api/auth/signup', {
         method: 'POST',
@@ -64,6 +67,7 @@ function SignupForm() {
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'An error occurred. Please try again.');
     } finally {
+      sending.current = false;
       setIsLoading(false);
     }
   };

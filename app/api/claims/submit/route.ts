@@ -1,12 +1,13 @@
 import { writeEnquiryFromClaimBody } from '@/lib/claims/enquiry-fallback';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
+import { pleaseCheck } from '@/lib/validation/please-check';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
 import { getCallerIdentity } from '@/lib/auth/require-session';
 import { encrypt, decrypt, isConfigured } from '@/lib/encryption';
 import { dispatchClaimStatusNotification } from '@/lib/notifications';
 import { rateLimit } from '@/lib/rate-limit';
-import { sendEmail } from '@/lib/email';
+import { sendEmail, emailTemplates } from '@/lib/email';
 import { generateClaimSupportPackEmail } from '@/lib/claim-support-pack';
 import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
@@ -302,7 +303,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Invalid request',
+          error: pleaseCheck(parsed.error),
           details: parsed.error.issues,
         },
         { status: 400 },
@@ -513,6 +514,25 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    // Tell staff, or nobody knows a claim is waiting. The claim is saved whatever happens here.
+    try {
+      const staff = process.env.CLAIM_NOTIFICATION_EMAIL;
+      const told = staff
+        ? await sendEmail(staff, emailTemplates.claimNotification({ ...body, id: trackClaim.id }))
+        : false;
+      if (!told) {
+        log.error('staff were not told about a new claim', {
+          claim_id: trackClaim.id,
+          reason: staff ? 'email not sent' : 'CLAIM_NOTIFICATION_EMAIL is not set',
+        });
+      }
+    } catch (noticeError) {
+      log.error('staff were not told about a new claim', {
+        claim_id: trackClaim.id,
+        reason: noticeError instanceof Error ? noticeError.message : String(noticeError),
+      });
+    }
+
     // Send Claim Support Pack email (non-blocking — failures don't block the claim)
     try {
       const supportPackEmail = generateClaimSupportPackEmail({
@@ -569,8 +589,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Failed to process claim',
-        message: 'Please contact support',
+        error:
+          'We could not save your claim right now. Your answers are still here, so please try again in a few minutes.',
       },
       { status: 500 },
     );
@@ -696,7 +716,7 @@ export async function GET(request: NextRequest) {
       {
         success: false,
         error: 'Failed to fetch claim',
-        message: 'Please contact support',
+        message: 'We could not load your claim right now. Please try again in a few minutes.',
         code: 'CLAIM_FETCH_FAILED',
       },
       { status: 500 },

@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { randomUUID, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
@@ -50,14 +50,18 @@ export async function POST(req: Request) {
       'https://disasterrecovery.com.au';
     const verifyUrl = `${appUrl}/verify-email?token=${encodeURIComponent(verifyToken)}`;
 
-    // Non-blocking — account creation is the source of truth
-    sendEmail(
-      normalisedEmail,
-      emailTemplates.clientEmailVerification(name || 'there', verifyUrl),
-    ).catch(() => {
-      log.warn('signup verification email failed (non-critical)', {
-        email_hash: hashIdentifier(normalisedEmail),
-      });
+    // Non-blocking — account creation is the source of truth. after() keeps the function alive
+    // until the email has gone; a bare promise can be frozen with it when the reply is sent.
+    after(async () => {
+      const sent = await sendEmail(
+        normalisedEmail,
+        emailTemplates.clientEmailVerification(name || 'there', verifyUrl),
+      );
+      if (!sent) {
+        log.warn('signup verification email failed (non-critical)', {
+          email_hash: hashIdentifier(normalisedEmail),
+        });
+      }
     });
 
     await logComplianceEvent({
@@ -93,6 +97,9 @@ export async function POST(req: Request) {
       tags: { route: '/api/auth/signup' },
       extra: { requestId: log.requestId },
     });
-    return NextResponse.json({ error: 'Failed to create user' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'We could not create your account. Please try again in a few minutes.' },
+      { status: 500 },
+    );
   }
 }

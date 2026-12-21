@@ -3,8 +3,9 @@
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { trackLead } from '@/lib/analytics/track';
+import { bringIntoView } from '@/lib/bring-into-view';
 // D5 perf: lazy-loaded motion runtime (LazyMotion + domAnimation + m).
 import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion';
 import {
@@ -31,6 +32,8 @@ function ModernContactPageOriginal() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Two presses in the same instant both see isSubmitting as false.
+  const sending = useRef(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeField, setActiveField] = useState<string | null>(null);
@@ -84,6 +87,8 @@ function ModernContactPageOriginal() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     setIsSubmitting(true);
     setError(null); // Clear any previous errors
 
@@ -107,15 +112,12 @@ function ModernContactPageOriginal() {
                   : formData.service.toLowerCase().includes('biohazard')
                     ? 'biohazard'
                     : 'other',
-          propertyType: 'residential',
-          hasInsurance: true,
-          preferredContact: 'both',
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (data.success) {
+      if (response.ok && data?.success && data.submissionId) {
         setSubmitted(true);
         trackLead({
           content_name: 'contact_form',
@@ -128,13 +130,14 @@ function ModernContactPageOriginal() {
           localStorage.setItem('lastSubmissionId', data.submissionId);
         }
       } else {
-        console.error('Submission failed:', data.message);
-        setError(`Error: ${data.message}. Please try again or Use Our Online Form`);
+        setError(
+          data?.message ?? 'Your request was not sent. Your answers are still here, so please try again.',
+        );
       }
-    } catch (error) {
-      console.error('Network error:', error);
-      setError('Network error. Please check your connection or Use Our Online Form');
+    } catch {
+      setError('Your request was not sent. Please check your connection and try again.');
     } finally {
+      sending.current = false;
       setIsSubmitting(false);
     }
   };
@@ -261,6 +264,7 @@ function ModernContactPageOriginal() {
                   {/* Error Message */}
                   {error && (
                     <m.div
+                      ref={bringIntoView}
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="error bg-red-500/20 border border-red-500/30 rounded-xl p-4 mb-6"
@@ -515,6 +519,7 @@ function ModernContactPageOriginal() {
                   </m.div>
 
                   <m.h2
+                    ref={bringIntoView}
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3 }}
@@ -531,7 +536,7 @@ function ModernContactPageOriginal() {
                     transition={{ delay: 0.4 }}
                     className="text-xl text-gray-300 mb-8"
                   >
-                    Our emergency response team will contact you within minutes.
+                    We will contact you using the details you gave us.
                   </m.p>
 
                   <m.div
@@ -544,18 +549,18 @@ function ModernContactPageOriginal() {
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">1.</span>
                       <span className="text-gray-300">
-                        Immediate phone call from our dispatch team
+                        We read your request and match it to an IICRC-certified contractor
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">2.</span>
                       <span className="text-gray-300">
-                        Emergency crew dispatched to your location
+                        The contractor contacts you to arrange a visit
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">3.</span>
-                      <span className="text-gray-300">On-site assessment and immediate action</span>
+                      <span className="text-gray-300">They assess the damage on site and quote the work to you directly</span>
                     </div>
                   </m.div>
 

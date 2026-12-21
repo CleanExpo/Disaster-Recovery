@@ -27,6 +27,7 @@ function LoginForm() {
   const [showRegisteredBanner, setShowRegisteredBanner] = useState(
     searchParams.get('registered') === 'true',
   );
+  const [showResetBanner, setShowResetBanner] = useState(searchParams.get('reset') === 'true');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,6 +122,25 @@ function LoginForm() {
           <button
             type="button"
             onClick={() => setShowRegisteredBanner(false)}
+            aria-label="Dismiss"
+            className="min-h-[44px] min-w-[44px] shrink-0 rounded"
+          >
+            <X className="mx-auto h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {showResetBanner && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-4 flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1">Password updated. Please sign in with your new password.</span>
+          <button
+            type="button"
+            onClick={() => setShowResetBanner(false)}
             aria-label="Dismiss"
             className="min-h-[44px] min-w-[44px] shrink-0 rounded"
           >

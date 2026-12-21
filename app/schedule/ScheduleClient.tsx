@@ -2,8 +2,7 @@
 
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   Calendar,
@@ -30,10 +29,18 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { bringIntoView } from '@/lib/bring-into-view';
+import { localDay } from '@/lib/local-time';
+
+const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
+
+/** What the server said about a booking it saved. */
+interface SavedBooking {
+  reference: string;
+}
 
 interface TimeSlot {
   time: string;
-  available: boolean;
   emergency?: boolean;
 }
 
@@ -79,29 +86,31 @@ const services = [
   { id: 'other', label: 'Other Services', icon: '🏗️' },
 ];
 
+// Times to ask for. Nothing here knows a contractor's diary, so none is shown as taken.
 const timeSlots: TimeSlot[] = [
-  { time: '07:00', available: true },
-  { time: '08:00', available: true },
-  { time: '09:00', available: true },
-  { time: '10:00', available: true },
-  { time: '11:00', available: false },
-  { time: '12:00', available: true },
-  { time: '13:00', available: true },
-  { time: '14:00', available: true },
-  { time: '15:00', available: false },
-  { time: '16:00', available: true },
-  { time: '17:00', available: true },
-  { time: '18:00', available: true },
-  { time: 'Emergency', available: true, emergency: true },
+  { time: '07:00' },
+  { time: '08:00' },
+  { time: '09:00' },
+  { time: '10:00' },
+  { time: '11:00' },
+  { time: '12:00' },
+  { time: '13:00' },
+  { time: '14:00' },
+  { time: '15:00' },
+  { time: '16:00' },
+  { time: '17:00' },
+  { time: '18:00' },
+  { time: 'Emergency', emergency: true },
 ];
 
 function SchedulePageOriginal() {
-  const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // State changes too late to stop a second press in the same instant.
+  const sending = useRef(false);
+  const [saved, setSaved] = useState<SavedBooking | null>(null);
   const [error, setError] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
-  const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>(timeSlots);
 
   // Scroll to top when step changes
   useEffect(() => {
@@ -146,39 +155,10 @@ function SchedulePageOriginal() {
 
   const calendarDates = generateCalendarDates();
 
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString('en-AU', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-    });
-  };
-
-  const isDateAvailable = (date: Date) => {
-    // Simulate availability - weekends have limited slots
-    const dayOfWeek = date.getDay();
-    return dayOfWeek !== 0; // Not available on Sundays
-  };
-
   const handleDateSelect = (date: Date) => {
-    const formattedDate = date.toISOString().split('T')[0];
-    setSelectedDate(formattedDate);
-    setFormData({ ...formData, date: formattedDate });
-
-    // Simulate fetching available slots for selected date
-    // In production, this would be an API call
-    const dayOfWeek = date.getDay();
-    if (dayOfWeek === 6) {
-      // Saturday - limited slots
-      setAvailableSlots(
-        timeSlots.map((slot, idx) => ({
-          ...slot,
-          available: idx < 6 || Boolean(slot.emergency),
-        })),
-      );
-    } else {
-      setAvailableSlots(timeSlots);
-    }
+    const day = localDay(date);
+    setSelectedDate(day);
+    setFormData({ ...formData, date: day });
   };
 
   const handleInputChange = (
@@ -238,24 +218,50 @@ function SchedulePageOriginal() {
       return;
     }
 
+    if (sending.current) return;
+    sending.current = true;
     setIsSubmitting(true);
     setError('');
 
+    const [firstName, ...otherNames] = formData.name.trim().split(/\s+/);
     try {
       const response = await fetch('/api/bookings/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          serviceType: formData.serviceType,
+          urgency: formData.urgency,
+          propertyType: formData.propertyType,
+          estimatedDamage: formData.estimatedValue || undefined,
+          date: formData.date,
+          time: formData.time,
+          firstName,
+          lastName: otherNames.join(' ') || undefined,
+          company: formData.company?.trim() || undefined,
+          email: formData.email.trim(),
+          phone: formData.phone,
+          preferredContact: formData.contactPreference,
+          streetAddress: formData.address.trim(),
+          suburb: formData.suburb.trim(),
+          state: formData.state,
+          postcode: formData.postcode.trim(),
+          hasInsurance: formData.hasInsurance,
+          insuranceProvider: (formData.hasInsurance && formData.insuranceProvider?.trim()) || undefined,
+          additionalNotes: formData.description.trim() || undefined,
+        }),
       });
+      const data = await response.json().catch(() => null);
 
-      if (response.ok) {
-        const data = await response.json();
-        router.push(`/schedule/confirmation?id=${data.bookingId}`);
-      } else {
-        throw new Error('Failed to create booking');
+      // Only a reference proves the booking was saved.
+      if (response.ok && data?.booking?.reference) {
+        setSaved({ reference: data.booking.reference });
+        return;
       }
-    } catch (err) {
-      setError('Failed to submit booking. Please try again.');
+      setError((!response.ok && data?.message) || NOT_SENT);
+    } catch {
+      setError(NOT_SENT);
+    } finally {
+      sending.current = false;
       setIsSubmitting(false);
     }
   };
@@ -289,6 +295,36 @@ function SchedulePageOriginal() {
         return '';
     }
   };
+
+  const preferredTime =
+    formData.time === 'Emergency' ? 'As soon as possible' : `${formData.time}, local time`;
+  const preferredDate = formData.date.split('-').reverse().join('/');
+
+  if (saved) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+        <div className="container mx-auto px-6 py-16 max-w-2xl">
+          <Card className="p-8" role="status">
+            <CheckCircle className="h-10 w-10 text-green-600 mb-4" />
+            <h1 ref={bringIntoView} className="text-3xl font-bold text-gray-900 mb-4">
+              Booking request received
+            </h1>
+            <p className="text-lg text-gray-900 mb-4">
+              Your reference is <strong>{saved.reference}</strong>.
+            </p>
+            <p className="text-gray-700 mb-4">
+              You asked for {preferredDate}, {preferredTime.replace(/^A/, 'a')}. This time is not
+              confirmed yet. An IICRC-certified contractor will contact you to agree on it, does the
+              work, and bills you directly.
+            </p>
+            <Link href="/" className="text-blue-700 underline">
+              Return to the home page
+            </Link>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
@@ -340,7 +376,7 @@ function SchedulePageOriginal() {
       <div className="container mx-auto px-6 py-12">
         <div className="max-w-3xl mx-auto">
           {error && (
-            <Alert className="mb-6 border-red-200 bg-red-50">
+            <Alert ref={bringIntoView} className="mb-6 border-red-200 bg-red-50">
               <AlertCircle className="h-4 w-4 text-red-600" />
               <AlertDescription className="text-red-800">{error}</AlertDescription>
             </Alert>
@@ -468,28 +504,24 @@ function SchedulePageOriginal() {
                 <div className="space-y-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-3">
-                      Select Date *
+                      Preferred Date *
                     </label>
-                    <div className="grid grid-cols-7 gap-2">
+                    <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                       {calendarDates.map((date) => {
-                        const dateStr = date.toISOString().split('T')[0];
-                        const available = isDateAvailable(date);
+                        const dateStr = localDay(date);
                         const isSelected = dateStr === selectedDate;
 
                         return (
                           <button
                             key={dateStr}
                             type="button"
-                            disabled={!available}
                             onClick={() => handleDateSelect(date)}
                             className={`
                               p-3 rounded-lg border text-center transition-all
                               ${
                                 isSelected
                                   ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                  : available
-                                    ? 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
-                                    : 'border-gray-100 bg-gray-50 text-gray-700 cursor-not-allowed'
+                                  : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                               }
                             `}
                           >
@@ -509,25 +541,22 @@ function SchedulePageOriginal() {
                   {selectedDate && (
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-3">
-                        Select Time *
+                        Preferred Time *
                       </label>
                       <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
-                        {availableSlots.map((slot) => (
+                        {timeSlots.map((slot) => (
                           <button
                             key={slot.time}
                             type="button"
-                            disabled={!slot.available}
                             onClick={() => setFormData({ ...formData, time: slot.time })}
                             className={`
                               p-3 rounded-lg border transition-all
                               ${
                                 formData.time === slot.time
                                   ? 'border-blue-500 bg-blue-50'
-                                  : slot.available
-                                    ? slot.emergency
-                                      ? 'border-red-300 hover:border-red-400 bg-red-50'
-                                      : 'border-gray-200 hover:border-gray-300'
-                                    : 'border-gray-100 bg-gray-50 text-gray-700 cursor-not-allowed'
+                                  : slot.emergency
+                                    ? 'border-red-300 hover:border-red-400 bg-red-50'
+                                    : 'border-gray-200 hover:border-gray-300'
                               }
                             `}
                           >
@@ -536,7 +565,9 @@ function SchedulePageOriginal() {
                               <span className="text-sm font-medium">{slot.time}</span>
                             </div>
                             {slot.emergency && (
-                              <Badge className="mt-1 bg-red-100 text-red-800 text-xs">24/7</Badge>
+                              <Badge className="mt-1 bg-red-100 text-red-800 text-xs">
+                                As soon as possible
+                              </Badge>
                             )}
                           </button>
                         ))}
@@ -657,6 +688,7 @@ function SchedulePageOriginal() {
                         <option value="TAS">TAS</option>
                         <option value="ACT">ACT</option>
                         <option value="NT">NT</option>
+                        <option value="NZ">New Zealand</option>
                       </select>
                     </div>
 
@@ -728,7 +760,7 @@ function SchedulePageOriginal() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Estimated Property Value (Optional)
+                      Estimated Damage (Optional)
                     </label>
                     <select
                       name="estimatedValue"
@@ -796,13 +828,11 @@ function SchedulePageOriginal() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-700">Date:</span>
-                        <span className="font-medium">
-                          {formData.date && new Date(formData.date).toLocaleDateString('en-AU')}
-                        </span>
+                        <span className="font-medium">{preferredDate}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-700">Time:</span>
-                        <span className="font-medium">{formData.time}</span>
+                        <span className="font-medium">{preferredTime}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-700">Property:</span>
@@ -833,12 +863,20 @@ function SchedulePageOriginal() {
 
                 <div className="ml-auto">
                   {currentStep < 4 ? (
-                    <Button type="button" onClick={handleNext} className="flex items-center gap-2">
+                    // Its own key: React would otherwise turn this button into the submit button
+                    // under the finger, and a fast second press would send the form.
+                    <Button
+                      key="next"
+                      type="button"
+                      onClick={handleNext}
+                      className="flex items-center gap-2"
+                    >
                       Next
                       <ChevronRight className="h-4 w-4" />
                     </Button>
                   ) : (
                     <Button
+                      key="confirm"
                       type="submit"
                       disabled={isSubmitting}
                       className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600"

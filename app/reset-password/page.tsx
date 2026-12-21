@@ -40,7 +40,7 @@ function ResetPasswordForm() {
         setError(data.error || 'Reset failed');
         return;
       }
-      router.push('/login?registered=true');
+      router.push('/login?reset=true');
     } catch {
       setError('Reset failed. Please try again.');
     } finally {

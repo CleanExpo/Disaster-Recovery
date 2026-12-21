@@ -1,0 +1,40 @@
+import type { ZodError } from 'zod';
+
+const FIELDS: Record<string, string> = {
+  name: 'your name',
+  fullName: 'your name',
+  firstName: 'your name',
+  lastName: 'your name',
+  email: 'the email address',
+  phone: 'the phone number',
+  service: 'the service',
+  serviceType: 'the service',
+  urgency: 'how urgent it is',
+  urgencyLevel: 'how urgent it is',
+  message: 'the message',
+  propertyAddress: 'the property address',
+  streetAddress: 'the property address',
+  suburb: 'the suburb',
+  state: 'the state',
+  postcode: 'the postcode',
+  date: 'the date',
+  time: 'the time',
+  damageTypes: 'the type of damage',
+  damageDate: 'the date of the damage',
+  damageDescription: 'the description of the damage',
+  additionalNotes: 'the description of the damage',
+  accessInstructions: 'the access instructions',
+  insuranceCompany: 'the insurance company',
+  insuranceProvider: 'the insurance company',
+  policyNumber: 'the policy number',
+  insuranceClaimNumber: 'the insurance claim number',
+  excessAmount: 'the excess amount',
+};
+
+/** What to tell the customer about the first answer the server could not accept. Never the validator's own words. */
+export function pleaseCheck(error: ZodError): string {
+  const { path, message } = error.issues[0];
+  // Written for customers where the rule is defined.
+  if (message.startsWith('Please ')) return message;
+  return `Please check ${FIELDS[String(path[0])] ?? 'your answers'}.`;
+}

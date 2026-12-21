@@ -45,6 +45,8 @@ import {
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
 import { enqueueClaim, replayQueue, isOfflineQueueEnabled } from '@/lib/offline-queue';
+import { bringIntoView } from '@/lib/bring-into-view';
+import { isReachablePhone, PHONE_MESSAGE } from '@/lib/validation/phone';
 import { useSearchParams } from 'next/navigation';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { Button } from '@/components/ui/button';
@@ -165,10 +167,14 @@ const QUICK_FILL_SCENARIOS: Record<string, Record<string, unknown>> = {
   },
 };
 
+const NOT_SENT = 'Your claim was not sent. Your answers are still here, so please try again.';
+
 function OnlineClaimPageOriginal() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
+  // State changes too late to stop a second press in the same instant.
+  const sending = useRef(false);
   const [replayToast, setReplayToast] = useState<string | null>(null);
   const [queuedOffline, setQueuedOffline] = useState(false);
   const [claimId, setClaimId] = useState<string | null>(null);
@@ -623,6 +629,15 @@ function OnlineClaimPageOriginal() {
     formData.urgencyLevel,
   );
 
+  const leaveStep1 = () => {
+    if (!isReachablePhone(formData.phone)) {
+      setSubmissionError(PHONE_MESSAGE);
+      return;
+    }
+    setSubmissionError(null);
+    setStep(2);
+  };
+
   const handleSubmit = async () => {
     if (
       !formData.fullName ||
@@ -662,6 +677,8 @@ function OnlineClaimPageOriginal() {
       return;
     }
 
+    if (sending.current) return;
+    sending.current = true;
     setSubmitting(true);
     setSubmissionError(null);
 
@@ -676,8 +693,9 @@ function OnlineClaimPageOriginal() {
           paymentConfirmed: false,
           paymentAmount: 0,
         });
-        setSubmitting(false);
         if (enq.ok) {
+          sending.current = false;
+          setSubmitting(false);
           closeSlot();
           setQueuedOffline(true);
           return;
@@ -707,6 +725,17 @@ function OnlineClaimPageOriginal() {
           insuranceCompany: formData.insuranceCompany || undefined,
           insuranceClaimNumber: formData.insuranceClaimNumber || undefined,
           accessInstructions: formData.accessInstructions || undefined,
+          preferredContact: formData.preferredContact || undefined,
+          propertyType: formData.propertyType || undefined,
+          damageDate: formData.damageDate || undefined,
+          affectedAreas: formData.affectedAreas || undefined,
+          hazards: formData.hazards,
+          hasInsurance: formData.hasInsurance,
+          excessAmount: formData.excessAmount || undefined,
+          assessorDetails: formData.assessorDetails || undefined,
+          authorizePropertyAccess: formData.authorizePropertyAccess,
+          authorizeInsuranceLiaison: formData.authorizeInsuranceLiaison,
+          authorizeWorkCommencement: formData.authorizeWorkCommencement,
           paymentConfirmed: false,
           calloutFeeAcknowledged: formData.calloutFeeAcknowledged,
         }),
@@ -714,7 +743,8 @@ function OnlineClaimPageOriginal() {
 
       const result = await response.json().catch(() => ({}));
 
-      if (response.ok && result.success) {
+      // Only a claim number proves the claim was saved.
+      if (response.ok && result.success && result.claimId) {
         closeSlot();
         setClaimId(result.claimId);
         // Phase 2 PR #6 — Medium haptic on submit success (RA-1633). No-op on web.
@@ -732,13 +762,17 @@ function OnlineClaimPageOriginal() {
         );
         setStep(1);
       } else if (response.status === 429) {
-        setSubmissionError('Too many submissions. Please wait a moment and try again.');
+        const seconds = Number(response.headers.get('Retry-After')) || 60;
+        setSubmissionError(
+          `Your claim was not sent because there were too many tries. Please try again in ${seconds} seconds.`,
+        );
       } else {
-        setSubmissionError(result.error || result.message || 'Failed to submit claim');
+        setSubmissionError((!response.ok && result.error) || NOT_SENT);
       }
     } catch {
-      setSubmissionError('Error submitting claim. Please try again.');
+      setSubmissionError(NOT_SENT);
     } finally {
+      sending.current = false;
       setSubmitting(false);
     }
   };
@@ -997,7 +1031,7 @@ function OnlineClaimPageOriginal() {
         {submissionError && (
           // DR-542 — calm, action-first tone. Amber signals "needs a touch-up",
           // not "you failed". Users in distress don't need punitive red boxes.
-          <Alert className="mb-6 border-amber-300 bg-amber-50">
+          <Alert ref={bringIntoView} className="mb-6 border-amber-300 bg-amber-50">
             <AlertCircle className="h-4 w-4 text-amber-700" />
             <AlertDescription className="text-amber-900">{submissionError}</AlertDescription>
           </Alert>
@@ -1295,6 +1329,7 @@ function OnlineClaimPageOriginal() {
                             <SelectItem value="TAS">TAS</SelectItem>
                             <SelectItem value="NT">NT</SelectItem>
                             <SelectItem value="ACT">ACT</SelectItem>
+                            <SelectItem value="NZ">New Zealand</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -1465,7 +1500,7 @@ function OnlineClaimPageOriginal() {
 
                   <div className="flex justify-end">
                     <Button
-                      onClick={() => setStep(2)}
+                      onClick={leaveStep1}
                       className="bg-blue-600 hover:bg-blue-700"
                       disabled={!step1Complete}
                     >
@@ -1854,7 +1889,7 @@ function OnlineClaimPageOriginal() {
                       </div>
                       {capturedPhotos.length > 0 && (
                         <div className="flex justify-between text-sm text-gray-600">
-                          <span>Damage photos attached</span>
+                          <span>Damage photos kept on this device, not sent</span>
                           <span className="font-medium text-green-700">
                             {capturedPhotos.length} file{capturedPhotos.length !== 1 ? 's' : ''}
                           </span>

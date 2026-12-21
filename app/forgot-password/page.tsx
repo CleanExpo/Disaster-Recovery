@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || 'Request failed');
+        setError(data.error || 'We could not send the reset link. Please try again.');
         return;
       }
       setMessage(
@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
       );
       if (data.resetPath) setDevHint(data.resetPath as string);
     } catch {
-      setError('Request failed. Please try again.');
+      setError('We could not send the reset link. Please try again.');
     } finally {
       setLoading(false);
     }

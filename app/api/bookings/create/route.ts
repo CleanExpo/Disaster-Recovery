@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { calculateLeadScore, getLeadPriority, assignLeadToTeam, getResponseTime } from '@/lib/lead-scoring';
@@ -7,30 +7,38 @@ import { encrypt, isConfigured } from '@/lib/encryption';
 import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
+import { momentIn } from '@/lib/local-time';
+import { phoneSchema } from '@/lib/validation/phone';
+import { pleaseCheck } from '@/lib/validation/please-check';
+
+// The form's choice for "as soon as possible" instead of a clock time.
+const AS_SOON_AS_POSSIBLE = 'Emergency';
 
 const bookingSchema = z.object({
   // Service Details
   serviceType: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'structural', 'biohazard', 'other']),
-  urgency: z.enum(['emergency', 'urgent', 'routine']),
+  urgency: z.enum(['emergency', 'urgent', 'routine', 'planning']),
   propertyType: z.enum(['residential', 'commercial', 'industrial']),
-  estimatedDamage: z.string(),
+  estimatedDamage: z.string().max(40).optional(),
 
   // Schedule
-  date: z.string(),
-  time: z.string(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  time: z.string().regex(/^(\d{2}:\d{2}|Emergency)$/),
 
   // Contact Information
-  firstName: z.string().min(2, 'First name is required'),
-  lastName: z.string().min(2, 'Last name is required'),
+  firstName: z.string().min(1).max(100),
+  // Some people have one name.
+  lastName: z.string().max(100).optional(),
+  company: z.string().max(200).optional(),
   email: z.string().email('Invalid email address'),
-  phone: z.string().regex(/^(\+?61|0)[2-478][\d\s-]{8 }$/, 'Invalid Australian phone number'),
-  preferredContact: z.enum(['phone', 'email', 'both']),
+  phone: phoneSchema,
+  preferredContact: z.enum(['phone', 'email', 'sms', 'both']),
 
   // Address
   streetAddress: z.string().min(5, 'Street address is required'),
   suburb: z.string().min(2, 'Suburb is required'),
-  state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT']),
-  postcode: z.string().regex(/^\d{4}$/, 'Invalid Australian postcode'),
+  state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'NZ']),
+  postcode: z.string().regex(/^\d{4}$/, 'Invalid postcode'),
 
   // Additional Information
   hasInsurance: z.boolean(),
@@ -40,13 +48,13 @@ const bookingSchema = z.object({
   photos: z.array(z.string()).optional(),
   accessInstructions: z.string().optional(),
 });
+type BookingInput = z.infer<typeof bookingSchema>;
 
 // Map urgency level to Booking.emergencyResponseLevel
 function mapUrgencyToResponseLevel(urgency: string): string {
   switch (urgency) {
     case 'emergency': return 'EMERGENCY';
     case 'urgent': return 'URGENT';
-    case 'routine':
     default: return 'STANDARD';
   }
 }
@@ -59,32 +67,26 @@ function mapUrgencyToStatus(urgency: string): string {
   }
 }
 
-// Parse a dollar/numeric string to a float (e.g. "$5,000" -> 5000)
-function parseEstimatedCost(value: string): number {
-  const parsed = parseFloat(value.replace(/[^0-9.]/g, ''));
-  return isNaN(parsed) ? 0 : parsed;
+// The top of the range the customer chose: "$5,000" -> 5000, "5000-10000" -> 10000, "50000+" -> 50000.
+function parseEstimatedCost(value = ''): number {
+  return Number(value.replace(/[$,\s]/g, '').match(/\d+(?:\.\d+)?/g)?.pop() ?? 0);
 }
 
-// Build a scheduled DateTime from date + time strings
-function buildScheduledDate(date: string, time: string): Date | null {
-  try {
-    const dt = new Date(`${date}T${time}:00`);
-    if (isNaN(dt.getTime())) return null;
-    return dt;
-  } catch {
-    return null;
-  }
-}
+const fullName = (data: BookingInput) => [data.firstName, data.lastName].filter(Boolean).join(' ');
 
 // Build a description from form fields that have no direct Booking column
-function buildDescription(data: z.infer<typeof bookingSchema>): string {
+function buildDescription(data: BookingInput): string {
+  const day = data.date.split('-').reverse().join('/');
   const parts = [
     `Service: ${data.serviceType}`,
     `Property: ${data.propertyType}`,
-    `Contact: ${data.firstName} ${data.lastName}`,
+    `Contact: ${fullName(data)}${data.company ? `, ${data.company}` : ''}`,
     `Phone: ${data.phone}`,
     `Email: ${data.email}`,
     `Preferred contact: ${data.preferredContact}`,
+    data.time === AS_SOON_AS_POSSIBLE
+      ? `Asked for: ${day}, as soon as possible`
+      : `Asked for: ${day}, ${data.time} local time`,
   ];
   if (data.hasInsurance) {
     parts.push(`Insurance: Yes`);
@@ -95,15 +97,6 @@ function buildDescription(data: z.infer<typeof bookingSchema>): string {
     parts.push(`Notes: ${data.additionalNotes}`);
   }
   return parts.join('\n');
-}
-
-function calculateEstimatedArrival(date: string, time: string, urgency: string): string {
-  if (urgency === 'emergency') {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() + 30);
-    return now.toISOString();
-  }
-  return `${date}T${time}:00.000Z`;
 }
 
 export async function POST(request: NextRequest) {
@@ -129,6 +122,7 @@ export async function POST(request: NextRequest) {
 
     // Validate the request body
     const validatedData = bookingSchema.parse(body);
+    const estimatedCost = parseEstimatedCost(validatedData.estimatedDamage);
 
     // Calculate lead score
     const leadScore = calculateLeadScore({
@@ -137,7 +131,7 @@ export async function POST(request: NextRequest) {
       propertyType: validatedData.propertyType,
       hasInsurance: validatedData.hasInsurance,
       contactMethod: 'form',
-      estimatedValue: parseInt(validatedData.estimatedDamage.replace(/\D/g, '')) || 0,
+      estimatedValue: estimatedCost,
     });
 
     const priority = getLeadPriority(leadScore);
@@ -147,8 +141,8 @@ export async function POST(request: NextRequest) {
     // Generate unique booking reference
     const bookingRef = `DRA-${validatedData.state}-${Date.now().toString(36).toUpperCase()}`;
 
-    // Build scheduled date
-    const scheduledDate = buildScheduledDate(validatedData.date, validatedData.time);
+    // The time asked for, on the clock where the property is. None for "as soon as possible".
+    const scheduledDate = momentIn(validatedData.state, validatedData.date, validatedData.time);
 
     // DR-390 / DR-491: Block booking creation in production if ENCRYPTION_SECRET is not set.
     // ENCRYPTION_SECRET is configured in Vercel Production (see DR-491). Dev environments
@@ -159,7 +153,7 @@ export async function POST(request: NextRequest) {
       log.error('ENCRYPTION_SECRET is not configured; booking creation blocked in non-dev', { ref: 'DR-390' });
       return NextResponse.json({
         success: false,
-        message: 'Server configuration error. Please try again or contact support.',
+        message: 'Your booking was not saved. Please try again later, or lodge a claim online.',
       }, { status: 500 });
     }
 
@@ -197,7 +191,7 @@ export async function POST(request: NextRequest) {
         status: mapUrgencyToStatus(validatedData.urgency),
         emergencyResponseLevel: mapUrgencyToResponseLevel(validatedData.urgency),
         scheduledDate: scheduledDate,
-        estimatedCostAUD: parseEstimatedCost(validatedData.estimatedDamage),
+        estimatedCostAUD: estimatedCost,
         notes: validatedData.additionalNotes ?? null,
         internalNotes: internalNoteParts.join('\n'),
         clientNotes: validatedData.additionalNotes ?? null,
@@ -222,16 +216,10 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const estimatedArrival = calculateEstimatedArrival(
-      validatedData.date,
-      validatedData.time,
-      validatedData.urgency
-    );
-
     // Send notification email to team
     const leadData = {
       id: bookingRef,
-      fullName: `${validatedData.firstName} ${validatedData.lastName}`,
+      fullName: fullName(validatedData),
       email: validatedData.email,
       phone: validatedData.phone,
       serviceType: validatedData.serviceType,
@@ -248,24 +236,20 @@ export async function POST(request: NextRequest) {
       createdAt: booking.createdAt.toISOString(),
     };
 
-    // Send emails (fire-and-forget)
-    Promise.all([
+    // After the reply, but still inside this request: a function that has replied can be frozen before a send that was
+    // only started is finished. sendEmail reports its own failures.
+    after(() => Promise.all([
       sendEmail('bookings@disasterrecovery.com.au', emailTemplates.leadNotification(leadData)),
       sendEmail(validatedData.email, emailTemplates.leadConfirmation(leadData)),
-    ]).catch(error => {
-      log.error('email sending error', { error: error instanceof Error ? error.message : String(error) });
-    });
+    ]));
 
     // Return success response (same structure the frontend expects)
     return NextResponse.json({
       success: true,
-      message: validatedData.urgency === 'emergency'
-        ? 'Emergency booking confirmed. A contractor will be in contact as soon as possible.'
-        : 'Booking received. A contractor will be in touch to confirm your appointment.',
+      message: 'Booking request received. A contractor will be in touch to confirm the time.',
       booking: {
         reference: bookingRef,
         status: booking.status === 'CONFIRMED' ? 'confirmed' : 'pending_confirmation',
-        estimatedArrival,
         priority,
         assignedTeam: assignment.team,
       },
@@ -276,7 +260,7 @@ export async function POST(request: NextRequest) {
       log.warn('booking validation failed', { issues: error.errors.length });
       return NextResponse.json({
         success: false,
-        message: 'Validation error',
+        message: pleaseCheck(error),
         errors: error.errors.map(e => ({
           field: e.path.join('.'),
           message: e.message,
@@ -289,8 +273,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: false,
-      message: 'Failed to create booking. Please try again or lodge a claim at disasterrecovery.com.au/claim.',
+      message: 'Your booking was not saved. Your answers are still here, so please try again.',
     }, { status: 500 });
   }
 }
-

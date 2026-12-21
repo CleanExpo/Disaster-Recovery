@@ -105,6 +105,21 @@ export function hashConsent(consentText: string): string {
   return createHash('sha256').update(consentText).digest('hex');
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/**
+ * The correlation_id column takes UUIDs only, and most of our records (claims,
+ * bookings, enquiries) have another kind of id. Those get a UUID made from the
+ * id, the same one every time, and the id itself is kept as
+ * metadata.correlation_ref.
+ */
+export function asUuid(id: string): string {
+  if (UUID.test(id)) return id;
+  const hex = createHash('sha256').update(id).digest('hex');
+  // Version 8 and the standard variant: a UUID with our own contents (RFC 9562).
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
 /**
  * Log a compliance event. No-ops silently if COMPLIANCE_EVENTS_ENABLED is
  * not "true". Errors are logged but never propagated - compliance logging
@@ -114,9 +129,10 @@ export async function logComplianceEvent(input: ComplianceEventInput): Promise<v
   if (!ENABLED) return;
 
   try {
+    const correlationUuid = asUuid(input.correlationId);
     const data = {
       event_type: input.eventType,
-      correlation_id: input.correlationId,
+      correlation_id: correlationUuid,
       correlation_type: input.correlationType,
       entity_type: input.entityType ?? null,
       entity_identifier_hash: input.entityIdentifier
@@ -128,7 +144,10 @@ export async function logComplianceEvent(input: ComplianceEventInput): Promise<v
       consent_copy_hash: input.consentCopyHash ?? null,
       consent_version: input.consentVersion ?? null,
       consent_method: input.consentMethod ?? null,
-      metadata: input.metadata ?? {},
+      metadata:
+        correlationUuid === input.correlationId
+          ? (input.metadata ?? {})
+          : { ...input.metadata, correlation_ref: input.correlationId },
       occurred_at: input.occurredAt ?? new Date(),
     };
 

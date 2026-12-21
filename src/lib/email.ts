@@ -18,9 +18,9 @@ export async function sendEmail(
 ): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    clientLogger.warn('[email] RESEND_API_KEY not configured — skipping email to', {
+    // Not who it was for: an address is personal data and never goes in a log.
+    clientLogger.warn('[email] RESEND_API_KEY not configured — skipping email', {
       source: 'lib/email',
-      data: to,
     });
     return false;
   }
@@ -87,6 +87,18 @@ function esc(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+/** An answer the customer did not give is reported as missing, never guessed. */
+function stated(value: unknown): string {
+  return value ? esc(value) : 'Not stated';
+}
+
+/** Indicative only, as approved in .claude/rules/business-rules.md section 4. */
+function whenToExpectContact(urgency: unknown): string {
+  if (urgency === 'emergency') return 'will respond within 24 hours where possible';
+  if (urgency === 'urgent') return 'aims to respond within 2 to 3 business days';
+  return 'will contact you to agree on a time';
+}
+
 function wrap(body: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -141,9 +153,9 @@ export const emailTemplates = {
         <tr><td style="padding:6px 0;color:#666"><strong>Name</strong></td><td>${esc(leadData.fullName)}</td></tr>
         <tr><td style="padding:6px 0;color:#666"><strong>Email</strong></td><td>${esc(leadData.email)}</td></tr>
         <tr><td style="padding:6px 0;color:#666"><strong>Service</strong></td><td>${esc(leadData.serviceType)}</td></tr>
-        <tr><td style="padding:6px 0;color:#666"><strong>Location</strong></td><td>${esc(leadData.suburb)}, ${esc(leadData.state)} ${esc(leadData.postcode)}</td></tr>
-        <tr><td style="padding:6px 0;color:#666"><strong>Property</strong></td><td>${esc(leadData.propertyType)}</td></tr>
-        <tr><td style="padding:6px 0;color:#666"><strong>Insurance</strong></td><td>${leadData.hasInsurance ? 'Yes' : 'No'}</td></tr>
+        <tr><td style="padding:6px 0;color:#666"><strong>Location</strong></td><td>${stated([leadData.suburb, leadData.state, leadData.postcode].filter(Boolean).join(' '))}</td></tr>
+        <tr><td style="padding:6px 0;color:#666"><strong>Property</strong></td><td>${stated(leadData.propertyType)}</td></tr>
+        <tr><td style="padding:6px 0;color:#666"><strong>Insurance</strong></td><td>${stated(leadData.hasInsurance === undefined ? '' : leadData.hasInsurance ? 'Yes' : 'No')}</td></tr>
         <tr><td style="padding:6px 0;color:#666"><strong>Lead Score</strong></td><td>${esc(leadData.leadScore)}/100</td></tr>
         <tr><td style="padding:6px 0;color:#666"><strong>Lead Value</strong></td><td><strong>$${esc(leadData.leadValue)}</strong></td></tr>
       </table>
@@ -152,15 +164,15 @@ export const emailTemplates = {
   }),
 
   leadConfirmation: (leadData: Record<string, unknown>) => ({
-    subject: "We've Received Your Emergency Request — Disaster Recovery",
+    subject: 'We have received your request — Disaster Recovery',
     html: wrap(`
-      <h2>Help is on the way!</h2>
-      <p>Dear ${leadData.fullName},</p>
+      <h2>We have received your request</h2>
+      <p>Dear ${esc(leadData.fullName)},</p>
       <p>Thank you for contacting Disaster Recovery. We understand this is a stressful time and we're here to help.</p>
       <div class="callout success">
         <strong>What happens next:</strong><br/>
-        A certified restoration specialist will contact you within
-        <strong>${leadData.urgencyLevel === 'emergency' ? '30 minutes' : '2–4 hours'}</strong>.
+        An IICRC-certified contractor ${whenToExpectContact(leadData.urgencyLevel)}.
+        The contractor does the work and bills you directly.
       </div>
       <div class="callout warn">
         <strong>Immediate safety tips:</strong>
@@ -171,7 +183,27 @@ export const emailTemplates = {
           <li>Do not attempt major cleanup without professional guidance</li>
         </ul>
       </div>
-      <p><strong>Reference:</strong> ${leadData.id}</p>
+      <p><strong>Reference:</strong> ${esc(leadData.id)}</p>
+    `),
+  }),
+
+  /** For staff. The customer's details stay in the admin page, not in a mailbox. */
+  claimNotification: (claim: {
+    id: string;
+    damageTypes: string[];
+    urgencyLevel: string;
+    suburb?: string;
+    state?: string;
+    postcode?: string;
+  }) => ({
+    subject: `New claim: ${claim.urgencyLevel}, ${claim.damageTypes.join(', ')}`,
+    html: wrap(`
+      <h2>A new claim needs a contractor</h2>
+      <p><strong>Claim:</strong> ${esc(claim.id)}</p>
+      <p><strong>Urgency:</strong> ${esc(claim.urgencyLevel)}</p>
+      <p><strong>Damage:</strong> ${esc(claim.damageTypes.join(', '))}</p>
+      <p><strong>Location:</strong> ${stated([claim.suburb, claim.state, claim.postcode].filter(Boolean).join(' '))}</p>
+      <a class="btn" href="${SITE_URL}/admin/leads">Open the claims list</a>
     `),
   }),
 
@@ -195,6 +227,25 @@ export const emailTemplates = {
       verifyUrl,
       '',
       'This link expires in 24 hours.',
+    ].join('\n'),
+  }),
+
+  passwordReset: (resetUrl: string) => ({
+    subject: 'Reset your Disaster Recovery password',
+    html: wrap(`
+      <h2>Reset your password</h2>
+      <p>Someone asked to reset the password for this email address.</p>
+      <a class="btn" href="${resetUrl}">Choose a new password</a>
+      <p style="font-size:13px;color:#666;margin-top:24px">
+        This link works for 1 hour. If you did not ask for it, you can ignore this email and your
+        password stays the same.
+      </p>
+    `),
+    text: [
+      'Reset your Disaster Recovery password:',
+      resetUrl,
+      '',
+      'This link works for 1 hour. If you did not ask for it, you can ignore this email.',
     ].join('\n'),
   }),
 
