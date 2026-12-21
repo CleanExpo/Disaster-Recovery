@@ -49,6 +49,11 @@ export const claimSubmitSchema = z.object({
   authorizePropertyAccess: z.boolean().optional(),
   authorizeInsuranceLiaison: z.boolean().optional(),
   authorizeWorkCommencement: z.boolean().optional(),
+  // What the form makes the customer agree to before a claim can be sent.
+  privacyCollectionNotice: z.boolean().optional(),
+  understandPlatformRole: z.boolean().optional(),
+  acceptContractorCommunication: z.boolean().optional(),
+  agreeToTerms: z.boolean().optional(),
   policyNumber: z.string().max(100).optional(),
   insuranceCompany: z.string().max(200).optional(),
   insuranceClaimNumber: z.string().max(100).optional(),

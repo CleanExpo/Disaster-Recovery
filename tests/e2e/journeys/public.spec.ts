@@ -96,6 +96,10 @@ test('J1 homeowner happy: a claim is saved once, with every answer, and confirme
     excessAmount: '750',
     authorizePropertyAccess: true,
     authorizeInsuranceLiaison: false,
+    privacyCollectionNotice: true,
+    understandPlatformRole: true,
+    acceptContractorCommunication: true,
+    agreeToTerms: true,
   });
   expect((await mailbox.to(email)).length, 'the customer gets a copy').toBe(1);
   const toStaff = (await mailbox.to('claims-desk@example.test')).filter((m) =>
@@ -228,7 +232,7 @@ test('J2 homeowner persistence: days later, on another device, the claim is stil
   await elsewhere.close();
 });
 
-async function fillContact(page: Page, email: string) {
+async function fillContact(page: Page, email: string, urgency = 'Quote Only') {
   await page.goto('/contact');
   const form = page.locator('form').filter({ has: page.locator('[name="message"]') });
   await ready(form);
@@ -236,7 +240,7 @@ async function fillContact(page: Page, email: string) {
   await form.locator('[name="email"]').fill(email);
   await form.locator('[name="service"]').selectOption('Water Damage Restoration');
   await form.locator('[name="phone"]').fill('0400 123 456'); // the form's own example
-  await form.getByRole('button', { name: 'Quote Only' }).click();
+  if (urgency) await form.getByRole('button', { name: urgency }).click();
   await form.locator('[name="message"]').fill(DAMAGE);
   return form;
 }
@@ -250,7 +254,7 @@ test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', as
   const email = `j3-${unique}@example.test`;
   const form = await fillContact(page, email);
   await noSidewaysScroll(page);
-  await pressTwiceAtOnce(form.getByRole('button', { name: 'Submit Emergency Request' }));
+  await pressTwiceAtOnce(form.getByRole('button', { name: 'Send Request' }));
   await seenWithoutScrolling(page.getByRole('heading', { name: 'Request Received!' }));
   await evidence(page, `J3-visitor-${info.project.name}-happy`);
   const rows = await db.rows('Enquiry', 'email', email);
@@ -281,9 +285,12 @@ test('J3 visitor invalid: a bad phone number is named in plain words and nothing
   unique,
 }, info) => {
   const email = `j3i-${unique}@example.test`;
-  const form = await fillContact(page, email);
+  const form = await fillContact(page, email, '');
+  await form.getByRole('button', { name: 'Send Request' }).click();
+  await seenWithoutScrolling(page.getByRole('alert').filter({ hasText: /how urgent/i }));
+  await form.getByRole('button', { name: 'Quote Only' }).click();
   await form.locator('[name="phone"]').fill('12');
-  await form.getByRole('button', { name: 'Submit Emergency Request' }).click();
+  await form.getByRole('button', { name: 'Send Request' }).click();
   const alert = page.getByRole('alert').filter({ hasText: /phone/i });
   await seenWithoutScrolling(alert);
   await evidence(page, `J3-visitor-${info.project.name}-invalid`);
@@ -301,7 +308,7 @@ test('J3 visitor unexpected: an outage says so, keeps the answers and works on r
   const form = await fillContact(page, email);
   await db.fail(email);
   const failed = replyFrom(page, '/api/contact/submit');
-  await form.getByRole('button', { name: 'Submit Emergency Request' }).click();
+  await form.getByRole('button', { name: 'Send Request' }).click();
   expect((await failed).status()).toBeGreaterThanOrEqual(500);
   const alert = page
     .getByRole('alert')
@@ -310,7 +317,7 @@ test('J3 visitor unexpected: an outage says so, keeps the answers and works on r
   await evidence(page, `J3-visitor-${info.project.name}-unexpected`);
   await expect(alert).not.toContainText(SERVER_WORDS);
   await db.heal(email);
-  await form.getByRole('button', { name: 'Submit Emergency Request' }).click();
+  await form.getByRole('button', { name: 'Send Request' }).click();
   await expect(page.getByRole('heading', { name: 'Request Received!' })).toBeVisible();
   expect(await db.rows('Enquiry', 'email', email)).toHaveLength(1);
 });
@@ -348,7 +355,7 @@ test('J4 visitor happy: a booking is saved once, as written, and confirmed', asy
   const email = `j4-${unique}@example.test`;
   await fillBooking(page, email);
   await noSidewaysScroll(page);
-  await pressTwiceAtOnce(page.getByRole('button', { name: 'Confirm Booking' }));
+  await pressTwiceAtOnce(page.getByRole('button', { name: 'Request Booking' }));
   await seenWithoutScrolling(page.getByRole('heading', { name: /booking (request )?received/i }));
   await evidence(page, `J4-visitor-${info.project.name}-happy`);
   const rows = await db.rows('Booking', 'clientId', email);
@@ -380,7 +387,7 @@ test('J4 visitor invalid: a bad phone number is named in plain words and nothing
   await seenWithoutScrolling(page.getByText('Please fill in all required fields'));
   expect(posts()).toBe(0);
   await fillBooking(page, email, '12');
-  await page.getByRole('button', { name: 'Confirm Booking' }).click();
+  await page.getByRole('button', { name: 'Request Booking' }).click();
   const alert = page.getByRole('alert').filter({ hasText: /phone/i });
   await seenWithoutScrolling(alert);
   await evidence(page, `J4-visitor-${info.project.name}-invalid`);
@@ -397,7 +404,7 @@ test('J4 visitor unexpected: an outage says so, keeps the answers and works on r
   await fillBooking(page, email);
   await db.fail(email);
   const failed = replyFrom(page, '/api/bookings/create');
-  await page.getByRole('button', { name: 'Confirm Booking' }).click();
+  await page.getByRole('button', { name: 'Request Booking' }).click();
   expect((await failed).status()).toBeGreaterThanOrEqual(500);
   const alert = page
     .getByRole('alert')
@@ -407,7 +414,7 @@ test('J4 visitor unexpected: an outage says so, keeps the answers and works on r
   await expect(alert).not.toContainText(SERVER_WORDS);
   await expect(page.locator('textarea[name="description"]')).toHaveValue(DAMAGE);
   await db.heal(email);
-  await page.getByRole('button', { name: 'Confirm Booking' }).click();
+  await page.getByRole('button', { name: 'Request Booking' }).click();
   await expect(page.getByRole('heading', { name: /booking (request )?received/i })).toBeVisible();
   expect(await db.rows('Booking', 'clientId', email)).toHaveLength(1);
 });

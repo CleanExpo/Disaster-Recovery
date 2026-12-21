@@ -213,8 +213,8 @@ export const emailTemplates = {
     subject: 'Verify your Disaster Recovery account',
     html: wrap(`
       <h2>Verify your email</h2>
-      <p>Hi ${name || 'there'}, thanks for creating a Disaster Recovery account.</p>
-      <p>Confirm your email address to finish setting up your account.</p>
+      <p>Hi ${esc(name || 'there')}, thanks for creating a Disaster Recovery account.</p>
+      <p>You can sign in now. Please also confirm your email address, so we know messages about your claims reach you.</p>
       <a class="btn" href="${verifyUrl}">Verify email</a>
       <p style="font-size:13px;color:#666;margin-top:24px">
         This link expires in 24 hours. If you did not create an account, you can ignore this email.
@@ -255,24 +255,24 @@ export const emailTemplates = {
   contractorApplicationReceived: (name: string, applicationId: string, applicantEmail: string) => ({
     subject: 'Your NRPG contractor application has been received',
     html: wrap(`
-      <h2>Application received, ${name}.</h2>
+      <h2>Application received, ${esc(name)}.</h2>
       <p>The NRPG team has received your contractor application. No action is needed from you right now.</p>
       <div class="callout">
-        <strong>Application reference:</strong> ${applicationId}<br/>
-        <strong>Email on file:</strong> ${applicantEmail}
+        <strong>Application reference:</strong> ${esc(applicationId)}<br/>
+        <strong>Email on file:</strong> ${esc(applicantEmail)}
       </div>
       <h3>What happens next</h3>
       <ol style="line-height:2;color:#475569;padding-left:20px">
         <li>The NRPG compliance team reviews your application.</li>
         <li>Background and reference checks are completed.</li>
-        <li>An email is sent to <strong>${applicantEmail}</strong> within <strong>5–7 business days</strong> with the outcome.</li>
+        <li>An email is sent to <strong>${esc(applicantEmail)}</strong> within <strong>5–7 business days</strong> with the outcome.</li>
         <li>Once approved, onboarding materials and training access are activated.</li>
       </ol>
       <p style="font-size:13px;color:#666">
         Questions? Contact the support team at
         <a href="${SITE_URL}/contact" style="color:#1a56db">${SITE_URL}/contact</a>.
       </p>
-      <p style="margin-top:24px;font-size:12px;color:#999">Reference: ${applicationId}</p>
+      <p style="margin-top:24px;font-size:12px;color:#999">Reference: ${esc(applicationId)}</p>
     `),
     text: [
       `Application received, ${name}.`,
@@ -293,9 +293,9 @@ export const emailTemplates = {
   contractorWelcome: (name: string, applicationId: string) => ({
     subject: 'Application Received — Welcome to National Recovery Partners Group',
     html: wrap(`
-      <h2>Welcome to NRPG, ${name}!</h2>
+      <h2>Welcome to NRPG, ${esc(name)}!</h2>
       <p>Your contractor application has been received. Your profile has been created.</p>
-      <div class="callout success"><strong>Application Reference:</strong> ${applicationId}</div>
+      <div class="callout success"><strong>Application Reference:</strong> ${esc(applicationId)}</div>
       <h3>What Happens Next</h3>
       <ol style="line-height:2;color:#475569">
         <li>Complete your onboarding payment ($2,475 total)</li>
@@ -315,10 +315,10 @@ export const emailTemplates = {
   ) => ({
     subject: 'Your NRPG contractor application has been approved',
     html: wrap(`
-      <h2>Application approved, ${name}.</h2>
+      <h2>Application approved, ${esc(name)}.</h2>
       <p>Your contractor application has been approved by the NRPG compliance team.</p>
       <div class="callout success">
-        <strong>Application reference:</strong> ${applicationId}
+        <strong>Application reference:</strong> ${esc(applicationId)}
       </div>
       ${
         activationUrl
@@ -341,9 +341,9 @@ export const emailTemplates = {
     subject: 'Payment Confirmed — Your NRPG Onboarding Has Begun',
     html: wrap(`
       <h2>Payment Confirmed</h2>
-      <p>Hi ${name}, your payment of <strong>$2,475.00 AUD</strong> has been received.</p>
+      <p>Hi ${esc(name)}, your payment of <strong>$2,475.00 AUD</strong> has been received.</p>
       <div class="callout success">
-        <strong>Application Reference:</strong> ${applicationId}<br/>
+        <strong>Application Reference:</strong> ${esc(applicationId)}<br/>
         <strong>Amount Paid:</strong> $2,475.00 AUD<br/>
         <strong>Onboarding Status:</strong> Active — Module 1 unlocked
       </div>
@@ -382,8 +382,8 @@ export const emailTemplates = {
   reviewSolicitation: (customerName: string, serviceType: string, googleReviewUrl: string) => ({
     subject: "How did your restoration go? We'd love your feedback",
     html: wrap(`
-      <h2>How did we do, ${customerName}?</h2>
-      <p>Your recent <strong>${serviceType}</strong> job has been marked complete. We hope everything is back to normal.</p>
+      <h2>How did we do, ${esc(customerName)}?</h2>
+      <p>Your recent <strong>${esc(serviceType)}</strong> job has been marked complete. We hope everything is back to normal.</p>
       <p>If you're satisfied with the service, a quick Google review would mean a lot — it helps other Australians find certified help when they need it most.</p>
       <a class="btn" style="background:#4285f4" href="${googleReviewUrl}">Leave a Google Review</a>
       <p style="margin-top:24px;font-size:13px;color:#94a3b8">
@@ -404,10 +404,10 @@ export const emailTemplates = {
       subject: `New Job Offer — ${job.serviceType} in ${job.suburb}`,
       html: wrap(`
         <h2>New Job Offer</h2>
-        <p>Hi ${name}, a new job has been matched to you.</p>
+        <p>Hi ${esc(name)}, a new job has been matched to you.</p>
         <div class="callout">
-          <strong>Service:</strong> ${job.serviceType}<br/>
-          <strong>Location:</strong> ${job.suburb}<br/>
+          <strong>Service:</strong> ${esc(job.serviceType)}<br/>
+          <strong>Location:</strong> ${esc(job.suburb)}<br/>
           <strong>Expires in:</strong> ${minutesLeft} minutes
         </div>
         ${
@@ -428,7 +428,7 @@ export const emailTemplates = {
     subject: `Job Offer Expired — ${serviceType} in ${suburb}`,
     html: wrap(`
       <h2>Offer Expired</h2>
-      <p>Hi ${name}, the job offer for <strong>${serviceType}</strong> in <strong>${suburb}</strong> expired because it was not accepted within 30 minutes.</p>
+      <p>Hi ${esc(name)}, the job offer for <strong>${esc(serviceType)}</strong> in <strong>${esc(suburb)}</strong> expired because it was not accepted within 30 minutes.</p>
       <div class="callout warn">The job has been forwarded to the next available contractor.</div>
       <a class="btn" href="${SITE_URL}/contractor/dashboard">View Dashboard</a>
     `),
@@ -438,10 +438,10 @@ export const emailTemplates = {
     subject: `Job Confirmed — ${serviceType} in ${suburb}`,
     html: wrap(`
       <h2>Job Accepted</h2>
-      <p>Hi ${name}, you have accepted the job.</p>
+      <p>Hi ${esc(name)}, you have accepted the job.</p>
       <div class="callout success">
-        <strong>Service:</strong> ${serviceType}<br/>
-        <strong>Location:</strong> ${suburb}
+        <strong>Service:</strong> ${esc(serviceType)}<br/>
+        <strong>Location:</strong> ${esc(suburb)}
       </div>
       <p>Please contact the property owner promptly to confirm your arrival time.</p>
       <a class="btn" href="${SITE_URL}/contractor-portal/jobs">View My Jobs</a>
@@ -452,7 +452,7 @@ export const emailTemplates = {
     subject: `Offer Passed — ${serviceType} in ${suburb}`,
     html: wrap(`
       <h2>Offer Passed</h2>
-      <p>Hi ${name}, you passed on the ${serviceType} job in ${suburb}. The offer has been forwarded to the next contractor.</p>
+      <p>Hi ${esc(name)}, you passed on the ${esc(serviceType)} job in ${esc(suburb)}. The offer has been forwarded to the next contractor.</p>
       <a class="btn" href="${SITE_URL}/contractor/dashboard">View Dashboard</a>
     `),
   }),
@@ -463,11 +463,11 @@ export const emailTemplates = {
     subject: 'Payment Failed — Action Required',
     html: wrap(`
       <h2>Payment Could Not Be Processed</h2>
-      <p>Hi ${name}, we were unable to process your payment.</p>
-      <div class="callout danger"><strong>Reason:</strong> ${reason}</div>
+      <p>Hi ${esc(name)}, we were unable to process your payment.</p>
+      <div class="callout danger"><strong>Reason:</strong> ${esc(reason)}</div>
       <p>Please update your payment details and try again.</p>
       <a class="btn" href="${SITE_URL}/contractor/onboarding">Retry Payment</a>
-      <p style="margin-top:24px;font-size:13px;color:#94a3b8">Reference: ${contractorId}</p>
+      <p style="margin-top:24px;font-size:13px;color:#94a3b8">Reference: ${esc(contractorId)}</p>
     `),
   }),
 };

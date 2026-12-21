@@ -59,14 +59,6 @@ function mapUrgencyToResponseLevel(urgency: string): string {
   }
 }
 
-// Map urgency to booking status
-function mapUrgencyToStatus(urgency: string): string {
-  switch (urgency) {
-    case 'emergency': return 'CONFIRMED';
-    default: return 'PENDING';
-  }
-}
-
 // The top of the range the customer chose: "$5,000" -> 5000, "5000-10000" -> 10000, "50000+" -> 50000.
 function parseEstimatedCost(value = ''): number {
   return Number(value.replace(/[$,\s]/g, '').match(/\d+(?:\.\d+)?/g)?.pop() ?? 0);
@@ -88,6 +80,7 @@ function buildDescription(data: BookingInput): string {
       ? `Asked for: ${day}, as soon as possible`
       : `Asked for: ${day}, ${data.time} local time`,
   ];
+  if (data.estimatedDamage) parts.push(`Estimated damage: ${data.estimatedDamage}`);
   if (data.hasInsurance) {
     parts.push(`Insurance: Yes`);
     if (data.insuranceProvider) parts.push(`Provider: ${data.insuranceProvider}`);
@@ -143,6 +136,16 @@ export async function POST(request: NextRequest) {
 
     // The time asked for, on the clock where the property is. None for "as soon as possible".
     const scheduledDate = momentIn(validatedData.state, validatedData.date, validatedData.time);
+    if (scheduledDate && scheduledDate.getTime() < Date.now()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'Your booking was not sent, because that time has already passed at the property. Please go back and choose a later time.',
+        },
+        { status: 400 },
+      );
+    }
 
     // DR-390 / DR-491: Block booking creation in production if ENCRYPTION_SECRET is not set.
     // ENCRYPTION_SECRET is configured in Vercel Production (see DR-491). Dev environments
@@ -188,7 +191,8 @@ export async function POST(request: NextRequest) {
         serviceState: validatedData.state,
         serviceSuburb: validatedData.suburb,
         streetAddress: validatedData.streetAddress,
-        status: mapUrgencyToStatus(validatedData.urgency),
+        // Only a contractor who agrees to the time can confirm it. How urgent it is has its own column.
+        status: 'PENDING',
         emergencyResponseLevel: mapUrgencyToResponseLevel(validatedData.urgency),
         scheduledDate: scheduledDate,
         estimatedCostAUD: estimatedCost,
@@ -249,7 +253,7 @@ export async function POST(request: NextRequest) {
       message: 'Booking request received. A contractor will be in touch to confirm the time.',
       booking: {
         reference: bookingRef,
-        status: booking.status === 'CONFIRMED' ? 'confirmed' : 'pending_confirmation',
+        status: 'pending_confirmation',
         priority,
         assignedTeam: assignment.team,
       },

@@ -114,7 +114,7 @@ function SchedulePageOriginal() {
 
   // Scroll to top when step changes
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [currentStep]);
 
   const [formData, setFormData] = useState<FormData>({
@@ -889,7 +889,7 @@ function SchedulePageOriginal() {
                       ) : (
                         <>
                           <CheckCircle className="h-4 w-4" />
-                          Confirm Booking
+                          Request Booking
                         </>
                       )}
                     </Button>

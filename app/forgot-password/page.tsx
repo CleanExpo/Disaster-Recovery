@@ -82,6 +82,11 @@ export default function ForgotPasswordPage() {
               {message}
             </p>
           )}
+          {message && (
+            <p className="text-sm text-[var(--ag-text-grey)]">
+              If nothing arrives, check your junk folder, then try again.
+            </p>
+          )}
           {devHint && (
             <p className="break-all text-xs text-[var(--ag-text-grey)]">
               Dev reset link:{' '}

@@ -48,9 +48,9 @@ function ModernContactPageOriginal() {
   ];
 
   const urgencyLevels = [
-    { value: 'emergency', label: 'Emergency (< 2 hours)', colour: 'from-red-500 to-blue-600' },
-    { value: 'urgent', label: 'Urgent (< 24 hours)', colour: 'from-blue-600 to-blue-600' },
-    { value: 'standard', label: 'Standard (2-3 days)', colour: 'from-blue-500 to-cyan-500' },
+    { value: 'emergency', label: 'Emergency', colour: 'from-red-500 to-blue-600' },
+    { value: 'urgent', label: 'Urgent', colour: 'from-blue-600 to-blue-600' },
+    { value: 'standard', label: 'Standard', colour: 'from-blue-500 to-cyan-500' },
     { value: 'quote', label: 'Quote Only', colour: 'from-purple-500 to-indigo-500' },
   ];
 
@@ -88,6 +88,10 @@ function ModernContactPageOriginal() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending.current) return;
+    if (!formData.urgency) {
+      setError('Please choose how urgent this is, so your request reaches the right people.');
+      return;
+    }
     sending.current = true;
     setIsSubmitting(true);
     setError(null); // Clear any previous errors
@@ -100,7 +104,7 @@ function ModernContactPageOriginal() {
         },
         body: JSON.stringify({
           ...formData,
-          urgency: formData.urgency || 'routine',
+          urgency: formData.urgency,
           service: formData.service.toLowerCase().replace(/ /g, '').includes('water')
             ? 'water'
             : formData.service.toLowerCase().includes('fire')
@@ -123,7 +127,7 @@ function ModernContactPageOriginal() {
           content_name: 'contact_form',
           lead_type: 'contact',
           service: formData.service,
-          urgency: formData.urgency || 'routine',
+          urgency: formData.urgency,
         });
         // Store submission ID for tracking
         if (typeof window !== 'undefined') {
@@ -253,11 +257,11 @@ function ModernContactPageOriginal() {
                   <div className="text-center mb-8">
                     <h2 className="text-3xl font-bold mb-2">
                       <span className="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-                        Emergency Contact Form
+                        Contact Form
                       </span>
                     </h2>
                     <p className="text-gray-300">
-                      Fill out the form below for immediate assistance
+                      Tell us what happened and how to reach you
                     </p>
                   </div>
 
@@ -422,6 +426,11 @@ function ModernContactPageOriginal() {
                       </div>
                     </div>
 
+                    <p className="text-sm text-gray-300">
+                      This tells us which requests to pass on first. We email you a copy that says
+                      when to expect contact.
+                    </p>
+
                     {/* Message Field */}
                     <m.div whileTap={{ scale: 0.995 }}>
                       <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -474,7 +483,7 @@ function ModernContactPageOriginal() {
                         ) : (
                           <>
                             <Zap className="w-5 h-5" />
-                            Submit Emergency Request
+                            Send Request
                             <ArrowRight className="w-5 h-5" />
                           </>
                         )}

@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (!user && !contractor) {
-      return NextResponse.json({ error: 'Invalid or expired reset token' }, { status: 400 });
+      return NextResponse.json({ error: 'This link has been used or has expired. Please ask for a new one.' }, { status: 400 });
     }
 
     if (user) {

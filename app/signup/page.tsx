@@ -52,9 +52,7 @@ function SignupForm() {
       const contentType = response.headers.get('content-type') ?? '';
       if (!contentType.includes('application/json')) {
         throw new Error(
-          response.ok
-            ? 'Unexpected response format from server'
-            : `Sign-up failed (HTTP ${response.status}). Please try again in a moment.`,
+          'We could not tell whether your account was created. Please try to sign in, or try again in a moment.',
         );
       }
 

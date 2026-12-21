@@ -42,6 +42,11 @@ export default async function AccountPage({
   const sort = params.sort === 'oldest' ? 'oldest' : 'newest';
   const filter = params.filter ?? 'all';
 
+  let unread = false;
+  const notRead = (): never[] => {
+    unread = true;
+    return [];
+  };
   const [claims, leads, enquiries] = await Promise.all([
     prisma.insuranceClaimAU
       .findMany({
@@ -58,7 +63,7 @@ export default async function AccountPage({
           damageDescription: true,
         },
       })
-      .catch(() => []),
+      .catch(notRead),
     prisma.lead
       .findMany({
         where: { email: session.email },
@@ -74,7 +79,7 @@ export default async function AccountPage({
           urgencyLevel: true,
         },
       })
-      .catch(() => []),
+      .catch(notRead),
     prisma.enquiry
       .findMany({
         where: {
@@ -91,7 +96,7 @@ export default async function AccountPage({
           createdAt: true,
         },
       })
-      .catch(() => []),
+      .catch(notRead),
   ]);
 
   let rows: AccountRow[] = [
@@ -191,7 +196,16 @@ export default async function AccountPage({
             </Link>
           </div>
 
-          {rows.length === 0 ? (
+          {unread && (
+            <p
+              role="alert"
+              className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+            >
+              We could not load all of your claims just now. Please refresh the page to try again.
+            </p>
+          )}
+
+          {rows.length === 0 && unread ? null : rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
               <p className="text-sm text-[var(--ag-text-grey)]">
                 {filter === 'all'

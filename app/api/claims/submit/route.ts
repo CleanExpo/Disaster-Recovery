@@ -55,9 +55,13 @@ function deriveWorkflow(status: string, paymentProcessed: boolean): TrackClaimPa
   const normalized = (status || '').toUpperCase();
   return {
     paymentProcessed,
-    contractorAssigned: ['ASSIGNED', 'CONTRACTOR_ASSIGNED', 'IN_PROGRESS', 'COMPLETED'].includes(
-      normalized,
-    ),
+    contractorAssigned: [
+      'ASSIGNED',
+      'CONTRACTOR_ASSIGNED',
+      'ACCEPTED',
+      'IN_PROGRESS',
+      'COMPLETED',
+    ].includes(normalized),
     contractorAccepted: ['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(normalized),
     initialContactMade: ['CONTACTED', 'IN_PROGRESS', 'COMPLETED'].includes(normalized),
     jobScheduled: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED'].includes(normalized),
@@ -192,7 +196,8 @@ function buildTrackClaimFromEnquiry(enquiry: {
   );
   if (enquiry.responded) {
     track.status = 'IN_PROGRESS';
-    track.workflow = deriveWorkflow('IN_PROGRESS', false);
+    // An answer proves contact. It does not prove a contractor or an appointment.
+    track.workflow = deriveWorkflow('CONTACTED', false);
   }
   return track;
 }
@@ -257,7 +262,7 @@ function buildTrackClaimFromLead(lead: {
       lead.status === 'COMPLETED'
         ? 'COMPLETED'
         : lead.status === 'ACCEPTED'
-          ? 'IN_PROGRESS'
+          ? 'ACCEPTED'
           : lead.status === 'ASSIGNED'
             ? 'ASSIGNED'
             : 'SUBMITTED',
@@ -510,6 +515,10 @@ export async function POST(request: NextRequest) {
         urgency: body.urgencyLevel,
         payment_confirmed: false,
         callout_fee_acknowledged: body.calloutFeeAcknowledged,
+        privacy_notice_acknowledged: body.privacyCollectionNotice ?? null,
+        platform_role_acknowledged: body.understandPlatformRole ?? null,
+        contractor_contact_acknowledged: body.acceptContractorCommunication ?? null,
+        terms_accepted: body.agreeToTerms ?? null,
         client_id_bound: Boolean(session.role === 'client' && session.userId),
       },
     });

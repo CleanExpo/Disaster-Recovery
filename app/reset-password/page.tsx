@@ -107,6 +107,14 @@ function ResetPasswordForm() {
             {error}
           </p>
         )}
+        {error && (
+          <Link
+            href="/forgot-password"
+            className="block text-sm font-semibold text-[var(--ag-primary-blue)] underline"
+          >
+            Ask for a new reset link
+          </Link>
+        )}
         <button
           type="submit"
           className={authPrimaryButtonClassName}

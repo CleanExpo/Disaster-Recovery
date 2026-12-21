@@ -184,7 +184,7 @@ function OnlineClaimPageOriginal() {
 
   // Scroll to top when step changes
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [step]);
 
   // Read cost estimator data from URL params (sync from both useSearchParams and window so client nav is reliable)
@@ -738,6 +738,10 @@ function OnlineClaimPageOriginal() {
           authorizeWorkCommencement: formData.authorizeWorkCommencement,
           paymentConfirmed: false,
           calloutFeeAcknowledged: formData.calloutFeeAcknowledged,
+          privacyCollectionNotice: formData.privacyCollectionNotice,
+          understandPlatformRole: formData.understandPlatformRole,
+          acceptContractorCommunication: formData.acceptContractorCommunication,
+          agreeToTerms: formData.agreeToTerms,
         }),
       });
 
