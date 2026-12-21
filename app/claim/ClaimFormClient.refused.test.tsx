@@ -49,11 +49,14 @@ const queue = vi.hoisted(() => ({
   online: false,
   takeRefusedClaim: vi.fn(),
   retireClaim: vi.fn(),
+  receipts: {} as Record<string, string>,
   replay: vi.fn(),
   listeners: new Set<(event: QueueEvent) => void>(),
 }));
 vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => true,
+  canUseQueue: () => true,
+  receiptFor: (id: string) => queue.receipts[id],
   readRefusedClaims: async () => ({ ok: true, items: queue.refused }),
   enqueueClaim: queue.enqueueClaim,
   takeRefusedClaim: queue.takeRefusedClaim,
@@ -112,6 +115,7 @@ beforeEach(() => {
   vi.mocked(saveDraft).mockReset().mockResolvedValue(undefined);
   vi.mocked(clearDraft).mockReset().mockResolvedValue('removed');
   queue.refused = [];
+  queue.receipts = {};
   queue.enqueueClaim.mockReset().mockResolvedValue({ ok: true, id: 'q_new' });
   queue.takeRefusedClaim
     .mockReset()
@@ -206,6 +210,78 @@ describe('a claim waiting on this device', () => {
   });
 });
 
+const giveContact = async (contact: string) => {
+  fireEvent.change(
+    await screen.findByLabelText(/email address or phone number on (the claim|it)/i),
+    {
+      target: { value: contact },
+    },
+  );
+  await press('Show this claim');
+};
+
+describe('a corrected claim on the next visit', () => {
+  const saved = (more: object = {}) =>
+    vi.mocked(loadDraft).mockResolvedValue({
+      id: 'current',
+      formData: { ...answers, assessorDetails: '' },
+      step: 4,
+      savedAt: Date.now(),
+      synced: false,
+      from: 'q_1',
+      ...more,
+    });
+
+  it('opens with the email address or phone number on it', async () => {
+    saved();
+    render(<ClaimFormClient />);
+    await giveContact('someone@example.test');
+    expect(screen.getByText(/does not match this claim/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Joe|42 Example/);
+    await giveContact('0412 345 678');
+    await press('Resume');
+    expect(screen.getByRole('region', { name: 'Final review & submit' })).toBeVisible();
+  });
+
+  it('opens with the contact it was sent with, when that has been corrected since', async () => {
+    saved({
+      formData: { ...answers, email: '', phone: '' },
+      contact: { email: 'joe@example.test', phone: '0412345678', state: 'QLD' },
+    });
+    render(<ClaimFormClient />);
+    await giveContact('joe@example.test');
+    expect(screen.getByRole('button', { name: 'Resume' })).toBeVisible();
+  });
+
+  it('stays saved when a new claim is started without opening it', async () => {
+    saved();
+    render(<ClaimFormClient />);
+    await screen.findByLabelText(/email address or phone number on it/i);
+    await press('Start a new claim without saving');
+    fireEvent.change(await screen.findByLabelText('Full Name *'), { target: { value: 'Mary' } });
+    await act(() => new Promise((done) => setTimeout(done, 700)));
+    expect(clearDraft).not.toHaveBeenCalled();
+    expect(saveDraft).not.toHaveBeenCalled();
+    expect(screen.getByText(/isn.t being saved on this device/)).toBeVisible();
+  });
+
+  it('shows its receipt, and is not sent again, when the server had accepted it after all', async () => {
+    saved();
+    queue.receipts = { q_1: 'claim-9' };
+    const send = vi.fn();
+    vi.stubGlobal('fetch', send);
+    render(<ClaimFormClient />);
+    await giveContact('joe@example.test');
+    await press('Resume');
+    expect(
+      await screen.findByRole('region', { name: 'Claim submitted successfully' }),
+    ).toBeVisible();
+    expect(send).not.toHaveBeenCalled();
+    expect(clearDraft).toHaveBeenCalled();
+  });
+});
+
 describe('a claim the server refused', () => {
   async function correct(payload: Record<string, unknown> = answers) {
     queue.refused = [refused(payload)];
@@ -243,11 +319,56 @@ describe('a claim the server refused', () => {
     expect(queue.retireClaim).toHaveBeenCalledWith('q_1');
   });
 
-  it('keeps where it came from on every later save', async () => {
+  it('becomes a receipt when the server accepts it while it is being corrected', async () => {
+    await correct();
+    await tell({ type: 'replay-success', id: 'q_other', remaining: 0, claimId: 'claim-1' });
+    expect(screen.getByLabelText(/Assessor Details/)).toBeVisible();
+    await tell({ type: 'replay-success', id: 'q_1', remaining: 0, claimId: 'claim-9' });
+    expect(screen.getByRole('region', { name: 'Claim submitted successfully' })).toBeVisible();
+    expect(clearDraft).toHaveBeenCalled();
+  });
+
+  it('is not sent when its receipt is already here', async () => {
+    await correct({ ...answers, assessorDetails: '' });
+    tickFee();
+    queue.online = true;
+    const send = vi.fn();
+    vi.stubGlobal('fetch', send);
+    queue.receipts = { q_1: 'claim-9' };
+    await press('Submit Claim');
+    expect(screen.getByRole('region', { name: 'Claim submitted successfully' })).toBeVisible();
+    expect(send).not.toHaveBeenCalled();
+    expect(queue.enqueueClaim).not.toHaveBeenCalled();
+  });
+
+  it('a receipt that arrives while it is being sent is shown on the next press, and nothing more is sent', async () => {
+    await correct({ ...answers, assessorDetails: '' });
+    tickFee();
+    queue.online = true;
+    let answer = (_reply: Response) => {};
+    const send = vi.fn(() => new Promise<Response>((done) => (answer = done)));
+    vi.stubGlobal('fetch', send);
+    await press('Submit Claim');
+    await tell({ type: 'replay-success', id: 'q_1', remaining: 0, claimId: 'claim-9' });
+    await act(async () => answer(new Response('{}', { status: 500 })));
+    expect(screen.getByText(/Your claim was not sent/)).toBeVisible();
+    await press('Submit Claim');
+    expect(screen.getByRole('region', { name: 'Claim submitted successfully' })).toBeVisible();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps where it came from, and the contact it was sent with, on every later save', async () => {
     await correct();
     fireEvent.change(screen.getByLabelText(/Assessor Details/), { target: { value: 'Alex' } });
     await waitFor(() => expect(vi.mocked(saveDraft).mock.calls.length).toBeGreaterThan(1));
-    for (const [draft] of vi.mocked(saveDraft).mock.calls) expect(draft.from).toBe('q_1');
+    for (const [draft] of vi.mocked(saveDraft).mock.calls) {
+      expect(draft.from).toBe('q_1');
+      expect(draft.contact).toEqual({
+        email: 'joe@example.test',
+        phone: '0412345678',
+        state: 'QLD',
+      });
+    }
   });
 
   it('closed half way through: the saved draft is the claim, so its refused copy goes', async () => {
@@ -260,6 +381,7 @@ describe('a claim the server refused', () => {
       from: 'q_1',
     });
     render(<ClaimFormClient />);
+    await giveContact('joe@example.test');
     expect(await screen.findByRole('button', { name: 'Resume' })).toBeVisible();
     expect(queue.retireClaim).toHaveBeenCalledWith('q_1');
   });
@@ -325,6 +447,19 @@ describe('a claim the server refused', () => {
     expect(screen.getByLabelText('Full Name *')).toHaveValue('Mary');
     expect(screen.getByText(/finish the other claim on this device first/)).toBeVisible();
     expect(saveDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe('offline, when this browser cannot keep a claim to send later', () => {
+  it('says it was not sent, keeps the answers and gives the phone number', async () => {
+    queue.enqueueClaim.mockResolvedValue({ ok: false, reason: 'no-locks' });
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
+    await submitDraft('');
+    const notice = screen.getByText(/Your claim was not sent\. Your answers are still here/);
+    expect(notice).toHaveTextContent('1300 309 361');
+    expect(screen.getByRole('button', { name: 'Submit Claim' })).toBeEnabled();
+    expect(clearDraft).not.toHaveBeenCalled();
+    expect(screen.queryByText(/send it automatically/)).toBeNull();
   });
 });
 

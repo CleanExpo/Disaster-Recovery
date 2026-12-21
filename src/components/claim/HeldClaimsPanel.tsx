@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   acknowledgeHeldClaim,
+  canUseQueue,
   isOfflineQueueEnabled,
   readHeldClaims,
   removeQueuedClaim,
@@ -80,7 +81,7 @@ export default function HeldClaimsPanel(): JSX.Element | null {
   }, []);
 
   useEffect(() => {
-    if (!isOfflineQueueEnabled()) return;
+    if (!isOfflineQueueEnabled() || !canUseQueue()) return;
     void refresh();
   }, [refresh]);
 
@@ -130,7 +131,8 @@ export default function HeldClaimsPanel(): JSX.Element | null {
     [busy, finish],
   );
 
-  if (!isOfflineQueueEnabled()) return null;
+  // OfflineQueueBanner speaks for every claim where the queue cannot be used.
+  if (!isOfflineQueueEnabled() || !canUseQueue()) return null;
   if (read === 'loading') return null;
 
   if (read === 'failed') {

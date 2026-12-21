@@ -1,6 +1,8 @@
 // IndexedDB utility for offline claim form persistence
 // No external library — uses native IndexedDB API
 
+import type { ClaimContact } from '@/lib/claims/claim-contact';
+
 const DB_NAME = 'dr-australia-offline';
 const DB_VERSION = 1;
 const STORE_NAME = 'claim-drafts';
@@ -13,6 +15,7 @@ export interface ClaimDraft {
   synced: boolean;
   owner?: string; // page that last wrote the slot (absent on drafts saved before DR-966)
   from?: string; // the refused claim in the offline queue that this draft replaces
+  contact?: ClaimContact; // with `from`: the contact that claim was sent with
 }
 
 /**
@@ -112,6 +115,7 @@ async function writeDraft(
       synced: draft.synced ?? false,
       owner: guard.me,
       ...(draft.from && { from: draft.from }),
+      ...(draft.contact && { contact: draft.contact }),
     };
 
     const get = store.get('current');
@@ -160,7 +164,8 @@ export async function loadDraft(): Promise<ClaimDraft | null> {
 /**
  * Which saved draft a clear may remove: one owned by `me` or by `expect()`, or
  * with `expect: 'any'` whatever is there (the homeowner chose to replace a
- * claim the page could not read).
+ * claim the page could not read). A corrected claim is never removed by 'any': it
+ * is offered first.
  */
 export interface ClearGuard {
   me: string;
@@ -191,7 +196,8 @@ async function removeDraft(guard: ClearGuard): Promise<'removed' | 'changed'> {
       if (!current) return;
       const expected = guard.expect();
       const holder = draftOwner(current);
-      if (expected !== 'any' && holder !== guard.me && holder !== expected) {
+      const mayRemove = expected === 'any' ? !current.from : holder === expected;
+      if (holder !== guard.me && !mayRemove) {
         outcome = 'changed';
         return;
       }

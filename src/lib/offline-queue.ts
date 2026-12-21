@@ -249,6 +249,43 @@ function moveItem(
   );
 }
 
+// ── Receipts for claims that are no longer here ─────────────────────────
+// When the server accepts a claim another page has already taken over, the claim number is kept, so that page can show
+// it instead of sending the claim again.
+
+const RECEIPTS_KEY = 'dr-offline-queue-receipts';
+const RECEIPTS_KEPT = 20;
+const receiptsThisPage = new Map<string, string>();
+
+function readReceipts(): Map<string, string> {
+  const kept = new Map<string, string>();
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(RECEIPTS_KEY) ?? '[]');
+    for (const entry of Array.isArray(parsed) ? parsed : []) {
+      if (Array.isArray(entry) && typeof entry[0] === 'string' && typeof entry[1] === 'string')
+        kept.set(entry[0], entry[1]);
+    }
+  } catch {
+    /* localStorage unavailable or corrupt: this page's own receipts still apply */
+  }
+  receiptsThisPage.forEach((claimId, id) => kept.set(id, claimId));
+  return kept;
+}
+
+function keepReceipt(id: string, claimId: string): void {
+  receiptsThisPage.set(id, claimId);
+  try {
+    localStorage.setItem(RECEIPTS_KEY, JSON.stringify([...readReceipts()].slice(-RECEIPTS_KEPT)));
+  } catch {
+    /* best effort; this page still has it, and the other tabs are told */
+  }
+}
+
+/** The claim number the server gave a claim after it was taken out of this queue, if it did. */
+export function receiptFor(id: string): string | undefined {
+  return readReceipts().get(id);
+}
+
 // ── Accepted-claim markers ──────────────────────────────────────────────
 // When this queue is finished with a claim (the server accepted it, or it is
 // now the draft in the form) but IndexedDB cannot delete it, the claim must
@@ -324,6 +361,16 @@ async function listItems(storeName: string): Promise<QueuedClaim[]> {
   return tx<QueuedClaim[]>(storeName, 'readonly', (s) => s.getAll() as IDBRequest<QueuedClaim[]>);
 }
 
+/** Whether either store holds the claim. False when it could not be read. */
+async function isHere(id: string): Promise<boolean> {
+  try {
+    const items = [...(await listItems(STORE_PENDING)), ...(await listItems(STORE_DEAD))];
+    return items.some((item) => item.id === id);
+  } catch {
+    return false;
+  }
+}
+
 // ── Public API ──────────────────────────────────────────────────────────
 
 function genId(): string {
@@ -341,6 +388,7 @@ export async function enqueueClaim(
 ): Promise<{ ok: true; id: string } | { ok: false; reason: string }> {
   if (!FLAG_ENABLED) return { ok: false, reason: 'flag-off' };
   if (!hasIDB()) return { ok: false, reason: 'no-idb' };
+  if (!canUseQueue()) return { ok: false, reason: NO_LOCKS };
   const item: QueuedClaim = {
     id: genId(),
     payload,
@@ -457,6 +505,21 @@ export async function removeQueuedClaim(id: string): Promise<boolean> {
   return true;
 }
 
+/**
+ * How many claims on this device have not been sent, whatever each is waiting for. A failed read is `{ ok: false }`,
+ * never zero.
+ */
+export async function readUnsentCount(): Promise<{ ok: true; count: number } | { ok: false }> {
+  if (!FLAG_ENABLED) return { ok: true, count: 0 };
+  try {
+    const items = [...(await listItems(STORE_PENDING)), ...(await listItems(STORE_DEAD))];
+    const unsent = items.filter((item) => !isRetired(item)).map((item) => item.id);
+    return { ok: true, count: new Set(unsent).size };
+  } catch {
+    return { ok: false };
+  }
+}
+
 /** Returns all pending items — used for UI rendering / tests. */
 export async function peekQueue(): Promise<QueuedClaim[]> {
   if (!FLAG_ENABLED || !hasIDB()) return [];
@@ -514,16 +577,29 @@ let replayFollowUp: Promise<ReplayResult> | null = null;
 // would each post the same claim, and an acknowledgement or removal landing in
 // the middle of a replay could bring back a claim already sent (review rounds
 // 3 and 5). The Web Locks API queues other tabs; a promise chain queues this
-// page. Where Web Locks are missing, only this page is ordered (plan doc rule 3).
+// page. A browser without Web Locks cannot keep two tabs apart, so there the
+// queue takes, sends, changes and deletes nothing (plan doc rule 3).
 const QUEUE_LOCK = 'dr-offline-queue';
 let pageChain: Promise<unknown> = Promise.resolve();
 
-function acrossTabs<T>(run: () => Promise<T>): Promise<T> {
+const NO_LOCKS = 'no-locks';
+
+const webLocks = (): LockManager | undefined => {
   const locks =
     typeof navigator !== 'undefined'
       ? (navigator as Navigator & { locks?: LockManager }).locks
       : undefined;
-  if (!locks || typeof locks.request !== 'function') return run();
+  return typeof locks?.request === 'function' ? locks : undefined;
+};
+
+/** False in a browser that cannot keep two tabs apart: claims queued there earlier stay as they are. */
+export function canUseQueue(): boolean {
+  return webLocks() !== undefined;
+}
+
+async function acrossTabs<T>(run: () => Promise<T>): Promise<T> {
+  const locks = webLocks();
+  if (!locks) throw new Error(NO_LOCKS);
   return locks.request(QUEUE_LOCK, { mode: 'exclusive' }, () => run()) as Promise<T>;
 }
 
@@ -540,6 +616,8 @@ function exclusive<T>(run: () => Promise<T>): Promise<T> {
  * runs once more, so an item acknowledged mid-run is still sent.
  */
 export function replayQueue(deps: ReplayDeps = {}): Promise<ReplayResult> {
+  if (!canUseQueue())
+    return Promise.resolve({ successes: 0, failures: 0, deadLettered: 0, held: 0 });
   if (!replayRunning) {
     replayRunning = exclusive(() => runReplay(deps)).finally(() => {
       replayRunning = null;
@@ -627,6 +705,8 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       // Only a claim number proves the claim was saved: a network's sign-in page answers 200 too.
       const claimId = receipt(res.ok, reply, reply?.claimId);
       if (claimId) {
+        // Taken out of the queue while this answer was on its way: whoever has it now needs the receipt.
+        if (!(await isHere(item.id))) keepReceipt(item.id, claimId);
         await retire(item.id);
         successes += 1;
         const remaining = await getQueueSize();

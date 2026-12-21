@@ -47,17 +47,20 @@ import {
   type ClaimDraft,
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
+import { contactOf, isTheirs, type ClaimContact } from '@/lib/claims/claim-contact';
 import { claimPayload, claimProblem } from '@/lib/claims/claim-payload';
 import {
   enqueueClaim,
   isOfflineQueueEnabled,
   onQueueEvent,
+  receiptFor,
   retireClaim,
   takeRefusedClaim,
   replayQueue,
   type QueuedClaim,
 } from '@/lib/offline-queue';
 import { receipt } from '@/lib/validation/receipt';
+import ContactCheck from '@/components/claim/ContactCheck';
 import type { Opened } from '@/components/claim/RefusedClaimsPanel';
 import { bringIntoView } from '@/lib/bring-into-view';
 import { maxLengthOf } from '@/lib/validation/limits';
@@ -252,6 +255,7 @@ const EMPTY_CLAIM = {
 const most = (field: keyof typeof EMPTY_CLAIM) => maxLengthOf(claimSubmitSchema, field);
 
 const NOT_SENT = 'Your claim was not sent. Your answers are still here, so please try again.';
+const NOT_KEPT = `${NOT_SENT} This browser can\u2019t keep your claim to send it later. If it\u2019s urgent, call 1300 309 361.`;
 
 function OnlineClaimPageOriginal() {
   const searchParams = useSearchParams();
@@ -352,6 +356,8 @@ function OnlineClaimPageOriginal() {
   const slotRef = useRef<DraftSlot>('checking');
   const offeredDraftRef = useRef<ClaimDraft | null>(null);
   const [offeredSavedAt, setOfferedSavedAt] = useState<number | null>(null);
+  // A corrected claim is opened, or replaced, by a person who gives the email address or phone number on it.
+  const [needsContact, setNeedsContact] = useState(false);
   // "Start a new claim" removes the saved claim first; the form opens only once
   // that removal has committed, so the page never says it is gone when it is not.
   // While a removal is running, Resume is off, so a late removal can never
@@ -374,6 +380,8 @@ function OnlineClaimPageOriginal() {
   const expectRef = useRef<string | null>(null);
   // The refused claim the answers in the form came from: they replace it, so its copy in the queue goes.
   const fromRef = useRef<string | undefined>(undefined);
+  // The contact that claim was sent with, which may itself be what is being corrected.
+  const contactRef = useRef<ClaimContact | undefined>(undefined);
   const lookupRef = useRef(0);
   // Form and step when the slot became owned. Autosave writes only after a change
   // from this, so an untouched visit never creates or overwrites a draft.
@@ -413,6 +421,7 @@ function OnlineClaimPageOriginal() {
       offeredDraftRef.current = draft;
       // The page was closed between saving this draft and letting its refused copy go.
       if (draft.from) void retireClaim(draft.from).catch(() => undefined);
+      setNeedsContact(Boolean(draft.from));
       setOfferedSavedAt(draft.savedAt);
       setSlot('offered');
     },
@@ -543,6 +552,7 @@ function OnlineClaimPageOriginal() {
           savedAt: Date.now(),
           synced: false,
           from: fromRef.current,
+          contact: contactRef.current,
         },
         { me: pageIdRef.current, expect: () => expectRef.current },
       )
@@ -569,6 +579,15 @@ function OnlineClaimPageOriginal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formData, step, slot, saveOnDevice]);
 
+  const showOffered = (contact: string) => {
+    const draft = offeredDraftRef.current;
+    const theirs =
+      draft !== null &&
+      [draft.formData, draft.contact ?? {}].some((claim) => isTheirs(claim, contact));
+    if (theirs) setNeedsContact(false);
+    return theirs;
+  };
+
   // Resume uses the draft read at page load, so no second read can race it.
   const resumeDraft = () => {
     const draft = offeredDraftRef.current;
@@ -577,6 +596,8 @@ function OnlineClaimPageOriginal() {
     if (draft) {
       expectRef.current = draftOwner(draft);
       fromRef.current = draft.from;
+      contactRef.current = draft.from ? (draft.contact ?? contactOf(draft.formData)) : undefined;
+      if (showReceipt()) return;
       setFormData((prev) => ({ ...prev, ...draft.formData }));
       setStep(draft.step);
     }
@@ -600,10 +621,11 @@ function OnlineClaimPageOriginal() {
     const answers = { ...EMPTY_CLAIM, ...claim.payload };
     const problem = claimProblem(answers);
     const openAt = Math.min(problem?.step ?? 4, agreed(answers) ? 4 : 3);
+    const contact = contactOf(claim.payload);
     const me = pageIdRef.current;
     const holder = slotRef.current === 'closed' ? null : expectRef.current;
     try {
-      const draft = { formData: answers, step: openAt, from: claim.id };
+      const draft = { formData: answers, step: openAt, from: claim.id, contact };
       const taken = await takeRefusedClaim(claim.id, () =>
         saveDraft(draft, { me, expect: () => holder }),
       );
@@ -616,11 +638,13 @@ function OnlineClaimPageOriginal() {
     }
     expectRef.current = me;
     fromRef.current = claim.id;
+    contactRef.current = contact;
     baselineRef.current = null;
     saveOnDeviceRef.current = true;
     setSaveOnDevice(true);
     setOtherTab(false);
     setWaitingFor(null);
+    if (showReceipt()) return 'opened';
     setFormData(answers);
     setStep(openAt);
     setSubmissionError(problem?.message ?? claim.refusal ?? null);
@@ -694,6 +718,7 @@ function OnlineClaimPageOriginal() {
     setSlot('closed');
     if (fromRef.current) void retireClaim(fromRef.current).catch(() => undefined);
     fromRef.current = undefined;
+    contactRef.current = undefined;
     // A form opened with "Continue without saving" never wrote the slot, and
     // the saved claim there is not this one: leave it for the homeowner.
     if (!saveOnDeviceRef.current) return;
@@ -704,6 +729,26 @@ function OnlineClaimPageOriginal() {
       () => undefined,
     );
   };
+
+  // The server accepted the claim in the form after all, when it was still in the queue: show its receipt, and send
+  // nothing.
+  const showReceipt = (): boolean => {
+    const from = fromRef.current;
+    const received = from && (became[from]?.claimId ?? receiptFor(from));
+    if (!received) return false;
+    closeSlot();
+    setClaimId(received);
+    setWaitingFor(null);
+    setSubmissionError(null);
+    setStep(5);
+    return true;
+  };
+  useEffect(() => {
+    // A send already on its way is answered first; the next press shows the receipt.
+    if (!sending.current) showReceipt();
+    // Only news from the queue can bring a receipt while the form is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [became]);
 
   const formatDraftTime = (ts: number) => {
     const d = new Date(ts);
@@ -732,6 +777,7 @@ function OnlineClaimPageOriginal() {
   };
 
   const handleSubmit = async () => {
+    if (showReceipt()) return;
     if (
       !formData.fullName ||
       !formData.phone ||
@@ -779,6 +825,7 @@ function OnlineClaimPageOriginal() {
     setSubmitting(true);
     setSubmissionError(null);
     const claim = claimPayload(formData);
+    let notSent = NOT_SENT;
 
     // Offline-first: if the iOS native-bridge flag is on AND we detect
     // the device is offline, queue the submission for later replay
@@ -794,6 +841,7 @@ function OnlineClaimPageOriginal() {
           setWaitingFor(enq.id);
           return;
         }
+        notSent = NOT_KEPT;
         // Enqueue failed — fall through to the normal online path as a
         // last resort (may still fail, but we surface a real error).
       }
@@ -837,7 +885,7 @@ function OnlineClaimPageOriginal() {
         setSubmissionError((!response.ok && result.error) || NOT_SENT);
       }
     } catch {
-      setSubmissionError(NOT_SENT);
+      setSubmissionError(notSent);
     } finally {
       sending.current = false;
       setSubmitting(false);
@@ -1221,7 +1269,32 @@ function OnlineClaimPageOriginal() {
           </p>
         )}
 
-        {slot === 'offered' && (
+        {slot === 'offered' && needsContact && (
+          <section
+            aria-label="Saved claim found"
+            className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 text-sm text-blue-900"
+          >
+            <p className="mb-4">There is a claim saved on this device that has not been sent.</p>
+            <ContactCheck
+              id="saved-claim-contact"
+              label="To open it, enter the email address or phone number on it"
+              onGiven={showOffered}
+            />
+            <button
+              type="button"
+              onClick={continueWithoutSaving}
+              className="mt-4 px-4 py-2 font-semibold bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+            >
+              Start a new claim without saving
+            </button>
+            <p className="mt-3 text-xs">
+              The saved claim stays on this device. A new claim started here is not kept if you
+              close this page before sending it.
+            </p>
+          </section>
+        )}
+
+        {slot === 'offered' && !needsContact && (
           <section
             aria-label="Saved claim found"
             className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5"

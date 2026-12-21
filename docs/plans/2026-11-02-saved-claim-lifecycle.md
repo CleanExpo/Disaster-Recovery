@@ -170,7 +170,11 @@ Rules:
    acknowledged mid-run is still sent and no item is posted twice by overlapping runs. Added
    after review rounds 3 and 5: two tabs could each post the same claim, and a slow
    acknowledgement in one tab could write back a claim the other had already sent or removed.
-   Where `navigator.locks` is missing, only this page is ordered.
+   A browser without `navigator.locks` cannot keep two tabs apart. There, no claim is queued (the
+   form keeps the answers on screen and says the claim was not sent), and claims queued earlier
+   are not sent, changed or deleted: `OfflineQueueBanner` counts them and says they cannot be sent
+   from that browser. Browsers with Web Locks: Chrome 69, Edge 79, Firefox 96 and Safari 15.4 or
+   later, over HTTPS (caniuse.com/mdn-api_navigator_locks, read 22/12/2026).
 4. **An accepted claim is never sent twice.** On a 2xx the item's id is first written to an
    accepted marker held outside IndexedDB (localStorage, plus memory for the page), then the
    item is deleted. If the delete fails, the item is also marked `acceptedAt` where possible.

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const q = vi.hoisted(() => ({ read: vi.fn(), remove: vi.fn(), listeners: new Set<() => void>() }));
 vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => true,
+  canUseQueue: () => true,
   readRefusedClaims: () => q.read(),
   removeRefusedClaim: (id: string) => q.remove(id),
   onQueueEvent: (listener: () => void) => {

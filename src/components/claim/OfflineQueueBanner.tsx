@@ -4,6 +4,7 @@
  * OfflineQueueBanner — iOS App Store Phase 2 PR #5 (RA-1633).
  *
  * Shown only when claims wait in the offline queue. RefusedClaimsPanel shows the ones the server refused.
+ * In a browser that cannot use the queue, it speaks for every claim still in it: none can be sent from there.
  * Gated behind `NEXT_PUBLIC_IOS_NATIVE_BRIDGE_ENABLED`; renders `null`
  * when the flag is off.
  *
@@ -12,7 +13,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import {
+  canUseQueue,
   getQueueSize,
+  readUnsentCount,
   replayQueue,
   onQueueEvent,
   isOfflineQueueEnabled,
@@ -20,10 +23,17 @@ import {
 
 export default function OfflineQueueBanner(): JSX.Element | null {
   const [pending, setPending] = useState(0);
+  const [unreadable, setUnreadable] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(async () => {
-    setPending(await getQueueSize());
+    if (canUseQueue()) {
+      setPending(await getQueueSize());
+      return;
+    }
+    const read = await readUnsentCount();
+    setUnreadable(!read.ok);
+    if (read.ok) setPending(read.count);
   }, []);
 
   useEffect(() => {
@@ -49,6 +59,23 @@ export default function OfflineQueueBanner(): JSX.Element | null {
   }, [busy, refresh]);
 
   if (!isOfflineQueueEnabled()) return null;
+  if (!canUseQueue()) {
+    if (pending === 0 && !unreadable) return null;
+    const saved =
+      pending === 1
+        ? '1 claim saved on this device has not been sent, and cannot be sent from this browser.'
+        : `${pending} claims saved on this device have not been sent, and cannot be sent from this browser.`;
+    return (
+      <div
+        role="status"
+        className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+      >
+        {unreadable
+          ? 'We couldn’t check this device for claims saved earlier. Reload the page to try again, or call 1300 309 361.'
+          : `${saved} To send ${pending === 1 ? 'it' : 'them'}, update this browser and open this page again, or call 1300 309 361.`}
+      </div>
+    );
+  }
   if (pending === 0) return null;
 
   return (

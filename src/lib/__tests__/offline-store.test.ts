@@ -238,6 +238,20 @@ describe('offline-store draft slot across tabs', () => {
     expect(await tabA.loadDraft()).toBeNull();
   });
 
+  it('keeps the contact a corrected claim was sent with', async () => {
+    const { tabA, tabB } = await twoTabs();
+    const contact = { email: 'joe@example.test', phone: '0412345678', state: 'QLD' };
+    await tabA.saveDraft({ formData: {}, step: 1, from: 'q_1', contact }, pageGuard('page-a'));
+    expect((await tabB.loadDraft())?.contact).toEqual(contact);
+  });
+
+  it('a page that could not read the slot never clears a corrected claim', async () => {
+    const { tabA, tabB } = await twoTabs();
+    await tabA.saveDraft({ formData: {}, step: 1, from: 'q_1' }, pageGuard('page-a'));
+    expect(await tabB.clearDraft(ANY)).toBe('changed');
+    expect((await tabA.loadDraft())?.from).toBe('q_1');
+  });
+
   it('R3 a stale "start a new claim" never deletes a newer claim saved in another tab', async () => {
     const { tabA, tabB } = await twoTabs();
     const first = pageGuard('page-first');

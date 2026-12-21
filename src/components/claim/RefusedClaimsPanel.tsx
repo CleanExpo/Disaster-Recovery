@@ -9,8 +9,11 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import ContactCheck from '@/components/claim/ContactCheck';
+import { isTheirs } from '@/lib/claims/claim-contact';
 import { claimProblem } from '@/lib/claims/claim-payload';
 import {
+  canUseQueue,
   isOfflineQueueEnabled,
   onQueueEvent,
   readRefusedClaims,
@@ -33,20 +36,6 @@ const NOT_OPENED: Record<Exclude<Opened, 'opened'>, string> = {
     'We could not open this claim. It is still saved on this device. Please try again, or call 1300 309 361.',
 };
 
-/** The whole number with its country code. One written without a code is in the country of the claim. */
-const phoneNumber = (value: string, state: unknown) => {
-  const digits = value.replace(/\D/g, '').replace(/^00(?=6[14])/, '');
-  const abroad = /^(6[14])0?(\d{7,})$/.exec(digits);
-  return abroad ? abroad[1] + abroad[2] : (state === 'NZ' ? '64' : '61') + digits.replace(/^0/, '');
-};
-
-const isTheirs = ({ payload }: QueuedClaim, contact: string) => {
-  const given = contact.trim().toLowerCase();
-  if (given.includes('@')) return given === text(payload.email).toLowerCase();
-  const number = phoneNumber(given, payload.state);
-  return number.length >= 8 && number === phoneNumber(text(payload.phone), payload.state);
-};
-
 interface Props {
   /** Makes the claim the draft in the form. */
   onCorrect: (claim: QueuedClaim) => Promise<Opened>;
@@ -55,7 +44,6 @@ interface Props {
 export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | null {
   const [readable, setReadable] = useState(true);
   const [refused, setRefused] = useState<QueuedClaim[]>([]);
-  const [contact, setContact] = useState<Record<string, string>>({});
   const [shown, setShown] = useState<string[]>([]);
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
   const [error, setError] = useState<{ id: string; message: string } | null>(null);
@@ -67,23 +55,15 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
   }, []);
 
   useEffect(() => {
-    if (!isOfflineQueueEnabled()) return;
+    if (!isOfflineQueueEnabled() || !canUseQueue()) return;
     void refresh();
     return onQueueEvent(() => void refresh());
   }, [refresh]);
 
-  const show = (claim: QueuedClaim) => {
-    const theirs = isTheirs(claim, contact[claim.id] ?? '');
+  const show = (claim: QueuedClaim, contact: string) => {
+    const theirs = isTheirs(claim.payload, contact);
     if (theirs) setShown((all) => [...all, claim.id]);
-    setError(
-      theirs
-        ? null
-        : {
-            id: claim.id,
-            message:
-              'That does not match this claim. Please check it, or call 1300 309 361 for help.',
-          },
-    );
+    return theirs;
   };
 
   const correct = async (claim: QueuedClaim) => {
@@ -105,7 +85,8 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
     await refresh();
   };
 
-  if (!isOfflineQueueEnabled()) return null;
+  // OfflineQueueBanner speaks for every claim where the queue cannot be used.
+  if (!isOfflineQueueEnabled() || !canUseQueue()) return null;
   if (!readable) {
     return (
       <div
@@ -132,45 +113,25 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
       <ul className="space-y-4">
         {refused.map((claim) => {
           const { payload } = claim;
-          const problem = error?.id === claim.id && (
-            <p role="alert" className="mt-2 text-amber-900">
-              {error.message}
-            </p>
-          );
           if (!shown.includes(claim.id)) {
-            const contactId = `refused-contact-${claim.id}`;
             return (
               <li
                 key={claim.id}
                 className="rounded-lg border border-amber-200 bg-white p-3 text-sm text-gray-900"
               >
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    show(claim);
-                  }}
-                >
-                  <label htmlFor={contactId} className="block font-semibold">
-                    To see it, enter the email address or phone number on the claim
-                  </label>
-                  <input
-                    id={contactId}
-                    value={contact[claim.id] ?? ''}
-                    onChange={(e) => {
-                      const { value } = e.target;
-                      setContact((all) => ({ ...all, [claim.id]: value }));
-                    }}
-                    autoComplete="off"
-                    className="mt-2 w-full rounded-lg border border-gray-500 bg-white px-3 py-2 text-gray-900"
-                  />
-                  {problem}
-                  <button type="submit" className={`${BUTTON} mt-3 bg-blue-600 text-white`}>
-                    Show this claim
-                  </button>
-                </form>
+                <ContactCheck
+                  id={`refused-contact-${claim.id}`}
+                  label="To see it, enter the email address or phone number on the claim"
+                  onGiven={(contact) => show(claim, contact)}
+                />
               </li>
             );
           }
+          const problem = error?.id === claim.id && (
+            <p role="alert" className="mt-2 text-amber-900">
+              {error.message}
+            </p>
+          );
           const place = [payload.suburb, payload.state, payload.postcode].map(text);
           return (
             <li
