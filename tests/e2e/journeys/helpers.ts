@@ -140,8 +140,9 @@ const HIDE_TEXT = `*, *::before, *::after, *::placeholder {
  * Words and typed answers on the screen that a person could not read, as "ratio: words". Compares the screen with the same
  * screen without its text, so gradients, see-through panels and faded text all count as they look. WCAG asks for 4.5 to 1,
  * or 3 to 1 for large text; the edges of small letters are blended, so anything under 3 here cannot be read.
+ * Pass 4.5 for words that must meet the full small-text figure.
  */
-export async function unreadable(page: Page): Promise<string[]> {
+export async function unreadable(page: Page, limit = 3): Promise<string[]> {
   const words = await page.evaluate(() => {
     type Word = { text: string; x: number; y: number; w: number; h: number };
     const found: Word[] = [];
@@ -179,7 +180,7 @@ export async function unreadable(page: Page): Promise<string[]> {
   const hidden = await page.screenshot();
   await style.evaluate((el) => (el as Element).remove());
   return page.evaluate(
-    async ({ words, shots }) => {
+    async ({ words, shots, limit }) => {
       const pixels = await Promise.all(
         shots.map(async (shot) => {
           const bytes = Uint8Array.from(atob(shot), (c) => c.charCodeAt(0));
@@ -206,10 +207,10 @@ export async function unreadable(page: Page): Promise<string[]> {
             best = Math.max(best, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
           }
         }
-        return best < 3 ? [`${best.toFixed(1)}: ${text}`] : [];
+        return best < limit ? [`${best.toFixed(1)}: ${text}`] : [];
       });
     },
-    { words, shots: [shown.toString('base64'), hidden.toString('base64')] },
+    { words, limit, shots: [shown.toString('base64'), hidden.toString('base64')] },
   );
 }
 

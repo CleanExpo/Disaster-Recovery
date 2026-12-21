@@ -12,6 +12,7 @@ import {
   seenWithoutScrolling,
   SERVER_WORDS,
   test,
+  unreadable,
 } from './helpers';
 
 const DAMAGE = 'Burst pipe under the kitchen sink. Water through two rooms.';
@@ -257,6 +258,16 @@ test('J3 visitor happy: an enquiry is saved once, as written, and confirmed', as
   await pressTwiceAtOnce(form.getByRole('button', { name: 'Send Request' }));
   await seenWithoutScrolling(page.getByRole('heading', { name: 'Request Received!' }));
   await evidence(page, `J3-visitor-${info.project.name}-happy`);
+  // The way back to the form was green on near-black, about 4.5 to 1 and hard to read at a glance (UNI-4226). Both words are
+  // measured, so a button that is covered or off the screen fails too.
+  const again = page.getByRole('button', { name: 'Submit Another Request' });
+  await again.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect
+    .poll(async () => {
+      const read = (await unreadable(page, 99)).filter((w) => /: (Submit|Another)$/.test(w));
+      return read.length === 2 && read.every((w) => parseFloat(w) >= 7) ? 'readable' : read.join();
+    })
+    .toBe('readable');
   const rows = await db.rows('Enquiry', 'email', email);
   expect(rows).toHaveLength(1);
   expect(rows[0]).toMatchObject({

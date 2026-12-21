@@ -426,8 +426,8 @@ function ModernContactPageOriginal() {
                     </div>
 
                     <p className="text-sm text-gray-300">
-                      This tells us which requests to pass on first. We email you a reference for your
-                      request.
+                      This tells us which requests to pass on first. We email you a reference for
+                      your request.
                     </p>
 
                     {/* Message Field */}
@@ -514,7 +514,7 @@ function ModernContactPageOriginal() {
                 className="max-w-2xl mx-auto text-center"
               >
                 <div
-                  className="success bg-gradient-to-r from-green-500/20 to-emerald-500/20 backdrop-blur-sm rounded-3xl p-6 sm:p-12 border border-green-500/30"
+                  className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 backdrop-blur-sm rounded-3xl p-6 sm:p-12 border border-green-500/30"
                   role="alert"
                   aria-live="polite"
                 >
@@ -556,15 +556,13 @@ function ModernContactPageOriginal() {
                     <h3 className="font-semibold text-emerald-400 mb-3">What happens next:</h3>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">1.</span>
-                      <span className="text-gray-300">
-                        We read your request and reply to you
-                      </span>
+                      <span className="text-gray-300">We read your request and reply to you</span>
                     </div>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">2.</span>
                       <span className="text-gray-300">
-                        If you need work done, an IICRC-certified contractor contacts you to arrange a
-                        visit
+                        If you need work done, an IICRC-certified contractor contacts you to arrange
+                        a visit
                       </span>
                     </div>
                     <div className="flex items-start gap-3">
@@ -591,7 +589,7 @@ function ModernContactPageOriginal() {
                         message: '',
                       });
                     }}
-                    className="mt-8 px-6 py-3 bg-gray-800 hover:bg-gray-900 rounded-xl transition-colours"
+                    className="mt-8 px-6 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-xl transition-colors"
                   >
                     Submit Another Request
                   </m.button>
