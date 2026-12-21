@@ -131,8 +131,92 @@ export async function noSidewaysScroll(page: Page) {
   expect(extra, 'page scrolls sideways').toBeLessThanOrEqual(0);
 }
 
-/** Saves the matrix cell's picture when AUDIT_EVIDENCE_DIR is set. */
+const HIDE_TEXT = `*, *::before, *::after, *::placeholder {
+  color: transparent !important; -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important; transition: none !important; caret-color: transparent !important;
+} [data-clip-text] { background-image: none !important; }`;
+
+/**
+ * Words and typed answers on the screen that a person could not read, as "ratio: words". Compares the screen with the same
+ * screen without its text, so gradients, see-through panels and faded text all count as they look. WCAG asks for 4.5 to 1,
+ * or 3 to 1 for large text; the edges of small letters are blended, so anything under 3 here cannot be read.
+ */
+export async function unreadable(page: Page): Promise<string[]> {
+  const words = await page.evaluate(() => {
+    type Word = { text: string; x: number; y: number; w: number; h: number };
+    const found: Word[] = [];
+    const add = (el: Element, text: string, box: DOMRect) => {
+      const outside =
+        box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight;
+      if (outside || box.width < 4 || box.height < 6) return;
+      // Text under the fixed header, or inside a closed menu, is not on the screen.
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (!top || !(el.contains(top) || top.contains(el))) return;
+      found.push({ text, x: box.left, y: box.top, w: box.width, h: box.height });
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement;
+      if (!el || el.closest('script, style, noscript, option, [aria-hidden="true"], :disabled'))
+        continue;
+      if (!el.checkVisibility({ visibilityProperty: true })) continue;
+      if (getComputedStyle(el).backgroundClip === 'text') el.setAttribute('data-clip-text', '');
+      for (const word of (node.textContent ?? '').matchAll(/[\p{L}\p{N}]{2,}/gu)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        add(el, word[0], range.getBoundingClientRect());
+      }
+    }
+    for (const field of document.querySelectorAll<HTMLInputElement>('input, textarea, select')) {
+      if (field.disabled || /^(checkbox|radio|hidden|range|file)$/.test(field.type)) continue;
+      if (field.value.trim()) add(field, `answer in ${field.name}`, field.getBoundingClientRect());
+    }
+    return found;
+  });
+  const shown = await page.screenshot();
+  const style = await page.addStyleTag({ content: HIDE_TEXT });
+  const hidden = await page.screenshot();
+  await style.evaluate((el) => (el as Element).remove());
+  return page.evaluate(
+    async ({ words, shots }) => {
+      const pixels = await Promise.all(
+        shots.map(async (shot) => {
+          const bytes = Uint8Array.from(atob(shot), (c) => c.charCodeAt(0));
+          const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+          const canvas = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+          canvas.drawImage(image, 0, 0);
+          return canvas.getImageData(0, 0, image.width, image.height);
+        }),
+      );
+      const scale = pixels[0].width / innerWidth;
+      const light = (d: Uint8ClampedArray, i: number) => {
+        const [r, g, b] = [d[i], d[i + 1], d[i + 2]].map((v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      return words.flatMap(({ text, x, y, w, h }) => {
+        let best = 1;
+        for (let py = Math.floor(y * scale); py < (y + h) * scale; py += 1) {
+          for (let px = Math.floor(x * scale); px < (x + w) * scale; px += 1) {
+            const i = (py * pixels[0].width + px) * 4;
+            const [a, b] = [light(pixels[0].data, i), light(pixels[1].data, i)];
+            best = Math.max(best, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+          }
+        }
+        return best < 3 ? [`${best.toFixed(1)}: ${text}`] : [];
+      });
+    },
+    { words, shots: [shown.toString('base64'), hidden.toString('base64')] },
+  );
+}
+
+/** Everything on the last screen of the cell can be read. Its picture is saved when AUDIT_EVIDENCE_DIR is set. */
 export async function evidence(page: Page, cell: string) {
+  // Entrance animations fade text in, so the screen has a moment to settle.
+  await expect.poll(() => unreadable(page), { timeout: 10_000 }).toEqual([]);
   const dir = process.env.AUDIT_EVIDENCE_DIR;
   if (dir)
     await page.screenshot({ path: path.join(dir, `${cell}.jpg`), type: 'jpeg', quality: 60 });

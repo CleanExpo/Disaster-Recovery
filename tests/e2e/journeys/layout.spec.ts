@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-import { ready, test } from './helpers';
+import { ready, test, unreadable } from './helpers';
 
 const PAGES = [
   '/',
@@ -50,5 +50,27 @@ for (const path of PAGES) {
         { timeout: 15_000 },
       )
       .toEqual([]);
+  });
+
+  // The contact form was once white text on a white page, and the account menu was black on black.
+  test(`layout ${path}: every word can be read`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    const screens = await page.evaluate(() =>
+      Math.ceil(document.documentElement.scrollHeight / innerHeight),
+    );
+    const bad: Record<string, string[]> = {};
+    for (let screen = 0; screen < screens; screen += 1) {
+      await page.evaluate((n) => scrollTo({ top: n * innerHeight, behavior: 'instant' }), screen);
+      // Text fades in as it is reached.
+      for (let look = 0; look < 6; look += 1) {
+        const words = await unreadable(page);
+        if (words.length) bad[`screen ${screen + 1}`] = words;
+        else delete bad[`screen ${screen + 1}`];
+        if (!words.length) break;
+        await page.waitForTimeout(400);
+      }
+    }
+    expect(bad).toEqual({});
   });
 }
