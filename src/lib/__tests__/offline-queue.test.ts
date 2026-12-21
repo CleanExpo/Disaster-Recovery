@@ -31,8 +31,8 @@ function createIdbStub() {
   // store, commits it when its last request settles, and on abort discards
   // every write it made. faults.abort makes the next transaction abort AFTER
   // its requests have succeeded, which is how a commit failure looks.
-  function makeTransaction(store: StubStore) {
-    const working = new Map(store.data);
+  function makeTransaction(names: string[]) {
+    const working = new Map(names.map((name) => [name, new Map(stores.get(name)!.data)]));
     let pending = 0;
     let done = false;
     let failed: unknown = null;
@@ -53,7 +53,7 @@ function createIdbStub() {
           t.onabort?.();
           return;
         }
-        store.data = working;
+        working.forEach((data, name) => (stores.get(name)!.data = data));
         t.oncomplete?.();
       }, 0);
     }
@@ -81,41 +81,44 @@ function createIdbStub() {
       else queueMicrotask(go);
       return req as unknown as IDBRequest<T>;
     }
-    const objectStore = {
-      put(value: Record<string, unknown>) {
-        const wait = holdNextPut;
-        holdNextPut = null;
-        return request(() => {
-          if (faults.put) throw new Error('put failed');
-          const key = value[store.keyPath] as string;
-          working.set(key, value);
-          return key;
-        }, wait);
-      },
-      delete(key: string) {
-        return request(() => {
-          if (faults.delete) throw new Error('delete failed');
-          working.delete(key);
-          return undefined;
-        });
-      },
-      clear() {
-        return request(() => {
-          working.clear();
-          return undefined;
-        });
-      },
-      get(key: string) {
-        return request(() => working.get(key));
-      },
-      getAll() {
-        return request(() => {
-          if (faults.getAll) throw new Error('read failed');
-          return Array.from(working.values());
-        });
-      },
+    const objectStore = (name: string) => {
+      const rows = working.get(name)!;
+      return {
+        put(value: Record<string, unknown>) {
+          const wait = holdNextPut;
+          holdNextPut = null;
+          return request(() => {
+            if (faults.put) throw new Error('put failed');
+            const key = value[stores.get(name)!.keyPath] as string;
+            rows.set(key, value);
+            return key;
+          }, wait);
+        },
+        delete(key: string) {
+          return request(() => {
+            if (faults.delete) throw new Error('delete failed');
+            rows.delete(key);
+            return undefined;
+          });
+        },
+        clear() {
+          return request(() => {
+            rows.clear();
+            return undefined;
+          });
+        },
+        get(key: string) {
+          return request(() => rows.get(key));
+        },
+        getAll() {
+          return request(() => {
+            if (faults.getAll) throw new Error('read failed');
+            return Array.from(rows.values());
+          });
+        },
+      };
     };
-    return Object.assign(t, { objectStore: () => objectStore });
+    return Object.assign(t, { objectStore });
   }
 
   return {
@@ -136,10 +139,11 @@ function createIdbStub() {
             stores.set(name, { keyPath: opts.keyPath, data: new Map() });
             return {};
           },
-          transaction(storeName: string, _mode: string) {
-            const store = stores.get(storeName);
-            if (!store) throw new Error('Unknown store: ' + storeName);
-            return makeTransaction(store);
+          transaction(storeNames: string | string[], _mode: string) {
+            const names = [storeNames].flat();
+            for (const name of names)
+              if (!stores.has(name)) throw new Error('Unknown store: ' + name);
+            return makeTransaction(names);
           },
         };
         req.result = db;
@@ -218,7 +222,7 @@ describe('offline-queue', () => {
 
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockImplementation(async () => Response.json({ success: true, claimId: 'claim-1' }));
 
     const result = await mod.replayQueue({ fetchImpl });
     expect(result.successes).toBe(2);
@@ -241,7 +245,7 @@ describe('offline-queue', () => {
     const result = await mod.replayQueue({ fetchImpl });
     expect(result.deadLettered).toBe(1);
     expect(await mod.getQueueSize()).toBe(0);
-    expect(await mod.getDeadLetterSize()).toBe(1);
+    expect(await mod.readRefusedClaims()).toMatchObject({ ok: true, items: [{ attempts: 1 }] });
   });
 
   it('replayQueue keeps items in the pending queue on 5xx / network error', async () => {
@@ -252,7 +256,7 @@ describe('offline-queue', () => {
     const r1 = await mod.replayQueue({ fetchImpl: fetch5xx });
     expect(r1.failures).toBe(1);
     expect(await mod.getQueueSize()).toBe(1);
-    expect(await mod.getDeadLetterSize()).toBe(0);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
 
     const fetchNet = vi.fn().mockRejectedValue(new Error('offline'));
     const r2 = await mod.replayQueue({ fetchImpl: fetchNet });
@@ -267,7 +271,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Casey Morgan', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 200 }),
+      );
     await mod.replayQueue({ fetchImpl });
     off();
     expect(events).toContain('enqueued');
@@ -276,34 +282,112 @@ describe('offline-queue', () => {
     expect(events).toContain('replay-complete');
   });
 
-  it('retryDeadLetter moves an item back to pending', async () => {
+  const refusal = (status = 400) =>
+    vi
+      .fn()
+      .mockImplementation(async () =>
+        Response.json({ success: false, error: 'Please check the postcode.' }, { status }),
+      );
+  type Queue = Awaited<ReturnType<typeof loadQueue>>;
+  async function refusedOne(mod: Queue, payload: Record<string, unknown>) {
+    await mod.enqueueClaim({ ...payload, ...ACK });
+    await mod.replayQueue({ fetchImpl: refusal() });
+    const read = await mod.readRefusedClaims();
+    if (!read.ok || read.items.length !== 1) throw new Error('expected one refused claim');
+    return read.items[0];
+  }
+
+  it('a refused claim is kept with its answers and the reason, and can be corrected and sent', async () => {
     const mod = await loadQueue();
-    await mod.enqueueClaim({ fullName: 'Retry Me', ...ACK });
-    const fetchImpl = vi.fn().mockResolvedValue(new Response('bad', { status: 422 }));
-    await mod.replayQueue({ fetchImpl });
-    expect(await mod.getDeadLetterSize()).toBe(1);
-
-    // Read the dead-letter id via peek + retry.
-    const dead = await mod.getDeadLetterSize();
-    expect(dead).toBe(1);
-
-    // We can't peek dead-letter publicly; instead, retrying by id requires
-    // knowing it. Emit a replay-deadletter event in a prior run is the
-    // shipped surface. For this unit test we'll walk IDB directly.
-    const db: IDBDatabase = await new Promise((resolve, reject) => {
-      const req = indexedDB.open('dr-offline-queue');
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+    const item = await refusedOne(mod, { fullName: 'Correct Me', postcode: '12' });
+    expect(item).toMatchObject({
+      payload: { fullName: 'Correct Me', postcode: '12' },
+      refusal: 'Please check the postcode.',
     });
-    const items: Array<{ id: string }> = await new Promise((resolve, reject) => {
-      const t = db.transaction('deadletter', 'readonly').objectStore('deadletter').getAll();
-      t.onsuccess = () => resolve(t.result as Array<{ id: string }>);
-      t.onerror = () => reject(t.error);
+
+    expect(await mod.saveRefusedClaim(item.id, { ...item.payload, postcode: '400' })).toBe(true);
+    const events: unknown[] = [];
+    mod.onQueueEvent((event) => events.push(event));
+    const corrected = { ...item.payload, postcode: '4000' };
+    expect(await mod.resubmitRefusedClaim(item.id, corrected)).toBe(true);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    const send = vi
+      .fn()
+      .mockImplementation(async () => Response.json({ success: true, claimId: 'claim-9' }));
+    await mod.replayQueue({ fetchImpl: send });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(send.mock.calls[0][1].body).postcode).toBe('4000');
+    // The same claim, so the server can tell a repeat.
+    expect(send.mock.calls[0][1].headers['x-offline-claim-id']).toBe(item.id);
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'replay-success', id: item.id, claimId: 'claim-9' }),
+    );
+    expect(await mod.getQueueSize()).toBe(0);
+  });
+
+  it('two tabs correcting the same refused claim send it once', async () => {
+    const mod = await loadQueue();
+    const { id, payload } = await refusedOne(mod, { fullName: 'Twice' });
+    expect(await mod.resubmitRefusedClaim(id, payload)).toBe(true);
+    expect(await mod.resubmitRefusedClaim(id, payload)).toBe(false);
+    expect(await mod.saveRefusedClaim(id, payload)).toBe(false);
+    expect(await mod.getQueueSize()).toBe(1);
+  });
+
+  it('a correction that could not be stored changes nothing', async () => {
+    const mod = await loadQueue();
+    const item = await refusedOne(mod, { fullName: 'Stay' });
+    faults.abort = true;
+    expect(await mod.resubmitRefusedClaim(item.id, {})).toBe(false);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [item] });
+    expect(await mod.getQueueSize()).toBe(0);
+  });
+
+  it('a refusal that could not be stored leaves the claim waiting, never lost', async () => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Still Here', ...ACK });
+    await mod.replayQueue({
+      fetchImpl: vi.fn().mockImplementation(async () => {
+        faults.abort = true;
+        return new Response('bad', { status: 400 });
+      }),
     });
-    expect(items).toHaveLength(1);
-    const ok = await mod.retryDeadLetter(items[0]!.id);
-    expect(ok).toBe(true);
-    expect(await mod.getDeadLetterSize()).toBe(0);
+    expect(await mod.getQueueSize()).toBe(1);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('removes a refused claim only when asked', async () => {
+    const mod = await loadQueue();
+    const { id } = await refusedOne(mod, { fullName: 'Remove Me' });
+    expect(await mod.removeRefusedClaim(id)).toBe(true);
+    expect(await mod.removeRefusedClaim(id)).toBe(false);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('a failed read of refused claims is reported, not shown as none', async () => {
+    const mod = await loadQueue();
+    faults.getAll = true;
+    expect((await mod.readRefusedClaims()).ok).toBe(false);
+  });
+
+  it.each([408, 425, 429])('%i means later, not refused', async (status) => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Later', ...ACK });
+    const result = await mod.replayQueue({ fetchImpl: refusal(status) });
+    expect(result).toMatchObject({ failures: 1, deadLettered: 0 });
+    expect(await mod.getQueueSize()).toBe(1);
+  });
+
+  it.each([
+    ['a web page', () => new Response('<html>Sign in to this network</html>')],
+    ['an empty reply', () => new Response(null, { status: 201 })],
+    ['no claim number', () => Response.json({ success: true })],
+  ])('%s does not prove the claim was saved, so it is kept', async (_, reply) => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Not Yet', ...ACK });
+    const fetchImpl = vi.fn().mockImplementation(async () => reply());
+    const result = await mod.replayQueue({ fetchImpl });
+    expect(result).toMatchObject({ successes: 0, failures: 1 });
     expect(await mod.getQueueSize()).toBe(1);
   });
 
@@ -316,7 +400,9 @@ describe('offline-queue', () => {
     const off = mod.onQueueEvent((e) => events.push(e.type));
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 200 }),
+      );
 
     const result = await mod.replayQueue({ fetchImpl });
     off();
@@ -325,7 +411,7 @@ describe('offline-queue', () => {
     expect(JSON.parse(fetchImpl.mock.calls[0][1].body).fullName).toBe('Acknowledged Claim');
     expect(result).toMatchObject({ successes: 1, deadLettered: 0, held: 1 });
     expect(events).toContain('replay-held');
-    expect(await mod.getDeadLetterSize()).toBe(0);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
     const held = await mod.readHeldClaims();
     expect(held.ok && held.items).toHaveLength(1);
     expect(held.ok && held.items[0]?.payload).toMatchObject({ fullName: 'Legacy Claim' });
@@ -355,7 +441,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     const first = await mod.replayQueue({ fetchImpl });
     expect(first.successes).toBe(1);
@@ -380,7 +468,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     faults.put = true;
     expect((await mod.replayQueue({ fetchImpl })).successes).toBe(1);
@@ -407,7 +497,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     faults.put = true;
     vi.stubGlobal('localStorage', brokenStorage);
@@ -421,7 +513,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     faults.put = true;
     await mod.replayQueue({ fetchImpl });
@@ -454,12 +548,14 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     // The fetch resolves, then the delete's transaction aborts; the acceptedAt
     // fallback put commits normally.
     fetchImpl.mockImplementationOnce(async () => {
       faults.abort = true;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
     expect((await mod.replayQueue({ fetchImpl })).successes).toBe(1);
     await mod.replayQueue({ fetchImpl });
@@ -474,7 +570,7 @@ describe('offline-queue', () => {
     let abortAll = false;
     const fetchImpl = vi.fn().mockImplementation(async () => {
       abortAll = true;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
     // Re-arm the abort before every transaction once the server has accepted.
     const realSetTimeout = globalThis.setTimeout;
@@ -496,7 +592,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     vi.stubGlobal('localStorage', brokenStorage);
     await mod.replayQueue({ fetchImpl });
@@ -561,7 +659,9 @@ describe('offline-queue', () => {
     const id = held.ok ? held.items[0]!.id : '';
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
 
     expect(await mod.acknowledgeHeldClaim(id)).toBe(true);
     expect(await mod.readHeldClaims()).toEqual({ ok: true, items: [] });
@@ -586,7 +686,7 @@ describe('offline-queue', () => {
     });
     const fetchImpl = vi.fn().mockImplementation(async () => {
       await gate;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
 
     const a = mod.replayQueue({ fetchImpl });
@@ -625,7 +725,7 @@ describe('offline-queue', () => {
       });
       const fetchImpl = vi.fn().mockImplementation(async () => {
         await gate;
-        return new Response(JSON.stringify({ success: true }), { status: 201 });
+        return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
       });
 
       const a = tabA.replayQueue({ fetchImpl });
@@ -671,7 +771,9 @@ describe('offline-queue', () => {
       const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
       const fetchImpl = vi
         .fn()
-        .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+        .mockResolvedValue(
+          new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+        );
       let releaseB: () => void = () => {};
       holdNextPut = new Promise<void>((r) => {
         releaseB = r;
@@ -698,7 +800,9 @@ describe('offline-queue', () => {
       const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
       const fetchImpl = vi
         .fn()
-        .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+        .mockResolvedValue(
+          new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+        );
       let releaseB: () => void = () => {};
       holdNextPut = new Promise<void>((r) => {
         releaseB = r;

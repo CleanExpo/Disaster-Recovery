@@ -77,6 +77,28 @@ describe('POST /api/bookings/create', () => {
     expect(data.description).toContain('Asked for: 22/12/2026, 09:00 local time');
   });
 
+  it.each([
+    [{ state: 'NSW', postcode: '2880', clock: 'Australia/Broken_Hill' }, '2026-12-21T22:30:00.000Z'],
+    [{ state: 'NSW', postcode: '2880', clock: 'Australia/Sydney' }, '2026-12-21T22:00:00.000Z'],
+    [{ state: 'NSW', postcode: '2000' }, '2026-12-21T22:00:00.000Z'],
+    [{ state: 'NZ', postcode: '8942' }, '2026-12-21T19:15:00.000Z'],
+  ])('saves 9am on the clock at the property: %j', async (where, expected) => {
+    expect((await book(where)).status).toBe(201);
+    expect(create.mock.calls[0][0].data.scheduledDate.toISOString()).toBe(expected);
+  });
+
+  it('asks which clock when the postcode has two, and tells the contractor the answer', async () => {
+    const twoClocks = { state: 'NSW', postcode: '2880' };
+    const res = await book(twoClocks);
+    expect(res.status).toBe(400);
+    expect((await res.json()).message).toMatch(/^Please say which clock the property uses/);
+    expect(create).not.toHaveBeenCalled();
+    // Nobody named a clock time, so nothing depends on it.
+    expect((await book({ ...twoClocks, time: 'Emergency' })).status).toBe(201);
+    await book({ ...twoClocks, clock: 'Australia/Broken_Hill' });
+    expect(create.mock.calls[1][0].data.description).toContain('09:00 local time (Broken Hill time');
+  });
+
   it('has no clock time for "as soon as possible"', async () => {
     expect((await book({ time: 'Emergency' })).status).toBe(201);
     const { data } = create.mock.calls[0][0];

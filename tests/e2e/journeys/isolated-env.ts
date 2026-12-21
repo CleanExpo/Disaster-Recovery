@@ -30,7 +30,7 @@ export function refuseEnvFiles(appDir: string) {
 /** The journeys write to this database and drop tables in it, so only its port can be chosen: never the machine. */
 export function localDatabase(): string {
   const port = process.env.JOURNEYS_DATABASE_PORT ?? '54498';
-  if (!/^\d{4,5}$/.test(port) || Number(port) > 65535) {
+  if (!/^[1-9]\d{3,4}$/.test(port) || Number(port) > 65535) {
     throw new Error('JOURNEYS_DATABASE_PORT must be the port of a throwaway database on 127.0.0.1');
   }
   return `postgresql://postgres@127.0.0.1:${port}/journeys`;

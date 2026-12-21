@@ -6,6 +6,7 @@ import {
   evidence,
   expect,
   noSidewaysScroll,
+  onlyThisMachine,
   pressTwiceAtOnce,
   ready,
   replyFrom,
@@ -223,6 +224,7 @@ test('J2 homeowner persistence: days later, on another device, the claim is stil
     ...info.project.use,
     baseURL: info.project.use.baseURL,
   });
+  await onlyThisMachine(elsewhere);
   const later = await elsewhere.newPage();
   await later.goto(`/track/${id}`);
   await expect(later.getByText(id)).toBeVisible();
@@ -333,7 +335,12 @@ test('J3 visitor unexpected: an outage says so, keeps the answers and works on r
   expect(await db.rows('Enquiry', 'email', email)).toHaveLength(1);
 });
 
-async function fillBooking(page: Page, email: string, phone = '0400 123 456') {
+async function fillBooking(
+  page: Page,
+  email: string,
+  phone = '0400 123 456',
+  place = { suburb: 'Paddington', state: 'QLD', postcode: '4064', clock: '' },
+) {
   await page.goto('/schedule');
   const water = page.getByRole('button', { name: 'Water Damage' });
   await ready(water);
@@ -350,9 +357,14 @@ async function fillBooking(page: Page, email: string, phone = '0400 123 456') {
   await page.locator('[name="email"]').fill(email);
   await page.locator('[name="phone"]').fill(phone);
   await page.locator('[name="address"]').fill('12 Example Street');
-  await page.locator('[name="suburb"]').fill('Paddington');
-  await page.locator('[name="state"]').selectOption('QLD');
-  await page.locator('[name="postcode"]').fill('4064');
+  await page.locator('[name="suburb"]').fill(place.suburb);
+  await page.locator('[name="state"]').selectOption(place.state);
+  await page.locator('[name="postcode"]').fill(place.postcode);
+  if (place.clock) {
+    await page.getByRole('button', { name: 'Next' }).click();
+    await seenWithoutScrolling(page.getByText('Please fill in all required fields'));
+    await page.getByLabel('Which clock does the property use?').selectOption(place.clock);
+  }
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('textarea[name="description"]').fill(DAMAGE);
 }
@@ -383,6 +395,25 @@ test('J4 visitor happy: a booking is saved once, as written, and confirmed', asy
   expect(String(rows[0].description)).toContain("Sam O'Brien");
   expect(String(rows[0].description)).toContain(DAMAGE);
   await expect.poll(async () => (await mailbox.to(email)).length).toBe(1);
+
+  // Broken Hill keeps South Australian time: 9am there is half an hour after 9am in Sydney.
+  const west = `j4w-${unique}@example.test`;
+  await fillBooking(page, west, undefined, {
+    suburb: 'Broken Hill',
+    state: 'NSW',
+    postcode: '2880',
+    clock: 'Broken Hill time',
+  });
+  await page.getByRole('button', { name: 'Request Booking' }).click();
+  await expect(page.getByRole('heading', { name: /booking (request )?received/i })).toBeVisible();
+  const [booked] = await db.rows('Booking', 'clientId', west);
+  expect(String(booked.description)).toContain('09:00 local time (Broken Hill time)');
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Australia/Broken_Hill',
+    timeStyle: 'short',
+  });
+  const [{ at }] = await db.storedAsUtc('Booking', 'scheduledDate', 'clientId', west);
+  expect(clock.format(new Date(String(at)))).toBe('09:00');
 });
 
 test('J4 visitor invalid: a bad phone number is named in plain words and nothing is saved', async ({

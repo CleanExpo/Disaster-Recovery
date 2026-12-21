@@ -8,61 +8,18 @@ import { encrypt, isConfigured } from '@/lib/encryption';
 import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
-import { isCalendarDay, momentIn } from '@/lib/local-time';
-import { phoneSchema } from '@/lib/validation/phone';
+import { clocksAt, isCalendarDay, momentIn, zoneAt } from '@/lib/local-time';
+import {
+  AS_SOON_AS_POSSIBLE,
+  bookingSchema,
+  ESTIMATES,
+  type BookingInput,
+} from '@/lib/validation/booking';
 import { pleaseCheck } from '@/lib/validation/please-check';
 
-// The form's choice for "as soon as possible" instead of a clock time.
-const AS_SOON_AS_POSSIBLE = 'Emergency';
-
-// The ranges the form offers, and the top of each one.
-const ESTIMATES = {
-  '0-5000': 5000,
-  '5000-10000': 10000,
-  '10000-25000': 25000,
-  '25000-50000': 50000,
-  '50000+': 50000,
-} as const;
-const estimates = Object.keys(ESTIMATES) as [keyof typeof ESTIMATES, ...(keyof typeof ESTIMATES)[]];
-
 const DATE_AND_TIME = 'Please check the date and time. That time does not exist at the property.';
+const WHICH_CLOCK = 'Please say which clock the property uses. Places in that postcode keep different times.';
 const ONE_DAY = 24 * 60 * 60 * 1000;
-
-const bookingSchema = z.object({
-  // Service Details
-  serviceType: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'structural', 'biohazard', 'other']),
-  urgency: z.enum(['emergency', 'urgent', 'routine', 'planning']),
-  propertyType: z.enum(['residential', 'commercial', 'industrial']),
-  estimatedDamage: z.enum(estimates).optional(),
-
-  // Schedule
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  time: z.string().regex(/^(\d{2}:\d{2}|Emergency)$/),
-
-  // Contact Information
-  firstName: z.string().trim().min(1).max(100),
-  // Some people have one name.
-  lastName: z.string().max(100).optional(),
-  company: z.string().max(200).optional(),
-  email: z.string().email('Invalid email address'),
-  phone: phoneSchema,
-  preferredContact: z.enum(['phone', 'email', 'sms', 'both']),
-
-  // Address
-  streetAddress: z.string().trim().min(5, 'Street address is required'),
-  suburb: z.string().trim().min(2, 'Suburb is required'),
-  state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT', 'NZ']),
-  postcode: z.string().regex(/^\d{4}$/, 'Invalid postcode'),
-
-  // Additional Information
-  hasInsurance: z.boolean(),
-  insuranceProvider: z.string().optional(),
-  claimNumber: z.string().optional(),
-  additionalNotes: z.string().optional(),
-  photos: z.array(z.string()).optional(),
-  accessInstructions: z.string().optional(),
-});
-type BookingInput = z.infer<typeof bookingSchema>;
 
 // Map urgency level to Booking.emergencyResponseLevel
 function mapUrgencyToResponseLevel(urgency: string): string {
@@ -78,6 +35,8 @@ const fullName = (data: BookingInput) => [data.firstName, data.lastName].filter(
 // Build a description from form fields that have no direct Booking column
 function buildDescription(data: BookingInput): string {
   const day = data.date.split('-').reverse().join('/');
+  const clocks = clocksAt(data.state, data.postcode);
+  const chosen = clocks.length > 1 && clocks.find(({ zone }) => zone === data.clock);
   const parts = [
     `Service: ${data.serviceType}`,
     `Property: ${data.propertyType}`,
@@ -87,7 +46,7 @@ function buildDescription(data: BookingInput): string {
     `Preferred contact: ${data.preferredContact}`,
     data.time === AS_SOON_AS_POSSIBLE
       ? `Asked for: ${day}, as soon as possible`
-      : `Asked for: ${day}, ${data.time} local time`,
+      : `Asked for: ${day}, ${data.time} local time${chosen ? ` (${chosen.label})` : ''}`,
   ];
   if (data.estimatedDamage) parts.push(`Estimated damage: ${data.estimatedDamage}`);
   if (data.hasInsurance) {
@@ -124,11 +83,15 @@ export async function POST(request: NextRequest) {
 
     // Validate the request body
     const validatedData = bookingSchema.parse(body);
-    const { state, date, time } = validatedData;
+    const { state, postcode, date, time, clock } = validatedData;
     const asap = time === AS_SOON_AS_POSSIBLE;
 
     // The time asked for, on the clock where the property is. None for "as soon as possible".
-    const scheduledDate = asap ? null : momentIn(state, date, time);
+    const zone = zoneAt(state, postcode, clock);
+    if (!asap && !zone) {
+      return NextResponse.json({ success: false, message: WHICH_CLOCK }, { status: 400 });
+    }
+    const scheduledDate = asap || !zone ? null : momentIn(zone, date, time);
     if (asap ? !isCalendarDay(date) : !scheduledDate) {
       return NextResponse.json({ success: false, message: DATE_AND_TIME }, { status: 400 });
     }

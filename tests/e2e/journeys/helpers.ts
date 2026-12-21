@@ -5,6 +5,7 @@ import {
   expect,
   test as base,
   type APIRequestContext,
+  type BrowserContext,
   type Locator,
   type Page,
   type Response,
@@ -21,6 +22,11 @@ export type Row = Record<string, unknown>;
 
 export class Database {
   constructor(private readonly client: Client) {}
+  /** A moment as Prisma stored it: UTC, whatever zone this machine is in. */
+  async storedAsUtc(table: string, moment: string, column: string, value: string): Promise<Row[]> {
+    const sql = `SELECT "${moment}"::text || 'Z' AS at FROM "${table}" WHERE "${column}" = $1`;
+    return (await this.client.query(sql, [value])).rows;
+  }
   async rows(table: string, column: string, value: string): Promise<Row[]> {
     return (await this.client.query(`SELECT * FROM "${table}" WHERE "${column}" = $1`, [value]))
       .rows;
@@ -58,6 +64,11 @@ function testAddress(): string {
   return `2001:db8:${part()}:${part()}::${part()}`;
 }
 
+/** Only this machine may be reached from the browser: no analytics, payment, email or maps. */
+export async function onlyThisMachine(context: BrowserContext) {
+  await context.route(/^https?:\/\/(?!localhost:|127\.0\.0\.1:)/, (route) => route.abort());
+}
+
 export const test = base.extend<{ db: Database; mailbox: Mailbox; unique: string }>({
   unique: async ({}, use) => {
     await use(randomUUID().slice(0, 8));
@@ -75,8 +86,7 @@ export const test = base.extend<{ db: Database; mailbox: Mailbox; unique: string
   },
   context: async ({ context }, use) => {
     await context.setExtraHTTPHeaders({ 'x-forwarded-for': testAddress() });
-    // Only this machine may be reached from the browser: no analytics, payment, email or maps.
-    await context.route(/^https?:\/\/(?!localhost:|127\.0\.0\.1:)/, (route) => route.abort());
+    await onlyThisMachine(context);
     await use(context);
   },
 });

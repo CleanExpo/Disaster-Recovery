@@ -11,7 +11,7 @@ it('connects to the throwaway database on this machine, whatever address it is g
   expect([host, database]).toEqual(['127.0.0.1', 'journeys']);
 });
 
-it.each(['5432?host=example.invalid', '54498@example.invalid', '0', '70000', 'x'])(
+it.each(['5432?host=example.invalid', '54498@example.invalid', '0', '0000', '70000', 'x'])(
   'refuses the port %s',
   (port) => {
     vi.stubEnv('JOURNEYS_DATABASE_PORT', port);

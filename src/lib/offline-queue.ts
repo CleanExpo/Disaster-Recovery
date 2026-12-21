@@ -34,6 +34,8 @@ export interface QueuedClaim {
   queuedAt: number;
   attempts: number;
   lastError?: string;
+  /** What the server asked the customer to check when it refused this claim. */
+  refusal?: string;
   /**
    * Set when the server accepted this item but deleting it afterwards failed.
    * Replay never sends an accepted item again; it only retries the delete.
@@ -44,9 +46,9 @@ export interface QueuedClaim {
 export type QueueEvent =
   | { type: 'enqueued'; id: string; size: number }
   | { type: 'replay-start'; size: number }
-  | { type: 'replay-success'; id: string; remaining: number }
+  | { type: 'replay-success'; id: string; remaining: number; claimId: string }
   | { type: 'replay-retry'; id: string; error: string }
-  | { type: 'replay-deadletter'; id: string; error: string }
+  | { type: 'replay-deadletter'; id: string; error: string; refusal?: string }
   | { type: 'replay-held'; id: string; reason: 'callout-fee-acknowledgement-missing' }
   | { type: 'removed'; id: string; remaining: number }
   | { type: 'replay-complete'; successes: number; failures: number };
@@ -187,6 +189,35 @@ function deleteExisting(
   );
 }
 
+/**
+ * Move one item between stores in ONE transaction, so it is never in both and never in neither. Resolves true only
+ * once the move has committed; false when the item was not there.
+ */
+function moveItem(
+  from: string,
+  to: string,
+  id: string,
+  change: (item: QueuedClaim) => QueuedClaim,
+): Promise<boolean> {
+  return openDb().then(
+    (db) =>
+      new Promise<boolean>((resolve, reject) => {
+        const t = db.transaction([from, to], 'readwrite');
+        let found = false;
+        const get = t.objectStore(from).get(id);
+        get.onsuccess = () => {
+          if (get.result === undefined) return;
+          found = true;
+          t.objectStore(to).put(change(get.result as QueuedClaim));
+          t.objectStore(from).delete(id);
+        };
+        t.oncomplete = () => resolve(found);
+        t.onabort = () => reject(t.error ?? new Error('IDB transaction aborted'));
+        t.onerror = () => reject(t.error ?? new Error('IDB transaction failed'));
+      }),
+  );
+}
+
 // ── Accepted-claim markers ──────────────────────────────────────────────
 // When the server accepts a replayed claim but IndexedDB cannot delete or
 // mark it, the claim must still never be sent again. The marker is written
@@ -290,17 +321,6 @@ export async function getQueueSize(): Promise<number> {
     const accepted = readAccepted();
     return items.filter((i) => i.acceptedAt === undefined && !accepted.has(i.id) && !isHeld(i))
       .length;
-  } catch {
-    return 0;
-  }
-}
-
-/** Count of items in the dead-letter store (persistent 4xx). */
-export async function getDeadLetterSize(): Promise<number> {
-  if (!FLAG_ENABLED || !hasIDB()) return 0;
-  try {
-    const items = await listItems(STORE_DEAD);
-    return items.length;
   } catch {
     return 0;
   }
@@ -414,9 +434,9 @@ interface ReplayDeps {
 
 /**
  * Replay every queued submission in FIFO order. Returns summary counts.
- * On HTTP 4xx (persistent client error), moves the item to the
- * dead-letter store. On network error or 5xx, leaves the item in the
- * queue for the next replay cycle.
+ * A claim the server refuses (4xx) moves to the dead-letter store, where
+ * RefusedClaimsPanel offers it to be corrected. On a network error, a 5xx, or
+ * a reply that only means "later", it stays in the queue for the next replay.
  *
  * Each replay tags the body with `_offlineMeta` — the server-side
  * `compliance_events` logger on `/api/claims/submit` can honour
@@ -430,6 +450,9 @@ export type ReplayResult = {
   deadLettered: number;
   held: number;
 };
+
+// Too slow, too early, too many: the claim itself was not refused.
+const TRY_LATER = [408, 425, 429];
 
 let replayRunning: Promise<ReplayResult> | null = null;
 let replayFollowUp: Promise<ReplayResult> | null = null;
@@ -551,7 +574,12 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         body: JSON.stringify(body),
       });
 
-      if (res.ok) {
+      const reply: { success?: unknown; claimId?: unknown; error?: unknown } | null = await res
+        .json()
+        .catch(() => null);
+
+      // Only a claim number proves the claim was saved: a network's sign-in page answers 200 too.
+      if (res.ok && reply?.success === true && typeof reply.claimId === 'string') {
         // The server has the claim. Mark it accepted before cleanup, so no
         // later replay sends it again whatever the delete does.
         markAccepted(item.id);
@@ -565,26 +593,26 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         );
         successes += 1;
         const remaining = await getQueueSize();
-        emit({ type: 'replay-success', id: item.id, remaining });
+        emit({ type: 'replay-success', id: item.id, remaining, claimId: reply.claimId });
         continue;
       }
 
-      // Persistent 4xx → dead-letter. The payload is malformed or the
-      // request will never succeed as-is; the user will be prompted to
-      // retry manually on next app open.
-      if (res.status >= 400 && res.status < 500) {
-        await putItem(STORE_DEAD, {
-          ...item,
+      // Refused as it stands: keep it where the customer can correct it.
+      if (res.status >= 400 && res.status < 500 && !TRY_LATER.includes(res.status)) {
+        const refusal = typeof reply?.error === 'string' ? reply.error : undefined;
+        const error = `HTTP ${res.status}`;
+        await moveItem(STORE_PENDING, STORE_DEAD, item.id, (current) => ({
+          ...current,
           attempts: item.attempts + 1,
-          lastError: `HTTP ${res.status}`,
-        });
-        await deleteItem(STORE_PENDING, item.id);
+          lastError: error,
+          refusal,
+        }));
         deadLettered += 1;
-        emit({ type: 'replay-deadletter', id: item.id, error: `HTTP ${res.status}` });
+        emit({ type: 'replay-deadletter', id: item.id, error, refusal });
         continue;
       }
 
-      // 5xx or unexpected — transient, keep for next cycle.
+      // Not saved, and not refused either: keep it for the next cycle.
       await updateExisting(STORE_PENDING, item.id, (current) => ({
         ...current,
         attempts: item.attempts + 1,
@@ -609,25 +637,49 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
   return { successes, failures, deadLettered, held };
 }
 
-/** Clear a single dead-letter item (used when the user taps "discard"). */
-export async function discardDeadLetter(id: string): Promise<void> {
-  if (!FLAG_ENABLED || !hasIDB()) return;
-  await deleteItem(STORE_DEAD, id);
+/** Claims the server refused, oldest first. A failed read is `{ ok: false }`, never an empty list. */
+export async function readRefusedClaims(): Promise<
+  { ok: true; items: QueuedClaim[] } | { ok: false; reason: string }
+> {
+  if (!FLAG_ENABLED) return { ok: true, items: [] };
+  if (!hasIDB()) return { ok: false, reason: 'no-idb' };
+  try {
+    const items = await listItems(STORE_DEAD);
+    return { ok: true, items: items.sort((a, b) => a.queuedAt - b.queuedAt) };
+  } catch (err) {
+    return { ok: false, reason: err instanceof Error ? err.message : 'idb-read-failed' };
+  }
 }
 
-/** Move a dead-letter item back into the pending queue for another go. */
-export async function retryDeadLetter(id: string): Promise<boolean> {
+/** One change to a refused claim. False (and nothing changed) when it is no longer there or could not be written. */
+async function changeRefused(change: () => Promise<boolean>): Promise<boolean> {
   if (!FLAG_ENABLED || !hasIDB()) return false;
-  try {
-    const dead = await listItems(STORE_DEAD);
-    const item = dead.find((d) => d.id === id);
-    if (!item) return false;
-    await putItem(STORE_PENDING, { ...item, attempts: 0, lastError: undefined });
-    await deleteItem(STORE_DEAD, id);
-    return true;
-  } catch {
-    return false;
-  }
+  return exclusive(change).catch(() => false);
+}
+
+/** Keep the answers as they are being corrected. */
+export function saveRefusedClaim(id: string, payload: Record<string, unknown>): Promise<boolean> {
+  return changeRefused(() => updateExisting(STORE_DEAD, id, (item) => ({ ...item, payload })));
+}
+
+/** Put a corrected claim back in the queue, under the same id. The next replay sends it. */
+export function resubmitRefusedClaim(
+  id: string,
+  payload: Record<string, unknown>,
+): Promise<boolean> {
+  return changeRefused(() =>
+    moveItem(STORE_DEAD, STORE_PENDING, id, ({ queuedAt }) => ({
+      id,
+      payload,
+      queuedAt,
+      attempts: 0,
+    })),
+  );
+}
+
+/** Delete a refused claim because the customer asked for it. */
+export function removeRefusedClaim(id: string): Promise<boolean> {
+  return changeRefused(() => deleteExisting(STORE_DEAD, id));
 }
 
 /** Public flag check — lets callers mirror the gating cheaply. */

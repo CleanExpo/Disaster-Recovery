@@ -30,7 +30,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { bringIntoView } from '@/lib/bring-into-view';
-import { localDay } from '@/lib/local-time';
+import { clocksAt, localDay } from '@/lib/local-time';
+import { AS_SOON_AS_POSSIBLE, bookingSchema } from '@/lib/validation/booking';
+import { maxLengthOf } from '@/lib/validation/limits';
 
 const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
 
@@ -64,6 +66,8 @@ interface FormData {
   suburb: string;
   state: string;
   postcode: string;
+  // Asked only where the postcode has two clocks.
+  clock: string;
 
   // Scheduling
   date: string;
@@ -132,6 +136,7 @@ function SchedulePageOriginal() {
     suburb: '',
     state: 'NSW',
     postcode: '',
+    clock: '',
     date: '',
     time: '',
     description: '',
@@ -177,6 +182,12 @@ function SchedulePageOriginal() {
     }
   };
 
+  const clocks =
+    formData.time === AS_SOON_AS_POSSIBLE ? [] : clocksAt(formData.state, formData.postcode.trim());
+  const asksForClock = clocks.length > 1;
+  // An answer given for an earlier address does not count.
+  const clock = asksForClock && clocks.find(({ zone }) => zone === formData.clock)?.zone;
+
   const validateStep = (step: number): boolean => {
     switch (step) {
       case 1:
@@ -190,7 +201,8 @@ function SchedulePageOriginal() {
           formData.phone &&
           formData.address &&
           formData.suburb &&
-          formData.postcode
+          formData.postcode &&
+          (!asksForClock || clock)
         );
       case 4:
         return true; // Additional info is optional
@@ -248,6 +260,7 @@ function SchedulePageOriginal() {
           suburb: formData.suburb.trim(),
           state: formData.state,
           postcode: formData.postcode.trim(),
+          clock: clock || undefined,
           hasInsurance: formData.hasInsurance,
           insuranceProvider:
             (formData.hasInsurance && formData.insuranceProvider?.trim()) || undefined,
@@ -597,6 +610,7 @@ function SchedulePageOriginal() {
                         <input
                           type="text"
                           name="name"
+                          maxLength={maxLengthOf(bookingSchema, 'firstName')}
                           value={formData.name}
                           onChange={handleInputChange}
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -611,6 +625,7 @@ function SchedulePageOriginal() {
                         <input
                           type="text"
                           name="company"
+                          maxLength={maxLengthOf(bookingSchema, 'company')}
                           value={formData.company}
                           onChange={handleInputChange}
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -640,6 +655,7 @@ function SchedulePageOriginal() {
                         <input
                           type="tel"
                           name="phone"
+                          maxLength={maxLengthOf(bookingSchema, 'phone')}
                           value={formData.phone}
                           onChange={handleInputChange}
                           placeholder="04XX XXX XXX"
@@ -717,6 +733,36 @@ function SchedulePageOriginal() {
                         />
                       </div>
                     </div>
+
+                    {asksForClock && (
+                      <div>
+                        <label
+                          htmlFor="booking-clock"
+                          className="block text-sm font-medium text-gray-700 mb-2"
+                        >
+                          Which clock does the property use? *
+                        </label>
+                        <select
+                          id="booking-clock"
+                          name="clock"
+                          value={clock || ''}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          required
+                        >
+                          <option value="">Select the local time</option>
+                          {clocks.map(({ zone, label }) => (
+                            <option key={zone} value={zone}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="mt-2 text-sm text-gray-700">
+                          Places in postcode {formData.postcode} keep different times. We use your
+                          answer for {formData.time}.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 )}
 

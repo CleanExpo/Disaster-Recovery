@@ -66,7 +66,7 @@ function ModernContactPageOriginal() {
       icon: <Mail className="w-6 h-6" />,
       title: 'Online Support',
       value: 'Submit a Support Request',
-      subtext: 'We email you a copy',
+      subtext: 'We email you a reference',
       colour: 'from-blue-500 to-cyan-500',
     },
     {

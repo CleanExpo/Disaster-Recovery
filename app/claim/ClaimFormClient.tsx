@@ -27,6 +27,9 @@ const OfflineQueueBanner = dynamic(() => import('@/components/claim/OfflineQueue
 const HeldClaimsPanel = dynamic(() => import('@/components/claim/HeldClaimsPanel'), {
   ssr: false,
 });
+const RefusedClaimsPanel = dynamic(() => import('@/components/claim/RefusedClaimsPanel'), {
+  ssr: false,
+});
 const UseCurrentLocationButton = dynamic(
   () => import('@/components/claim/UseCurrentLocationButton'),
   { ssr: false },
@@ -44,10 +47,19 @@ import {
   type ClaimDraft,
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
-import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
-import { enqueueClaim, replayQueue, isOfflineQueueEnabled } from '@/lib/offline-queue';
+import { claimPayload, claimProblem } from '@/lib/claims/claim-payload';
+import { sendQueuedClaim } from '@/lib/claims/send-queued-claim';
+import {
+  enqueueClaim,
+  isOfflineQueueEnabled,
+  replayQueue,
+  resubmitRefusedClaim,
+  saveRefusedClaim,
+  type QueuedClaim,
+} from '@/lib/offline-queue';
 import { bringIntoView } from '@/lib/bring-into-view';
-import { phoneSchema, PHONE_MESSAGE } from '@/lib/validation/phone';
+import { maxLengthOf } from '@/lib/validation/limits';
+import { claimSubmitSchema } from '@/lib/validation/schemas';
 import { useSearchParams } from 'next/navigation';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { Button } from '@/components/ui/button';
@@ -168,6 +180,66 @@ const QUICK_FILL_SCENARIOS: Record<string, Record<string, unknown>> = {
   },
 };
 
+const EMPTY_CLAIM = {
+  // Client Information
+  fullName: '',
+  phone: '',
+  email: '',
+  preferredContact: 'phone',
+
+  // Property Information
+  propertyAddress: '',
+  suburb: '',
+  state: '',
+  postcode: '',
+  propertyType: '',
+  accessInstructions: '',
+
+  // Damage Information
+  damageTypes: [] as string[],
+  damageDate: '',
+  damageDescription: '',
+  affectedAreas: '',
+  urgencyLevel: '',
+  hazards: [] as string[],
+
+  // Insurance Information
+  hasInsurance: false,
+  insuranceCompany: '',
+  policyNumber: '',
+  insuranceClaimNumber: '',
+  excessAmount: '',
+  assessorDetails: '',
+
+  // Documentation
+  hasPhotos: false,
+  uploadedDocuments: [] as string[],
+
+  // Authorisations
+  authorizePropertyAccess: false,
+  authorizeInsuranceLiaison: false,
+  authorizeWorkCommencement: false,
+
+  // Payment
+  paymentMethod: 'card',
+  paymentConfirmed: false,
+  paymentAmount: 0,
+
+  // Terms
+  understandPlatformRole: false,
+  acceptContractorCommunication: false,
+  agreeToTerms: false,
+
+  // Privacy — APP 5 collection notice acknowledgement
+  privacyCollectionNotice: false,
+
+  // Contractor call-out fee acknowledgement (required, step 4)
+  calloutFeeAcknowledged: false,
+};
+
+/** Each box stops where the server's own rule does. */
+const most = (field: keyof typeof EMPTY_CLAIM) => maxLengthOf(claimSubmitSchema, field);
+
 const NOT_SENT = 'Your claim was not sent. Your answers are still here, so please try again.';
 
 function OnlineClaimPageOriginal() {
@@ -229,62 +301,7 @@ function OnlineClaimPageOriginal() {
     applyParamsToForm(searchParams);
   }, [searchParams, applyParamsToForm]);
 
-  const [formData, setFormData] = useState({
-    // Client Information
-    fullName: '',
-    phone: '',
-    email: '',
-    preferredContact: 'phone',
-
-    // Property Information
-    propertyAddress: '',
-    suburb: '',
-    state: '',
-    postcode: '',
-    propertyType: '',
-    accessInstructions: '',
-
-    // Damage Information
-    damageTypes: [] as string[],
-    damageDate: '',
-    damageDescription: '',
-    affectedAreas: '',
-    urgencyLevel: '',
-    hazards: [] as string[],
-
-    // Insurance Information
-    hasInsurance: false,
-    insuranceCompany: '',
-    policyNumber: '',
-    insuranceClaimNumber: '',
-    excessAmount: '',
-    assessorDetails: '',
-
-    // Documentation
-    hasPhotos: false,
-    uploadedDocuments: [] as string[],
-
-    // Authorisations
-    authorizePropertyAccess: false,
-    authorizeInsuranceLiaison: false,
-    authorizeWorkCommencement: false,
-
-    // Payment
-    paymentMethod: 'card',
-    paymentConfirmed: false,
-    paymentAmount: 0,
-
-    // Terms
-    understandPlatformRole: false,
-    acceptContractorCommunication: false,
-    agreeToTerms: false,
-
-    // Privacy — APP 5 collection notice acknowledgement
-    privacyCollectionNotice: false,
-
-    // Contractor call-out fee acknowledgement (required, step 4)
-    calloutFeeAcknowledged: false,
-  });
+  const [formData, setFormData] = useState(EMPTY_CLAIM);
 
   // Captured photo/video File objects — kept separate from formData because
   // File objects are not JSON-serialisable. These are included in the
@@ -321,6 +338,9 @@ function OnlineClaimPageOriginal() {
   const saveOnDeviceRef = useRef(true);
   // Set when another tab changed the saved claim under this page.
   const [otherTab, setOtherTab] = useState(false);
+  // The refused claim being corrected in the form. It lives in the queue's own
+  // store, never in the draft slot, until it is sent.
+  const [correcting, setCorrecting] = useState<string | null>(null);
   // Draft ownership across tabs (review round 7): this page's id, and the owner
   // it believes holds the slot (null: the slot was empty when it took it). Every
   // save and clear checks these in its own transaction.
@@ -535,6 +555,39 @@ function OnlineClaimPageOriginal() {
     setSlot('owned');
   };
 
+  // Its answers are saved with it as they change.
+  useEffect(() => {
+    if (!correcting || slot !== 'owned') return;
+    const timer = setTimeout(() => {
+      // While it is being sent it is not a refused claim, and what is sent is what the form shows.
+      if (sending.current) return;
+      void saveRefusedClaim(correcting, formData).then((kept) => {
+        if (!kept) setOtherTab(true);
+      });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [correcting, formData, slot]);
+
+  /** Open a refused claim in the form. False when that would replace another claim. */
+  const correctClaim = (claim: QueuedClaim): boolean => {
+    const typing = slotRef.current === 'owned' && !isPristine();
+    if (typing || sending.current || clearingRef.current) return false;
+    lookupRef.current += 1; // An answer still on its way about the draft no longer matters.
+    saveOnDeviceRef.current = false; // The draft slot holds a different claim, or none.
+    setSaveOnDevice(false);
+    setOtherTab(false);
+    offeredDraftRef.current = null;
+    setOfferedSavedAt(null);
+    takeOwnership(null);
+    setQueuedOffline(false);
+    setCorrecting(claim.id);
+    setFormData({ ...EMPTY_CLAIM, ...claim.payload });
+    const problem = claimProblem(claim.payload);
+    setStep(problem?.step ?? 4);
+    setSubmissionError(problem?.message ?? claim.refusal ?? null);
+    return true;
+  };
+
   const choosing = () =>
     slotRef.current === 'offered' || slotRef.current === 'slow' || slotRef.current === 'unreadable';
 
@@ -630,13 +683,10 @@ function OnlineClaimPageOriginal() {
     formData.urgencyLevel,
   );
 
-  const leaveStep1 = () => {
-    if (!phoneSchema.safeParse(formData.phone).success) {
-      setSubmissionError(PHONE_MESSAGE);
-      return;
-    }
-    setSubmissionError(null);
-    setStep(2);
+  const goOn = () => {
+    const problem = claimProblem(formData, step);
+    setSubmissionError(problem?.message ?? null);
+    setStep(problem?.step ?? step + 1);
   };
 
   const handleSubmit = async () => {
@@ -678,11 +728,41 @@ function OnlineClaimPageOriginal() {
       return;
     }
 
+    // Before anything is queued, sent or cleared: would the server take it?
+    const problem = claimProblem(formData);
+    if (problem) {
+      setSubmissionError(problem.message);
+      setStep(problem.step);
+      return;
+    }
+
     if (sending.current) return;
     sending.current = true;
     setSubmitting(true);
     setSubmissionError(null);
-    const claim = withoutHiddenInsurance(formData);
+    const claim = claimPayload(formData);
+
+    if (correcting) {
+      const queued = await resubmitRefusedClaim(correcting, claim);
+      const sent = queued ? await sendQueuedClaim(correcting) : null;
+      sending.current = false;
+      setSubmitting(false);
+      if (!sent) {
+        setSubmissionError(
+          'We could not send this claim from here. It may have been sent or removed in another tab. Reload the page to check, or call 1300 309 361.',
+        );
+      } else if (sent.outcome === 'not-accepted') {
+        setSubmissionError(sent.reason ?? NOT_SENT);
+      } else {
+        setCorrecting(null);
+        closeSlot();
+        if (sent.outcome === 'sent' && sent.claimId) {
+          setClaimId(sent.claimId);
+          setStep(5);
+        } else setQueuedOffline(true);
+      }
+      return;
+    }
 
     // Offline-first: if the iOS native-bridge flag is on AND we detect
     // the device is offline, queue the submission for later replay
@@ -690,11 +770,7 @@ function OnlineClaimPageOriginal() {
     if (isOfflineQueueEnabled()) {
       const online = await bridgeIsOnline();
       if (!online) {
-        const enq = await enqueueClaim({
-          ...claim,
-          paymentConfirmed: false,
-          paymentAmount: 0,
-        });
+        const enq = await enqueueClaim(claim);
         if (enq.ok) {
           sending.current = false;
           setSubmitting(false);
@@ -712,39 +788,7 @@ function OnlineClaimPageOriginal() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({
-          fullName: claim.fullName,
-          phone: claim.phone,
-          email: claim.email,
-          propertyAddress: claim.propertyAddress,
-          suburb: claim.suburb,
-          state: claim.state,
-          postcode: claim.postcode,
-          damageTypes: claim.damageTypes,
-          damageDescription: claim.damageDescription,
-          urgencyLevel: claim.urgencyLevel || 'standard',
-          policyNumber: claim.policyNumber || undefined,
-          insuranceCompany: claim.insuranceCompany || undefined,
-          insuranceClaimNumber: claim.insuranceClaimNumber || undefined,
-          accessInstructions: claim.accessInstructions || undefined,
-          preferredContact: claim.preferredContact || undefined,
-          propertyType: claim.propertyType || undefined,
-          damageDate: claim.damageDate || undefined,
-          affectedAreas: claim.affectedAreas || undefined,
-          hazards: claim.hazards,
-          hasInsurance: claim.hasInsurance,
-          excessAmount: claim.excessAmount || undefined,
-          assessorDetails: claim.assessorDetails || undefined,
-          authorizePropertyAccess: claim.authorizePropertyAccess,
-          authorizeInsuranceLiaison: claim.authorizeInsuranceLiaison,
-          authorizeWorkCommencement: claim.authorizeWorkCommencement,
-          paymentConfirmed: false,
-          calloutFeeAcknowledged: claim.calloutFeeAcknowledged,
-          privacyCollectionNotice: claim.privacyCollectionNotice,
-          understandPlatformRole: claim.understandPlatformRole,
-          acceptContractorCommunication: claim.acceptContractorCommunication,
-          agreeToTerms: claim.agreeToTerms,
-        }),
+        body: JSON.stringify(claim),
       });
 
       const result = await response.json().catch(() => ({}));
@@ -827,11 +871,14 @@ function OnlineClaimPageOriginal() {
             <Alert role="status" className="bg-blue-50 border-blue-200">
               <Info className="h-4 w-4 text-blue-600" />
               <AlertDescription className="text-blue-900">
-                You&rsquo;re offline, so your claim is saved on this device. We&rsquo;ll send it
-                automatically as soon as you&rsquo;re back online. Keep this app installed until
-                then. If it&rsquo;s urgent, call 1300 309 361.
+                Your claim has not been sent yet. Your claim is saved on this device, and
+                we&rsquo;ll send it automatically as soon as you&rsquo;re back online. Keep this app
+                installed until then. If it&rsquo;s urgent, call 1300 309 361.
               </AlertDescription>
             </Alert>
+            <div className="mt-4">
+              <RefusedClaimsPanel onCorrect={correctClaim} />
+            </div>
             {replayToast && (
               <p role="status" aria-live="polite" className="mt-4 text-sm text-emerald-900">
                 {replayToast}
@@ -1008,11 +1055,14 @@ function OnlineClaimPageOriginal() {
         {/* Offline banner */}
         <OfflineBanner isOffline={isOffline} savedLocally={savedLocally} />
 
-        {/* Offline queue status — only renders when queue/dead-letter > 0. */}
+        {/* Offline queue status — only renders when claims wait to be sent. */}
         <OfflineQueueBanner />
 
         {/* Claims queued offline before the call-out fee tick existed (DR-966). */}
         <HeldClaimsPanel />
+
+        {/* Claims the server refused, to be corrected here. The one in the form is not listed. */}
+        {!correcting && <RefusedClaimsPanel onCorrect={correctClaim} />}
 
         {/* Transient toast — queue replayed / item queued. */}
         {replayToast && (
@@ -1181,7 +1231,12 @@ function OnlineClaimPageOriginal() {
 
         {slot === 'owned' && (
           <>
-            {!saveOnDevice && (
+            {correcting && !otherTab && (
+              <p role="status" className="mb-6 text-sm text-amber-900">
+                You are correcting a claim that was not sent. Your changes are saved on this device.
+              </p>
+            )}
+            {!saveOnDevice && (!correcting || otherTab) && (
               <p role="status" className="mb-6 text-sm text-amber-900">
                 {otherTab
                   ? 'This claim was changed in another tab or window, so changes here aren\u2019t being saved on this device. Please send it before you close this page.'
@@ -1225,6 +1280,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-fullName">Full Name *</Label>
                         <Input
                           id="claim-fullName"
+                          maxLength={most('fullName')}
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                           required
@@ -1234,6 +1290,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-phone">Phone Number *</Label>
                         <Input
                           id="claim-phone"
+                          maxLength={most('phone')}
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
@@ -1243,6 +1300,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-email">Email Address *</Label>
                         <Input
                           id="claim-email"
+                          maxLength={most('email')}
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -1297,6 +1355,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-propertyAddress">Property Address *</Label>
                         <Input
                           id="claim-propertyAddress"
+                          maxLength={most('propertyAddress')}
                           value={formData.propertyAddress}
                           onChange={(e) =>
                             setFormData({ ...formData, propertyAddress: e.target.value })
@@ -1308,6 +1367,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-suburb">Suburb *</Label>
                         <Input
                           id="claim-suburb"
+                          maxLength={most('suburb')}
                           value={formData.suburb}
                           onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
                           required
@@ -1372,6 +1432,7 @@ function OnlineClaimPageOriginal() {
                       </Label>
                       <Textarea
                         id="claim-accessInstructions"
+                        maxLength={most('accessInstructions')}
                         value={formData.accessInstructions}
                         onChange={(e) =>
                           setFormData({ ...formData, accessInstructions: e.target.value })
@@ -1457,6 +1518,7 @@ function OnlineClaimPageOriginal() {
                       <Label htmlFor="claim-damageDescription">Describe the Damage *</Label>
                       <Textarea
                         id="claim-damageDescription"
+                        maxLength={most('damageDescription')}
                         value={formData.damageDescription}
                         onChange={(e) =>
                           setFormData({ ...formData, damageDescription: e.target.value })
@@ -1502,7 +1564,7 @@ function OnlineClaimPageOriginal() {
 
                   <div className="flex justify-end">
                     <Button
-                      onClick={leaveStep1}
+                      onClick={goOn}
                       className="bg-blue-600 hover:bg-blue-700"
                       disabled={!step1Complete}
                     >
@@ -1539,6 +1601,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-insuranceCompany">Insurance Company</Label>
                           <Input
                             id="claim-insuranceCompany"
+                            maxLength={most('insuranceCompany')}
                             value={formData.insuranceCompany}
                             onChange={(e) =>
                               setFormData({ ...formData, insuranceCompany: e.target.value })
@@ -1549,6 +1612,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-policyNumber">Policy Number</Label>
                           <Input
                             id="claim-policyNumber"
+                            maxLength={most('policyNumber')}
                             value={formData.policyNumber}
                             onChange={(e) =>
                               setFormData({ ...formData, policyNumber: e.target.value })
@@ -1559,6 +1623,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-insuranceClaimNumber">Insurance Claim Number</Label>
                           <Input
                             id="claim-insuranceClaimNumber"
+                            maxLength={most('insuranceClaimNumber')}
                             value={formData.insuranceClaimNumber}
                             onChange={(e) =>
                               setFormData({ ...formData, insuranceClaimNumber: e.target.value })
@@ -1584,6 +1649,7 @@ function OnlineClaimPageOriginal() {
                           </Label>
                           <Textarea
                             id="claim-assessorDetails"
+                            maxLength={most('assessorDetails')}
                             value={formData.assessorDetails}
                             onChange={(e) =>
                               setFormData({ ...formData, assessorDetails: e.target.value })
@@ -1635,7 +1701,7 @@ function OnlineClaimPageOriginal() {
                       Previous
                     </Button>
                     <Button
-                      onClick={() => setStep(3)}
+                      onClick={goOn}
                       className="w-full sm:w-auto min-h-[44px] bg-blue-600 hover:bg-blue-700"
                     >
                       Next Step
@@ -1819,7 +1885,7 @@ function OnlineClaimPageOriginal() {
                       Previous
                     </Button>
                     <Button
-                      onClick={() => setStep(4)}
+                      onClick={goOn}
                       className="w-full sm:w-auto min-h-[44px] bg-blue-600 hover:bg-blue-700"
                       disabled={
                         !formData.privacyCollectionNotice ||

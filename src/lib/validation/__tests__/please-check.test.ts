@@ -31,6 +31,12 @@ describe('pleaseCheck', () => {
     expect(said({ calloutFeeAcknowledged: false })).toMatch(/^Please confirm you understand/);
   });
 
+  it('says how long an answer may be when it is too long', () => {
+    expect(said({ assessorDetails: 'a'.repeat(1001) })).toBe(
+      'Please shorten the assessor details to 1,000 characters or fewer.',
+    );
+  });
+
   it('never shows a field name nobody has translated', () => {
     expect(said({ damagePhotos: ['not a link'] })).toBe('Please check your answers.');
   });
