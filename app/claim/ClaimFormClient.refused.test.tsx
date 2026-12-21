@@ -41,13 +41,12 @@ vi.mock('@/lib/offline-store', () => ({
 vi.mock('@/lib/native-bridge', () => ({
   mediumTap: vi.fn(),
   heavyTap: vi.fn(),
-  isOnline: async () => false,
+  isOnline: async () => queue.online,
 }));
 const queue = vi.hoisted(() => ({
   refused: [] as QueuedClaim[],
   enqueueClaim: vi.fn(),
-  saveRefusedClaim: vi.fn(),
-  resubmitRefusedClaim: vi.fn(),
+  online: false,
   removeRefusedClaim: vi.fn(),
   replay: vi.fn(),
   listeners: new Set<(event: QueueEvent) => void>(),
@@ -56,8 +55,6 @@ vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => true,
   readRefusedClaims: async () => ({ ok: true, items: queue.refused }),
   enqueueClaim: queue.enqueueClaim,
-  saveRefusedClaim: queue.saveRefusedClaim,
-  resubmitRefusedClaim: queue.resubmitRefusedClaim,
   removeRefusedClaim: queue.removeRefusedClaim,
   replayQueue: async () => {
     queue.replay((event: QueueEvent) => queue.listeners.forEach((listener) => listener(event)));
@@ -114,14 +111,19 @@ beforeEach(() => {
   vi.mocked(clearDraft).mockReset().mockResolvedValue('removed');
   queue.refused = [];
   queue.enqueueClaim.mockReset().mockResolvedValue({ ok: true, id: 'q_new' });
-  queue.saveRefusedClaim.mockReset().mockResolvedValue(true);
-  queue.resubmitRefusedClaim.mockReset().mockResolvedValue(true);
+  queue.removeRefusedClaim.mockReset().mockImplementation(async (id: string) => {
+    queue.refused = [];
+    queue.listeners.forEach((listener) => listener({ type: 'removed', id, remaining: 0 }));
+    return true;
+  });
+  queue.online = false;
   queue.replay.mockReset();
   queue.listeners.clear();
 });
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 async function submitDraft(assessorDetails: string) {
@@ -157,97 +159,148 @@ describe('before an offline claim is saved to be sent', () => {
   });
 });
 
+const tell = (event: QueueEvent) =>
+  act(async () => queue.listeners.forEach((listener) => listener(event)));
+
+describe('a claim waiting on this device', () => {
+  const sent = () => screen.queryByRole('region', { name: 'Claim submitted successfully' });
+
+  it('becomes a receipt when that claim is sent, not when another one is', async () => {
+    await submitDraft('');
+    expect(await screen.findByText(/has not been sent yet/)).toBeVisible();
+    await tell({ type: 'replay-success', id: 'q_other', remaining: 1, claimId: 'claim-1' });
+    expect(sent()).toBeNull();
+    await tell({ type: 'replay-success', id: 'q_new', remaining: 0, claimId: 'claim-2' });
+    expect(sent()).toBeVisible();
+    expect(screen.queryByText(/has not been sent yet/)).toBeNull();
+  });
+
+  it('no longer promises to send a claim that was refused', async () => {
+    await submitDraft('');
+    await tell({ type: 'replay-deadletter', id: 'q_new', error: 'HTTP 400' });
+    expect(screen.queryByText(/send it automatically/)).toBeNull();
+    expect(screen.getByText(/has to be corrected before we can send it/)).toBeVisible();
+  });
+});
+
 describe('a claim the server refused', () => {
-  async function correct(payload?: Record<string, unknown>) {
+  async function correct(payload: Record<string, unknown> = answers) {
     queue.refused = [refused(payload)];
     render(<ClaimFormClient />);
     await screen.findByLabelText('Full Name *');
+    fireEvent.change(await screen.findByLabelText(/email address or phone number on the claim/i), {
+      target: { value: 'joe@example.test' },
+    });
+    await press('Show this claim');
     await press('Correct this claim');
   }
 
-  it('opens as an editable claim at the answer to correct, and the correction is sent', async () => {
+  it('becomes the draft on this device before it leaves the refused claims, then is sent like any other', async () => {
+    const order: string[] = [];
+    vi.mocked(saveDraft).mockImplementation(async () => void order.push('saved'));
+    const take = queue.removeRefusedClaim.getMockImplementation()!;
+    queue.removeRefusedClaim.mockImplementation((id: string) => {
+      order.push('taken');
+      return take(id);
+    });
     await correct();
+    expect(order.slice(0, 2)).toEqual(['saved', 'taken']);
+    expect(vi.mocked(saveDraft).mock.calls[0][0].formData).toMatchObject(answers);
     const box = screen.getByLabelText(/Assessor Details/);
     expect(box).toHaveValue('a'.repeat(1001));
+    expect(screen.getByText(/Please shorten the assessor details/)).toBeVisible();
     fireEvent.change(box, { target: { value: 'Alex, Tuesday' } });
-    // Kept with the refused claim, so closing the page loses nothing.
-    await waitFor(() =>
-      expect(queue.saveRefusedClaim).toHaveBeenCalledWith(
-        'q_1',
-        expect.objectContaining({ assessorDetails: 'Alex, Tuesday', fullName: 'Joe Smith' }),
-      ),
-    );
     await press('Next Step');
     await press('Proceed to Final Review');
     tickFee();
-    queue.replay.mockImplementation((tell) =>
-      tell({ type: 'replay-success', id: 'q_1', remaining: 0, claimId: 'claim-77' }),
-    );
+    queue.online = true;
+    const send = vi.fn(async () => Response.json({ success: true, claimId: 'claim-77' }));
+    vi.stubGlobal('fetch', send);
     await press('Submit Claim');
-    expect(queue.resubmitRefusedClaim).toHaveBeenCalledWith(
-      'q_1',
-      expect.objectContaining({ assessorDetails: 'Alex, Tuesday', calloutFeeAcknowledged: true }),
-    );
     expect(
       await screen.findByRole('region', { name: 'Claim submitted successfully' }),
     ).toBeVisible();
-    // The other saved draft on this device is not this claim.
-    expect(clearDraft).not.toHaveBeenCalled();
-    expect(saveDraft).not.toHaveBeenCalled();
-    expect(queue.enqueueClaim).not.toHaveBeenCalled();
+    const [, request] = send.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(String(request.body))).toMatchObject({ assessorDetails: 'Alex, Tuesday' });
+    expect(clearDraft).toHaveBeenCalled();
   });
 
-  it('refused again: the answers and the reason are still on the screen', async () => {
-    await correct({ ...answers, assessorDetails: '' });
-    tickFee();
-    queue.replay.mockImplementation((tell) =>
-      tell({
-        type: 'replay-deadletter',
-        id: 'q_1',
-        error: 'HTTP 400',
-        refusal: 'Please check the suburb.',
-      }),
-    );
-    await press('Submit Claim');
-    expect(await screen.findByText('Please check the suburb.')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Submit Claim' })).toBeEnabled();
+  it('stays with the refused claims when the draft could not be saved', async () => {
+    vi.mocked(saveDraft).mockRejectedValue(new Error('full'));
+    await correct();
+    expect(queue.removeRefusedClaim).not.toHaveBeenCalled();
+    expect(screen.getByText(/could not open this claim/)).toBeVisible();
+    expect(screen.getByLabelText('Full Name *')).toHaveValue('');
   });
 
-  it('a slow send is not mistaken for a change made in another tab', async () => {
-    await correct({ ...answers, assessorDetails: '' });
-    tickFee();
-    let stored!: (moved: boolean) => void;
-    queue.resubmitRefusedClaim.mockReturnValue(new Promise((done) => (stored = done)));
-    await press('Submit Claim');
-    await act(async () => {
-      await new Promise((done) => setTimeout(done, 700));
+  it('is not opened twice: another tab took it first', async () => {
+    queue.removeRefusedClaim.mockResolvedValue(false);
+    await correct();
+    expect(clearDraft).toHaveBeenCalled();
+    expect(screen.getByText(/opened, sent or removed in another tab/)).toBeVisible();
+    expect(screen.getByLabelText('Full Name *')).toHaveValue('');
+  });
+
+  it('opens from the waiting screen, and is saved on this device from then on', async () => {
+    await submitDraft('');
+    await tell({ type: 'replay-deadletter', id: 'q_new', error: 'HTTP 400' });
+    queue.refused = [refused()];
+    await tell({ type: 'removed', id: 'x', remaining: 0 });
+    fireEvent.change(await screen.findByLabelText(/email address or phone number on the claim/i), {
+      target: { value: 'joe@example.test' },
     });
-    expect(queue.saveRefusedClaim).not.toHaveBeenCalled();
-    await act(async () => stored(true));
+    await press('Show this claim');
+    await press('Correct this claim');
+    expect(screen.getByLabelText(/Assessor Details/)).toHaveValue('a'.repeat(1001));
+    expect(screen.queryByText(/isn.t being saved on this device/)).toBeNull();
   });
 
-  it('still no connection: it waits on this device', async () => {
-    await correct({ ...answers, assessorDetails: '' });
-    tickFee();
-    await press('Submit Claim');
-    expect(await screen.findByRole('region', { name: 'Claim saved on this device' })).toBeVisible();
-  });
-
-  it('gone from this device: nothing is claimed to be sent', async () => {
-    await correct({ ...answers, assessorDetails: '' });
-    tickFee();
-    queue.resubmitRefusedClaim.mockResolvedValue(false);
-    await press('Submit Claim');
-    expect(await screen.findByText(/sent or removed in another tab/)).toBeVisible();
-    expect(queue.replay).toHaveBeenCalledTimes(1); // only the one when the page opened
+  it('opens at the agreements when one of them is missing', async () => {
+    await correct({ ...answers, assessorDetails: '', privacyCollectionNotice: undefined });
+    expect(screen.getByRole('button', { name: 'Proceed to Final Review' })).toBeVisible();
   });
 
   it('never replaces a claim being typed', async () => {
     queue.refused = [refused()];
     render(<ClaimFormClient />);
     fireEvent.change(await screen.findByLabelText('Full Name *'), { target: { value: 'Mary' } });
+    fireEvent.change(await screen.findByLabelText(/email address or phone number on the claim/i), {
+      target: { value: 'joe@example.test' },
+    });
+    await press('Show this claim');
     await press('Correct this claim');
     expect(screen.getByLabelText('Full Name *')).toHaveValue('Mary');
-    expect(screen.getByText(/Please send the claim below first/)).toBeVisible();
+    expect(screen.getByText(/finish the other claim on this device first/)).toBeVisible();
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe('while a claim is being sent', () => {
+  it('nothing on the form can be changed or left', async () => {
+    queue.online = true;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => new Promise(() => {})),
+    );
+    await submitDraft('');
+    for (const control of [
+      screen.getByRole('button', { name: 'Previous' }),
+      screen.getByRole('checkbox', { name: CALLOUT_FEE_ACK_LABEL }),
+    ])
+      expect(control).toBeDisabled();
+  });
+
+  it.each([
+    { success: 'false', claimId: 'x' },
+    { success: true, claimId: '  ' },
+  ])('%j is not a receipt, so the draft is kept', async (reply) => {
+    queue.online = true;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json(reply)),
+    );
+    await submitDraft('');
+    expect(screen.queryByRole('region', { name: 'Claim submitted successfully' })).toBeNull();
+    expect(clearDraft).not.toHaveBeenCalled();
   });
 });

@@ -39,24 +39,51 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-it('says why a claim was not sent, and hands it over to be corrected', async () => {
-  const onCorrect = vi.fn(() => true);
+const claimant = async (contact: string) => {
+  fireEvent.change(await screen.findByLabelText(/email address or phone number on the claim/i), {
+    target: { value: contact },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Show this claim' }));
+};
+
+it('shows nobody whose claim it is until they give the email or phone number on it', async () => {
+  const onCorrect = vi.fn(async () => 'opened' as const);
   render(<RefusedClaimsPanel onCorrect={onCorrect} />);
-  expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
-  expect(onCorrect).toHaveBeenCalledWith(older);
-  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  await claimant('someone@example.test');
+  expect(screen.getByRole('alert')).toHaveTextContent(/does not match/);
+  expect(document.body.textContent).not.toMatch(/Joe|42 Example|assessor/i);
+  expect(screen.queryByRole('button', { name: 'Correct this claim' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Remove from this device' })).toBeNull();
 });
 
-it('keeps the claim and says so when another claim is open in the form', async () => {
-  render(<RefusedClaimsPanel onCorrect={() => false} />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Correct this claim' }));
-  expect(screen.getByRole('alert').textContent).toMatch(/Please send the claim below first/);
+it.each(['joe@example.test', ' JOE@Example.test ', '0412 345 678', '+61 412 345 678'])(
+  '%s opens it: why it was not sent, and a way to correct it',
+  async (contact) => {
+    const onCorrect = vi.fn(async () => 'opened' as const);
+    render(<RefusedClaimsPanel onCorrect={onCorrect} />);
+    await claimant(contact);
+    expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
+    await waitFor(() => expect(onCorrect).toHaveBeenCalledWith(older));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  },
+);
+
+it.each([
+  ['busy', /finish the other claim on this device first/],
+  ['gone', /opened, sent or removed in another tab/],
+  ['failed', /could not open this claim/],
+] as const)('says so when it could not be opened: %s', async (outcome, words) => {
+  render(<RefusedClaimsPanel onCorrect={async () => outcome} />);
+  await claimant('joe@example.test');
+  fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
+  expect((await screen.findByRole('alert')).textContent).toMatch(words);
 });
 
 it('removes a claim only after a second answer', async () => {
-  render(<RefusedClaimsPanel onCorrect={() => true} />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Remove from this device' }));
+  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  await claimant('joe@example.test');
+  fireEvent.click(screen.getByRole('button', { name: 'Remove from this device' }));
   expect(q.remove).not.toHaveBeenCalled();
   q.read.mockResolvedValue({ ok: true, items: [] });
   fireEvent.click(screen.getByRole('button', { name: 'Yes, remove it' }));
@@ -66,8 +93,9 @@ it('removes a claim only after a second answer', async () => {
 
 it('says so when a claim could not be removed', async () => {
   q.remove.mockResolvedValue(false);
-  render(<RefusedClaimsPanel onCorrect={() => true} />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Remove from this device' }));
+  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  await claimant('joe@example.test');
+  fireEvent.click(screen.getByRole('button', { name: 'Remove from this device' }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, remove it' }));
   expect(await screen.findByRole('alert')).toHaveTextContent(/couldn.t remove this claim/);
   expect(screen.getByText('Joe Smith')).toBeVisible();
@@ -75,15 +103,15 @@ it('says so when a claim could not be removed', async () => {
 
 it('shows a claim refused while the page is open', async () => {
   q.read.mockResolvedValue({ ok: true, items: [] });
-  render(<RefusedClaimsPanel onCorrect={() => true} />);
+  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
   await waitFor(() => expect(q.read).toHaveBeenCalled());
   q.read.mockResolvedValue({ ok: true, items: [older] });
   q.listeners.forEach((tell) => tell());
-  expect(await screen.findByText('Joe Smith')).toBeVisible();
+  expect(await screen.findByText(/A claim saved on this device was not sent/)).toBeVisible();
 });
 
 it('says when the device could not be read', async () => {
   q.read.mockResolvedValue({ ok: false, reason: 'no-idb' });
-  render(<RefusedClaimsPanel onCorrect={() => true} />);
+  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
   expect(await screen.findByRole('status')).toHaveTextContent(/couldn.t check this device/);
 });

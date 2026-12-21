@@ -23,32 +23,48 @@ const NORFOLK = clock('Pacific/Norfolk', 'Norfolk Island time');
 const EUCLA = clock('Australia/Eucla', 'Eucla time');
 const CHATHAM = clock('Pacific/Chatham', 'Chatham Islands time');
 
+/** Clocks kept at a postcode, and the state it belongs to. */
+type Exception = [state: string, ...clocks: Clock[]];
+
 /**
  * Postcodes that do not keep, or do not all keep, the clock of their state. Read on 21/12/2026 from the IANA time zone
  * database 2026f (data.iana.org/time-zones/tzdb), Australia Post's postcode search, and the laws named here.
  */
-const AUSTRALIA: Record<string, Clock[]> = {
+const AUSTRALIA: Record<string, Exception> = {
   // Standard Time Act 1987 (NSW), sections 2 to 5: the County of Yancowinna (Broken Hill) and Lord Howe Island have
   // their own time. 2880 also delivers to Tibooburra, Packsaddle and other places outside that county.
-  '2880': [BROKEN_HILL, CLOCKS.NSW],
-  '2898': [LORD_HOWE],
-  '2899': [NORFOLK],
+  '2880': ['NSW', BROKEN_HILL, CLOCKS.NSW],
+  '2898': ['NSW', LORD_HOWE],
+  '2899': ['NSW', NORFOLK],
   // Eucla time is kept from east of Caiguna to Border Village, just inside South Australia. 6443 starts at Norseman
   // and 5690 is mostly Ceduna.
-  '6443': [CLOCKS.WA, EUCLA],
-  '5690': [CLOCKS.SA, EUCLA],
+  '6443': ['WA', CLOCKS.WA, EUCLA],
+  '5690': ['SA', CLOCKS.SA, EUCLA],
+  '6798': ['WA', clock('Indian/Christmas', 'Christmas Island time')],
+  '6799': ['WA', clock('Indian/Cocos', 'Cocos (Keeling) Islands time')],
+  '7151': [
+    'TAS',
+    clock('Antarctica/Macquarie', 'Macquarie Island time'),
+    clock('Antarctica/Casey', 'Casey station time'),
+    clock('Antarctica/Davis', 'Davis station time'),
+    clock('Antarctica/Mawson', 'Mawson station time'),
+  ],
 };
 // Time Act 1974 (NZ), section 3: the Chatham Islands are 45 minutes ahead. 8016 is for addresses, the others for boxes.
-const NEW_ZEALAND: Record<string, Clock[]> = {
-  '8016': [CHATHAM],
-  '8942': [CHATHAM],
-  '8944': [CHATHAM],
+const NEW_ZEALAND: Record<string, Exception> = {
+  '8016': ['NZ', CHATHAM],
+  '8942': ['NZ', CHATHAM],
+  '8944': ['NZ', CHATHAM],
 };
 
 /** The clocks kept at that address. More than one means only the customer can say which. */
 export function clocksAt(state: string, postcode: string): Clock[] {
   if (!CLOCKS[state]) return [];
-  return (state === 'NZ' ? NEW_ZEALAND : AUSTRALIA)[postcode] ?? [CLOCKS[state]];
+  const exception = (state === 'NZ' ? NEW_ZEALAND : AUSTRALIA)[postcode];
+  if (!exception) return [CLOCKS[state]];
+  const [home, ...clocks] = exception;
+  // The state or the postcode is wrong, and only the customer knows which.
+  return home === state ? clocks : [...clocks, CLOCKS[state]];
 }
 
 /** The one clock kept at that address, or null when the customer still has to say which. */

@@ -33,6 +33,7 @@ import { bringIntoView } from '@/lib/bring-into-view';
 import { clocksAt, localDay } from '@/lib/local-time';
 import { AS_SOON_AS_POSSIBLE, bookingSchema } from '@/lib/validation/booking';
 import { maxLengthOf } from '@/lib/validation/limits';
+import { receipt } from '@/lib/validation/receipt';
 
 const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
 
@@ -178,7 +179,9 @@ function SchedulePageOriginal() {
       const checked = (e.target as HTMLInputElement).checked;
       setFormData({ ...formData, [name]: checked });
     } else {
-      setFormData({ ...formData, [name]: value });
+      // Which clock was an answer about one address only.
+      const moved = name === 'postcode' || name === 'state';
+      setFormData({ ...formData, ...(moved && { clock: '' }), [name]: value });
     }
   };
 
@@ -270,8 +273,9 @@ function SchedulePageOriginal() {
       const data = await response.json().catch(() => null);
 
       // Only a reference proves the booking was saved.
-      if (response.ok && data?.booking?.reference) {
-        setSaved({ reference: data.booking.reference, date: formData.date, time: formData.time });
+      const reference = receipt(response.ok, data, data?.booking?.reference);
+      if (reference) {
+        setSaved({ reference, date: formData.date, time: formData.time });
         return;
       }
       setError((!response.ok && data?.message) || NOT_SENT);

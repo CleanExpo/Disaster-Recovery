@@ -2,7 +2,8 @@
 
 /**
  * Claims sent from this device's queue that the server refused, claims queued by an older version of the form included.
- * Each one says why, and opens in the claim form to be corrected. It stays on this device until it is sent or removed.
+ * Others may use this device, so whose claim it is, and what is in it, is shown only to a person who gives the email
+ * address or phone number on it. Then it says why it was refused, and opens in the claim form to be corrected.
  *
  * Gated behind NEXT_PUBLIC_IOS_NATIVE_BRIDGE_ENABLED; renders null when off.
  */
@@ -22,14 +23,39 @@ const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '')
 const BUTTON = 'rounded-lg px-4 py-2 font-semibold disabled:opacity-50';
 const PLAIN_BUTTON = `${BUTTON} border border-gray-300 bg-white text-gray-700`;
 
+/** busy: the form holds another claim. gone: another tab took this one. failed: this device could not store it. */
+export type Opened = 'opened' | 'busy' | 'gone' | 'failed';
+
+const NOT_OPENED: Record<Exclude<Opened, 'opened'>, string> = {
+  busy: 'Please finish the other claim on this device first. This one stays saved here.',
+  gone: 'This claim was opened, sent or removed in another tab. Reload the page to check, or call 1300 309 361.',
+  failed:
+    'We could not open this claim. It is still saved on this device. Please try again, or call 1300 309 361.',
+};
+
+/** The number without its country code or leading zero, so 0412 345 678 and +61 412 345 678 are the same. */
+const digits = (value: string) =>
+  value
+    .replace(/\D/g, '')
+    .replace(/^6[14]/, '')
+    .replace(/^0/, '');
+
+const isTheirs = ({ payload }: QueuedClaim, contact: string) => {
+  const given = contact.trim().toLowerCase();
+  if (given.includes('@')) return given === text(payload.email).toLowerCase();
+  return digits(given).length >= 6 && digits(given) === digits(text(payload.phone));
+};
+
 interface Props {
-  /** Opens the claim in the form. False when the form holds another claim that would be lost. */
-  onCorrect: (claim: QueuedClaim) => boolean;
+  /** Makes the claim the draft in the form. */
+  onCorrect: (claim: QueuedClaim) => Promise<Opened>;
 }
 
 export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | null {
   const [readable, setReadable] = useState(true);
   const [refused, setRefused] = useState<QueuedClaim[]>([]);
+  const [contact, setContact] = useState<Record<string, string>>({});
+  const [shown, setShown] = useState<string[]>([]);
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
   const [error, setError] = useState<{ id: string; message: string } | null>(null);
 
@@ -45,16 +71,23 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
     return onQueueEvent(() => void refresh());
   }, [refresh]);
 
-  const correct = (claim: QueuedClaim) => {
-    const opened = onCorrect(claim);
+  const show = (claim: QueuedClaim) => {
+    const theirs = isTheirs(claim, contact[claim.id] ?? '');
+    if (theirs) setShown((all) => [...all, claim.id]);
     setError(
-      opened
+      theirs
         ? null
         : {
             id: claim.id,
-            message: 'Please send the claim below first. This one stays saved on this device.',
+            message:
+              'That does not match this claim. Please check it, or call 1300 309 361 for help.',
           },
     );
+  };
+
+  const correct = async (claim: QueuedClaim) => {
+    const outcome = await onCorrect(claim);
+    setError(outcome === 'opened' ? null : { id: claim.id, message: NOT_OPENED[outcome] });
   };
 
   const remove = async (claim: QueuedClaim) => {
@@ -98,6 +131,45 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
       <ul className="space-y-4">
         {refused.map((claim) => {
           const { payload } = claim;
+          const problem = error?.id === claim.id && (
+            <p role="alert" className="mt-2 text-amber-900">
+              {error.message}
+            </p>
+          );
+          if (!shown.includes(claim.id)) {
+            const contactId = `refused-contact-${claim.id}`;
+            return (
+              <li
+                key={claim.id}
+                className="rounded-lg border border-amber-200 bg-white p-3 text-sm text-gray-900"
+              >
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    show(claim);
+                  }}
+                >
+                  <label htmlFor={contactId} className="block font-semibold">
+                    To see it, enter the email address or phone number on the claim
+                  </label>
+                  <input
+                    id={contactId}
+                    value={contact[claim.id] ?? ''}
+                    onChange={(e) => {
+                      const { value } = e.target;
+                      setContact((all) => ({ ...all, [claim.id]: value }));
+                    }}
+                    autoComplete="off"
+                    className="mt-2 w-full rounded-lg border border-gray-500 bg-white px-3 py-2 text-gray-900"
+                  />
+                  {problem}
+                  <button type="submit" className={`${BUTTON} mt-3 bg-blue-600 text-white`}>
+                    Show this claim
+                  </button>
+                </form>
+              </li>
+            );
+          }
           const place = [payload.suburb, payload.state, payload.postcode].map(text);
           return (
             <li
@@ -111,15 +183,11 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
                   claim.refusal ??
                   'Please open it and check your answers.'}
               </p>
-              {error?.id === claim.id && (
-                <p role="alert" className="mt-2 text-amber-900">
-                  {error.message}
-                </p>
-              )}
+              {problem}
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => correct(claim)}
+                  onClick={() => void correct(claim)}
                   className={`${BUTTON} bg-blue-600 text-white`}
                 >
                   Correct this claim

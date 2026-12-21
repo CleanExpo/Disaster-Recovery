@@ -61,10 +61,27 @@ it('forgets the clock when the address moves to a place with only one', async ()
   fireEvent.change(clock()!, { target: { value: 'Australia/Broken_Hill' } });
   fireEvent.change(container.querySelector('[name="postcode"]')!, { target: { value: '2000' } });
   expect(clock()).toBeNull();
+  // Back again is another address: the first answer was not about it.
+  fireEvent.change(container.querySelector('[name="postcode"]')!, { target: { value: '2880' } });
+  expect(clock()).toHaveValue('');
+  fireEvent.change(container.querySelector('[name="postcode"]')!, { target: { value: '2000' } });
   next();
   fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
   await screen.findByRole('status');
   expect(JSON.parse(send.mock.calls[0][1].body)).not.toHaveProperty('clock');
+});
+
+it.each([
+  { success: false, booking: { reference: 'old' } },
+  { success: true, booking: { reference: '  ' } },
+  { booking: { reference: 'old' } },
+])('%j is not a receipt, and the answers stay', async (reply) => {
+  send.mockImplementation(async () => Response.json(reply));
+  fill(/09:00/, '2000');
+  next();
+  fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
+  expect(await screen.findByText(/was not sent|could not|not saved/i)).toBeVisible();
+  expect(screen.queryByText(/Booking request received/)).toBeNull();
 });
 
 it('does not ask when no clock time was chosen', () => {

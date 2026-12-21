@@ -19,6 +19,8 @@
  * No npm deps — hand-rolled IDB wrapper below (~40 lines).
  */
 
+import { receipt } from '@/lib/validation/receipt';
+
 const DB_NAME = 'dr-offline-queue';
 const DB_VERSION = 1;
 const STORE_PENDING = 'pending';
@@ -56,7 +58,23 @@ export type QueueEvent =
 type EventListener = (event: QueueEvent) => void;
 const listeners = new Set<EventListener>();
 
+// The queue belongs to every tab of the site, so what one tab did to it is told to them all.
+const otherTabs =
+  FLAG_ENABLED && typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined'
+    ? new BroadcastChannel(DB_NAME)
+    : null;
+if (otherTabs) otherTabs.onmessage = ({ data }) => tell(data as QueueEvent);
+
 function emit(event: QueueEvent): void {
+  tell(event);
+  try {
+    otherTabs?.postMessage(event);
+  } catch {
+    /* the other tabs read the queue again when they are next opened */
+  }
+}
+
+function tell(event: QueueEvent): void {
   listeners.forEach((cb) => {
     try {
       cb(event);
@@ -579,7 +597,8 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         .catch(() => null);
 
       // Only a claim number proves the claim was saved: a network's sign-in page answers 200 too.
-      if (res.ok && reply?.success === true && typeof reply.claimId === 'string') {
+      const claimId = receipt(res.ok, reply, reply?.claimId);
+      if (claimId) {
         // The server has the claim. Mark it accepted before cleanup, so no
         // later replay sends it again whatever the delete does.
         markAccepted(item.id);
@@ -593,7 +612,7 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         );
         successes += 1;
         const remaining = await getQueueSize();
-        emit({ type: 'replay-success', id: item.id, remaining, claimId: reply.claimId });
+        emit({ type: 'replay-success', id: item.id, remaining, claimId });
         continue;
       }
 
@@ -651,35 +670,15 @@ export async function readRefusedClaims(): Promise<
   }
 }
 
-/** One change to a refused claim. False (and nothing changed) when it is no longer there or could not be written. */
-async function changeRefused(change: () => Promise<boolean>): Promise<boolean> {
+/**
+ * Take a refused claim off this device: the customer deleted it, or it is now the draft in the claim form. True for one
+ * caller only, so two tabs can never both carry on with it.
+ */
+export async function removeRefusedClaim(id: string): Promise<boolean> {
   if (!FLAG_ENABLED || !hasIDB()) return false;
-  return exclusive(change).catch(() => false);
-}
-
-/** Keep the answers as they are being corrected. */
-export function saveRefusedClaim(id: string, payload: Record<string, unknown>): Promise<boolean> {
-  return changeRefused(() => updateExisting(STORE_DEAD, id, (item) => ({ ...item, payload })));
-}
-
-/** Put a corrected claim back in the queue, under the same id. The next replay sends it. */
-export function resubmitRefusedClaim(
-  id: string,
-  payload: Record<string, unknown>,
-): Promise<boolean> {
-  return changeRefused(() =>
-    moveItem(STORE_DEAD, STORE_PENDING, id, ({ queuedAt }) => ({
-      id,
-      payload,
-      queuedAt,
-      attempts: 0,
-    })),
-  );
-}
-
-/** Delete a refused claim because the customer asked for it. */
-export function removeRefusedClaim(id: string): Promise<boolean> {
-  return changeRefused(() => deleteExisting(STORE_DEAD, id));
+  const removed = await exclusive(() => deleteExisting(STORE_DEAD, id)).catch(() => false);
+  if (removed) emit({ type: 'removed', id, remaining: await getQueueSize() });
+  return removed;
 }
 
 /** Public flag check — lets callers mirror the gating cheaply. */

@@ -21,6 +21,8 @@ describe('zoneAt', () => {
     ['NSW', '2899', 'Pacific/Norfolk'],
     ['NZ', '8942', 'Pacific/Chatham'],
     ['NZ', '8016', 'Pacific/Chatham'],
+    ['WA', '6798', 'Indian/Christmas'],
+    ['WA', '6799', 'Indian/Cocos'],
     // The same four digits are a Melbourne postcode in Australia.
     ['VIC', '8016', 'Australia/Melbourne'],
     ['NZ', '2898', 'Pacific/Auckland'],
@@ -40,6 +42,50 @@ describe('zoneAt', () => {
     expect(zoneAt(state, postcode)).toBeNull();
     expect(zoneAt(state, postcode, 'Pacific/Auckland')).toBeNull();
     for (const zone of zones) expect(zoneAt(state, postcode, zone)).toBe(zone);
+  });
+
+  it('asks when the state is not the one the postcode belongs to', () => {
+    expect(clocksAt('QLD', '2898').map((clock) => clock.zone)).toEqual([
+      'Australia/Lord_Howe',
+      'Australia/Brisbane',
+    ]);
+    expect(zoneAt('QLD', '2898')).toBeNull();
+  });
+
+  // zone.tab in the IANA database 2026f: every zone listed for AU, CC, CX, NF and NZ, and the Australian stations in AQ.
+  it('can reach every zone the database lists for Australia, its territories and New Zealand', () => {
+    const states = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA', 'NZ'];
+    const exceptions = ['2880', '2898', '2899', '5690', '6443', '6798', '6799', '7151', '8016'];
+    const reached = new Set(
+      states.flatMap((state) =>
+        ['', ...exceptions].flatMap((postcode) =>
+          clocksAt(state, postcode).map(({ zone }) => zone),
+        ),
+      ),
+    );
+    // Lindeman Island has kept Brisbane's time since 1994.
+    expect([...reached, 'Australia/Lindeman'].sort()).toEqual([
+      'Antarctica/Casey',
+      'Antarctica/Davis',
+      'Antarctica/Macquarie',
+      'Antarctica/Mawson',
+      'Australia/Adelaide',
+      'Australia/Brisbane',
+      'Australia/Broken_Hill',
+      'Australia/Darwin',
+      'Australia/Eucla',
+      'Australia/Hobart',
+      'Australia/Lindeman',
+      'Australia/Lord_Howe',
+      'Australia/Melbourne',
+      'Australia/Perth',
+      'Australia/Sydney',
+      'Indian/Christmas',
+      'Indian/Cocos',
+      'Pacific/Auckland',
+      'Pacific/Chatham',
+      'Pacific/Norfolk',
+    ]);
   });
 
   it('knows no clock for a state that does not exist', () => {
@@ -67,6 +113,8 @@ describe('momentIn', () => {
     ['Australia/Sydney', '2026-12-22', '09:00', '2026-12-21T22:00:00.000Z'],
     ['Australia/Sydney', '2026-07-01', '09:00', '2026-06-30T23:00:00.000Z'],
     ['Australia/Perth', '2026-12-22', '09:00', '2026-12-22T01:00:00.000Z'],
+    ['Indian/Christmas', '2026-12-22', '09:00', '2026-12-22T02:00:00.000Z'],
+    ['Indian/Cocos', '2026-12-22', '09:00', '2026-12-22T02:30:00.000Z'],
     ['Australia/Darwin', '2026-12-22', '09:00', '2026-12-21T23:30:00.000Z'],
     ['Pacific/Auckland', '2026-12-22', '09:00', '2026-12-21T20:00:00.000Z'],
     // The morning daylight saving starts in Sydney.

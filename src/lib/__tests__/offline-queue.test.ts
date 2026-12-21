@@ -297,52 +297,6 @@ describe('offline-queue', () => {
     return read.items[0];
   }
 
-  it('a refused claim is kept with its answers and the reason, and can be corrected and sent', async () => {
-    const mod = await loadQueue();
-    const item = await refusedOne(mod, { fullName: 'Correct Me', postcode: '12' });
-    expect(item).toMatchObject({
-      payload: { fullName: 'Correct Me', postcode: '12' },
-      refusal: 'Please check the postcode.',
-    });
-
-    expect(await mod.saveRefusedClaim(item.id, { ...item.payload, postcode: '400' })).toBe(true);
-    const events: unknown[] = [];
-    mod.onQueueEvent((event) => events.push(event));
-    const corrected = { ...item.payload, postcode: '4000' };
-    expect(await mod.resubmitRefusedClaim(item.id, corrected)).toBe(true);
-    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
-    const send = vi
-      .fn()
-      .mockImplementation(async () => Response.json({ success: true, claimId: 'claim-9' }));
-    await mod.replayQueue({ fetchImpl: send });
-    expect(send).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(send.mock.calls[0][1].body).postcode).toBe('4000');
-    // The same claim, so the server can tell a repeat.
-    expect(send.mock.calls[0][1].headers['x-offline-claim-id']).toBe(item.id);
-    expect(events).toContainEqual(
-      expect.objectContaining({ type: 'replay-success', id: item.id, claimId: 'claim-9' }),
-    );
-    expect(await mod.getQueueSize()).toBe(0);
-  });
-
-  it('two tabs correcting the same refused claim send it once', async () => {
-    const mod = await loadQueue();
-    const { id, payload } = await refusedOne(mod, { fullName: 'Twice' });
-    expect(await mod.resubmitRefusedClaim(id, payload)).toBe(true);
-    expect(await mod.resubmitRefusedClaim(id, payload)).toBe(false);
-    expect(await mod.saveRefusedClaim(id, payload)).toBe(false);
-    expect(await mod.getQueueSize()).toBe(1);
-  });
-
-  it('a correction that could not be stored changes nothing', async () => {
-    const mod = await loadQueue();
-    const item = await refusedOne(mod, { fullName: 'Stay' });
-    faults.abort = true;
-    expect(await mod.resubmitRefusedClaim(item.id, {})).toBe(false);
-    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [item] });
-    expect(await mod.getQueueSize()).toBe(0);
-  });
-
   it('a refusal that could not be stored leaves the claim waiting, never lost', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Still Here', ...ACK });
@@ -382,6 +336,8 @@ describe('offline-queue', () => {
     ['a web page', () => new Response('<html>Sign in to this network</html>')],
     ['an empty reply', () => new Response(null, { status: 201 })],
     ['no claim number', () => Response.json({ success: true })],
+    ['a blank claim number', () => Response.json({ success: true, claimId: '  ' })],
+    ['a refusal with a number', () => Response.json({ success: false, claimId: 'old' })],
   ])('%s does not prove the claim was saved, so it is kept', async (_, reply) => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Not Yet', ...ACK });
@@ -389,6 +345,25 @@ describe('offline-queue', () => {
     const result = await mod.replayQueue({ fetchImpl });
     expect(result).toMatchObject({ successes: 0, failures: 1 });
     expect(await mod.getQueueSize()).toBe(1);
+  });
+
+  it('two tabs cannot both take the same refused claim', async () => {
+    const mod = await loadQueue();
+    const { id } = await refusedOne(mod, { fullName: 'Once' });
+    const taken = await Promise.all([mod.removeRefusedClaim(id), mod.removeRefusedClaim(id)]);
+    expect(taken.sort()).toEqual([false, true]);
+  });
+
+  it('a claim sent by another tab is announced in this one', async () => {
+    const mod = await loadQueue();
+    const heard: unknown[] = [];
+    const off = mod.onQueueEvent((event) => heard.push(event));
+    const event = { type: 'replay-success', id: 'q_9', remaining: 0, claimId: 'claim-9' };
+    const otherTab = new BroadcastChannel('dr-offline-queue');
+    otherTab.postMessage(event);
+    await vi.waitFor(() => expect(heard).toEqual([event]));
+    otherTab.close();
+    off();
   });
 
   it('holds a claim queued without the call-out fee acknowledgement: never sent, never dead-lettered', async () => {

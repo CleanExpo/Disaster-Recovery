@@ -1,5 +1,6 @@
 'use client';
 
+import { receipt } from '@/lib/validation/receipt';
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
 import Link from 'next/link';
@@ -44,7 +45,7 @@ function ModernContactPageOriginal() {
     'Mould Remediation',
     'Storm Damage',
     'Biohazard Cleanup',
-    'General Inquiry',
+    'General Enquiry',
   ];
 
   const urgencyLevels = [
@@ -66,7 +67,7 @@ function ModernContactPageOriginal() {
       icon: <Mail className="w-6 h-6" />,
       title: 'Online Support',
       value: 'Submit a Support Request',
-      subtext: 'We email you a reference',
+      subtext: 'We reply using the details you give us',
       colour: 'from-blue-500 to-cyan-500',
     },
     {
@@ -121,7 +122,8 @@ function ModernContactPageOriginal() {
 
       const data = await response.json().catch(() => null);
 
-      if (response.ok && data?.success && data.submissionId) {
+      const submissionId = receipt(response.ok, data, data?.submissionId);
+      if (submissionId) {
         setSubmitted(true);
         trackLead({
           content_name: 'contact_form',
@@ -131,11 +133,11 @@ function ModernContactPageOriginal() {
         });
         // Store submission ID for tracking
         if (typeof window !== 'undefined') {
-          localStorage.setItem('lastSubmissionId', data.submissionId);
+          localStorage.setItem('lastSubmissionId', submissionId);
         }
       } else {
         setError(
-          data?.message ??
+          (!response.ok && data?.message) ||
             'Your request was not sent. Your answers are still here, so please try again.',
         );
       }
@@ -274,7 +276,7 @@ function ModernContactPageOriginal() {
                       role="alert"
                       aria-live="polite"
                     >
-                      <p className="text-red-400 text-sm">{error}</p>
+                      <p className="text-red-200 text-sm">{error}</p>
                     </m.div>
                   )}
 
@@ -296,214 +298,216 @@ function ModernContactPageOriginal() {
                     toolname="submit_contact_enquiry"
                     tooldescription="Submit a non-emergency contact enquiry to Disaster Recovery. Routes to the IICRC-certified contractor network for follow-up within business hours. For active emergencies use the find_contractor_by_postcode or request_emergency_callback tools instead."
                   >
-                    <div className="grid md:grid-cols-2 gap-6">
-                      {/* Name Field */}
-                      <m.div whileTap={{ scale: 0.995 }} className="relative">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Your Name *
-                        </label>
-                        <input
-                          type="text"
-                          name="name"
-                          required
-                          value={formData.name}
-                          onChange={(e) => handleChange('name', e.target.value)}
-                          onFocus={() => setActiveField('name')}
-                          onBlur={() => setActiveField(null)}
-                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
-                          placeholder="John Smith"
-                          // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
-                          toolparamdescription="Full name of the enquirer (first and last name preferred)"
-                        />
-                        {activeField === 'name' && (
-                          <m.div
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="absolute -top-2 left-2 bg-gray-900 px-2"
+                    <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Name Field */}
+                        <m.div whileTap={{ scale: 0.995 }} className="relative">
+                          <label className="block text-sm font-medium text-gray-300 mb-2">
+                            Your Name *
+                          </label>
+                          <input
+                            type="text"
+                            name="name"
+                            required
+                            value={formData.name}
+                            onChange={(e) => handleChange('name', e.target.value)}
+                            onFocus={() => setActiveField('name')}
+                            onBlur={() => setActiveField(null)}
+                            className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
+                            placeholder="John Smith"
+                            // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
+                            toolparamdescription="Full name of the enquirer (first and last name preferred)"
+                          />
+                          {activeField === 'name' && (
+                            <m.div
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className="absolute -top-2 left-2 bg-gray-900 px-2"
+                            >
+                              <span className="text-xs text-purple-400">Full name</span>
+                            </m.div>
+                          )}
+                        </m.div>
+
+                        {/* Email Field */}
+                        <m.div whileTap={{ scale: 0.995 }} className="relative">
+                          <label className="block text-sm font-medium text-gray-300 mb-2">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            name="email"
+                            required
+                            value={formData.email}
+                            onChange={(e) => handleChange('email', e.target.value)}
+                            onFocus={() => setActiveField('email')}
+                            onBlur={() => setActiveField(null)}
+                            className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
+                            placeholder="john@example.com"
+                            // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
+                            toolparamdescription="Valid email address where the contractor follow-up should be sent"
+                          />
+                        </m.div>
+
+                        {/* Service Field */}
+                        <m.div whileTap={{ scale: 0.995 }}>
+                          <label className="block text-sm font-medium text-gray-300 mb-2">
+                            Service Required *
+                          </label>
+                          <select
+                            name="service"
+                            required
+                            value={formData.service}
+                            onChange={(e) => handleChange('service', e.target.value)}
+                            className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white"
+                            // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
+                            toolparamdescription="Service category required — one of: water damage, fire damage, mould remediation, storm damage, biohazard cleanup, sewage cleanup, emergency make-safe, structural drying, commercial restoration, asbestos assessment"
                           >
-                            <span className="text-xs text-purple-400">Full name</span>
-                          </m.div>
-                        )}
-                      </m.div>
+                            <option value="">Select a service</option>
+                            {services.map((service) => (
+                              <option key={service} value={service}>
+                                {service}
+                              </option>
+                            ))}
+                          </select>
+                        </m.div>
 
-                      {/* Email Field */}
-                      <m.div whileTap={{ scale: 0.995 }} className="relative">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Email Address *
+                        {/* Phone Field */}
+                        <m.div whileTap={{ scale: 0.995 }} className="relative">
+                          <label className="block text-sm font-medium text-gray-300 mb-2">
+                            Phone Number *
+                          </label>
+                          <input
+                            type="tel"
+                            name="phone"
+                            required
+                            value={formData.phone || ''}
+                            onChange={(e) => handleChange('phone', e.target.value)}
+                            onFocus={() => setActiveField('phone')}
+                            onBlur={() => setActiveField(null)}
+                            className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
+                            placeholder="0400 123 456"
+                            // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
+                            toolparamdescription="Australian phone number in 04xx xxx xxx format for follow-up contact"
+                          />
+                        </m.div>
+                      </div>
+
+                      {/* Urgency Selection */}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-300 mb-4">
+                          Urgency Level *
                         </label>
-                        <input
-                          type="email"
-                          name="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) => handleChange('email', e.target.value)}
-                          onFocus={() => setActiveField('email')}
-                          onBlur={() => setActiveField(null)}
-                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
-                          placeholder="john@example.com"
-                          // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
-                          toolparamdescription="Valid email address where the contractor follow-up should be sent"
-                        />
-                      </m.div>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          {urgencyLevels.map((level) => {
+                            const buttonClassName =
+                              formData.urgency === level.value
+                                ? 'relative p-3 rounded-xl border transition-all border-purple-500 bg-purple-500/20'
+                                : 'relative p-3 rounded-xl border transition-all border-gray-700 bg-gray-900/50 hover:border-gray-600';
+                            const overlayClassName =
+                              'absolute inset-0 bg-gradient-to-r ' +
+                              level.colour +
+                              ' rounded-xl opacity-20';
 
-                      {/* Service Field */}
+                            return (
+                              <m.button
+                                key={level.value}
+                                type="button"
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => handleChange('urgency', level.value)}
+                                className={buttonClassName}
+                              >
+                                {formData.urgency === level.value && (
+                                  <m.div layoutId="urgency-selector" className={overlayClassName} />
+                                )}
+                                <span className="relative text-sm font-medium">{level.label}</span>
+                              </m.button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-gray-300">
+                        This tells us which requests to pass on first. We email you a reference for
+                        your request.
+                      </p>
+
+                      {/* Message Field */}
                       <m.div whileTap={{ scale: 0.995 }}>
                         <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Service Required *
+                          Describe Your Situation *
                         </label>
-                        <select
-                          name="service"
+                        <textarea
+                          name="message"
                           required
-                          value={formData.service}
-                          onChange={(e) => handleChange('service', e.target.value)}
-                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white"
+                          rows={5}
+                          maxLength={2000}
+                          value={formData.message}
+                          onChange={(e) => handleChange('message', e.target.value)}
+                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400 resize-none"
+                          placeholder="Please describe the damage or emergency situation..."
                           // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
-                          toolparamdescription="Service category required — one of: water damage, fire damage, mould remediation, storm damage, biohazard cleanup, sewage cleanup, emergency make-safe, structural drying, commercial restoration, asbestos assessment"
-                        >
-                          <option value="">Select a service</option>
-                          {services.map((service) => (
-                            <option key={service} value={service}>
-                              {service}
-                            </option>
-                          ))}
-                        </select>
-                      </m.div>
-
-                      {/* Phone Field */}
-                      <m.div whileTap={{ scale: 0.995 }} className="relative">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Phone Number *
-                        </label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          required
-                          value={formData.phone || ''}
-                          onChange={(e) => handleChange('phone', e.target.value)}
-                          onFocus={() => setActiveField('phone')}
-                          onBlur={() => setActiveField(null)}
-                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400"
-                          placeholder="0400 123 456"
-                          // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
-                          toolparamdescription="Australian phone number in 04xx xxx xxx format for follow-up contact"
+                          toolparamdescription="Free-text description of the damage or situation (max 2000 chars). Include: location of damage, when it occurred, current extent, and any immediate hazards."
                         />
                       </m.div>
-                    </div>
 
-                    {/* Urgency Selection */}
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-4">
-                        Urgency Level *
-                      </label>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        {urgencyLevels.map((level) => {
-                          const buttonClassName =
-                            formData.urgency === level.value
-                              ? 'relative p-3 rounded-xl border transition-all border-purple-500 bg-purple-500/20'
-                              : 'relative p-3 rounded-xl border transition-all border-gray-700 bg-gray-900/50 hover:border-gray-600';
-                          const overlayClassName =
-                            'absolute inset-0 bg-gradient-to-r ' +
-                            level.colour +
-                            ' rounded-xl opacity-20';
+                      {/* APP 3 Collection Notice */}
+                      <p className="text-xs text-gray-400 leading-relaxed">
+                        By submitting this form, you consent to Disaster Recovery collecting your
+                        contact details to respond to your enquiry. Handled in accordance with the{' '}
+                        <Link href="/privacy-policy" className="underline hover:text-gray-300">
+                          Privacy Policy
+                        </Link>
+                        .
+                      </p>
 
-                          return (
-                            <m.button
-                              key={level.value}
-                              type="button"
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
-                              onClick={() => handleChange('urgency', level.value)}
-                              className={buttonClassName}
-                            >
-                              {formData.urgency === level.value && (
-                                <m.div layoutId="urgency-selector" className={overlayClassName} />
-                              )}
-                              <span className="relative text-sm font-medium">{level.label}</span>
-                            </m.button>
-                          );
-                        })}
+                      {/* Submit Button */}
+                      <m.button
+                        type="submit"
+                        disabled={isSubmitting}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="w-full relative group overflow-hidden"
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-blue-700 rounded-xl" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-blue-700 rounded-xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity" />
+                        <div className="relative bg-gradient-to-r from-red-600 to-blue-700 rounded-xl px-8 py-4 font-bold text-lg flex items-center justify-center gap-2">
+                          {isSubmitting ? (
+                            <>
+                              <m.div
+                                animate={{ rotate: 360 }}
+                                transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+                                className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                              />
+                              Submitting...
+                            </>
+                          ) : (
+                            <>
+                              <Zap className="w-5 h-5" />
+                              Send Request
+                              <ArrowRight className="w-5 h-5" />
+                            </>
+                          )}
+                        </div>
+                      </m.button>
+
+                      {/* Trust Indicators */}
+                      <div className="flex items-center justify-center gap-6 text-xs text-gray-300">
+                        <div className="flex items-center gap-1">
+                          <ShieldCheck className="w-4 h-4" />
+                          SSL Secured
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <CheckCircle className="w-4 h-4" />
+                          IICRC Certified
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Sparkles className="w-4 h-4" />
+                          Email Confirmation
+                        </div>
                       </div>
-                    </div>
-
-                    <p className="text-sm text-gray-300">
-                      This tells us which requests to pass on first. We email you a reference for
-                      your request.
-                    </p>
-
-                    {/* Message Field */}
-                    <m.div whileTap={{ scale: 0.995 }}>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Describe Your Situation *
-                      </label>
-                      <textarea
-                        name="message"
-                        required
-                        rows={5}
-                        maxLength={2000}
-                        value={formData.message}
-                        onChange={(e) => handleChange('message', e.target.value)}
-                        className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-xl focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all text-white placeholder-gray-400 resize-none"
-                        placeholder="Please describe the damage or emergency situation..."
-                        // @ts-expect-error WebMCP attribute — W3C draft, not yet in React types
-                        toolparamdescription="Free-text description of the damage or situation (max 2000 chars). Include: location of damage, when it occurred, current extent, and any immediate hazards."
-                      />
-                    </m.div>
-
-                    {/* APP 3 Collection Notice */}
-                    <p className="text-xs text-gray-400 leading-relaxed">
-                      By submitting this form, you consent to Disaster Recovery collecting your
-                      contact details to respond to your enquiry. Handled in accordance with the{' '}
-                      <Link href="/privacy-policy" className="underline hover:text-gray-300">
-                        Privacy Policy
-                      </Link>
-                      .
-                    </p>
-
-                    {/* Submit Button */}
-                    <m.button
-                      type="submit"
-                      disabled={isSubmitting}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full relative group overflow-hidden"
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-blue-700 rounded-xl" />
-                      <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-blue-700 rounded-xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity" />
-                      <div className="relative bg-gradient-to-r from-red-600 to-blue-700 rounded-xl px-8 py-4 font-bold text-lg flex items-center justify-center gap-2">
-                        {isSubmitting ? (
-                          <>
-                            <m.div
-                              animate={{ rotate: 360 }}
-                              transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-                              className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                            />
-                            Submitting...
-                          </>
-                        ) : (
-                          <>
-                            <Zap className="w-5 h-5" />
-                            Send Request
-                            <ArrowRight className="w-5 h-5" />
-                          </>
-                        )}
-                      </div>
-                    </m.button>
-
-                    {/* Trust Indicators */}
-                    <div className="flex items-center justify-center gap-6 text-xs text-gray-300">
-                      <div className="flex items-center gap-1">
-                        <ShieldCheck className="w-4 h-4" />
-                        SSL Secured
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <CheckCircle className="w-4 h-4" />
-                        IICRC Certified
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Sparkles className="w-4 h-4" />
-                        Email Confirmation
-                      </div>
-                    </div>
+                    </fieldset>
                   </form>
                 </div>
               </m.div>

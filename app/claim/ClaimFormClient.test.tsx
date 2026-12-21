@@ -41,6 +41,7 @@ const queue = vi.hoisted(() => ({
 }));
 vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => queue.enabled,
+  onQueueEvent: () => () => {},
   // The form must never call these; they exist so a regression is visible.
   readHeldClaims: () => queue.readHeldClaims(),
   removeQueuedClaim: (id: string) => queue.removeQueuedClaim(id),

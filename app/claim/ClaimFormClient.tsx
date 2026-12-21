@@ -48,15 +48,16 @@ import {
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
 import { claimPayload, claimProblem } from '@/lib/claims/claim-payload';
-import { sendQueuedClaim } from '@/lib/claims/send-queued-claim';
 import {
   enqueueClaim,
   isOfflineQueueEnabled,
+  onQueueEvent,
+  removeRefusedClaim,
   replayQueue,
-  resubmitRefusedClaim,
-  saveRefusedClaim,
   type QueuedClaim,
 } from '@/lib/offline-queue';
+import { receipt } from '@/lib/validation/receipt';
+import type { Opened } from '@/components/claim/RefusedClaimsPanel';
 import { bringIntoView } from '@/lib/bring-into-view';
 import { maxLengthOf } from '@/lib/validation/limits';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
@@ -91,6 +92,15 @@ import {
 } from 'lucide-react';
 
 // Clear selected/unselected checkbox style
+/** The four agreements asked for on step 3. */
+const agreed = (form: typeof EMPTY_CLAIM) =>
+  Boolean(
+    form.understandPlatformRole &&
+    form.acceptContractorCommunication &&
+    form.agreeToTerms &&
+    form.privacyCollectionNotice,
+  );
+
 type DraftSlot = 'checking' | 'slow' | 'unreadable' | 'offered' | 'owned' | 'closed';
 // After this long the page says the saved-draft lookup is slow. It never opens
 // the form on its own: only storage's answer or the homeowner's choice does.
@@ -249,7 +259,19 @@ function OnlineClaimPageOriginal() {
   // State changes too late to stop a second press in the same instant.
   const sending = useRef(false);
   const [replayToast, setReplayToast] = useState<string | null>(null);
-  const [queuedOffline, setQueuedOffline] = useState(false);
+  // The claim saved here to be sent later, and what became of each queued claim while this page was open.
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
+  const [became, setBecame] = useState<Record<string, { claimId?: string }>>({});
+  useEffect(
+    () =>
+      onQueueEvent((event) => {
+        if (event.type === 'replay-success')
+          setBecame((all) => ({ ...all, [event.id]: { claimId: event.claimId } }));
+        else if (event.type === 'replay-deadletter')
+          setBecame((all) => ({ ...all, [event.id]: {} }));
+      }),
+    [],
+  );
   const [claimId, setClaimId] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<{ low: number; high: number } | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
@@ -338,9 +360,6 @@ function OnlineClaimPageOriginal() {
   const saveOnDeviceRef = useRef(true);
   // Set when another tab changed the saved claim under this page.
   const [otherTab, setOtherTab] = useState(false);
-  // The refused claim being corrected in the form. It lives in the queue's own
-  // store, never in the draft slot, until it is sent.
-  const [correcting, setCorrecting] = useState<string | null>(null);
   // Draft ownership across tabs (review round 7): this page's id, and the owner
   // it believes holds the slot (null: the slot was empty when it took it). Every
   // save and clear checks these in its own transaction.
@@ -555,37 +574,45 @@ function OnlineClaimPageOriginal() {
     setSlot('owned');
   };
 
-  // Its answers are saved with it as they change.
-  useEffect(() => {
-    if (!correcting || slot !== 'owned') return;
-    const timer = setTimeout(() => {
-      // While it is being sent it is not a refused claim, and what is sent is what the form shows.
-      if (sending.current) return;
-      void saveRefusedClaim(correcting, formData).then((kept) => {
-        if (!kept) setOtherTab(true);
-      });
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [correcting, formData, slot]);
-
-  /** Open a refused claim in the form. False when that would replace another claim. */
-  const correctClaim = (claim: QueuedClaim): boolean => {
-    const typing = slotRef.current === 'owned' && !isPristine();
-    if (typing || sending.current || clearingRef.current) return false;
-    lookupRef.current += 1; // An answer still on its way about the draft no longer matters.
-    saveOnDeviceRef.current = false; // The draft slot holds a different claim, or none.
-    setSaveOnDevice(false);
+  /**
+   * A refused claim becomes the draft on this device, then leaves the refused claims. In that order, so closing the page
+   * in between can never lose it. From here it is an ordinary draft: saved, sent and queued like any other.
+   */
+  const correctClaim = async (claim: QueuedClaim): Promise<Opened> => {
+    const free =
+      slotRef.current === 'closed' ||
+      (slotRef.current === 'owned' && saveOnDeviceRef.current && isPristine());
+    if (!free || sending.current) return 'busy';
+    sending.current = true;
+    setSubmitting(true);
+    const answers = { ...EMPTY_CLAIM, ...claim.payload };
+    const problem = claimProblem(answers);
+    const openAt = Math.min(problem?.step ?? 4, agreed(answers) ? 4 : 3);
+    const me = pageIdRef.current;
+    const holder = slotRef.current === 'closed' ? null : expectRef.current;
+    try {
+      await saveDraft({ formData: answers, step: openAt }, { me, expect: () => holder });
+      if (!(await removeRefusedClaim(claim.id))) {
+        await clearDraft({ me, expect: () => me }).catch(() => undefined);
+        return 'gone';
+      }
+    } catch (err) {
+      return err instanceof Error && err.name === 'DraftConflictError' ? 'busy' : 'failed';
+    } finally {
+      sending.current = false;
+      setSubmitting(false);
+    }
+    expectRef.current = me;
+    baselineRef.current = null;
+    saveOnDeviceRef.current = true;
+    setSaveOnDevice(true);
     setOtherTab(false);
-    offeredDraftRef.current = null;
-    setOfferedSavedAt(null);
-    takeOwnership(null);
-    setQueuedOffline(false);
-    setCorrecting(claim.id);
-    setFormData({ ...EMPTY_CLAIM, ...claim.payload });
-    const problem = claimProblem(claim.payload);
-    setStep(problem?.step ?? 4);
+    setWaitingFor(null);
+    setFormData(answers);
+    setStep(openAt);
     setSubmissionError(problem?.message ?? claim.refusal ?? null);
-    return true;
+    setSlot('owned');
+    return 'opened';
   };
 
   const choosing = () =>
@@ -709,15 +736,11 @@ function OnlineClaimPageOriginal() {
       return;
     }
 
-    if (
-      !formData.understandPlatformRole ||
-      !formData.acceptContractorCommunication ||
-      !formData.agreeToTerms ||
-      !formData.privacyCollectionNotice
-    ) {
+    if (!agreed(formData)) {
       setSubmissionError(
         'One last tick — please confirm the privacy notice and agreements above so we can submit your claim.',
       );
+      setStep(3);
       return;
     }
 
@@ -742,28 +765,6 @@ function OnlineClaimPageOriginal() {
     setSubmissionError(null);
     const claim = claimPayload(formData);
 
-    if (correcting) {
-      const queued = await resubmitRefusedClaim(correcting, claim);
-      const sent = queued ? await sendQueuedClaim(correcting) : null;
-      sending.current = false;
-      setSubmitting(false);
-      if (!sent) {
-        setSubmissionError(
-          'We could not send this claim from here. It may have been sent or removed in another tab. Reload the page to check, or call 1300 309 361.',
-        );
-      } else if (sent.outcome === 'not-accepted') {
-        setSubmissionError(sent.reason ?? NOT_SENT);
-      } else {
-        setCorrecting(null);
-        closeSlot();
-        if (sent.outcome === 'sent' && sent.claimId) {
-          setClaimId(sent.claimId);
-          setStep(5);
-        } else setQueuedOffline(true);
-      }
-      return;
-    }
-
     // Offline-first: if the iOS native-bridge flag is on AND we detect
     // the device is offline, queue the submission for later replay
     // instead of posting. RA-1633 Phase 2 PR #5.
@@ -775,7 +776,7 @@ function OnlineClaimPageOriginal() {
           sending.current = false;
           setSubmitting(false);
           closeSlot();
-          setQueuedOffline(true);
+          setWaitingFor(enq.id);
           return;
         }
         // Enqueue failed — fall through to the normal online path as a
@@ -794,9 +795,10 @@ function OnlineClaimPageOriginal() {
       const result = await response.json().catch(() => ({}));
 
       // Only a claim number proves the claim was saved.
-      if (response.ok && result.success && result.claimId) {
+      const saved = receipt(response.ok, result, result?.claimId);
+      if (saved) {
         closeSlot();
-        setClaimId(result.claimId);
+        setClaimId(saved);
         // Phase 2 PR #6 — Medium haptic on submit success (RA-1633). No-op on web.
         void mediumTap();
         setStep(5); // Success step
@@ -863,7 +865,9 @@ function OnlineClaimPageOriginal() {
 
   const showQuickFill = process.env.NODE_ENV !== 'production';
 
-  if (queuedOffline) {
+  const outcome = waitingFor === null ? undefined : became[waitingFor];
+  const receivedId = outcome?.claimId ?? (step === 5 ? claimId : null);
+  if (waitingFor && !receivedId) {
     return (
       <div className="ag-page-elevated">
         <div className="ag-container py-12 max-w-2xl mx-auto px-4">
@@ -871,9 +875,9 @@ function OnlineClaimPageOriginal() {
             <Alert role="status" className="bg-blue-50 border-blue-200">
               <Info className="h-4 w-4 text-blue-600" />
               <AlertDescription className="text-blue-900">
-                Your claim has not been sent yet. Your claim is saved on this device, and
-                we&rsquo;ll send it automatically as soon as you&rsquo;re back online. Keep this app
-                installed until then. If it&rsquo;s urgent, call 1300 309 361.
+                {outcome
+                  ? 'Your claim was not sent. It is saved on this device, and has to be corrected before we can send it. If it\u2019s urgent, call 1300 309 361.'
+                  : 'Your claim has not been sent yet. Your claim is saved on this device, and we\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361.'}
               </AlertDescription>
             </Alert>
             <div className="mt-4">
@@ -889,12 +893,15 @@ function OnlineClaimPageOriginal() {
       </div>
     );
   }
-  if (step === 5 && claimId) {
+  if (receivedId) {
     return (
       <div className="ag-page-elevated">
         <AntigravityNavbar />
         <div className="ag-container py-12 max-w-2xl mx-auto px-4">
-          <AgFormShell title="Claim submitted successfully" subtitle={`Your claim ID: ${claimId}`}>
+          <AgFormShell
+            title="Claim submitted successfully"
+            subtitle={`Your claim ID: ${receivedId}`}
+          >
             <div className="space-y-6">
               <div className="flex justify-center">
                 <CheckCircle2 className="h-16 w-16 text-emerald-600" aria-hidden="true" />
@@ -932,7 +939,7 @@ function OnlineClaimPageOriginal() {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                 <Button
-                  onClick={() => (window.location.href = `/track/${claimId}`)}
+                  onClick={() => (window.location.href = `/track/${receivedId}`)}
                   className="ag-btn-primary-navy hover:opacity-90"
                 >
                   Track your claim
@@ -1062,7 +1069,7 @@ function OnlineClaimPageOriginal() {
         <HeldClaimsPanel />
 
         {/* Claims the server refused, to be corrected here. The one in the form is not listed. */}
-        {!correcting && <RefusedClaimsPanel onCorrect={correctClaim} />}
+        <RefusedClaimsPanel onCorrect={correctClaim} />
 
         {/* Transient toast — queue replayed / item queued. */}
         {replayToast && (
@@ -1230,13 +1237,9 @@ function OnlineClaimPageOriginal() {
         )}
 
         {slot === 'owned' && (
-          <>
-            {correcting && !otherTab && (
-              <p role="status" className="mb-6 text-sm text-amber-900">
-                You are correcting a claim that was not sent. Your changes are saved on this device.
-              </p>
-            )}
-            {!saveOnDevice && (!correcting || otherTab) && (
+          // While a claim is being sent, what is on the screen is what was sent.
+          <fieldset disabled={submitting} className="min-w-0">
+            {!saveOnDevice && (
               <p role="status" className="mb-6 text-sm text-amber-900">
                 {otherTab
                   ? 'This claim was changed in another tab or window, so changes here aren\u2019t being saved on this device. Please send it before you close this page.'
@@ -2038,7 +2041,7 @@ function OnlineClaimPageOriginal() {
                 </div>
               )}
             </AgFormShell>
-          </>
+          </fieldset>
         )}
       </div>
     </div>

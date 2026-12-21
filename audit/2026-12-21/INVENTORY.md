@@ -24,7 +24,7 @@ trouble hands over their details or signs in. It does not cover the rest, which 
 | `/schedule` | J4 |
 | `/signup`, `/verify-email`, `/login`, `/account` | J5 |
 | `/forgot-password`, `/reset-password` | J6 |
-| `/`, `/contractor/apply` | only checked that a tap on a control reaches it (`layout.spec.ts`) |
+| `/`, `/contractor/apply`, `/contractor/login`, `/search` | not walked as a journey: only checked that a tap on a control reaches it and that the words can be read (`layout.spec.ts`) |
 
 ## Forms and APIs under test
 

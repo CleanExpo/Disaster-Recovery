@@ -81,117 +81,125 @@ function SignupForm() {
       footer={
         <p>
           Already have an account?{' '}
-          <Link href="/login" className="font-semibold text-[var(--ag-primary-blue)] hover:underline">
+          <Link
+            href="/login"
+            className="font-semibold text-[var(--ag-primary-blue)] hover:underline"
+          >
             Sign in
           </Link>
         </p>
       }
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <label htmlFor="name" className="text-sm font-medium text-[var(--ag-text-dark)]">
-            Full name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            className={authInputClassName}
-            placeholder="Alex Taylor"
-            autoComplete="name"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-[var(--ag-text-dark)]">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className={authInputClassName}
-            placeholder="you@example.com"
-            autoComplete="email"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="password" className="text-sm font-medium text-[var(--ag-text-dark)]">
-            Password
-          </label>
-          <div className="relative">
+      <form onSubmit={handleSubmit}>
+        <fieldset disabled={isLoading} className="min-w-0 space-y-4">
+          <div className="space-y-2">
+            <label htmlFor="name" className="text-sm font-medium text-[var(--ag-text-dark)]">
+              Full name
+            </label>
             <input
-              id="password"
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              value={formData.password}
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
               onChange={handleChange}
               required
-              className={`${authInputClassName} pr-11`}
-              placeholder="••••••••"
-              minLength={8}
-              autoComplete="new-password"
+              className={authInputClassName}
+              placeholder="Alex Taylor"
+              autoComplete="name"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              className="absolute inset-y-0 right-0 flex min-w-[44px] items-center justify-center text-[var(--ag-text-grey)]"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-            >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
           </div>
-        </div>
 
-        <div className="space-y-2">
-          <label htmlFor="confirmPassword" className="text-sm font-medium text-[var(--ag-text-dark)]">
-            Confirm password
-          </label>
-          <div className="relative">
+          <div className="space-y-2">
+            <label htmlFor="email" className="text-sm font-medium text-[var(--ag-text-dark)]">
+              Email
+            </label>
             <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type={showConfirmPassword ? 'text' : 'password'}
-              value={formData.confirmPassword}
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
               onChange={handleChange}
               required
-              className={`${authInputClassName} pr-11`}
-              placeholder="••••••••"
-              minLength={8}
-              autoComplete="new-password"
+              className={authInputClassName}
+              placeholder="you@example.com"
+              autoComplete="email"
             />
-            <button
-              type="button"
-              onClick={() => setShowConfirmPassword((v) => !v)}
-              className="absolute inset-y-0 right-0 flex min-w-[44px] items-center justify-center text-[var(--ag-text-grey)]"
-              aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-            >
-              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
           </div>
-        </div>
 
-        {error && (
-          <p role="alert" className="text-sm text-red-600">
-            {error}
-          </p>
-        )}
+          <div className="space-y-2">
+            <label htmlFor="password" className="text-sm font-medium text-[var(--ag-text-dark)]">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                value={formData.password}
+                onChange={handleChange}
+                required
+                className={`${authInputClassName} pr-11`}
+                placeholder="••••••••"
+                minLength={8}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute inset-y-0 right-0 flex min-w-[44px] items-center justify-center text-[var(--ag-text-grey)]"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
 
-        <button
-          type="submit"
-          className={authPrimaryButtonClassName}
-          style={{ background: 'var(--ag-primary-blue)' }}
-          disabled={isLoading}
-        >
-          {isLoading ? 'Creating account…' : 'Create account'}
-        </button>
+          <div className="space-y-2">
+            <label
+              htmlFor="confirmPassword"
+              className="text-sm font-medium text-[var(--ag-text-dark)]"
+            >
+              Confirm password
+            </label>
+            <div className="relative">
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type={showConfirmPassword ? 'text' : 'password'}
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                required
+                className={`${authInputClassName} pr-11`}
+                placeholder="••••••••"
+                minLength={8}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword((v) => !v)}
+                className="absolute inset-y-0 right-0 flex min-w-[44px] items-center justify-center text-[var(--ag-text-grey)]"
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+              >
+                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {error && (
+            <p role="alert" className="text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className={authPrimaryButtonClassName}
+            style={{ background: 'var(--ag-primary-blue)' }}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Creating account…' : 'Create account'}
+          </button>
+        </fieldset>
       </form>
     </AuthPageChrome>
   );
