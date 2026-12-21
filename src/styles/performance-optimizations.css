@@ -111,12 +111,6 @@ img, video, iframe {
   -webkit-backdrop-filter: blur(8px);
 }
 
-@supports not (backdrop-filter: blur(8px)) {
-  .backdrop-blur {
-    background: rgba(255, 255, 255, 0.95) !important;
-  }
-}
-
 /* Font loading optimization */
 .font-loading * {
   transition: none !important;

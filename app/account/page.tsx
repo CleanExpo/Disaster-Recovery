@@ -25,6 +25,19 @@ function formatWhen(date: Date): string {
   });
 }
 
+/** The insurance claim saved with this enquiry, when the two were linked. */
+function linkedInsuranceClaim(metadata: string | null): string | null {
+  try {
+    const id = (JSON.parse(metadata ?? '{}') as Record<string, unknown>).insuranceClaimAuId;
+    return typeof id === 'string' ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A claim that has moved on says so. One still marked as submitted leaves the enquiry to say whether it was answered. */
+const openStatus = (status?: string) => (status === 'SUBMITTED' ? undefined : status);
+
 export default async function AccountPage({
   searchParams,
 }: {
@@ -93,23 +106,31 @@ export default async function AccountPage({
           source: true,
           responded: true,
           message: true,
+          metadata: true,
           createdAt: true,
         },
       })
       .catch(notRead),
   ]);
 
+  // One incident is stored as an enquiry and an insurance claim. It is listed once, under the reference the customer has.
+  const insuranceClaimOf = new Map(enquiries.map((e) => [e.id, linkedInsuranceClaim(e.metadata)]));
+  const listed = new Set(insuranceClaimOf.values());
+  const statusOf = new Map(claims.map((c) => [c.id, String(c.status)]));
+
   let rows: AccountRow[] = [
-    ...claims.map((c) => ({
-      key: `claim-${c.id}`,
-      label: c.claimNumber || `Claim ${c.id.slice(-8)}`,
-      meta: c.damageDescription?.slice(0, 80) || 'Insurance claim',
-      trackId: c.id,
-      status: String(c.status),
-      submittedAt: formatWhen(c.createdAt),
-      sortAt: c.createdAt.getTime(),
-      kind: 'claim' as const,
-    })),
+    ...claims
+      .filter((c) => !listed.has(c.id))
+      .map((c) => ({
+        key: `claim-${c.id}`,
+        label: c.claimNumber || `Claim ${c.id.slice(-8)}`,
+        meta: c.damageDescription?.slice(0, 80) || 'Insurance claim',
+        trackId: c.id,
+        status: String(c.status),
+        submittedAt: formatWhen(c.createdAt),
+        sortAt: c.createdAt.getTime(),
+        kind: 'claim' as const,
+      })),
     ...leads.map((l) => ({
       key: `lead-${l.id}`,
       label: l.claimNumber || `Lead ${l.id.slice(-8)}`,
@@ -125,7 +146,9 @@ export default async function AccountPage({
       label: `Claim ${e.id.slice(-8)}`,
       meta: e.message.replace(/^\[public-claim-submit\]\s*/i, '').slice(0, 80),
       trackId: e.id,
-      status: e.responded ? 'IN_PROGRESS' : 'SUBMITTED',
+      status:
+        openStatus(statusOf.get(insuranceClaimOf.get(e.id) ?? '')) ??
+        (e.responded ? 'IN_PROGRESS' : 'SUBMITTED'),
       submittedAt: formatWhen(e.createdAt),
       sortAt: e.createdAt.getTime(),
       kind: 'enquiry' as const,
@@ -134,13 +157,10 @@ export default async function AccountPage({
 
   if (filter === 'open') {
     rows = rows.filter(
-      (r) =>
-        !['COMPLETED', 'FINALIZED', 'REJECTED', 'CANCELLED'].includes(r.status.toUpperCase()),
+      (r) => !['COMPLETED', 'FINALIZED', 'REJECTED', 'CANCELLED'].includes(r.status.toUpperCase()),
     );
   } else if (filter === 'completed') {
-    rows = rows.filter((r) =>
-      ['COMPLETED', 'FINALIZED'].includes(r.status.toUpperCase()),
-    );
+    rows = rows.filter((r) => ['COMPLETED', 'FINALIZED'].includes(r.status.toUpperCase()));
   }
 
   rows.sort((a, b) => (sort === 'oldest' ? a.sortAt - b.sortAt : b.sortAt - a.sortAt));
@@ -169,7 +189,11 @@ export default async function AccountPage({
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-sm" role="group" aria-label="Filter and sort claims">
+          <div
+            className="flex flex-wrap gap-2 text-sm"
+            role="group"
+            aria-label="Filter and sort claims"
+          >
             <Link
               href="/account?filter=all&sort=newest"
               className={`min-h-[40px] rounded-md border px-3 py-2 ${filter === 'all' ? 'bg-[var(--ag-primary-blue)] text-white' : 'bg-white'}`}

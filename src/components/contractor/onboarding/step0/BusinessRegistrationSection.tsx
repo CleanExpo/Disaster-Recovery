@@ -44,7 +44,7 @@ export function BusinessRegistrationSection({ control }: Step0SectionProps) {
             set('abn', e.target.value);
             set('abnVerified', false);
           }}
-          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
         />
         <label className="flex items-start gap-2.5 cursor-pointer group">
           <input
@@ -73,7 +73,7 @@ export function BusinessRegistrationSection({ control }: Step0SectionProps) {
         <div className="flex items-center justify-between">
           <Label className="text-slate-300 text-xs">
             ASIC-Registered Business Name
-            <span className="text-slate-500 ml-1">(Pty Ltd or trading name — as registered)</span>
+            <span className="text-slate-400 ml-1">(Pty Ltd or trading name — as registered)</span>
           </Label>
           <ExternalLinkBtn href="https://connectonline.asic.gov.au/" label="Search ASIC Connect" />
         </div>
@@ -84,19 +84,19 @@ export function BusinessRegistrationSection({ control }: Step0SectionProps) {
             set('registeredBusinessName', e.target.value);
             set('asicVerified', false);
           }}
-          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
         />
 
         <div className="space-y-1.5">
           <Label className="text-slate-300 text-xs">
             ACN (Australian Company Number)
-            <span className="text-slate-500 ml-1">— optional, if registered as a company</span>
+            <span className="text-slate-400 ml-1">— optional, if registered as a company</span>
           </Label>
           <Input
             placeholder="e.g. 691 477 844"
             value={data.acn}
             onChange={(e) => set('acn', e.target.value)}
-            className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+            className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
           />
         </div>
 

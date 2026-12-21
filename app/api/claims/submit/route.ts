@@ -188,12 +188,7 @@ function buildTrackClaimFromEnquiry(enquiry: {
       enquiry.message.replace(/^\[public-claim-submit\]\s*/i, ''),
   };
 
-  const track = buildTrackClaimFromInput(
-    enquiry.id,
-    body,
-    enquiry.createdAt.toISOString(),
-    false,
-  );
+  const track = buildTrackClaimFromInput(enquiry.id, body, enquiry.createdAt.toISOString(), false);
   if (enquiry.responded) {
     track.status = 'IN_PROGRESS';
     // An answer proves contact. It does not prove a contractor or an appointment.
@@ -362,9 +357,7 @@ export async function POST(request: NextRequest) {
     // Attach authenticated CLIENT user id when present (never trust client-supplied alone).
     const session = await getCallerIdentity();
     const resolvedClientId =
-      session.role === 'client' && session.userId
-        ? session.userId
-        : body.clientId || body.email;
+      session.role === 'client' && session.userId ? session.userId : body.clientId || body.email;
 
     // Canonical track store is Enquiry (full payload in metadata). InsuranceClaimAU
     // is best-effort for ops promotion — anonymous public forms usually fail FK checks.
@@ -378,12 +371,7 @@ export async function POST(request: NextRequest) {
         userAgent: request.headers.get('user-agent') ?? undefined,
       });
       enquiryId = fallback.enquiryId;
-      trackClaim = buildTrackClaimFromInput(
-        fallback.enquiryId,
-        body,
-        fallback.writtenAt,
-        false,
-      );
+      trackClaim = buildTrackClaimFromInput(fallback.enquiryId, body, fallback.writtenAt, false);
     } catch (err) {
       enquiryError = err;
       log.warn('enquiry funnel write failed; attempting InsuranceClaimAU', {
@@ -407,9 +395,7 @@ export async function POST(request: NextRequest) {
           status: 'SUBMITTED',
           damageDescription: body.damageDescription,
           damagePhotos: Array.isArray(body.damagePhotos) ? body.damagePhotos : [],
-          additionalDocuments: Array.isArray(body.uploadedDocuments)
-            ? body.uploadedDocuments
-            : [],
+          additionalDocuments: Array.isArray(body.uploadedDocuments) ? body.uploadedDocuments : [],
           accessInstructions: encryptedAccessInstructions,
           submittedAt: new Date(),
           tenantId: body.tenantId || null,
@@ -467,9 +453,7 @@ export async function POST(request: NextRequest) {
           enquiryError instanceof Error ? enquiryError.message : String(enquiryError ?? ''),
       });
       captureException(
-        enquiryError instanceof Error
-          ? enquiryError
-          : new Error('CLAIM_PERSISTENCE_FAILED'),
+        enquiryError instanceof Error ? enquiryError : new Error('CLAIM_PERSISTENCE_FAILED'),
         {
           tags: {
             route: '/api/claims/submit',
@@ -507,7 +491,11 @@ export async function POST(request: NextRequest) {
       entityType: 'customer',
       entityIdentifier: body.email,
       metadata: {
-        outcome: enquiryId ? (insuranceClaimId ? 'dual_write' : 'enquiry_funnel') : 'insurance_claim_only',
+        outcome: enquiryId
+          ? insuranceClaimId
+            ? 'dual_write'
+            : 'enquiry_funnel'
+          : 'insurance_claim_only',
         request_id: log.requestId,
         enquiry_id: enquiryId,
         insurance_claim_id: insuranceClaimId,
@@ -658,15 +646,8 @@ export async function GET(request: NextRequest) {
       });
       if (linked) {
         trackClaim = { ...buildTrackClaimFromEnquiry(linked), id: claim.id, status: claim.status };
-      } else if (claim.clientId?.includes('@')) {
-        const byEmail = await prisma.enquiry.findFirst({
-          where: { email: claim.clientId, source: 'public_claim_submit' },
-          orderBy: { createdAt: 'desc' },
-        });
-        if (byEmail) {
-          trackClaim = { ...buildTrackClaimFromEnquiry(byEmail), id: claim.id, status: claim.status };
-        }
       }
+      // Without a link, the claim shows only its own details. The same email may belong to a later incident.
 
       let decryptedAccessInstructions: string | null = null;
       if (canReadAccessInstructions && claim.accessInstructions) {

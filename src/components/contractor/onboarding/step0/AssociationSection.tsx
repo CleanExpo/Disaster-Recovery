@@ -47,7 +47,7 @@ export function AssociationSection({ control }: Step0SectionProps) {
                   {assoc.label}
                 </Badge>
                 {assoc.states && (
-                  <span className="text-xs text-slate-500">{assoc.states.join(', ')} only</span>
+                  <span className="text-xs text-slate-400">{assoc.states.join(', ')} only</span>
                 )}
               </div>
               <p className="text-xs leading-snug">{assoc.fullName}</p>
@@ -74,7 +74,7 @@ export function AssociationSection({ control }: Step0SectionProps) {
             placeholder="Full name of the association"
             value={data.associationOtherName ?? ''}
             onChange={(e) => set('associationOtherName', e.target.value)}
-            className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+            className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
           />
         </div>
       )}
@@ -85,10 +85,10 @@ export function AssociationSection({ control }: Step0SectionProps) {
           placeholder="Current membership number"
           value={data.associationMemberNumber}
           onChange={(e) => set('associationMemberNumber', e.target.value)}
-          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
         />
         {selectedAssociation?.verifyUrl && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Verify at:{' '}
             <ExternalLinkBtn
               href={selectedAssociation.verifyUrl}

@@ -58,15 +58,15 @@ function ModernContactPageOriginal() {
     {
       icon: <MessageSquare className="w-6 h-6" />,
       title: '24/7 Online Support',
-      value: 'Chat & Form Available',
-      subtext: 'Immediate response',
+      value: 'Contact Form',
+      subtext: 'Open day and night',
       colour: 'from-red-500 to-blue-600',
     },
     {
       icon: <Mail className="w-6 h-6" />,
       title: 'Online Support',
       value: 'Submit a Support Request',
-      subtext: 'Response within 2 hours',
+      subtext: 'We email you a copy',
       colour: 'from-blue-500 to-cyan-500',
     },
     {
@@ -78,9 +78,9 @@ function ModernContactPageOriginal() {
     },
     {
       icon: <Clock className="w-6 h-6" />,
-      title: 'Response Time',
-      value: '< 60 Minutes',
-      subtext: 'For emergency calls',
+      title: 'Emergencies',
+      value: 'Lodge a Claim',
+      subtext: 'Online at any time',
       colour: 'from-purple-500 to-indigo-500',
     },
   ];
@@ -135,7 +135,8 @@ function ModernContactPageOriginal() {
         }
       } else {
         setError(
-          data?.message ?? 'Your request was not sent. Your answers are still here, so please try again.',
+          data?.message ??
+            'Your request was not sent. Your answers are still here, so please try again.',
         );
       }
     } catch {
@@ -198,8 +199,8 @@ function ModernContactPageOriginal() {
             </h1>
 
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Connect with certified restoration specialists in minutes. Available 24/7 for all
-              emergency disaster recovery needs.
+              Connect with IICRC-certified restoration specialists. Send your request at any time,
+              day or night.
             </p>
           </m.div>
         </div>
@@ -260,9 +261,7 @@ function ModernContactPageOriginal() {
                         Contact Form
                       </span>
                     </h2>
-                    <p className="text-gray-300">
-                      Tell us what happened and how to reach you
-                    </p>
+                    <p className="text-gray-300">Tell us what happened and how to reach you</p>
                   </div>
 
                   {/* Error Message */}
@@ -502,7 +501,7 @@ function ModernContactPageOriginal() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Sparkles className="w-4 h-4" />
-                        Instant Response
+                        Email Confirmation
                       </div>
                     </div>
                   </form>
@@ -569,7 +568,9 @@ function ModernContactPageOriginal() {
                     </div>
                     <div className="flex items-start gap-3">
                       <span className="text-emerald-400">3.</span>
-                      <span className="text-gray-300">They assess the damage on site and quote the work to you directly</span>
+                      <span className="text-gray-300">
+                        They assess the damage on site and quote the work to you directly
+                      </span>
                     </div>
                   </m.div>
 
