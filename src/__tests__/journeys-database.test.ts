@@ -39,9 +39,11 @@ it('refuses a database that holds tables and is not marked as the throwaway one,
 it('marks an empty database, and takes one it marked before', async () => {
   const empty = database(false, 0);
   await throwaway(empty);
+  // In one request, which Postgres does as a whole or not at all: a half-made mark would lock the database out.
   expect(changes(empty)).toEqual([
-    'CREATE SCHEMA journey',
-    expect.stringMatching(/^COMMENT ON SCHEMA journey IS 'Disaster Recovery journeys/),
+    expect.stringMatching(
+      /^CREATE SCHEMA journey; COMMENT ON SCHEMA journey IS 'Disaster Recovery journeys/,
+    ),
   ]);
   // A schema that only has the name is somebody else's: the comment is asked for too.
   expect(empty.query.mock.calls[0][0]).toMatch(

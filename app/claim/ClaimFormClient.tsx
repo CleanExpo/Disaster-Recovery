@@ -259,7 +259,7 @@ const NOT_KEPT = `${NOT_SENT} ${CANNOT_KEEP} If it\u2019s urgent, call 1300 309 
 const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
   waiting: {
     title: 'Claim saved on this device',
-    message: `Your claim is saved on this device and has not been sent yet. We\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361. ${earlierTry('make another claim')}`,
+    message: `This copy of your claim is saved on this device and is waiting to be sent. We\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361. ${earlierTry('make another claim')}`,
   },
   tried: {
     title: 'Claim saved on this device',
@@ -267,8 +267,8 @@ const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
       'We tried to send your claim, but could not confirm that it arrived. It is still saved on this device, and we\u2019ll try again automatically. Before you make another claim, please call 1300 309 361 to check.',
   },
   refused: {
-    title: 'Claim not accepted',
-    message: `Your claim was not accepted, so please start a new one with the answer below corrected. Your answers are saved on this device. ${earlierTry('make another claim')}`,
+    title: 'Your last try was not accepted',
+    message: `The last time we tried to send your claim it was not accepted. ${earlierTry('make another claim')} To make it again, start a new one with the answer below corrected. Your answers are saved on this device.`,
   },
   'refused-unsure': {
     title: 'Please call us about your claim',

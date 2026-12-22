@@ -19,8 +19,7 @@ export async function throwaway(db) {
     throw new Error(
       'This database holds tables and is not the throwaway one. Use an empty database.',
     );
-  await db.query('CREATE SCHEMA journey');
-  await db.query(`COMMENT ON SCHEMA journey IS '${MARK}'`);
+  await db.query(`CREATE SCHEMA journey; COMMENT ON SCHEMA journey IS '${MARK}'`);
 }
 
 if (process.argv[1]?.endsWith('throwaway.mjs')) {

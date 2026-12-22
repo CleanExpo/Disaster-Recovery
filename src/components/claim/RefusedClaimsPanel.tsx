@@ -126,8 +126,8 @@ export default function RefusedClaimsPanel(): JSX.Element | null {
             ? 'A claim saved on this device needs to be checked'
             : `${refused.length} claims saved on this device need to be checked`
           : refused.length === 1
-            ? 'A claim saved on this device was not accepted'
-            : `${refused.length} claims saved on this device were not accepted`}
+            ? 'A claim saved on this device was not accepted when we last tried to send it'
+            : `${refused.length} claims saved on this device were not accepted when we last tried to send them`}
       </h2>
       <ul className="space-y-4">
         {refused.map((claim) => {
@@ -163,7 +163,7 @@ export default function RefusedClaimsPanel(): JSX.Element | null {
               <p className="mt-2">
                 {mayHaveArrived(claim)
                   ? 'The last time we tried to send this claim it was not accepted, but an earlier try may have reached us. Before you make another claim, please call 1300 309 361 to check.'
-                  : `To make this claim, start a new one with that corrected. When the new claim is sent, you can remove this one. ${earlierTry('make another claim')}`}
+                  : `${earlierTry('make another claim')} To make this claim again, start a new one with that corrected. When the new claim is sent, you can remove this one.`}
               </p>
               <dl className="mt-3 space-y-1">
                 {answersIn(claim.payload).map(([question, answer]) => (

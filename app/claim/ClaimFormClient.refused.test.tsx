@@ -219,19 +219,19 @@ describe('a claim waiting on this device', () => {
       scrolledTo = document.body.textContent ?? '';
     });
     await submitDraft('');
-    expect(scrolledTo).toMatch(/has not been sent yet/);
+    expect(scrolledTo).toMatch(/is waiting to be sent/);
   });
 
   const sent = () => screen.queryByRole('region', { name: 'Claim submitted successfully' });
 
   it('becomes a receipt when that claim is sent, not when another one is', async () => {
     await submitDraft('');
-    expect(await screen.findByText(/has not been sent yet/)).toBeVisible();
+    expect(await screen.findByText(/is waiting to be sent/)).toBeVisible();
     await tell({ type: 'replay-success', id: 'q_other', remaining: 1, claimId: 'claim-1' });
     expect(sent()).toBeNull();
     await tell({ type: 'replay-success', id: 'q_new', remaining: 0, claimId: 'claim-2' });
     expect(sent()).toBeVisible();
-    expect(screen.queryByText(/has not been sent yet/)).toBeNull();
+    expect(screen.queryByText(/is waiting to be sent/)).toBeNull();
   });
 
   it('is not said to be unsent once a send was tried', async () => {
@@ -256,7 +256,9 @@ describe('a claim waiting on this device', () => {
     queue.refused = [refused({ ...answers, assessorDetails: '' })];
     await tell({ type: 'replay-deadletter', id: 'q_new', error: 'HTTP 400' });
     expect(screen.queryByText(/send it automatically/)).toBeNull();
-    expect(screen.getByText(/was not accepted, so please start a new one/)).toBeVisible();
+    expect(
+      screen.getByText(/last time we tried to send your claim it was not accepted/),
+    ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Start a new claim' })).toHaveAttribute(
       'href',
       '/claim',
@@ -273,7 +275,7 @@ describe('a claim waiting on this device', () => {
       /Before you make another claim, please call 1300 309 361/,
     );
     expect(screen.queryByRole('link', { name: 'Start a new claim' })).toBeNull();
-    expect(screen.queryByText(/was not accepted, so/)).toBeNull();
+    expect(screen.queryByText(/start a new one/)).toBeNull();
     expect(await screen.findByLabelText(/email address on the claim/i)).toBeVisible();
   });
 
@@ -296,7 +298,7 @@ describe('a claim waiting on this device', () => {
     ['the device is online again', () => window.dispatchEvent(new Event('online'))],
   ])('is looked up again when %s, with no word from the other tab', async (_, again) => {
     await submitDraft('');
-    expect(screen.getByText(/has not been sent yet/)).toBeVisible();
+    expect(screen.getByText(/is waiting to be sent/)).toBeVisible();
     queue.place = 'gone';
     await act(async () => void again());
     gone();
@@ -314,7 +316,7 @@ describe('a claim waiting on this device', () => {
     await submitDraft('');
     queue.place = 'unknown';
     await tell({ type: 'replay-start', size: 1 });
-    expect(screen.queryByText(/has not been sent yet/)).toBeNull();
+    expect(screen.queryByText(/is waiting to be sent/)).toBeNull();
     expect(screen.getByText(/couldn.t check whether your claim/)).toHaveTextContent('1300 309 361');
   });
 
@@ -439,6 +441,8 @@ describe('a second try, after the reply to the first was lost', () => {
     expect(await screen.findByText(/earlier try got no answer/)).toHaveTextContent(
       /may have reached us.*1300 309 361/,
     );
+    // Not a word that denies the first try: it may be saved.
+    expect(document.body.textContent).not.toMatch(/not been sent|not sent|Claim not accepted/);
     expect(queue.enqueueClaim).toHaveBeenCalledTimes(1);
   });
 
