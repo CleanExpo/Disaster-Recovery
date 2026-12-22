@@ -3,7 +3,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { confirmed, notSaved } from '@/lib/validation/receipt';
 
-const db = vi.hoisted(() => ({ fault: new Error('none') as Error & { code?: string } }));
+type Fault = Error & { code?: string };
+const db = vi.hoisted(() => ({
+  fault: new Error('none') as Fault,
+  insurance: null as Fault | null, // the claim route's second write, when it has a fault of its own
+}));
 vi.mock('next/server', async (original) => ({
   ...(await original<typeof import('next/server')>()),
   after: vi.fn(),
@@ -27,16 +31,22 @@ vi.mock('@/lib/auth/require-session', () => ({
 }));
 // Reads find nothing. Every write fails with the fault of the test.
 vi.mock('@/lib/prisma', () => {
-  const model = new Proxy(
-    {},
-    {
-      get: (_, method) => async () => {
-        if (String(method).startsWith('find')) return null;
-        throw db.fault;
+  const model = (table: string) =>
+    new Proxy(
+      {},
+      {
+        get: (_, method) => async () => {
+          if (String(method).startsWith('find')) return null;
+          throw (table === 'insuranceClaimAU' && db.insurance) || db.fault;
+        },
       },
-    },
-  );
-  return { prisma: new Proxy({}, { get: (_, name) => (name === 'then' ? undefined : model) }) };
+    );
+  return {
+    prisma: new Proxy(
+      {},
+      { get: (_, name) => (name === 'then' ? undefined : model(String(name))) },
+    ),
+  };
 });
 
 const person = {
@@ -110,7 +120,10 @@ const send = async (load: (typeof ROUTES)[number][1], body: object) => {
 beforeEach(
   () => void vi.useFakeTimers({ now: new Date('2026-12-21T00:00:00Z'), toFake: ['Date'] }),
 );
-afterEach(() => void vi.useRealTimers());
+afterEach(() => {
+  db.insurance = null;
+  vi.useRealTimers();
+});
 
 const LOST: Array<[string, Error & { code?: string }]> = [
   [
@@ -142,3 +155,19 @@ it.each(ROUTES)(
     expect(notSaved(status, reply)).toBe(true);
   },
 );
+
+const CUT_OFF: Fault = Object.assign(new Error('Server has closed the connection.'), {
+  code: 'P1017',
+});
+const REFUSED: Fault = Object.assign(new Error('Foreign key constraint failed'), { code: 'P2003' });
+it.each([
+  ['the first write is cut off and the second refused', CUT_OFF, REFUSED, false],
+  ['the first write is refused and the second cut off', REFUSED, CUT_OFF, false],
+  ['both writes are refused', REFUSED, REFUSED, true],
+])('claim: %s', async (_, enquiry, insurance, saidNotSaved) => {
+  db.fault = enquiry;
+  db.insurance = insurance;
+  const { status, reply } = await send(ROUTES[1][1], ROUTES[1][2]);
+  expect(status).toBe(503);
+  expect(notSaved(status, reply)).toBe(saidNotSaved);
+});
