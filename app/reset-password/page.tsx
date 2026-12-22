@@ -4,11 +4,19 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
+import { leavePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
 import {
   AuthPageChrome,
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
+import { sendForm } from '@/lib/validation/send-form';
+
+const EARLIER =
+  'If an earlier try got no answer, your password may have changed already, so please try signing in with the new one.';
+const UNCONFIRMED =
+  'We could not confirm that your password changed. Please try signing in with the new one.';
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -30,19 +38,17 @@ function ResetPasswordForm() {
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, password }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error || 'Reset failed');
+      const sent = await sendForm(
+        '/api/auth/reset-password',
+        { token, password },
+        { unknown: UNCONFIRMED, earlier: EARLIER, refused: 'Reset failed', from: 'error' },
+      );
+      if (!sent.saved) {
+        setError(sent.message);
         return;
       }
-      router.push('/login?registered=true');
-    } catch {
-      setError('Reset failed. Please try again.');
+      leavePasswordChangedNotice();
+      router.push('/login?reset=true');
     } finally {
       setLoading(false);
     }
@@ -103,9 +109,17 @@ function ResetPasswordForm() {
           />
         </div>
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
             {error}
           </p>
+        )}
+        {error && (
+          <Link
+            href="/forgot-password"
+            className="block text-sm font-semibold text-[var(--ag-primary-blue)] underline"
+          >
+            Ask for a new reset link
+          </Link>
         )}
         <button
           type="submit"

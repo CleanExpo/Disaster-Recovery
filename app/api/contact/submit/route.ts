@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { calculateLeadScore, getLeadPriority, assignLeadToTeam } from '@/lib/lead-scoring';
@@ -6,17 +6,23 @@ import { sendEmail, emailTemplates } from '@/lib/email';
 import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
+import { phoneSchema } from '@/lib/validation/phone';
+import { pleaseCheck } from '@/lib/validation/please-check';
+import { mayBeSaved, unconfirmed } from '@/lib/validation/receipt';
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
+  name: z.string().trim().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
-  phone: z.string().regex(/^(\+?61|0)[2-478][\d\s-]{8 }$/, 'Invalid Australian phone number'),
+  phone: phoneSchema,
   service: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'biohazard', 'other']),
-  urgency: z.enum(['emergency', 'urgent', 'planning', 'routine']),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  urgency: z.enum(['emergency', 'urgent', 'standard', 'quote', 'planning', 'routine']),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters'),
   propertyType: z.enum(['residential', 'commercial', 'industrial']).optional(),
   hasInsurance: z.boolean().optional(),
   preferredContact: z.enum(['phone', 'email', 'both']).optional() });
+
+// The form's own words for the two less urgent choices, as lead scoring knows them.
+const SCORED_AS = { standard: 'routine', quote: 'planning' } as const;
 
 export async function POST(request: NextRequest) {
   const log = requestLogger(request, { route: '/api/contact/submit' });
@@ -44,7 +50,10 @@ export async function POST(request: NextRequest) {
     
     // Calculate lead score
     const leadScore = calculateLeadScore({
-      urgency: validatedData.urgency,
+      urgency:
+        validatedData.urgency === 'standard' || validatedData.urgency === 'quote'
+          ? SCORED_AS[validatedData.urgency]
+          : validatedData.urgency,
       serviceType: validatedData.service,
       propertyType: validatedData.propertyType,
       hasInsurance: validatedData.hasInsurance,
@@ -102,11 +111,8 @@ export async function POST(request: NextRequest) {
       phone: validatedData.phone,
       serviceType: validatedData.service,
       urgencyLevel: validatedData.urgency,
-      propertyType: validatedData.propertyType || 'residential',
-      suburb: 'Brisbane',
-      state: 'QLD',
-      postcode: '4000',
-      hasInsurance: validatedData.hasInsurance || false,
+      propertyType: validatedData.propertyType,
+      hasInsurance: validatedData.hasInsurance,
       leadScore,
       leadValue: Math.round(leadScore * 10),
       description: validatedData.message,
@@ -119,35 +125,28 @@ export async function POST(request: NextRequest) {
       email: validatedData.email,
       phone: validatedData.phone,
       serviceType: validatedData.service,
-      urgencyLevel: validatedData.urgency,
-      suburb: 'Brisbane',
-      state: 'QLD',
-      postcode: '4000' });
+      urgencyLevel: validatedData.urgency });
     
-    // Send emails asynchronously
-    Promise.all([
+    // After the reply, but still inside this request: a function that has replied can be frozen before a send that was
+    // only started is finished. sendEmail reports its own failures.
+    after(() => Promise.all([
       sendEmail('team@disasterrecovery.com.au', notificationEmail),
       sendEmail(validatedData.email, confirmationEmail),
-    ]).catch(error => {
-      log.error('email sending error', { error: error instanceof Error ? error.message : String(error) });
-    });
+    ]));
     
     // Return success response
     return NextResponse.json({
       success: true,
       message: 'Your enquiry has been received successfully',
       submissionId,
-      priority,
-      estimatedResponse: priority === 'critical' ? '15 minutes' : 
-                        priority === 'high' ? '30 minutes' :
-                        priority === 'medium' ? '1 hour' : '4 hours' }, { status: 200 });
+      priority }, { status: 200 });
     
   } catch (error) {
     if (error instanceof z.ZodError) {
       log.warn('contact validation failed', { issues: error.errors.length });
       return NextResponse.json({
         success: false,
-        message: 'Validation error',
+        message: pleaseCheck(error),
         errors: error.errors.map(e => ({
           field: e.path.join('.'),
           message: e.message })) }, { status: 400 });
@@ -157,8 +156,10 @@ export async function POST(request: NextRequest) {
     captureException(error, { tags: { route: '/api/contact/submit' }, extra: { requestId: log.requestId } });
 
     return NextResponse.json({
-      success: false,
-      message: 'An error occurred processing your request. Please try again.' }, { status: 500 });
+      success: mayBeSaved(error) ? undefined : false,
+      message: mayBeSaved(error)
+        ? unconfirmed('request')
+        : 'Your request was not saved. Your answers are still here, so please try again.' }, { status: 500 });
   }
 }
 

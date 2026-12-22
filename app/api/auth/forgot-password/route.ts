@@ -1,6 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
+import { sendEmail, emailTemplates } from '@/lib/email';
+import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
 
@@ -27,6 +29,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 });
     }
 
+    // Each request can send an email, so neither one caller nor one mailbox may be flooded.
+    const ip =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+      request.headers.get('x-real-ip') ??
+      'unknown';
+    const limits = [
+      await rateLimit(ip, 'forgot-password'),
+      await rateLimit(email, 'forgot-password-email'),
+    ];
+    const refused = limits.find((limit) => !limit.allowed);
+    if (refused) {
+      const seconds = refused.retryAfter ?? 60;
+      return NextResponse.json(
+        { error: `Too many requests. Please try again in ${seconds} seconds.` },
+        { status: 429, headers: { 'Retry-After': String(seconds) } },
+      );
+    }
+
     const token = randomBytes(32).toString('hex');
     const expiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
@@ -43,6 +63,21 @@ export async function POST(request: NextRequest) {
       await prisma.contractor.update({
         where: { id: contractor.id },
         data: { passwordResetToken: token, passwordResetExpiry: expiry },
+      });
+    }
+
+    if (user || contractor) {
+      const appUrl =
+        process.env.NEXT_PUBLIC_APP_URL ||
+        process.env.NEXT_PUBLIC_SITE_URL ||
+        'https://disasterrecovery.com.au';
+      const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+      // After the reply, so the time it takes does not show whether the account exists.
+      after(async () => {
+        const sent = await sendEmail(email, emailTemplates.passwordReset(resetUrl));
+        if (!sent) {
+          log.error('password reset email was not sent', { email_hash: hashIdentifier(email) });
+        }
       });
     }
 
@@ -80,6 +115,9 @@ export async function POST(request: NextRequest) {
       error: error instanceof Error ? error.message : String(error),
     });
     captureException(error, { tags: { route: '/api/auth/forgot-password' } });
-    return NextResponse.json({ error: 'Request failed' }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: 'We could not send the reset link. Please try again in a few minutes.' },
+      { status: 500 },
+    );
   }
 }

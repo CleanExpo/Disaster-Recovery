@@ -20,23 +20,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   acknowledgeHeldClaim,
+  canUseQueue,
   isOfflineQueueEnabled,
-  onQueueEvent,
   readHeldClaims,
   removeQueuedClaim,
-  replayQueue,
-  type QueueEvent,
   type QueuedClaim,
 } from '@/lib/offline-queue';
+import { sendQueuedClaim } from '@/lib/claims/send-queued-claim';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 const DR_CALL_CLAUSE = ', or call 1300 309 361';
 
-type Outcome = 'sent' | 'waiting' | 'not-accepted' | 'removed';
+type Outcome = 'sent' | 'waiting' | 'not-accepted' | 'unsure' | 'removed';
 
 const OUTCOME_TEXT: Record<Outcome, string> = {
   sent: 'Claim sent. A contractor will be in touch.',
   waiting: 'Saved with your tick. We’ll send it as soon as you’re back online.',
-  'not-accepted': `We couldn’t send this claim. Please check the notice above${DR_CALL_CLAUSE}.`,
+  'not-accepted': `We couldn’t send this claim. Please start a new claim with the answers corrected${DR_CALL_CLAUSE}.`,
+  unsure:
+    'We couldn’t confirm whether this claim reached us. Before you make another claim, please call 1300 309 361 to check.',
   removed: 'Claim removed from this device.',
 };
 
@@ -57,24 +58,6 @@ function summary(item: QueuedClaim): { name: string; place: string; damage: stri
 
 function formatQueuedAt(ts: number): string {
   return new Date(ts).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
-}
-
-/** Run one replay and report what happened to `id`. */
-async function sendAcknowledged(id: string): Promise<Outcome> {
-  let outcome: Outcome = 'waiting';
-  const off = onQueueEvent((event: QueueEvent) => {
-    if (!('id' in event) || event.id !== id) return;
-    if (event.type === 'replay-success') outcome = 'sent';
-    else if (event.type === 'replay-deadletter') outcome = 'not-accepted';
-  });
-  try {
-    await replayQueue();
-  } catch {
-    // The tick is stored; the next replay sends it.
-  } finally {
-    off();
-  }
-  return outcome;
 }
 
 export default function HeldClaimsPanel(): JSX.Element | null {
@@ -100,7 +83,7 @@ export default function HeldClaimsPanel(): JSX.Element | null {
   }, []);
 
   useEffect(() => {
-    if (!isOfflineQueueEnabled()) return;
+    if (!isOfflineQueueEnabled() || !canUseQueue()) return;
     void refresh();
   }, [refresh]);
 
@@ -123,7 +106,7 @@ export default function HeldClaimsPanel(): JSX.Element | null {
           setErrors((prev) => ({ ...prev, [item.id]: WRITE_FAILED }));
           return;
         }
-        await finish(item, await sendAcknowledged(item.id));
+        await finish(item, (await sendQueuedClaim(item.id)).outcome);
       } finally {
         setBusy(null);
       }
@@ -150,7 +133,8 @@ export default function HeldClaimsPanel(): JSX.Element | null {
     [busy, finish],
   );
 
-  if (!isOfflineQueueEnabled()) return null;
+  // OfflineQueueBanner speaks for every claim where the queue cannot be used.
+  if (!isOfflineQueueEnabled() || !canUseQueue()) return null;
   if (read === 'loading') return null;
 
   if (read === 'failed') {

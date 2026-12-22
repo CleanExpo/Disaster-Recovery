@@ -27,6 +27,22 @@ describe('email HTML injection', () => {
     expect(subject).not.toContain('<script>');
   });
 
+  it('escapes whatever a person typed, in every template that takes plain text', () => {
+    const typed = '<b>typed</b>';
+    const mail = [
+      emailTemplates.clientEmailVerification(typed, 'https://example.test'),
+      emailTemplates.contractorApplicationReceived(typed, typed, typed),
+      emailTemplates.contractorWelcome(typed, typed),
+      emailTemplates.contractorPaymentConfirmed(typed, typed),
+      emailTemplates.reviewSolicitation(typed, typed, 'https://example.test'),
+      emailTemplates.jobOfferExpired(typed, typed, typed),
+      emailTemplates.jobOfferAccepted(typed, 'offer', typed, typed),
+      emailTemplates.jobOfferDeclined(typed, typed, typed),
+      emailTemplates.paymentFailed(typed, typed, typed),
+    ];
+    for (const { subject, html } of mail) expect(html, subject).not.toContain(typed);
+  });
+
   it('escapes user-supplied HTML in the partner assignment', () => {
     const { html } = emailTemplates.partnerLeadAssignment(
       { businessName: 'Acme' },

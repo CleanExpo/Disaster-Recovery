@@ -18,6 +18,7 @@ const q = vi.hoisted(() => ({
 
 vi.mock('@/lib/offline-queue', () => ({
   isOfflineQueueEnabled: () => q.enabled,
+  canUseQueue: () => true,
   readHeldClaims: () => q.readHeldClaims(),
   acknowledgeHeldClaim: (id: string) => q.acknowledgeHeldClaim(id),
   removeQueuedClaim: (id: string) => q.removeQueuedClaim(id),

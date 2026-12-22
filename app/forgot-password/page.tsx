@@ -8,6 +8,12 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
+import { sendForm, words } from '@/lib/validation/send-form';
+
+const EARLIER = 'If an earlier try got no answer, please check your inbox and junk folder first.';
+const UNCONFIRMED =
+  'We could not confirm your request. Please check your inbox and junk folder before you try again.';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -23,23 +29,27 @@ export default function ForgotPasswordPage() {
     setMessage('');
     setDevHint('');
     try {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error || 'Request failed');
+      const sent = await sendForm(
+        '/api/auth/forgot-password',
+        { email },
+        {
+          unknown: UNCONFIRMED,
+          earlier: EARLIER,
+          refused: 'We could not send the reset link. Please try again.',
+          from: 'error',
+        },
+      );
+      if (!sent.saved) {
+        setError(sent.message);
         return;
       }
       setMessage(
-        data.message ||
+        words(
+          sent.reply.message,
           'If an account exists for that email, password reset instructions have been sent.',
+        ),
       );
-      if (data.resetPath) setDevHint(data.resetPath as string);
-    } catch {
-      setError('Request failed. Please try again.');
+      setDevHint(words(sent.reply.resetPath, ''));
     } finally {
       setLoading(false);
     }
@@ -52,7 +62,10 @@ export default function ForgotPasswordPage() {
         title="Forgot password"
         subtitle="Enter your email and we will send reset instructions if an account exists."
         footer={
-          <Link href="/login" className="font-semibold text-[var(--ag-primary-blue)] hover:underline">
+          <Link
+            href="/login"
+            className="font-semibold text-[var(--ag-primary-blue)] hover:underline"
+          >
             Back to sign in
           </Link>
         }
@@ -66,6 +79,7 @@ export default function ForgotPasswordPage() {
               id="email"
               type="email"
               required
+              disabled={loading}
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -73,13 +87,18 @@ export default function ForgotPasswordPage() {
             />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
               {error}
             </p>
           )}
           {message && (
-            <p role="status" className="text-sm text-emerald-700">
+            <p ref={bringIntoView} role="status" className="text-sm text-emerald-700">
               {message}
+            </p>
+          )}
+          {message && (
+            <p className="text-sm text-[var(--ag-text-grey)]">
+              If nothing arrives, check your junk folder, then try again.
             </p>
           )}
           {devHint && (

@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { randomUUID, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
 import { sendEmail, emailTemplates } from '@/lib/email';
+import { mayBeSaved } from '@/lib/validation/receipt';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -50,14 +51,18 @@ export async function POST(req: Request) {
       'https://disasterrecovery.com.au';
     const verifyUrl = `${appUrl}/verify-email?token=${encodeURIComponent(verifyToken)}`;
 
-    // Non-blocking — account creation is the source of truth
-    sendEmail(
-      normalisedEmail,
-      emailTemplates.clientEmailVerification(name || 'there', verifyUrl),
-    ).catch(() => {
-      log.warn('signup verification email failed (non-critical)', {
-        email_hash: hashIdentifier(normalisedEmail),
-      });
+    // Non-blocking — account creation is the source of truth. after() keeps the function alive
+    // until the email has gone; a bare promise can be frozen with it when the reply is sent.
+    after(async () => {
+      const sent = await sendEmail(
+        normalisedEmail,
+        emailTemplates.clientEmailVerification(name || 'there', verifyUrl),
+      );
+      if (!sent) {
+        log.warn('signup verification email failed (non-critical)', {
+          email_hash: hashIdentifier(normalisedEmail),
+        });
+      }
     });
 
     await logComplianceEvent({
@@ -78,6 +83,7 @@ export async function POST(req: Request) {
       process.env.NODE_ENV !== 'production' || process.env.AUTH_EXPOSE_VERIFY_TOKEN === 'true';
 
     return NextResponse.json({
+      success: true,
       message: 'User created successfully. Check your email to verify your account.',
       user: {
         id: user.id,
@@ -93,6 +99,11 @@ export async function POST(req: Request) {
       tags: { route: '/api/auth/signup' },
       extra: { requestId: log.requestId },
     });
-    return NextResponse.json({ error: 'Failed to create user' }, { status: 500 });
+    return NextResponse.json(
+      mayBeSaved(error)
+        ? { error: 'We could not tell whether your account was created. Please try to sign in.' }
+        : { success: false, error: 'We could not create your account. Please try again in a few minutes.' },
+      { status: 500 },
+    );
   }
 }

@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import OnlineClaimPage from './ClaimFormClient';
+import { maxLengthOf } from '@/lib/validation/limits';
+import { claimSubmitSchema } from '@/lib/validation/schemas';
 import { App3CollectionNotice } from '@/components/privacy/App3CollectionNotice';
 import {
   CALLOUT_FEE_ACK_FIELD,
@@ -125,6 +127,7 @@ function ClaimPageSSRFallback() {
                   type="text"
                   id="name"
                   name="name"
+                  maxLength={maxLengthOf(claimSubmitSchema, 'fullName')}
                   required
                   autoComplete="name"
                   className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -138,6 +141,7 @@ function ClaimPageSSRFallback() {
                   type="tel"
                   id="phone"
                   name="phone"
+                  maxLength={maxLengthOf(claimSubmitSchema, 'phone')}
                   required
                   autoComplete="tel"
                   className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -151,6 +155,7 @@ function ClaimPageSSRFallback() {
                   type="email"
                   id="email"
                   name="email"
+                  maxLength={maxLengthOf(claimSubmitSchema, 'email')}
                   required
                   autoComplete="email"
                   className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -167,6 +172,7 @@ function ClaimPageSSRFallback() {
                   type="text"
                   id="propertyAddress"
                   name="propertyAddress"
+                  maxLength={maxLengthOf(claimSubmitSchema, 'propertyAddress')}
                   required
                   autoComplete="street-address"
                   className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -181,6 +187,7 @@ function ClaimPageSSRFallback() {
                     type="text"
                     id="suburb"
                     name="suburb"
+                    maxLength={maxLengthOf(claimSubmitSchema, 'suburb')}
                     required
                     className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
@@ -207,7 +214,10 @@ function ClaimPageSSRFallback() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="postcode" className="block text-sm font-medium text-slate-700 mb-1">
+                  <label
+                    htmlFor="postcode"
+                    className="block text-sm font-medium text-slate-700 mb-1"
+                  >
                     Postcode
                   </label>
                   <input
@@ -253,6 +263,7 @@ function ClaimPageSSRFallback() {
                 <textarea
                   id="description"
                   name="description"
+                  maxLength={maxLengthOf(claimSubmitSchema, 'damageDescription')}
                   rows={4}
                   required
                   className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"

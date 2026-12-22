@@ -9,6 +9,8 @@
  */
 
 import { z } from 'zod';
+import { isCalendarDay } from '../local-time';
+import { phoneSchema } from './phone';
 
 // ----- Claim submission (user-facing intake) -----
 //
@@ -25,8 +27,10 @@ const AU_STATES = ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA', 'NZ'] as
 export const claimSubmitSchema = z.object({
   fullName: z.string().min(1).max(200),
   email: z.string().email().max(254),
-  phone: z.string().min(6).max(20).optional(),
+  phone: phoneSchema.optional(),
+  preferredContact: z.string().max(20).optional(),
   propertyAddress: z.string().min(1).max(300),
+  propertyType: z.string().max(50).optional(),
   suburb: z.string().min(1).max(100).optional(),
   state: z.enum(AU_STATES).optional(),
   postcode: z
@@ -35,7 +39,29 @@ export const claimSubmitSchema = z.object({
     .optional(),
   damageTypes: z.array(z.string().max(100)).min(1).max(20),
   damageDescription: z.string().min(1).max(5000),
+  // The form asks for these, so they have to reach the contractor. An answer left blank arrives as ''.
+  damageDate: z
+    .string()
+    .refine((day) => day === '' || isCalendarDay(day))
+    .optional(),
+  affectedAreas: z.string().max(2000).optional(),
+  hazards: z.array(z.string().max(100)).max(20).optional(),
   urgencyLevel: z.enum(['emergency', 'urgent', 'standard']).default('standard'),
+  hasInsurance: z.boolean().optional(),
+  // Dollars and cents, as the form's number box gives them.
+  excessAmount: z
+    .string()
+    .regex(/^(\d{1,9}(\.\d{1,2})?)?$/)
+    .optional(),
+  assessorDetails: z.string().max(1000).optional(),
+  authorizePropertyAccess: z.boolean().optional(),
+  authorizeInsuranceLiaison: z.boolean().optional(),
+  authorizeWorkCommencement: z.boolean().optional(),
+  // What the form makes the customer agree to before a claim can be sent.
+  privacyCollectionNotice: z.boolean().optional(),
+  understandPlatformRole: z.boolean().optional(),
+  acceptContractorCommunication: z.boolean().optional(),
+  agreeToTerms: z.boolean().optional(),
   policyNumber: z.string().max(100).optional(),
   insuranceCompany: z.string().max(200).optional(),
   insuranceClaimNumber: z.string().max(100).optional(),

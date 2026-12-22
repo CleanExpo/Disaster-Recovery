@@ -48,7 +48,7 @@ export function FileUploadSlot({
     <div className="space-y-1.5">
       <Label className="text-slate-300 text-xs">
         {label}
-        <span className="text-slate-500 ml-1">({hint})</span>
+        <span className="text-slate-400 ml-1">({hint})</span>
       </Label>
 
       {fileName ? (
@@ -73,7 +73,7 @@ export function FileUploadSlot({
           onClick={() => inputRef.current?.click()}
           className="w-full border-2 border-dashed border-slate-600 hover:border-blue-500 rounded-lg p-4 text-center transition-colors group"
         >
-          <Upload className="h-5 w-5 text-slate-500 group-hover:text-blue-400 mx-auto mb-1.5 transition-colors" />
+          <Upload className="h-5 w-5 text-slate-400 group-hover:text-blue-400 mx-auto mb-1.5 transition-colors" />
           <p className="text-slate-400 text-xs group-hover:text-slate-300 transition-colors">
             Click to upload
           </p>

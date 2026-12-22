@@ -3,20 +3,19 @@
 /**
  * OfflineQueueBanner — iOS App Store Phase 2 PR #5 (RA-1633).
  *
- * Shown only when the offline queue has pending or dead-letter items.
+ * Shown only when claims wait in the offline queue. RefusedClaimsPanel shows the ones the server refused.
+ * In a browser that cannot use the queue, it speaks for every claim still in it: none can be sent from there.
  * Gated behind `NEXT_PUBLIC_IOS_NATIVE_BRIDGE_ENABLED`; renders `null`
  * when the flag is off.
- *
- * - Pending > 0: calm informational tone, optional "Retry now" button.
- * - Dead-letter > 0: amber warning "We couldn't send your claim. Tap to retry".
  *
  * AU English throughout.
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import {
+  canUseQueue,
   getQueueSize,
-  getDeadLetterSize,
+  readUnsentCount,
   replayQueue,
   onQueueEvent,
   isOfflineQueueEnabled,
@@ -24,12 +23,17 @@ import {
 
 export default function OfflineQueueBanner(): JSX.Element | null {
   const [pending, setPending] = useState(0);
-  const [dead, setDead] = useState(0);
+  const [unreadable, setUnreadable] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(async () => {
-    setPending(await getQueueSize());
-    setDead(await getDeadLetterSize());
+    if (canUseQueue()) {
+      setPending(await getQueueSize());
+      return;
+    }
+    const read = await readUnsentCount();
+    setUnreadable(!read.ok);
+    if (read.ok) setPending(read.count);
   }, []);
 
   useEffect(() => {
@@ -55,7 +59,24 @@ export default function OfflineQueueBanner(): JSX.Element | null {
   }, [busy, refresh]);
 
   if (!isOfflineQueueEnabled()) return null;
-  if (pending === 0 && dead === 0) return null;
+  if (!canUseQueue()) {
+    if (pending === 0 && !unreadable) return null;
+    const saved =
+      pending === 1
+        ? '1 claim is still saved on this device, and cannot be sent from this browser.'
+        : `${pending} claims are still saved on this device, and cannot be sent from this browser.`;
+    return (
+      <div
+        role="status"
+        className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+      >
+        {unreadable
+          ? 'We couldn’t check this device for claims saved earlier. Reload the page to try again, or call 1300 309 361.'
+          : `${saved} To send ${pending === 1 ? 'it' : 'them'}, update this browser and open this page again, or call 1300 309 361.`}
+      </div>
+    );
+  }
+  if (pending === 0) return null;
 
   return (
     <div
@@ -63,34 +84,22 @@ export default function OfflineQueueBanner(): JSX.Element | null {
       aria-live="polite"
       className="mb-4 rounded-lg border p-3 text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       style={{
-        borderColor: dead > 0 ? '#f59e0b' : '#3b82f6',
-        backgroundColor: dead > 0 ? '#fffbeb' : '#eff6ff',
-        color: dead > 0 ? '#78350f' : '#1e3a8a',
+        borderColor: '#3b82f6',
+        backgroundColor: '#eff6ff',
+        color: '#1e3a8a',
       }}
     >
-      <div>
-        {dead > 0 ? (
-          <p>
-            <strong>We couldn&rsquo;t send your claim.</strong>{' '}
-            {dead === 1
-              ? '1 submission needs your attention.'
-              : `${dead} submissions need your attention.`}{' '}
-            Tap retry to try again.
-          </p>
-        ) : (
-          <p>
-            {pending === 1
-              ? '1 claim queued offline. We&rsquo;ll send it automatically when you&rsquo;re back online.'
-              : `${pending} claims queued offline. We&rsquo;ll send them automatically when you&rsquo;re back online.`}
-          </p>
-        )}
-      </div>
+      <p>
+        {pending === 1
+          ? '1 claim queued offline. We’ll send it automatically when you’re back online.'
+          : `${pending} claims queued offline. We’ll send them automatically when you’re back online.`}
+      </p>
       <button
         type="button"
         onClick={handleRetry}
         disabled={busy}
         className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-md font-semibold text-white disabled:opacity-60"
-        style={{ backgroundColor: dead > 0 ? '#d97706' : '#2563eb' }}
+        style={{ backgroundColor: '#2563eb' }}
       >
         {busy ? 'Retrying…' : 'Retry now'}
       </button>

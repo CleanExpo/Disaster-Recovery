@@ -1356,8 +1356,16 @@
 .ag-bento-storm .ag-card-content p,
 .ag-bento-biohazard .ag-card-content p,
 .ag-bento-sewage .ag-card-content p {
-  color: rgba(255,255,255,0.85);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  color: #ffffff;
+}
+/* White words lie on a photo, so they carry their own dark panel. */
+.ag-bento-fire .ag-card-content,
+.ag-bento-storm .ag-card-content,
+.ag-bento-biohazard .ag-card-content,
+.ag-bento-sewage .ag-card-content {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
 }
 
 /* --- Text overrides for light-background cards --- */
@@ -1431,7 +1439,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--ag-text-dark);
-  opacity: 0.4;
+  opacity: 0.8;
   transition: opacity var(--ag-transition-fast);
   filter: grayscale(100%);
   flex-shrink: 0;
@@ -1640,7 +1648,7 @@
 }
 
 .ag-availability {
-  color: #22c55e;
+  color: #15803d;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;

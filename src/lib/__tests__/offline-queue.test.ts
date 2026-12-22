@@ -31,8 +31,8 @@ function createIdbStub() {
   // store, commits it when its last request settles, and on abort discards
   // every write it made. faults.abort makes the next transaction abort AFTER
   // its requests have succeeded, which is how a commit failure looks.
-  function makeTransaction(store: StubStore) {
-    const working = new Map(store.data);
+  function makeTransaction(names: string[]) {
+    const working = new Map(names.map((name) => [name, new Map(stores.get(name)!.data)]));
     let pending = 0;
     let done = false;
     let failed: unknown = null;
@@ -53,7 +53,7 @@ function createIdbStub() {
           t.onabort?.();
           return;
         }
-        store.data = working;
+        working.forEach((data, name) => (stores.get(name)!.data = data));
         t.oncomplete?.();
       }, 0);
     }
@@ -81,41 +81,44 @@ function createIdbStub() {
       else queueMicrotask(go);
       return req as unknown as IDBRequest<T>;
     }
-    const objectStore = {
-      put(value: Record<string, unknown>) {
-        const wait = holdNextPut;
-        holdNextPut = null;
-        return request(() => {
-          if (faults.put) throw new Error('put failed');
-          const key = value[store.keyPath] as string;
-          working.set(key, value);
-          return key;
-        }, wait);
-      },
-      delete(key: string) {
-        return request(() => {
-          if (faults.delete) throw new Error('delete failed');
-          working.delete(key);
-          return undefined;
-        });
-      },
-      clear() {
-        return request(() => {
-          working.clear();
-          return undefined;
-        });
-      },
-      get(key: string) {
-        return request(() => working.get(key));
-      },
-      getAll() {
-        return request(() => {
-          if (faults.getAll) throw new Error('read failed');
-          return Array.from(working.values());
-        });
-      },
+    const objectStore = (name: string) => {
+      const rows = working.get(name)!;
+      return {
+        put(value: Record<string, unknown>) {
+          const wait = holdNextPut;
+          holdNextPut = null;
+          return request(() => {
+            if (faults.put) throw new Error('put failed');
+            const key = value[stores.get(name)!.keyPath] as string;
+            rows.set(key, value);
+            return key;
+          }, wait);
+        },
+        delete(key: string) {
+          return request(() => {
+            if (faults.delete) throw new Error('delete failed');
+            rows.delete(key);
+            return undefined;
+          });
+        },
+        clear() {
+          return request(() => {
+            rows.clear();
+            return undefined;
+          });
+        },
+        get(key: string) {
+          return request(() => rows.get(key));
+        },
+        getAll() {
+          return request(() => {
+            if (faults.getAll) throw new Error('read failed');
+            return Array.from(rows.values());
+          });
+        },
+      };
     };
-    return Object.assign(t, { objectStore: () => objectStore });
+    return Object.assign(t, { objectStore });
   }
 
   return {
@@ -136,10 +139,11 @@ function createIdbStub() {
             stores.set(name, { keyPath: opts.keyPath, data: new Map() });
             return {};
           },
-          transaction(storeName: string, _mode: string) {
-            const store = stores.get(storeName);
-            if (!store) throw new Error('Unknown store: ' + storeName);
-            return makeTransaction(store);
+          transaction(storeNames: string | string[], _mode: string) {
+            const names = [storeNames].flat();
+            for (const name of names)
+              if (!stores.has(name)) throw new Error('Unknown store: ' + name);
+            return makeTransaction(names);
           },
         };
         req.result = db;
@@ -163,10 +167,26 @@ beforeEach(() => {
   localStorage.clear();
   // Fresh IDB per test — drops every store.
   (globalThis as unknown as { indexedDB: unknown }).indexedDB = createIdbStub();
+  installLocks(true);
   vi.resetModules();
 });
 
+// `navigator.locks`, shared by every tab of a site. Not in order: a lock that does not hold others back, for the rules
+// that must stand even then.
+function installLocks(inOrder: boolean) {
+  let tail: Promise<unknown> = Promise.resolve();
+  const request = (_name: string, _options: unknown, run: () => Promise<unknown>) => {
+    if (!inOrder) return run();
+    const next = tail.then(() => run());
+    tail = next.catch(() => undefined);
+    return next;
+  };
+  Object.defineProperty(navigator, 'locks', { value: { request }, configurable: true });
+}
+const removeLocks = () => delete (navigator as unknown as { locks?: unknown }).locks;
+
 afterEach(() => {
+  removeLocks();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -189,6 +209,18 @@ const ACK = { calloutFeeAcknowledged: true } as const;
 async function loadQueue() {
   return await import('../offline-queue');
 }
+
+/** One request straight to the device's storage, past the queue's own rules. */
+const inStore = <T>(name: string, run: (s: IDBObjectStore) => IDBRequest<T>) =>
+  new Promise<T>((resolve) => {
+    const open = indexedDB.open('dr-offline-queue', 1);
+    open.onsuccess = () => {
+      const t = open.result.transaction(name, 'readwrite');
+      const request = run(t.objectStore(name));
+      t.oncomplete = () => resolve(request.result);
+    };
+  });
+const rows = (name: string) => inStore(name, (s) => s.getAll());
 
 describe('offline-queue', () => {
   it('enqueueClaim returns flag-off when the feature flag is disabled', async () => {
@@ -218,7 +250,7 @@ describe('offline-queue', () => {
 
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockImplementation(async () => Response.json({ success: true, claimId: 'claim-1' }));
 
     const result = await mod.replayQueue({ fetchImpl });
     expect(result.successes).toBe(2);
@@ -241,7 +273,7 @@ describe('offline-queue', () => {
     const result = await mod.replayQueue({ fetchImpl });
     expect(result.deadLettered).toBe(1);
     expect(await mod.getQueueSize()).toBe(0);
-    expect(await mod.getDeadLetterSize()).toBe(1);
+    expect(await mod.readRefusedClaims()).toMatchObject({ ok: true, items: [{ attempts: 1 }] });
   });
 
   it('replayQueue keeps items in the pending queue on 5xx / network error', async () => {
@@ -252,7 +284,7 @@ describe('offline-queue', () => {
     const r1 = await mod.replayQueue({ fetchImpl: fetch5xx });
     expect(r1.failures).toBe(1);
     expect(await mod.getQueueSize()).toBe(1);
-    expect(await mod.getDeadLetterSize()).toBe(0);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
 
     const fetchNet = vi.fn().mockRejectedValue(new Error('offline'));
     const r2 = await mod.replayQueue({ fetchImpl: fetchNet });
@@ -267,7 +299,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Casey Morgan', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 200 }),
+      );
     await mod.replayQueue({ fetchImpl });
     off();
     expect(events).toContain('enqueued');
@@ -276,35 +310,331 @@ describe('offline-queue', () => {
     expect(events).toContain('replay-complete');
   });
 
-  it('retryDeadLetter moves an item back to pending', async () => {
+  const refusal = (status = 400) =>
+    vi
+      .fn()
+      .mockImplementation(async () =>
+        Response.json({ success: false, error: 'Please check the postcode.' }, { status }),
+      );
+  type Queue = Awaited<ReturnType<typeof loadQueue>>;
+  async function refusedOne(mod: Queue, payload: Record<string, unknown>) {
+    await mod.enqueueClaim({ ...payload, ...ACK });
+    await mod.replayQueue({ fetchImpl: refusal() });
+    const read = await mod.readRefusedClaims();
+    if (!read.ok || read.items.length !== 1) throw new Error('expected one refused claim');
+    return read.items[0];
+  }
+
+  it('a refusal that could not be stored leaves the claim waiting, never lost', async () => {
     const mod = await loadQueue();
-    await mod.enqueueClaim({ fullName: 'Retry Me', ...ACK });
-    const fetchImpl = vi.fn().mockResolvedValue(new Response('bad', { status: 422 }));
-    await mod.replayQueue({ fetchImpl });
-    expect(await mod.getDeadLetterSize()).toBe(1);
-
-    // Read the dead-letter id via peek + retry.
-    const dead = await mod.getDeadLetterSize();
-    expect(dead).toBe(1);
-
-    // We can't peek dead-letter publicly; instead, retrying by id requires
-    // knowing it. Emit a replay-deadletter event in a prior run is the
-    // shipped surface. For this unit test we'll walk IDB directly.
-    const db: IDBDatabase = await new Promise((resolve, reject) => {
-      const req = indexedDB.open('dr-offline-queue');
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+    await mod.enqueueClaim({ fullName: 'Still Here', ...ACK });
+    await mod.replayQueue({
+      fetchImpl: vi.fn().mockImplementation(async () => {
+        faults.abort = true;
+        return new Response('bad', { status: 400 });
+      }),
     });
-    const items: Array<{ id: string }> = await new Promise((resolve, reject) => {
-      const t = db.transaction('deadletter', 'readonly').objectStore('deadletter').getAll();
-      t.onsuccess = () => resolve(t.result as Array<{ id: string }>);
-      t.onerror = () => reject(t.error);
-    });
-    expect(items).toHaveLength(1);
-    const ok = await mod.retryDeadLetter(items[0]!.id);
-    expect(ok).toBe(true);
-    expect(await mod.getDeadLetterSize()).toBe(0);
     expect(await mod.getQueueSize()).toBe(1);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('removes a refused claim only when asked', async () => {
+    const mod = await loadQueue();
+    const { id } = await refusedOne(mod, { fullName: 'Remove Me' });
+    expect(await mod.removeRefusedClaim(id)).toBe(true);
+    expect(await mod.removeRefusedClaim(id)).toBe(false);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('a failed read of refused claims is reported, not shown as none', async () => {
+    const mod = await loadQueue();
+    faults.getAll = true;
+    expect((await mod.readRefusedClaims()).ok).toBe(false);
+  });
+
+  it.each([408, 425, 429])('%i means later, not refused', async (status) => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Later', ...ACK });
+    const result = await mod.replayQueue({ fetchImpl: refusal(status) });
+    expect(result).toMatchObject({ failures: 1, deadLettered: 0 });
+    expect(await mod.getQueueSize()).toBe(1);
+  });
+
+  it.each([
+    ['a web page', () => new Response('<html>Sign in to this network</html>')],
+    ['an empty reply', () => new Response(null, { status: 200 })],
+    ['no claim number', () => Response.json({ success: true })],
+    ['a blank claim number', () => Response.json({ success: true, claimId: '  ' })],
+    ['a refusal with a number', () => Response.json({ success: false, claimId: 'old' })],
+  ])('%s does not prove the claim was saved, so it is kept', async (_, reply) => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Not Yet', ...ACK });
+    const fetchImpl = vi.fn().mockImplementation(async () => reply());
+    const result = await mod.replayQueue({ fetchImpl });
+    expect(result).toMatchObject({ successes: 0, failures: 1 });
+    expect(await mod.getQueueSize()).toBe(1);
+  });
+
+  it.each([
+    ['cut off', () => new Response('{"success":tr', { status: 201 })],
+    ['empty', () => new Response(null, { status: 201 })],
+  ])('a claim the server created is never sent again when its reply is %s', async (_, reply) => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Created', ...ACK });
+    const heard: unknown[] = [];
+    mod.onQueueEvent((event) => heard.push(event));
+    const fetchImpl = vi.fn().mockImplementation(async () => reply());
+    expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ successes: 1, failures: 0 });
+    await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(await mod.whereIsClaim(queued.ok ? queued.id : '')).toBe('gone');
+    expect(heard).toContainEqual(
+      expect.objectContaining({ type: 'replay-success', claimId: undefined }),
+    );
+  });
+
+  it('a claim is known to have been tried from before the first send, whatever becomes of the answer', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Tried', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    let during = '';
+    const fetchImpl = vi.fn(async () => {
+      during = await mod.whereIsClaim(id);
+      return new Response('<html>', { status: 504 });
+    });
+    await mod.replayQueue({ fetchImpl });
+    expect(during).toBe('tried');
+    expect(await mod.whereIsClaim(id)).toBe('tried');
+  });
+
+  const saidNo = async () =>
+    Response.json({ success: false, error: 'Please check the phone number' }, { status: 400 });
+
+  it.each([
+    ['the reply was lost', async () => Promise.reject(new TypeError('Failed to fetch'))],
+    ['a gateway gave up', async () => new Response('<html>', { status: 504 })],
+    ['another network answered', async () => new Response('<html>', { status: 200 })],
+  ])('a refusal after %s does not say the claim never arrived', async (_, first) => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Twice', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const heard: unknown[] = [];
+    mod.onQueueEvent((event) => heard.push(event));
+    await mod.replayQueue({ fetchImpl: vi.fn(first) });
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused-unsure');
+    expect(heard).toContainEqual(
+      expect.objectContaining({ type: 'replay-deadletter', unsure: true }),
+    );
+  });
+
+  it.each([
+    ['the first try', []],
+    ['a try the server said it did not save', [503]],
+    ['a try it was too busy to take', [429]],
+  ])('a refusal of %s is a plain refusal', async (_, before) => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Once', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    for (const status of before)
+      await mod.replayQueue({
+        fetchImpl: vi.fn(async () => Response.json({ success: false }, { status })),
+      });
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused');
+  });
+
+  it('a claim queued by an older version keeps its doubt when it is refused', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Older', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const older = { id, payload: { fullName: 'Older', ...ACK }, queuedAt: 1, attempts: 0 };
+    await inStore('pending', (s) => s.put(older));
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused-unsure');
+  });
+
+  it('a claim is finished with as soon as the server says 201, even if the page closes before the rest arrives', async () => {
+    const mod = await loadQueue();
+    await mod.enqueueClaim({ fullName: 'Stalled', ...ACK });
+    const stalled = new Response(new ReadableStream({ start: () => {} }), { status: 201 });
+    void mod.replayQueue({ fetchImpl: vi.fn(async () => stalled) });
+    await vi.waitFor(async () => expect(await mod.getQueueSize()).toBe(0));
+    vi.resetModules();
+    const reopened = await loadQueue();
+    const again = vi.fn();
+    installLocks(false);
+    await reopened.replayQueue({ fetchImpl: again });
+    expect(again).not.toHaveBeenCalled();
+  });
+
+  it('says a send is under way before it starts, and does not start one it could not write down', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Noted', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const heard: string[] = [];
+    mod.onQueueEvent((event) => heard.push(event.type));
+    let before: string[] = [];
+    const fetchImpl = vi.fn(async () => {
+      before = [...heard];
+      return new Response(null, { status: 503 });
+    });
+    faults.put = true;
+    expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ failures: 1 });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    faults.put = false;
+    heard.length = 0;
+    await mod.replayQueue({ fetchImpl });
+    expect(before).toEqual(['replay-start', 'replay-attempt']);
+    expect(await mod.whereIsClaim(id)).toBe('tried');
+  });
+
+  it('says where a claim is now, from the stores and not from what was heard', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Where', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    await mod.replayQueue({ fetchImpl: refusal() });
+    expect(await mod.whereIsClaim(id)).toBe('refused');
+    faults.getAll = true;
+    expect(await mod.whereIsClaim(id)).toBe('unknown');
+    faults.getAll = false;
+    await mod.removeRefusedClaim(id);
+    expect(await mod.whereIsClaim(id)).toBe('gone');
+  });
+
+  it('a claim the server accepted is not said to be waiting when it could not be deleted', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Accepted', ...ACK });
+    if (!queued.ok) throw new Error('not queued');
+    faults.delete = true;
+    expect(await mod.replayQueue({ fetchImpl: accepted })).toMatchObject({ successes: 1 });
+    expect(await mod.whereIsClaim(queued.id)).toBe('gone');
+  });
+
+  describe('in a browser that cannot keep two tabs apart', () => {
+    it('no claim is queued', async () => {
+      removeLocks();
+      const mod = await loadQueue();
+      expect(await mod.enqueueClaim({ fullName: 'New', ...ACK })).toEqual({
+        ok: false,
+        reason: 'no-locks',
+      });
+      installLocks(true);
+      expect(await mod.peekQueue()).toEqual([]);
+    });
+
+    it('claims queued earlier stay exactly as they are: counted, never sent, changed or deleted', async () => {
+      const mod = await loadQueue();
+      const { id } = await refusedOne(mod, { fullName: 'Refused' });
+      await mod.enqueueClaim({ fullName: 'Waiting', ...ACK });
+      const heldClaim = await mod.enqueueClaim({ fullName: 'Held' });
+      const heldId = heldClaim.ok ? heldClaim.id : '';
+      const before = [await rows('pending'), await rows('deadletter')];
+      removeLocks();
+      const fetchImpl = vi.fn();
+      expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ successes: 0, failures: 0 });
+      expect(await mod.acknowledgeHeldClaim(heldId)).toBe(false);
+      expect(await mod.removeQueuedClaim(heldId)).toBe(false);
+      expect(await mod.removeRefusedClaim(id)).toBe(false);
+      expect(fetchImpl).not.toHaveBeenCalled();
+      expect([await rows('pending'), await rows('deadletter')]).toEqual(before);
+      expect(await mod.readUnsentCount()).toEqual({ ok: true, count: 3 });
+      faults.getAll = true;
+      expect(await mod.readUnsentCount()).toEqual({ ok: false });
+    });
+
+    it('the page says they are saved but cannot be sent from here, and offers nothing that would not work', async () => {
+      const mod = await loadQueue();
+      await refusedOne(mod, { fullName: 'Refused Person' });
+      await mod.enqueueClaim({ fullName: 'Waiting Person', ...ACK });
+      await mod.enqueueClaim({ fullName: 'Held Person' });
+      removeLocks();
+      const { render, screen, cleanup } = await import('@testing-library/react');
+      const { createElement } = await import('react');
+      const { default: Banner } = await import('@/components/claim/OfflineQueueBanner');
+      const { default: Held } = await import('@/components/claim/HeldClaimsPanel');
+      const { default: Refused } = await import('@/components/claim/RefusedClaimsPanel');
+      try {
+        render(createElement(Banner));
+        render(createElement(Held));
+        render(createElement(Refused));
+        const notice = await screen.findByText(/3 claims are still saved on this device/);
+        expect(notice).toHaveTextContent('1300 309 361');
+        await new Promise((done) => setTimeout(done, 30));
+        expect(screen.queryAllByRole('button')).toEqual([]);
+        expect(document.body.textContent).not.toMatch(/Person|automatically|not been sent/);
+      } finally {
+        cleanup();
+      }
+    }, 30_000); // loads the page parts inside the test, which is slow on a busy disk
+  });
+
+  // The rules for two answers to one claim stand even if two tabs were ever to send it.
+  const accepted = async () => Response.json({ success: true, claimId: 'claim-1' });
+  async function twoTabs(first: () => Promise<Response>, second: () => Promise<Response>) {
+    installLocks(false);
+    const one = await loadQueue();
+    await one.enqueueClaim({ fullName: 'Twice', ...ACK });
+    vi.resetModules();
+    const two = await loadQueue();
+    let answerOne = () => {};
+    let answerTwo = () => {};
+    const heard: string[] = [];
+    two.onQueueEvent((event) => heard.push(event.type));
+    const a = one.replayQueue({
+      fetchImpl: () => new Promise((done) => (answerOne = () => done(first()))),
+    });
+    const b = two.replayQueue({
+      fetchImpl: () => new Promise((done) => (answerTwo = () => done(second()))),
+    });
+    await vi.waitFor(() => expect(heard).toContain('replay-start'));
+    await new Promise((done) => setTimeout(done, 20));
+    answerOne();
+    await a;
+    answerTwo();
+    return { result: await b, heard, queue: two };
+  }
+
+  it('a refusal that arrives after the claim was accepted changes nothing', async () => {
+    const { result, heard, queue } = await twoTabs(accepted, refusal());
+    expect(result.deadLettered).toBe(0);
+    expect(heard).not.toContain('replay-deadletter');
+    expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
+  });
+
+  it('a claim accepted after another tab was refused is no longer shown as refused', async () => {
+    const { result, queue } = await twoTabs(refusal(), accepted);
+    expect(result.successes).toBe(1);
+    expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    expect(await rows('deadletter')).toEqual([]);
+  });
+
+  it('a claim still waiting to be sent is not also shown as refused, and one receipt clears both copies', async () => {
+    const mod = await loadQueue();
+    // Older versions of the queue could leave a claim in both places.
+    const { id } = await refusedOne(mod, { fullName: 'Both' });
+    const [copy] = await rows('deadletter');
+    await inStore('pending', (s) => s.put(copy));
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    await mod.replayQueue({ fetchImpl: accepted });
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
+    expect([...(await rows('pending')), ...(await rows('deadletter'))]).toEqual([]);
+    expect(id).toBe((copy as { id: string }).id);
+  });
+
+  it('a claim sent by another tab is announced in this one', async () => {
+    const mod = await loadQueue();
+    const heard: unknown[] = [];
+    const off = mod.onQueueEvent((event) => heard.push(event));
+    const event = { type: 'replay-success', id: 'q_9', remaining: 0, claimId: 'claim-9' };
+    const otherTab = new BroadcastChannel('dr-offline-queue');
+    otherTab.postMessage(event);
+    await vi.waitFor(() => expect(heard).toEqual([event]));
+    otherTab.close();
+    off();
   });
 
   it('holds a claim queued without the call-out fee acknowledgement: never sent, never dead-lettered', async () => {
@@ -316,7 +646,9 @@ describe('offline-queue', () => {
     const off = mod.onQueueEvent((e) => events.push(e.type));
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 200 }),
+      );
 
     const result = await mod.replayQueue({ fetchImpl });
     off();
@@ -325,7 +657,7 @@ describe('offline-queue', () => {
     expect(JSON.parse(fetchImpl.mock.calls[0][1].body).fullName).toBe('Acknowledged Claim');
     expect(result).toMatchObject({ successes: 1, deadLettered: 0, held: 1 });
     expect(events).toContain('replay-held');
-    expect(await mod.getDeadLetterSize()).toBe(0);
+    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
     const held = await mod.readHeldClaims();
     expect(held.ok && held.items).toHaveLength(1);
     expect(held.ok && held.items[0]?.payload).toMatchObject({ fullName: 'Legacy Claim' });
@@ -355,7 +687,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     const first = await mod.replayQueue({ fetchImpl });
     expect(first.successes).toBe(1);
@@ -378,11 +712,12 @@ describe('offline-queue', () => {
   it('R2 an accepted claim is not sent again after a reload when both cleanup writes failed', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     expect((await mod.replayQueue({ fetchImpl })).successes).toBe(1);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
 
@@ -405,13 +740,17 @@ describe('offline-queue', () => {
   it('R2 an accepted claim is not sent again in the same page even when no storage works', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     vi.stubGlobal('localStorage', brokenStorage);
     await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Writes work again, so only the accepted marker can stop a second send.
+    faults.put = false;
     await mod.replayQueue({ fetchImpl });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
@@ -419,12 +758,16 @@ describe('offline-queue', () => {
   it('R2 an accepted marker survives a failed delete and a failed read', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Writes work again, so only the accepted marker can stop a second send.
+    faults.put = false;
     faults.getAll = true;
     await mod.replayQueue({ fetchImpl }).catch(() => undefined);
     faults.getAll = false;
@@ -454,12 +797,14 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     // The fetch resolves, then the delete's transaction aborts; the acceptedAt
     // fallback put commits normally.
     fetchImpl.mockImplementationOnce(async () => {
       faults.abort = true;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
     expect((await mod.replayQueue({ fetchImpl })).successes).toBe(1);
     await mod.replayQueue({ fetchImpl });
@@ -474,7 +819,7 @@ describe('offline-queue', () => {
     let abortAll = false;
     const fetchImpl = vi.fn().mockImplementation(async () => {
       abortAll = true;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
     // Re-arm the abort before every transaction once the server has accepted.
     const realSetTimeout = globalThis.setTimeout;
@@ -496,7 +841,9 @@ describe('offline-queue', () => {
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
     faults.delete = true;
     vi.stubGlobal('localStorage', brokenStorage);
     await mod.replayQueue({ fetchImpl });
@@ -561,7 +908,9 @@ describe('offline-queue', () => {
     const id = held.ok ? held.items[0]!.id : '';
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
 
     expect(await mod.acknowledgeHeldClaim(id)).toBe(true);
     expect(await mod.readHeldClaims()).toEqual({ ok: true, items: [] });
@@ -586,7 +935,7 @@ describe('offline-queue', () => {
     });
     const fetchImpl = vi.fn().mockImplementation(async () => {
       await gate;
-      return new Response(JSON.stringify({ success: true }), { status: 201 });
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
     });
 
     const a = mod.replayQueue({ fetchImpl });
@@ -603,57 +952,30 @@ describe('offline-queue', () => {
   });
 
   it('R2 two tabs replaying at once post each claim once', async () => {
-    // A shared exclusive lock, as navigator.locks gives every tab of a site.
-    let tail: Promise<unknown> = Promise.resolve();
-    const locks = {
-      request: (_name: string, _opts: unknown, cb: () => Promise<unknown>) => {
-        const run = tail.then(() => cb());
-        tail = run.catch(() => undefined);
-        return run;
-      },
-    };
-    Object.defineProperty(navigator, 'locks', { value: locks, configurable: true });
-    try {
-      const tabA = await loadQueue();
-      await tabA.enqueueClaim({ fullName: 'One Claim', ...ACK });
-      vi.resetModules();
-      const tabB = await loadQueue();
-      expect(tabB).not.toBe(tabA);
-      let release: () => void = () => {};
-      const gate = new Promise<void>((r) => {
-        release = r;
-      });
-      const fetchImpl = vi.fn().mockImplementation(async () => {
-        await gate;
-        return new Response(JSON.stringify({ success: true }), { status: 201 });
-      });
+    const tabA = await loadQueue();
+    await tabA.enqueueClaim({ fullName: 'One Claim', ...ACK });
+    vi.resetModules();
+    const tabB = await loadQueue();
+    expect(tabB).not.toBe(tabA);
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      await gate;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
 
-      const a = tabA.replayQueue({ fetchImpl });
-      const b = tabB.replayQueue({ fetchImpl });
-      await new Promise((r) => setTimeout(r, 20));
-      release();
-      await Promise.all([a, b]);
+    const a = tabA.replayQueue({ fetchImpl });
+    const b = tabB.replayQueue({ fetchImpl });
+    await new Promise((r) => setTimeout(r, 20));
+    release();
+    await Promise.all([a, b]);
 
-      expect(fetchImpl).toHaveBeenCalledTimes(1);
-      expect(fetchImpl.mock.calls[0][1].headers['x-offline-claim-id']).toEqual(expect.any(String));
-      expect(await tabB.getQueueSize()).toBe(0);
-    } finally {
-      delete (navigator as unknown as { locks?: unknown }).locks;
-    }
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0][1].headers['x-offline-claim-id']).toEqual(expect.any(String));
+    expect(await tabB.getQueueSize()).toBe(0);
   });
-
-  // A shared exclusive lock, as navigator.locks gives every tab of a site.
-  function installLocks() {
-    let tail: Promise<unknown> = Promise.resolve();
-    const locks = {
-      request: (_name: string, _opts: unknown, cb: () => Promise<unknown>) => {
-        const run = tail.then(() => cb());
-        tail = run.catch(() => undefined);
-        return run;
-      },
-    };
-    Object.defineProperty(navigator, 'locks', { value: locks, configurable: true });
-  }
 
   async function twoTabsWithOneHeldClaim() {
     const tabA = await loadQueue();
@@ -666,59 +988,53 @@ describe('offline-queue', () => {
   }
 
   it('R2 a slow acknowledgement in another tab never brings back a claim already sent', async () => {
-    installLocks();
-    try {
-      const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
-      const fetchImpl = vi
-        .fn()
-        .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
-      let releaseB: () => void = () => {};
-      holdNextPut = new Promise<void>((r) => {
-        releaseB = r;
-      });
-      // Tab B's acknowledgement is slow to write; tab A acknowledges and sends.
-      const b = tabB.acknowledgeHeldClaim(id);
-      const a = tabA.acknowledgeHeldClaim(id).then(() => tabA.replayQueue({ fetchImpl }));
-      await new Promise((r) => setTimeout(r, 20));
-      releaseB();
-      await Promise.all([a, b]);
-      await tabB.replayQueue({ fetchImpl });
-      await tabA.replayQueue({ fetchImpl });
+    const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
+    let releaseB: () => void = () => {};
+    holdNextPut = new Promise<void>((r) => {
+      releaseB = r;
+    });
+    // Tab B's acknowledgement is slow to write; tab A acknowledges and sends.
+    const b = tabB.acknowledgeHeldClaim(id);
+    const a = tabA.acknowledgeHeldClaim(id).then(() => tabA.replayQueue({ fetchImpl }));
+    await new Promise((r) => setTimeout(r, 20));
+    releaseB();
+    await Promise.all([a, b]);
+    await tabB.replayQueue({ fetchImpl });
+    await tabA.replayQueue({ fetchImpl });
 
-      expect(fetchImpl).toHaveBeenCalledTimes(1);
-      expect(await tabA.getQueueSize()).toBe(0);
-    } finally {
-      delete (navigator as unknown as { locks?: unknown }).locks;
-    }
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(await tabA.getQueueSize()).toBe(0);
   });
 
   it('R6 a removal never reports success for a claim another tab is sending', async () => {
-    installLocks();
-    try {
-      const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
-      const fetchImpl = vi
-        .fn()
-        .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
-      let releaseB: () => void = () => {};
-      holdNextPut = new Promise<void>((r) => {
-        releaseB = r;
-      });
-      // Tab B ticks and is slow to write; tab A, still showing it held, removes it.
-      const b = tabB.acknowledgeHeldClaim(id);
-      const removed = tabA.removeQueuedClaim(id);
-      await new Promise((r) => setTimeout(r, 20));
-      releaseB();
-      const [acknowledged, wasRemoved] = await Promise.all([b, removed]);
-      await tabB.replayQueue({ fetchImpl });
+    const { tabA, tabB, id } = await twoTabsWithOneHeldClaim();
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
+      );
+    let releaseB: () => void = () => {};
+    holdNextPut = new Promise<void>((r) => {
+      releaseB = r;
+    });
+    // Tab B ticks and is slow to write; tab A, still showing it held, removes it.
+    const b = tabB.acknowledgeHeldClaim(id);
+    const removed = tabA.removeQueuedClaim(id);
+    await new Promise((r) => setTimeout(r, 20));
+    releaseB();
+    const [acknowledged, wasRemoved] = await Promise.all([b, removed]);
+    await tabB.replayQueue({ fetchImpl });
 
-      // Exactly one of the two choices took effect, and the page told the truth.
-      expect(acknowledged).toBe(true);
-      expect(wasRemoved).toBe(false);
-      expect(fetchImpl).toHaveBeenCalledTimes(1);
-      expect(await tabA.getQueueSize()).toBe(0);
-    } finally {
-      delete (navigator as unknown as { locks?: unknown }).locks;
-    }
+    // Exactly one of the two choices took effect, and the page told the truth.
+    expect(acknowledged).toBe(true);
+    expect(wasRemoved).toBe(false);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(await tabA.getQueueSize()).toBe(0);
   });
 
   it('R10 the offline banner never promises to send a held claim automatically', async () => {

@@ -27,6 +27,9 @@ const OfflineQueueBanner = dynamic(() => import('@/components/claim/OfflineQueue
 const HeldClaimsPanel = dynamic(() => import('@/components/claim/HeldClaimsPanel'), {
   ssr: false,
 });
+const RefusedClaimsPanel = dynamic(() => import('@/components/claim/RefusedClaimsPanel'), {
+  ssr: false,
+});
 const UseCurrentLocationButton = dynamic(
   () => import('@/components/claim/UseCurrentLocationButton'),
   { ssr: false },
@@ -44,7 +47,20 @@ import {
   type ClaimDraft,
 } from '@/lib/offline-store';
 import { mediumTap, heavyTap, isOnline as bridgeIsOnline } from '@/lib/native-bridge';
-import { enqueueClaim, replayQueue, isOfflineQueueEnabled } from '@/lib/offline-queue';
+import { claimPayload, claimProblem } from '@/lib/claims/claim-payload';
+import {
+  enqueueClaim,
+  isOfflineQueueEnabled,
+  onQueueEvent,
+  replayQueue,
+  whereIsClaim,
+  type ClaimPlace,
+} from '@/lib/offline-queue';
+import { earlierTry, unconfirmed } from '@/lib/validation/receipt';
+import { sendForm } from '@/lib/validation/send-form';
+import { bringIntoView } from '@/lib/bring-into-view';
+import { maxLengthOf } from '@/lib/validation/limits';
+import { claimSubmitSchema } from '@/lib/validation/schemas';
 import { useSearchParams } from 'next/navigation';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { Button } from '@/components/ui/button';
@@ -76,6 +92,15 @@ import {
 } from 'lucide-react';
 
 // Clear selected/unselected checkbox style
+/** The four agreements asked for on step 3. */
+const agreed = (form: typeof EMPTY_CLAIM) =>
+  Boolean(
+    form.understandPlatformRole &&
+    form.acceptContractorCommunication &&
+    form.agreeToTerms &&
+    form.privacyCollectionNotice,
+  );
+
 type DraftSlot = 'checking' | 'slow' | 'unreadable' | 'offered' | 'owned' | 'closed';
 // After this long the page says the saved-draft lookup is slow. It never opens
 // the form on its own: only storage's answer or the homeowner's choice does.
@@ -165,21 +190,152 @@ const QUICK_FILL_SCENARIOS: Record<string, Record<string, unknown>> = {
   },
 };
 
+const EMPTY_CLAIM = {
+  // Client Information
+  fullName: '',
+  phone: '',
+  email: '',
+  preferredContact: 'phone',
+
+  // Property Information
+  propertyAddress: '',
+  suburb: '',
+  state: '',
+  postcode: '',
+  propertyType: '',
+  accessInstructions: '',
+
+  // Damage Information
+  damageTypes: [] as string[],
+  damageDate: '',
+  damageDescription: '',
+  affectedAreas: '',
+  urgencyLevel: '',
+  hazards: [] as string[],
+
+  // Insurance Information
+  hasInsurance: false,
+  insuranceCompany: '',
+  policyNumber: '',
+  insuranceClaimNumber: '',
+  excessAmount: '',
+  assessorDetails: '',
+
+  // Documentation
+  hasPhotos: false,
+  uploadedDocuments: [] as string[],
+
+  // Authorisations
+  authorizePropertyAccess: false,
+  authorizeInsuranceLiaison: false,
+  authorizeWorkCommencement: false,
+
+  // Payment
+  paymentMethod: 'card',
+  paymentConfirmed: false,
+  paymentAmount: 0,
+
+  // Terms
+  understandPlatformRole: false,
+  acceptContractorCommunication: false,
+  agreeToTerms: false,
+
+  // Privacy — APP 5 collection notice acknowledgement
+  privacyCollectionNotice: false,
+
+  // Contractor call-out fee acknowledgement (required, step 4)
+  calloutFeeAcknowledged: false,
+};
+
+/** Each box stops where the server's own rule does. */
+const most = (field: keyof typeof EMPTY_CLAIM) => maxLengthOf(claimSubmitSchema, field);
+
+const NOT_SENT =
+  'Your claim was not sent this time. Your answers are still here, so please try again.';
+const CANNOT_KEEP = 'This browser can\u2019t keep your claim to send it later.';
+const NOT_KEPT = `${NOT_SENT} ${CANNOT_KEEP} If it\u2019s urgent, call 1300 309 361. ${earlierTry('send it again')}`;
+
+/** What is known of a claim saved here to be sent later, from where the queue has it. */
+const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
+  waiting: {
+    title: 'Claim saved on this device',
+    message: `This copy of your claim is saved on this device and is waiting to be sent. We\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361. ${earlierTry('make another claim')}`,
+  },
+  tried: {
+    title: 'Claim saved on this device',
+    message:
+      'We tried to send your claim, but could not confirm that it arrived. It is still saved on this device, and we\u2019ll try again automatically. Before you make another claim, please call 1300 309 361 to check.',
+  },
+  refused: {
+    title: 'Your last try was not accepted',
+    message: `The last time we tried to send your claim it was not accepted. ${earlierTry('make another claim')} To make it again, start a new one with the answer below corrected. Your answers are saved on this device.`,
+  },
+  'refused-unsure': {
+    title: 'Please call us about your claim',
+    message:
+      'The last time we tried to send your claim it was not accepted, but an earlier try may have reached us. Before you make another claim, please call 1300 309 361 to check. Your answers are saved on this device.',
+  },
+  gone: {
+    title: 'Claim no longer waiting',
+    message:
+      'Your claim is no longer waiting on this device. It may have been sent or removed in another tab. Before you make another claim, please call 1300 309 361 to check.',
+  },
+  unknown: {
+    title: 'Could not check your claim',
+    message:
+      'We couldn\u2019t check whether your claim is still waiting on this device. Please reload the page, or call 1300 309 361 before you make another claim.',
+  },
+};
+
 function OnlineClaimPageOriginal() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
+  // State changes too late to stop a second press in the same instant.
+  const sending = useRef(false);
   const [replayToast, setReplayToast] = useState<string | null>(null);
-  const [queuedOffline, setQueuedOffline] = useState(false);
+  // The claim saved here to be sent later, and where the queue has it now. A receipt from the queue is final.
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
+  const [place, setPlace] = useState<ClaimPlace>('waiting');
+  const [received, setReceived] = useState<Record<string, string>>({});
+  useEffect(
+    () =>
+      onQueueEvent((event) => {
+        if (event.type !== 'replay-success' || !event.claimId) return;
+        const { id, claimId: number } = event;
+        setReceived((all) => ({ [id]: number, ...all }));
+      }),
+    [],
+  );
+  useEffect(() => {
+    if (!waitingFor) return;
+    let latest = 0;
+    const look = async () => {
+      const turn = ++latest;
+      const now = await whereIsClaim(waitingFor);
+      if (turn === latest) setPlace(now);
+    };
+    const looking = () => void look();
+    looking();
+    const stop = onQueueEvent(looking);
+    window.addEventListener('online', looking);
+    document.addEventListener('visibilitychange', looking);
+    return () => {
+      latest = -1;
+      stop();
+      window.removeEventListener('online', looking);
+      document.removeEventListener('visibilitychange', looking);
+    };
+  }, [waitingFor]);
   const [claimId, setClaimId] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<{ low: number; high: number } | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [selectedScenario, setSelectedScenario] = useState<string>('');
 
-  // Scroll to top when step changes
+  // Every new screen starts at its top, the "saved on this device" one included.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [step]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [step, waitingFor]);
 
   // Read cost estimator data from URL params (sync from both useSearchParams and window so client nav is reliable)
   const applyParamsToForm = useCallback((params: URLSearchParams) => {
@@ -222,62 +378,7 @@ function OnlineClaimPageOriginal() {
     applyParamsToForm(searchParams);
   }, [searchParams, applyParamsToForm]);
 
-  const [formData, setFormData] = useState({
-    // Client Information
-    fullName: '',
-    phone: '',
-    email: '',
-    preferredContact: 'phone',
-
-    // Property Information
-    propertyAddress: '',
-    suburb: '',
-    state: '',
-    postcode: '',
-    propertyType: '',
-    accessInstructions: '',
-
-    // Damage Information
-    damageTypes: [] as string[],
-    damageDate: '',
-    damageDescription: '',
-    affectedAreas: '',
-    urgencyLevel: '',
-    hazards: [] as string[],
-
-    // Insurance Information
-    hasInsurance: false,
-    insuranceCompany: '',
-    policyNumber: '',
-    insuranceClaimNumber: '',
-    excessAmount: '',
-    assessorDetails: '',
-
-    // Documentation
-    hasPhotos: false,
-    uploadedDocuments: [] as string[],
-
-    // Authorisations
-    authorizePropertyAccess: false,
-    authorizeInsuranceLiaison: false,
-    authorizeWorkCommencement: false,
-
-    // Payment
-    paymentMethod: 'card',
-    paymentConfirmed: false,
-    paymentAmount: 0,
-
-    // Terms
-    understandPlatformRole: false,
-    acceptContractorCommunication: false,
-    agreeToTerms: false,
-
-    // Privacy — APP 5 collection notice acknowledgement
-    privacyCollectionNotice: false,
-
-    // Contractor call-out fee acknowledgement (required, step 4)
-    calloutFeeAcknowledged: false,
-  });
+  const [formData, setFormData] = useState(EMPTY_CLAIM);
 
   // Captured photo/video File objects — kept separate from formData because
   // File objects are not JSON-serialisable. These are included in the
@@ -623,6 +724,12 @@ function OnlineClaimPageOriginal() {
     formData.urgencyLevel,
   );
 
+  const goOn = () => {
+    const problem = claimProblem(formData, step);
+    setSubmissionError(problem?.message ?? null);
+    setStep(problem?.step ?? step + 1);
+  };
+
   const handleSubmit = async () => {
     if (
       !formData.fullName ||
@@ -643,15 +750,11 @@ function OnlineClaimPageOriginal() {
       return;
     }
 
-    if (
-      !formData.understandPlatformRole ||
-      !formData.acceptContractorCommunication ||
-      !formData.agreeToTerms ||
-      !formData.privacyCollectionNotice
-    ) {
+    if (!agreed(formData)) {
       setSubmissionError(
         'One last tick — please confirm the privacy notice and agreements above so we can submit your claim.',
       );
+      setStep(3);
       return;
     }
 
@@ -662,8 +765,19 @@ function OnlineClaimPageOriginal() {
       return;
     }
 
+    // Before anything is queued, sent or cleared: would the server take it?
+    const problem = claimProblem(formData);
+    if (problem) {
+      setSubmissionError(problem.message);
+      setStep(problem.step);
+      return;
+    }
+
+    if (sending.current) return;
+    sending.current = true;
     setSubmitting(true);
     setSubmissionError(null);
+    const claim = claimPayload(formData);
 
     // Offline-first: if the iOS native-bridge flag is on AND we detect
     // the device is offline, queue the submission for later replay
@@ -671,74 +785,46 @@ function OnlineClaimPageOriginal() {
     if (isOfflineQueueEnabled()) {
       const online = await bridgeIsOnline();
       if (!online) {
-        const enq = await enqueueClaim({
-          ...formData,
-          paymentConfirmed: false,
-          paymentAmount: 0,
-        });
+        const enq = await enqueueClaim(claim);
+        sending.current = false;
         setSubmitting(false);
         if (enq.ok) {
           closeSlot();
-          setQueuedOffline(true);
-          return;
+          setPlace('waiting'); // Until the queue is read.
+          setWaitingFor(enq.id);
+        } else {
+          // Nothing was tried now, so that much is known. A post from here could be saved and its answer lost.
+          setSubmissionError(NOT_KEPT);
         }
-        // Enqueue failed — fall through to the normal online path as a
-        // last resort (may still fail, but we surface a real error).
+        return;
       }
     }
 
     try {
-      const response = await fetch('/api/claims/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          phone: formData.phone,
-          email: formData.email,
-          propertyAddress: formData.propertyAddress,
-          suburb: formData.suburb,
-          state: formData.state,
-          postcode: formData.postcode,
-          damageTypes: formData.damageTypes,
-          damageDescription: formData.damageDescription,
-          urgencyLevel: formData.urgencyLevel || 'standard',
-          policyNumber: formData.policyNumber || undefined,
-          insuranceCompany: formData.insuranceCompany || undefined,
-          insuranceClaimNumber: formData.insuranceClaimNumber || undefined,
-          accessInstructions: formData.accessInstructions || undefined,
-          paymentConfirmed: false,
-          calloutFeeAcknowledged: formData.calloutFeeAcknowledged,
-        }),
+      // Only a claim number proves the claim was saved.
+      const sent = await sendForm('/api/claims/submit', claim, {
+        unknown: unconfirmed('claim'),
+        refused: NOT_SENT,
+        earlier: earlierTry('send it again'),
+        from: 'error',
+        id: (reply) => reply.claimId,
       });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (response.ok && result.success) {
+      if (sent.saved) {
         closeSlot();
-        setClaimId(result.claimId);
+        setClaimId(sent.id);
         // Phase 2 PR #6 — Medium haptic on submit success (RA-1633). No-op on web.
         void mediumTap();
         setStep(5); // Success step
-      } else if (response.status === 503 || result.code === 'CLAIM_PERSISTENCE_FAILED') {
+      } else if (sent.refused && sent.status === 429) {
         setSubmissionError(
-          result.error ||
-            'We could not save your claim right now. Please try again shortly, or call 1300 309 361.',
+          `Your claim was not sent this time, because there were too many tries. Please try again in ${sent.retryAfter} seconds. ${earlierTry('send it again')}`,
         );
-      } else if (response.status === 400) {
-        setSubmissionError(
-          result.error ||
-            'Some details look incomplete or invalid. Please check the form and try again.',
-        );
-        setStep(1);
-      } else if (response.status === 429) {
-        setSubmissionError('Too many submissions. Please wait a moment and try again.');
       } else {
-        setSubmissionError(result.error || result.message || 'Failed to submit claim');
+        setSubmissionError(sent.message);
+        if (sent.refused && sent.status === 400) setStep(1);
       }
-    } catch {
-      setSubmissionError('Error submitting claim. Please try again.');
     } finally {
+      sending.current = false;
       setSubmitting(false);
     }
   };
@@ -779,36 +865,44 @@ function OnlineClaimPageOriginal() {
 
   const showQuickFill = process.env.NODE_ENV !== 'production';
 
-  if (queuedOffline) {
+  const receivedId = waitingFor ? received[waitingFor] : step === 5 ? claimId : null;
+  if (waitingFor && !receivedId) {
     return (
       <div className="ag-page-elevated">
         <div className="ag-container py-12 max-w-2xl mx-auto px-4">
-          <AgFormShell title="Claim saved on this device">
+          <AgFormShell title={WAITING[place].title}>
             <Alert role="status" className="bg-blue-50 border-blue-200">
               <Info className="h-4 w-4 text-blue-600" />
               <AlertDescription className="text-blue-900">
-                You&rsquo;re offline, so your claim is saved on this device. We&rsquo;ll send it
-                automatically as soon as you&rsquo;re back online. Keep this app installed until
-                then.
-                 If it&rsquo;s urgent, call 1300 309 361.
+                {WAITING[place].message}
               </AlertDescription>
             </Alert>
-            {replayToast && (
-              <p role="status" aria-live="polite" className="mt-4 text-sm text-emerald-900">
-                {replayToast}
-              </p>
+            {place === 'refused' && (
+              <a
+                href="/claim"
+                className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+              >
+                Start a new claim
+              </a>
             )}
+            <div className="mt-4">
+              {/* The key: it reads the queue again whenever the claim is found somewhere else. */}
+              <RefusedClaimsPanel key={place} />
+            </div>
           </AgFormShell>
         </div>
       </div>
     );
   }
-  if (step === 5 && claimId) {
+  if (receivedId) {
     return (
       <div className="ag-page-elevated">
         <AntigravityNavbar />
         <div className="ag-container py-12 max-w-2xl mx-auto px-4">
-          <AgFormShell title="Claim submitted successfully" subtitle={`Your claim ID: ${claimId}`}>
+          <AgFormShell
+            title="Claim submitted successfully"
+            subtitle={`Your claim ID: ${receivedId}`}
+          >
             <div className="space-y-6">
               <div className="flex justify-center">
                 <CheckCircle2 className="h-16 w-16 text-emerald-600" aria-hidden="true" />
@@ -846,7 +940,7 @@ function OnlineClaimPageOriginal() {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                 <Button
-                  onClick={() => (window.location.href = `/track/${claimId}`)}
+                  onClick={() => (window.location.href = `/track/${receivedId}`)}
                   className="ag-btn-primary-navy hover:opacity-90"
                 >
                   Track your claim
@@ -969,11 +1063,14 @@ function OnlineClaimPageOriginal() {
         {/* Offline banner */}
         <OfflineBanner isOffline={isOffline} savedLocally={savedLocally} />
 
-        {/* Offline queue status — only renders when queue/dead-letter > 0. */}
+        {/* Offline queue status — only renders when claims wait to be sent. */}
         <OfflineQueueBanner />
 
         {/* Claims queued offline before the call-out fee tick existed (DR-966). */}
         <HeldClaimsPanel />
+
+        {/* Claims the server refused. They stay in the queue: the form never reads or writes them. */}
+        <RefusedClaimsPanel />
 
         {/* Transient toast — queue replayed / item queued. */}
         {replayToast && (
@@ -997,7 +1094,7 @@ function OnlineClaimPageOriginal() {
         {submissionError && (
           // DR-542 — calm, action-first tone. Amber signals "needs a touch-up",
           // not "you failed". Users in distress don't need punitive red boxes.
-          <Alert className="mb-6 border-amber-300 bg-amber-50">
+          <Alert ref={bringIntoView} className="mb-6 border-amber-300 bg-amber-50">
             <AlertCircle className="h-4 w-4 text-amber-700" />
             <AlertDescription className="text-amber-900">{submissionError}</AlertDescription>
           </Alert>
@@ -1031,9 +1128,8 @@ function OnlineClaimPageOriginal() {
               {clearing === 'failed'
                 ? 'We couldn\u2019t remove the saved claim from this device, so a new claim hasn\u2019t been started.'
                 : 'Removing the saved claim from this device is taking longer than usual.'}{' '}
-              You can try again, call 1300 309 361, or continue
-              without saving on this device. If you continue, your new claim is not kept if you
-              close this page before sending it.
+              You can try again, call 1300 309 361, or continue without saving on this device. If
+              you continue, your new claim is not kept if you close this page before sending it.
             </p>
             <div className="mt-4">
               <button
@@ -1055,8 +1151,7 @@ function OnlineClaimPageOriginal() {
             <p role="status" className="text-sm text-amber-900">
               We couldn&rsquo;t check this device for a claim you saved earlier. You can try again,
               or start a new claim. If you saved a claim on this device before, starting a new one
-              replaces it.
-               If it&rsquo;s urgent, call 1300 309 361.
+              replaces it. If it&rsquo;s urgent, call 1300 309 361.
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button
@@ -1087,8 +1182,7 @@ function OnlineClaimPageOriginal() {
             <p role="status" className="text-sm text-amber-900">
               Checking this device for a claim you saved earlier is taking longer than usual. You
               can keep waiting, or start a new claim now. If you saved a claim on this device
-              before, starting a new one replaces it.
-               If it&rsquo;s urgent, call 1300 309 361.
+              before, starting a new one replaces it. If it&rsquo;s urgent, call 1300 309 361.
             </p>
             <div className="mt-4">
               <button
@@ -1116,8 +1210,9 @@ function OnlineClaimPageOriginal() {
           >
             <p className="text-sm text-blue-900">
               You have a claim saved on this device from{' '}
-              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong> that
-              has not been sent. Would you like to continue it?
+              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong>. If
+              you sent it and got no claim number, it may have reached us, so please call 1300 309
+              361 before you send it again. Would you like to continue it?
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button
@@ -1144,7 +1239,8 @@ function OnlineClaimPageOriginal() {
         )}
 
         {slot === 'owned' && (
-          <>
+          // While a claim is being sent, what is on the screen is what was sent.
+          <fieldset disabled={submitting} className="min-w-0">
             {!saveOnDevice && (
               <p role="status" className="mb-6 text-sm text-amber-900">
                 {otherTab
@@ -1189,6 +1285,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-fullName">Full Name *</Label>
                         <Input
                           id="claim-fullName"
+                          maxLength={most('fullName')}
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                           required
@@ -1198,6 +1295,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-phone">Phone Number *</Label>
                         <Input
                           id="claim-phone"
+                          maxLength={most('phone')}
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
@@ -1207,6 +1305,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-email">Email Address *</Label>
                         <Input
                           id="claim-email"
+                          maxLength={most('email')}
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -1261,6 +1360,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-propertyAddress">Property Address *</Label>
                         <Input
                           id="claim-propertyAddress"
+                          maxLength={most('propertyAddress')}
                           value={formData.propertyAddress}
                           onChange={(e) =>
                             setFormData({ ...formData, propertyAddress: e.target.value })
@@ -1272,6 +1372,7 @@ function OnlineClaimPageOriginal() {
                         <Label htmlFor="claim-suburb">Suburb *</Label>
                         <Input
                           id="claim-suburb"
+                          maxLength={most('suburb')}
                           value={formData.suburb}
                           onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
                           required
@@ -1295,6 +1396,7 @@ function OnlineClaimPageOriginal() {
                             <SelectItem value="TAS">TAS</SelectItem>
                             <SelectItem value="NT">NT</SelectItem>
                             <SelectItem value="ACT">ACT</SelectItem>
+                            <SelectItem value="NZ">New Zealand</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -1335,6 +1437,7 @@ function OnlineClaimPageOriginal() {
                       </Label>
                       <Textarea
                         id="claim-accessInstructions"
+                        maxLength={most('accessInstructions')}
                         value={formData.accessInstructions}
                         onChange={(e) =>
                           setFormData({ ...formData, accessInstructions: e.target.value })
@@ -1420,6 +1523,7 @@ function OnlineClaimPageOriginal() {
                       <Label htmlFor="claim-damageDescription">Describe the Damage *</Label>
                       <Textarea
                         id="claim-damageDescription"
+                        maxLength={most('damageDescription')}
                         value={formData.damageDescription}
                         onChange={(e) =>
                           setFormData({ ...formData, damageDescription: e.target.value })
@@ -1465,7 +1569,7 @@ function OnlineClaimPageOriginal() {
 
                   <div className="flex justify-end">
                     <Button
-                      onClick={() => setStep(2)}
+                      onClick={goOn}
                       className="bg-blue-600 hover:bg-blue-700"
                       disabled={!step1Complete}
                     >
@@ -1502,6 +1606,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-insuranceCompany">Insurance Company</Label>
                           <Input
                             id="claim-insuranceCompany"
+                            maxLength={most('insuranceCompany')}
                             value={formData.insuranceCompany}
                             onChange={(e) =>
                               setFormData({ ...formData, insuranceCompany: e.target.value })
@@ -1512,6 +1617,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-policyNumber">Policy Number</Label>
                           <Input
                             id="claim-policyNumber"
+                            maxLength={most('policyNumber')}
                             value={formData.policyNumber}
                             onChange={(e) =>
                               setFormData({ ...formData, policyNumber: e.target.value })
@@ -1522,6 +1628,7 @@ function OnlineClaimPageOriginal() {
                           <Label htmlFor="claim-insuranceClaimNumber">Insurance Claim Number</Label>
                           <Input
                             id="claim-insuranceClaimNumber"
+                            maxLength={most('insuranceClaimNumber')}
                             value={formData.insuranceClaimNumber}
                             onChange={(e) =>
                               setFormData({ ...formData, insuranceClaimNumber: e.target.value })
@@ -1533,6 +1640,8 @@ function OnlineClaimPageOriginal() {
                           <Input
                             id="claim-excessAmount"
                             type="number"
+                            min="0"
+                            step="0.01"
                             value={formData.excessAmount}
                             onChange={(e) =>
                               setFormData({ ...formData, excessAmount: e.target.value })
@@ -1545,6 +1654,7 @@ function OnlineClaimPageOriginal() {
                           </Label>
                           <Textarea
                             id="claim-assessorDetails"
+                            maxLength={most('assessorDetails')}
                             value={formData.assessorDetails}
                             onChange={(e) =>
                               setFormData({ ...formData, assessorDetails: e.target.value })
@@ -1596,7 +1706,7 @@ function OnlineClaimPageOriginal() {
                       Previous
                     </Button>
                     <Button
-                      onClick={() => setStep(3)}
+                      onClick={goOn}
                       className="w-full sm:w-auto min-h-[44px] bg-blue-600 hover:bg-blue-700"
                     >
                       Next Step
@@ -1780,7 +1890,7 @@ function OnlineClaimPageOriginal() {
                       Previous
                     </Button>
                     <Button
-                      onClick={() => setStep(4)}
+                      onClick={goOn}
                       className="w-full sm:w-auto min-h-[44px] bg-blue-600 hover:bg-blue-700"
                       disabled={
                         !formData.privacyCollectionNotice ||
@@ -1854,7 +1964,7 @@ function OnlineClaimPageOriginal() {
                       </div>
                       {capturedPhotos.length > 0 && (
                         <div className="flex justify-between text-sm text-gray-600">
-                          <span>Damage photos attached</span>
+                          <span>Damage photos kept on this device, not sent</span>
                           <span className="font-medium text-green-700">
                             {capturedPhotos.length} file{capturedPhotos.length !== 1 ? 's' : ''}
                           </span>
@@ -1933,7 +2043,7 @@ function OnlineClaimPageOriginal() {
                 </div>
               )}
             </AgFormShell>
-          </>
+          </fieldset>
         )}
       </div>
     </div>
@@ -1944,7 +2054,7 @@ export default function OnlineClaimPage() {
     <>
       <AntigravityNavbar />
       <nav
-        className="ag-breadcrumb"
+        className="ag-breadcrumb-nav"
         aria-label="Breadcrumb"
         style={{ padding: '1rem 1.5rem 0', maxWidth: '1200px', margin: '0 auto' }}
       >

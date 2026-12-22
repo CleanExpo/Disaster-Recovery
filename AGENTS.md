@@ -203,6 +203,7 @@ Raise an ADR if the rule itself should change.
 - PR title + commit format: `<type>(<scope>): <subject>` (commitlint-enforced).
   Types: `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `chore`,
   `security`, `style`. See @.Codex/rules/dev-environment.md §8.
+- Before signing off a release, run /full-journey-audit from the skills library; standard LIVE AND PROVEN.
 
 ---
 

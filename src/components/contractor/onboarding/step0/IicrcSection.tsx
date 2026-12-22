@@ -30,7 +30,7 @@ export function IicrcSection({ control }: Step0SectionProps) {
           placeholder="e.g. 123456789"
           value={data.iicrcCertNumber}
           onChange={(e) => set('iicrcCertNumber', e.target.value)}
-          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500 text-sm"
+          className="bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-400 text-sm"
         />
       </div>
 

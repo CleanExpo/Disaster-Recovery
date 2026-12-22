@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { CALLOUT_FEE_ACK_FIELD } from '@/lib/claims/callout-fee-notice';
+import { receipt } from '@/lib/validation/receipt';
 
 /**
  * Noscript / progressive-enhancement target for the claim page SSR form.
@@ -49,8 +50,9 @@ export async function POST(request: Request) {
 
   // Form POST from noscript: redirect to track or claim with error query
   if (contentType.includes('application/x-www-form-urlencoded') || contentType.includes('multipart/form-data')) {
-    if (res.ok && data.claimId) {
-      return NextResponse.redirect(new URL(`/track/${data.claimId}`, origin), 303);
+    const claimId = receipt(res.ok, data, data?.claimId);
+    if (claimId) {
+      return NextResponse.redirect(new URL(`/track/${claimId}`, origin), 303);
     }
     return NextResponse.redirect(new URL('/claim?error=submit_failed', origin), 303);
   }

@@ -31,7 +31,7 @@ type ClaimData = ClaimTracking;
 type LoadState = 'loading' | 'ready' | 'not_found' | 'error';
 
 const workflowSteps = [
-  { key: 'paymentProcessed', label: 'Claim received', icon: FileText },
+  { key: 'received', label: 'Claim received', icon: FileText },
   { key: 'contractorAssigned', label: 'Contractor matched', icon: User },
   { key: 'contractorAccepted', label: 'Job accepted', icon: CheckCircle2 },
   { key: 'initialContactMade', label: 'Contact made', icon: Phone },
@@ -40,6 +40,11 @@ const workflowSteps = [
   { key: 'documentationProvided', label: 'Documentation', icon: FileText },
   { key: 'claimFinalized', label: 'Claim complete', icon: Home },
 ];
+
+/** A claim this page can load has been received; the server records every later step. */
+function isDone(claim: ClaimData, key: string): boolean {
+  return key === 'received' || Boolean(claim.workflow[key as keyof ClaimData['workflow']]);
+}
 
 function TrackClaimPageOriginal() {
   const params = useParams<{ claimId: string }>();
@@ -132,24 +137,8 @@ function TrackClaimPageOriginal() {
 
   const getProgressPercentage = () => {
     if (!claimData) return 0;
-    const completed = workflowSteps.filter(
-      (step) => claimData.workflow[step.key as keyof typeof claimData.workflow],
-    ).length;
+    const completed = workflowSteps.filter((step) => isDone(claimData, step.key)).length;
     return (completed / workflowSteps.length) * 100;
-  };
-
-  const getTimeUntilContact = () => {
-    if (!claimData) return null;
-    const created = new Date(claimData.createdAt);
-    const deadline = new Date(created.getTime() + 60 * 60000);
-    const now = new Date();
-    const remaining = deadline.getTime() - now.getTime();
-
-    if (remaining <= 0 || claimData.workflow.initialContactMade) {
-      return null;
-    }
-
-    return Math.floor(remaining / 60000);
   };
 
   if (loadState === 'loading') {
@@ -214,8 +203,6 @@ function TrackClaimPageOriginal() {
     );
   }
 
-  const timeRemaining = getTimeUntilContact();
-
   return (
     <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
       <div className="container mx-auto px-4 max-w-4xl">
@@ -244,16 +231,6 @@ function TrackClaimPageOriginal() {
           </Button>
         </div>
 
-        {timeRemaining !== null && (
-          <Alert className="mb-6 bg-orange-50 border-orange-200">
-            <Clock className="h-4 w-4 text-orange-600" />
-            <AlertDescription className="text-orange-800">
-              <strong>Response target:</strong> Your matched contractor aims to call you within{' '}
-              <strong className="text-red-600">{timeRemaining} minutes</strong> in metro areas.
-            </AlertDescription>
-          </Alert>
-        )}
-
         <Card className="mb-6">
           <CardHeader>
             <CardTitle>Claim Progress</CardTitle>
@@ -271,9 +248,7 @@ function TrackClaimPageOriginal() {
             <div className="space-y-3">
               {workflowSteps.map((step) => {
                 const Icon = step.icon;
-                const done = Boolean(
-                  claimData.workflow[step.key as keyof typeof claimData.workflow],
-                );
+                const done = isDone(claimData, step.key);
                 return (
                   <div
                     key={step.key}

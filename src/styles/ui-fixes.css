@@ -92,32 +92,11 @@ button:focus-visible {
   }
 }
 
-/* 8. Better Form Inputs */
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="tel"],
+/* 8. Form inputs: colours belong to each page. A white text colour here hid typed answers on white pages. */
+input,
 textarea,
 select {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
   transition: all 0.3s ease;
-}
-
-input[type="text"]:hover,
-input[type="email"]:hover,
-input[type="password"]:hover,
-input[type="tel"]:hover,
-textarea:hover,
-select:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.5);
 }
 
 /* 9. Toast Notifications */

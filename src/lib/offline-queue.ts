@@ -19,6 +19,8 @@
  * No npm deps — hand-rolled IDB wrapper below (~40 lines).
  */
 
+import { mayHaveArrived, notSaved, receipt } from '@/lib/validation/receipt';
+
 const DB_NAME = 'dr-offline-queue';
 const DB_VERSION = 1;
 const STORE_PENDING = 'pending';
@@ -33,7 +35,11 @@ export interface QueuedClaim {
   payload: Record<string, unknown>;
   queuedAt: number;
   attempts: number;
+  /** How many of those attempts got a definite no: the claim was not saved. Missing on claims from an older version. */
+  answeredNo?: number;
   lastError?: string;
+  /** What the server asked the customer to check when it refused this claim. */
+  refusal?: string;
   /**
    * Set when the server accepted this item but deleting it afterwards failed.
    * Replay never sends an accepted item again; it only retries the delete.
@@ -44,9 +50,10 @@ export interface QueuedClaim {
 export type QueueEvent =
   | { type: 'enqueued'; id: string; size: number }
   | { type: 'replay-start'; size: number }
-  | { type: 'replay-success'; id: string; remaining: number }
+  | { type: 'replay-attempt'; id: string }
+  | { type: 'replay-success'; id: string; remaining: number; claimId?: string }
   | { type: 'replay-retry'; id: string; error: string }
-  | { type: 'replay-deadletter'; id: string; error: string }
+  | { type: 'replay-deadletter'; id: string; error: string; refusal?: string; unsure?: boolean }
   | { type: 'replay-held'; id: string; reason: 'callout-fee-acknowledgement-missing' }
   | { type: 'removed'; id: string; remaining: number }
   | { type: 'replay-complete'; successes: number; failures: number };
@@ -54,7 +61,23 @@ export type QueueEvent =
 type EventListener = (event: QueueEvent) => void;
 const listeners = new Set<EventListener>();
 
+// The queue belongs to every tab of the site, so what one tab did to it is told to them all.
+const otherTabs =
+  FLAG_ENABLED && typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined'
+    ? new BroadcastChannel(DB_NAME)
+    : null;
+if (otherTabs) otherTabs.onmessage = ({ data }) => tell(data as QueueEvent);
+
 function emit(event: QueueEvent): void {
+  tell(event);
+  try {
+    otherTabs?.postMessage(event);
+  } catch {
+    /* the other tabs read the queue again when they are next opened */
+  }
+}
+
+function tell(event: QueueEvent): void {
   listeners.forEach((cb) => {
     try {
       cb(event);
@@ -155,8 +178,19 @@ function updateExisting(
   );
 }
 
-async function deleteItem(storeName: string, id: string): Promise<void> {
-  await tx<undefined>(storeName, 'readwrite', (s) => s.delete(id));
+/** Delete one item from both stores in one transaction. */
+function deleteEverywhere(id: string): Promise<void> {
+  return openDb().then(
+    (db) =>
+      new Promise<void>((resolve, reject) => {
+        const t = db.transaction([STORE_PENDING, STORE_DEAD], 'readwrite');
+        t.objectStore(STORE_PENDING).delete(id);
+        t.objectStore(STORE_DEAD).delete(id);
+        t.oncomplete = () => resolve();
+        t.onabort = () => reject(t.error ?? new Error('IDB transaction aborted'));
+        t.onerror = () => reject(t.error ?? new Error('IDB transaction failed'));
+      }),
+  );
 }
 
 /**
@@ -187,9 +221,41 @@ function deleteExisting(
   );
 }
 
+/**
+ * Move one item between stores in ONE transaction, so it is never in both and never in neither. Resolves true only
+ * once the move has committed; false when the item was not there, or `change` returned null to leave it.
+ */
+function moveItem(
+  from: string,
+  to: string,
+  id: string,
+  change: (item: QueuedClaim) => QueuedClaim | null,
+): Promise<boolean> {
+  return openDb().then(
+    (db) =>
+      new Promise<boolean>((resolve, reject) => {
+        const t = db.transaction([from, to], 'readwrite');
+        let found = false;
+        const get = t.objectStore(from).get(id);
+        get.onsuccess = () => {
+          const current = get.result as QueuedClaim | undefined;
+          const next = current ? change(current) : null;
+          if (!next) return;
+          found = true;
+          t.objectStore(to).put(next);
+          t.objectStore(from).delete(id);
+        };
+        t.oncomplete = () => resolve(found);
+        t.onabort = () => reject(t.error ?? new Error('IDB transaction aborted'));
+        t.onerror = () => reject(t.error ?? new Error('IDB transaction failed'));
+      }),
+  );
+}
+
 // ── Accepted-claim markers ──────────────────────────────────────────────
-// When the server accepts a replayed claim but IndexedDB cannot delete or
-// mark it, the claim must still never be sent again. The marker is written
+// When the server accepted a claim but IndexedDB cannot delete it, the claim
+// must still never be sent or shown as refused. `retire` is the only way out of both
+// stores, and nothing brings a retired claim back. The marker is written
 // BEFORE the delete, to storage independent of IndexedDB (localStorage, plus
 // memory for this page), and removed only after a delete is confirmed or a
 // successful read shows the item gone. A failed read never removes a marker.
@@ -237,6 +303,25 @@ function forgetAccepted(remove: string[]): void {
   writeAccepted(ids);
 }
 
+/** This queue is finished with a claim, wherever a copy of it is. */
+async function retire(id: string): Promise<void> {
+  markAccepted(id);
+  await deleteEverywhere(id).then(
+    () => forgetAccepted([id]),
+    () => {
+      const mark = (item: QueuedClaim) => ({ ...item, acceptedAt: Date.now() });
+      return Promise.all(
+        [STORE_PENDING, STORE_DEAD].map((store) =>
+          updateExisting(store, id, mark).catch(() => false),
+        ),
+      );
+    },
+  );
+}
+
+const isRetired = (item: QueuedClaim) =>
+  item.acceptedAt !== undefined || readAccepted().has(item.id);
+
 async function listItems(storeName: string): Promise<QueuedClaim[]> {
   return tx<QueuedClaim[]>(storeName, 'readonly', (s) => s.getAll() as IDBRequest<QueuedClaim[]>);
 }
@@ -258,11 +343,13 @@ export async function enqueueClaim(
 ): Promise<{ ok: true; id: string } | { ok: false; reason: string }> {
   if (!FLAG_ENABLED) return { ok: false, reason: 'flag-off' };
   if (!hasIDB()) return { ok: false, reason: 'no-idb' };
+  if (!canUseQueue()) return { ok: false, reason: NO_LOCKS };
   const item: QueuedClaim = {
     id: genId(),
     payload,
     queuedAt: Date.now(),
     attempts: 0,
+    answeredNo: 0,
   };
   try {
     await putItem(STORE_PENDING, item);
@@ -290,17 +377,6 @@ export async function getQueueSize(): Promise<number> {
     const accepted = readAccepted();
     return items.filter((i) => i.acceptedAt === undefined && !accepted.has(i.id) && !isHeld(i))
       .length;
-  } catch {
-    return 0;
-  }
-}
-
-/** Count of items in the dead-letter store (persistent 4xx). */
-export async function getDeadLetterSize(): Promise<number> {
-  if (!FLAG_ENABLED || !hasIDB()) return 0;
-  try {
-    const items = await listItems(STORE_DEAD);
-    return items.length;
   } catch {
     return 0;
   }
@@ -385,6 +461,21 @@ export async function removeQueuedClaim(id: string): Promise<boolean> {
   return true;
 }
 
+/**
+ * How many claims on this device have not been sent, whatever each is waiting for. A failed read is `{ ok: false }`,
+ * never zero.
+ */
+export async function readUnsentCount(): Promise<{ ok: true; count: number } | { ok: false }> {
+  if (!FLAG_ENABLED) return { ok: true, count: 0 };
+  try {
+    const items = [...(await listItems(STORE_PENDING)), ...(await listItems(STORE_DEAD))];
+    const unsent = items.filter((item) => !isRetired(item)).map((item) => item.id);
+    return { ok: true, count: new Set(unsent).size };
+  } catch {
+    return { ok: false };
+  }
+}
+
 /** Returns all pending items — used for UI rendering / tests. */
 export async function peekQueue(): Promise<QueuedClaim[]> {
   if (!FLAG_ENABLED || !hasIDB()) return [];
@@ -414,9 +505,9 @@ interface ReplayDeps {
 
 /**
  * Replay every queued submission in FIFO order. Returns summary counts.
- * On HTTP 4xx (persistent client error), moves the item to the
- * dead-letter store. On network error or 5xx, leaves the item in the
- * queue for the next replay cycle.
+ * A claim the server refuses (4xx) moves to the dead-letter store, where
+ * RefusedClaimsPanel says why and shows its answers. On a network error, a 5xx, or
+ * a reply that only means "later", it stays in the queue for the next replay.
  *
  * Each replay tags the body with `_offlineMeta` — the server-side
  * `compliance_events` logger on `/api/claims/submit` can honour
@@ -431,6 +522,13 @@ export type ReplayResult = {
   held: number;
 };
 
+// Too slow, too early, too many: the claim itself was not refused.
+const TRY_LATER = [408, 425, 429];
+
+/** The attempt just made is already counted; this counts the answer to it. An older claim has no count, and gets none. */
+const answeredNo = (claim: QueuedClaim): QueuedClaim =>
+  claim.answeredNo === undefined ? claim : { ...claim, answeredNo: claim.answeredNo + 1 };
+
 let replayRunning: Promise<ReplayResult> | null = null;
 let replayFollowUp: Promise<ReplayResult> | null = null;
 
@@ -439,16 +537,29 @@ let replayFollowUp: Promise<ReplayResult> | null = null;
 // would each post the same claim, and an acknowledgement or removal landing in
 // the middle of a replay could bring back a claim already sent (review rounds
 // 3 and 5). The Web Locks API queues other tabs; a promise chain queues this
-// page. Where Web Locks are missing, only this page is ordered (plan doc rule 3).
+// page. A browser without Web Locks cannot keep two tabs apart, so there the
+// queue takes, sends, changes and deletes nothing (plan doc rule 3).
 const QUEUE_LOCK = 'dr-offline-queue';
 let pageChain: Promise<unknown> = Promise.resolve();
 
-function acrossTabs<T>(run: () => Promise<T>): Promise<T> {
+const NO_LOCKS = 'no-locks';
+
+const webLocks = (): LockManager | undefined => {
   const locks =
     typeof navigator !== 'undefined'
       ? (navigator as Navigator & { locks?: LockManager }).locks
       : undefined;
-  if (!locks || typeof locks.request !== 'function') return run();
+  return typeof locks?.request === 'function' ? locks : undefined;
+};
+
+/** False in a browser that cannot keep two tabs apart: claims queued there earlier stay as they are. */
+export function canUseQueue(): boolean {
+  return webLocks() !== undefined;
+}
+
+async function acrossTabs<T>(run: () => Promise<T>): Promise<T> {
+  const locks = webLocks();
+  if (!locks) throw new Error(NO_LOCKS);
   return locks.request(QUEUE_LOCK, { mode: 'exclusive' }, () => run()) as Promise<T>;
 }
 
@@ -465,6 +576,8 @@ function exclusive<T>(run: () => Promise<T>): Promise<T> {
  * runs once more, so an item acknowledged mid-run is still sent.
  */
 export function replayQueue(deps: ReplayDeps = {}): Promise<ReplayResult> {
+  if (!canUseQueue())
+    return Promise.resolve({ successes: 0, failures: 0, deadLettered: 0, held: 0 });
   if (!replayRunning) {
     replayRunning = exclusive(() => runReplay(deps)).finally(() => {
       replayRunning = null;
@@ -490,27 +603,21 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
   const now = deps.now ?? Date.now;
 
   let all: QueuedClaim[];
+  let refused: QueuedClaim[];
   try {
     all = (await listItems(STORE_PENDING)).sort((a, b) => a.queuedAt - b.queuedAt);
+    refused = await listItems(STORE_DEAD);
   } catch {
     // Could not read the queue: send nothing, and leave every marker alone.
     return { successes: 0, failures: 0, deadLettered: 0, held: 0 };
   }
-  const acceptedIds = readAccepted();
-  const isAccepted = (item: QueuedClaim) =>
-    item.acceptedAt !== undefined || acceptedIds.has(item.id);
   // A successful read shows these markers' items are gone: drop the markers.
-  const present = new Set(all.map((item) => item.id));
-  forgetAccepted([...acceptedIds].filter((id) => !present.has(id)));
-  // Accepted by the server earlier but not yet deleted: retry the delete only.
-  for (const item of all) {
-    if (!isAccepted(item)) continue;
-    await deleteItem(STORE_PENDING, item.id).then(
-      () => forgetAccepted([item.id]),
-      () => undefined,
-    );
-  }
-  const items = all.filter((item) => !isAccepted(item) && !isHeld(item));
+  const present = new Set([...all, ...refused].map((item) => item.id));
+  forgetAccepted([...readAccepted()].filter((id) => !present.has(id)));
+  // Finished with earlier but not yet deleted: retry the delete only.
+  const finished = new Set([...all, ...refused].filter(isRetired).map((item) => item.id));
+  for (const id of finished) await retire(id);
+  const items = all.filter((item) => !finished.has(item.id) && !isHeld(item));
   const heldItems = all.filter(isHeld);
   const held = heldItems.length;
   for (const item of heldItems) {
@@ -536,6 +643,19 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       },
     };
 
+    // Written before the send: if the page closes or the answer is lost, the claim may be with the server. A send that
+    // cannot be written down is not made.
+    const noted = await updateExisting(STORE_PENDING, item.id, (current) => ({
+      ...current,
+      attempts: item.attempts + 1,
+    })).catch(() => false);
+    if (!noted) {
+      failures += 1;
+      emit({ type: 'replay-retry', id: item.id, error: 'not-written' });
+      continue;
+    }
+    emit({ type: 'replay-attempt', id: item.id });
+
     try {
       const res = await fetchImpl(CLAIM_SUBMIT_URL, {
         method: 'POST',
@@ -551,43 +671,46 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         body: JSON.stringify(body),
       });
 
-      if (res.ok) {
-        // The server has the claim. Mark it accepted before cleanup, so no
-        // later replay sends it again whatever the delete does.
-        markAccepted(item.id);
-        await deleteItem(STORE_PENDING, item.id).then(
-          () => forgetAccepted([item.id]),
-          () =>
-            updateExisting(STORE_PENDING, item.id, (current) => ({
-              ...current,
-              acceptedAt: replayedAt,
-            })).catch(() => false),
-        );
+      // Only this site answers 201, once the claim is saved. Finished with here, before the rest of the reply can be lost.
+      const created = res.status === 201;
+      if (created) await retire(item.id);
+
+      const reply: { success?: unknown; claimId?: unknown; error?: unknown } | null = await res
+        .json()
+        .catch(() => null);
+
+      // Only a claim number proves the claim was saved: a network's sign-in page answers 200 too.
+      const claimId = receipt(res.ok, reply, reply?.claimId);
+      if (claimId || created) {
+        if (!created) await retire(item.id);
         successes += 1;
         const remaining = await getQueueSize();
-        emit({ type: 'replay-success', id: item.id, remaining });
+        emit({ type: 'replay-success', id: item.id, remaining, claimId: claimId ?? undefined });
         continue;
       }
 
-      // Persistent 4xx → dead-letter. The payload is malformed or the
-      // request will never succeed as-is; the user will be prompted to
-      // retry manually on next app open.
-      if (res.status >= 400 && res.status < 500) {
-        await putItem(STORE_DEAD, {
-          ...item,
-          attempts: item.attempts + 1,
-          lastError: `HTTP ${res.status}`,
+      // Refused as it stands: keep it where the customer can see why.
+      if (res.status >= 400 && res.status < 500 && !TRY_LATER.includes(res.status)) {
+        const refusal = typeof reply?.error === 'string' ? reply.error : undefined;
+        const error = `HTTP ${res.status}`;
+        let unsure = false;
+        const moved = await moveItem(STORE_PENDING, STORE_DEAD, item.id, (current) => {
+          if (isRetired(current)) return null;
+          const next = { ...answeredNo(current), lastError: error, refusal };
+          unsure = mayHaveArrived(next);
+          return next;
         });
-        await deleteItem(STORE_PENDING, item.id);
+        // Another tab finished with it while this answer was on its way: that stands.
+        if (!moved) continue;
         deadLettered += 1;
-        emit({ type: 'replay-deadletter', id: item.id, error: `HTTP ${res.status}` });
+        emit({ type: 'replay-deadletter', id: item.id, error, refusal, unsure });
         continue;
       }
 
-      // 5xx or unexpected — transient, keep for next cycle.
+      // Not saved, and not refused either: keep it for the next cycle.
+      const no = notSaved(res.status, reply);
       await updateExisting(STORE_PENDING, item.id, (current) => ({
-        ...current,
-        attempts: item.attempts + 1,
+        ...(no ? answeredNo(current) : current),
         lastError: `HTTP ${res.status}`,
       }));
       failures += 1;
@@ -597,7 +720,6 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       const msg = err instanceof Error ? err.message : 'network-error';
       await updateExisting(STORE_PENDING, item.id, (current) => ({
         ...current,
-        attempts: item.attempts + 1,
         lastError: msg,
       })).catch(() => false);
       failures += 1;
@@ -609,25 +731,51 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
   return { successes, failures, deadLettered, held };
 }
 
-/** Clear a single dead-letter item (used when the user taps "discard"). */
-export async function discardDeadLetter(id: string): Promise<void> {
-  if (!FLAG_ENABLED || !hasIDB()) return;
-  await deleteItem(STORE_DEAD, id);
+/**
+ * Claims the server refused, oldest first. One this queue is finished with, or will still send, is not among them. A
+ * failed read is `{ ok: false }`, never an empty list.
+ */
+export async function readRefusedClaims(): Promise<
+  { ok: true; items: QueuedClaim[] } | { ok: false; reason: string }
+> {
+  if (!FLAG_ENABLED) return { ok: true, items: [] };
+  if (!hasIDB()) return { ok: false, reason: 'no-idb' };
+  try {
+    const waiting = new Set((await listItems(STORE_PENDING)).map((item) => item.id));
+    const items = (await listItems(STORE_DEAD)).filter(
+      (item) => !waiting.has(item.id) && !isRetired(item),
+    );
+    return { ok: true, items: items.sort((a, b) => a.queuedAt - b.queuedAt) };
+  } catch (err) {
+    return { ok: false, reason: err instanceof Error ? err.message : 'idb-read-failed' };
+  }
 }
 
-/** Move a dead-letter item back into the pending queue for another go. */
-export async function retryDeadLetter(id: string): Promise<boolean> {
-  if (!FLAG_ENABLED || !hasIDB()) return false;
+/** waiting: no send tried yet. tried: a send was tried and it is kept to try again. refused: the server would not take it. gone: this queue no longer has it. */
+export type ClaimPlace = 'waiting' | 'tried' | 'refused' | 'refused-unsure' | 'gone' | 'unknown';
+
+/** Where one claim is now, from the stores themselves. 'unknown' when they could not be read. */
+export async function whereIsClaim(id: string): Promise<ClaimPlace> {
   try {
-    const dead = await listItems(STORE_DEAD);
-    const item = dead.find((d) => d.id === id);
-    if (!item) return false;
-    await putItem(STORE_PENDING, { ...item, attempts: 0, lastError: undefined });
-    await deleteItem(STORE_DEAD, id);
-    return true;
+    const find = async (store: string) =>
+      (await listItems(store)).find((item) => item.id === id && !isRetired(item));
+    // In this order: a refusal moves the claim from the first store to the second.
+    const kept = await find(STORE_PENDING);
+    if (kept) return mayHaveArrived(kept) ? 'tried' : 'waiting';
+    const no = await find(STORE_DEAD);
+    if (!no) return 'gone';
+    return mayHaveArrived(no) ? 'refused-unsure' : 'refused';
   } catch {
-    return false;
+    return 'unknown';
   }
+}
+
+/** Take a refused claim off this device because the customer asked. True only when it was deleted. */
+export async function removeRefusedClaim(id: string): Promise<boolean> {
+  if (!FLAG_ENABLED || !hasIDB()) return false;
+  const removed = await exclusive(() => deleteExisting(STORE_DEAD, id)).catch(() => false);
+  if (removed) emit({ type: 'removed', id, remaining: await getQueueSize() });
+  return removed;
 }
 
 /** Public flag check — lets callers mirror the gating cheaply. */

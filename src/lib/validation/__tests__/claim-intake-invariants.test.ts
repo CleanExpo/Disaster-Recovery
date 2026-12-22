@@ -44,15 +44,31 @@ describe('claimSubmitSchema — audit invariants', () => {
     }
   });
 
-  // The `phone` field on `claimSubmitSchema` is currently a generic
-  // `z.string().min(6).max(20)` — no AU mobile regex. A strict
-  // `04XXXXXXXX` / `+614XXXXXXXX` invariant would require a source
-  // change (regex on the schema). Skip until that lands.
-  it.skip('AU mobile validation accepts 04XXXXXXXX and +614XXXXXXXX, rejects bad shapes', () => {
-    // Pending: tighten `claimSubmitSchema.phone` to a regex such as
-    // /^(?:\+614|04)\d{8}$/ (with optional spacing). Currently the
-    // schema accepts any 6-20 char string, so this test would not
-    // characterise the live behaviour without modifying the source.
+  // Every shape is covered in phone.test.ts; this proves a claim uses that rule.
+  it('accepts numbers someone could ring back and refuses the rest', () => {
+    for (const good of ['0412345678', '+61 412 345 678', '(07) 3333 4444', '021 123 4567']) {
+      expect(claimSubmitSchema.safeParse({ ...validClaim, phone: good }).success, good).toBe(true);
+    }
+    for (const bad of ['123456', 'call me', '04123']) {
+      expect(claimSubmitSchema.safeParse({ ...validClaim, phone: bad }).success, bad).toBe(false);
+    }
+  });
+
+  it('keeps every answer the form asks for, and takes the ones left blank', () => {
+    const answers = {
+      preferredContact: 'phone',
+      propertyType: 'house',
+      damageDate: '2026-12-19',
+      affectedAreas: '',
+      hazards: ['Standing water'],
+      hasInsurance: true,
+      excessAmount: '750',
+      assessorDetails: '',
+      authorizePropertyAccess: true,
+      authorizeInsuranceLiaison: false,
+      authorizeWorkCommencement: false,
+    };
+    expect(claimSubmitSchema.parse({ ...validClaim, ...answers })).toMatchObject(answers);
   });
 
   // No contractor application Zod schema exists in
@@ -73,5 +89,24 @@ describe('claimSubmitSchema — audit invariants', () => {
   it.skip('damageTypes enum only accepts the canonical 9 categories', () => {
     // Pending: replace `z.array(z.string().max(100))` with
     // `z.array(z.enum(['water','fire','mould','storm','flood','biohazard','sewage','vehicle_impact','trauma']))`.
+  });
+
+  it.each(['-100', 'Infinity', '1e9', 'lots', '1.234'])('refuses the excess %s', (excessAmount) => {
+    expect(claimSubmitSchema.safeParse({ ...validClaim, excessAmount }).success).toBe(false);
+  });
+
+  it.each(['', '0', '750', '1250.50'])('accepts the excess %j', (excessAmount) => {
+    expect(claimSubmitSchema.safeParse({ ...validClaim, excessAmount }).success).toBe(true);
+  });
+
+  it('refuses a day that is not on the calendar, and accepts none', () => {
+    const on = (damageDate: string) =>
+      claimSubmitSchema.safeParse({ ...validClaim, damageDate }).success;
+    expect([on('2027-02-30'), on('soon'), on('2026-12-20'), on('')]).toEqual([
+      false,
+      false,
+      true,
+      true,
+    ]);
   });
 });

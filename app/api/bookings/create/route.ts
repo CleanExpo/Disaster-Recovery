@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { calculateLeadScore, getLeadPriority, assignLeadToTeam, getResponseTime } from '@/lib/lead-scoring';
@@ -7,85 +8,48 @@ import { encrypt, isConfigured } from '@/lib/encryption';
 import { rateLimit } from '@/lib/rate-limit';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
+import { clocksAt, isCalendarDay, momentIn, zoneAt } from '@/lib/local-time';
+import {
+  AS_SOON_AS_POSSIBLE,
+  bookingSchema,
+  ESTIMATES,
+  type BookingInput,
+} from '@/lib/validation/booking';
+import { pleaseCheck } from '@/lib/validation/please-check';
+import { mayBeSaved, unconfirmed } from '@/lib/validation/receipt';
 
-const bookingSchema = z.object({
-  // Service Details
-  serviceType: z.enum(['water', 'fire', 'mould', 'storm', 'flood', 'structural', 'biohazard', 'other']),
-  urgency: z.enum(['emergency', 'urgent', 'routine']),
-  propertyType: z.enum(['residential', 'commercial', 'industrial']),
-  estimatedDamage: z.string(),
-
-  // Schedule
-  date: z.string(),
-  time: z.string(),
-
-  // Contact Information
-  firstName: z.string().min(2, 'First name is required'),
-  lastName: z.string().min(2, 'Last name is required'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().regex(/^(\+?61|0)[2-478][\d\s-]{8 }$/, 'Invalid Australian phone number'),
-  preferredContact: z.enum(['phone', 'email', 'both']),
-
-  // Address
-  streetAddress: z.string().min(5, 'Street address is required'),
-  suburb: z.string().min(2, 'Suburb is required'),
-  state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT']),
-  postcode: z.string().regex(/^\d{4}$/, 'Invalid Australian postcode'),
-
-  // Additional Information
-  hasInsurance: z.boolean(),
-  insuranceProvider: z.string().optional(),
-  claimNumber: z.string().optional(),
-  additionalNotes: z.string().optional(),
-  photos: z.array(z.string()).optional(),
-  accessInstructions: z.string().optional(),
-});
+const DATE_AND_TIME = 'Please check the date and time. That time does not exist at the property.';
+const WHICH_CLOCK = 'Please say which clock the property uses. Places in that postcode keep different times.';
+const ONE_DAY = 24 * 60 * 60 * 1000;
 
 // Map urgency level to Booking.emergencyResponseLevel
 function mapUrgencyToResponseLevel(urgency: string): string {
   switch (urgency) {
     case 'emergency': return 'EMERGENCY';
     case 'urgent': return 'URGENT';
-    case 'routine':
     default: return 'STANDARD';
   }
 }
 
-// Map urgency to booking status
-function mapUrgencyToStatus(urgency: string): string {
-  switch (urgency) {
-    case 'emergency': return 'CONFIRMED';
-    default: return 'PENDING';
-  }
-}
-
-// Parse a dollar/numeric string to a float (e.g. "$5,000" -> 5000)
-function parseEstimatedCost(value: string): number {
-  const parsed = parseFloat(value.replace(/[^0-9.]/g, ''));
-  return isNaN(parsed) ? 0 : parsed;
-}
-
-// Build a scheduled DateTime from date + time strings
-function buildScheduledDate(date: string, time: string): Date | null {
-  try {
-    const dt = new Date(`${date}T${time}:00`);
-    if (isNaN(dt.getTime())) return null;
-    return dt;
-  } catch {
-    return null;
-  }
-}
+const fullName = (data: BookingInput) => [data.firstName, data.lastName].filter(Boolean).join(' ');
 
 // Build a description from form fields that have no direct Booking column
-function buildDescription(data: z.infer<typeof bookingSchema>): string {
+function buildDescription(data: BookingInput): string {
+  const day = data.date.split('-').reverse().join('/');
+  const clocks = clocksAt(data.state, data.postcode);
+  const chosen = clocks.length > 1 && clocks.find(({ zone }) => zone === data.clock);
   const parts = [
     `Service: ${data.serviceType}`,
     `Property: ${data.propertyType}`,
-    `Contact: ${data.firstName} ${data.lastName}`,
+    `Contact: ${fullName(data)}${data.company ? `, ${data.company}` : ''}`,
     `Phone: ${data.phone}`,
     `Email: ${data.email}`,
     `Preferred contact: ${data.preferredContact}`,
+    data.time === AS_SOON_AS_POSSIBLE
+      ? `Asked for: ${day}, as soon as possible`
+      : `Asked for: ${day}, ${data.time} local time${chosen ? ` (${chosen.label})` : ''}`,
   ];
+  if (data.estimatedDamage) parts.push(`Estimated damage: ${data.estimatedDamage}`);
   if (data.hasInsurance) {
     parts.push(`Insurance: Yes`);
     if (data.insuranceProvider) parts.push(`Provider: ${data.insuranceProvider}`);
@@ -95,15 +59,6 @@ function buildDescription(data: z.infer<typeof bookingSchema>): string {
     parts.push(`Notes: ${data.additionalNotes}`);
   }
   return parts.join('\n');
-}
-
-function calculateEstimatedArrival(date: string, time: string, urgency: string): string {
-  if (urgency === 'emergency') {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() + 30);
-    return now.toISOString();
-  }
-  return `${date}T${time}:00.000Z`;
 }
 
 export async function POST(request: NextRequest) {
@@ -129,6 +84,32 @@ export async function POST(request: NextRequest) {
 
     // Validate the request body
     const validatedData = bookingSchema.parse(body);
+    const { state, postcode, date, time, clock } = validatedData;
+    const asap = time === AS_SOON_AS_POSSIBLE;
+
+    // The time asked for, on the clock where the property is. None for "as soon as possible".
+    const zone = zoneAt(state, postcode, clock);
+    if (!asap && !zone) {
+      return NextResponse.json({ success: false, message: WHICH_CLOCK }, { status: 400 });
+    }
+    const scheduledDate = asap || !zone ? null : momentIn(zone, date, time);
+    if (asap ? !isCalendarDay(date) : !scheduledDate) {
+      return NextResponse.json({ success: false, message: DATE_AND_TIME }, { status: 400 });
+    }
+    // "As soon as possible" gets a day's grace: today in Perth is already yesterday in Auckland.
+    const latest = scheduledDate?.getTime() ?? Date.parse(`${date}T23:59:59Z`) + ONE_DAY;
+    if (latest < Date.now()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'Your booking was not sent, because that time has already passed at the property. Please go back and choose a later time.',
+        },
+        { status: 400 },
+      );
+    }
+
+    const estimatedCost = validatedData.estimatedDamage ? ESTIMATES[validatedData.estimatedDamage] : 0;
 
     // Calculate lead score
     const leadScore = calculateLeadScore({
@@ -137,18 +118,15 @@ export async function POST(request: NextRequest) {
       propertyType: validatedData.propertyType,
       hasInsurance: validatedData.hasInsurance,
       contactMethod: 'form',
-      estimatedValue: parseInt(validatedData.estimatedDamage.replace(/\D/g, '')) || 0,
+      estimatedValue: estimatedCost,
     });
 
     const priority = getLeadPriority(leadScore);
     const assignment = assignLeadToTeam(leadScore, validatedData.serviceType);
     const responseTime = getResponseTime(leadScore);
 
-    // Generate unique booking reference
-    const bookingRef = `DRA-${validatedData.state}-${Date.now().toString(36).toUpperCase()}`;
-
-    // Build scheduled date
-    const scheduledDate = buildScheduledDate(validatedData.date, validatedData.time);
+    // Two bookings can arrive in the same instant, so the time alone is not unique.
+    const bookingRef = `DRA-${state}-${Date.now().toString(36)}${randomUUID().slice(0, 4)}`.toUpperCase();
 
     // DR-390 / DR-491: Block booking creation in production if ENCRYPTION_SECRET is not set.
     // ENCRYPTION_SECRET is configured in Vercel Production (see DR-491). Dev environments
@@ -159,7 +137,7 @@ export async function POST(request: NextRequest) {
       log.error('ENCRYPTION_SECRET is not configured; booking creation blocked in non-dev', { ref: 'DR-390' });
       return NextResponse.json({
         success: false,
-        message: 'Server configuration error. Please try again or contact support.',
+        message: 'Your booking was not saved. Please try again later, or lodge a claim online.',
       }, { status: 500 });
     }
 
@@ -194,10 +172,11 @@ export async function POST(request: NextRequest) {
         serviceState: validatedData.state,
         serviceSuburb: validatedData.suburb,
         streetAddress: validatedData.streetAddress,
-        status: mapUrgencyToStatus(validatedData.urgency),
+        // Only a contractor who agrees to the time can confirm it. How urgent it is has its own column.
+        status: 'PENDING',
         emergencyResponseLevel: mapUrgencyToResponseLevel(validatedData.urgency),
         scheduledDate: scheduledDate,
-        estimatedCostAUD: parseEstimatedCost(validatedData.estimatedDamage),
+        estimatedCostAUD: estimatedCost,
         notes: validatedData.additionalNotes ?? null,
         internalNotes: internalNoteParts.join('\n'),
         clientNotes: validatedData.additionalNotes ?? null,
@@ -222,16 +201,10 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const estimatedArrival = calculateEstimatedArrival(
-      validatedData.date,
-      validatedData.time,
-      validatedData.urgency
-    );
-
     // Send notification email to team
     const leadData = {
       id: bookingRef,
-      fullName: `${validatedData.firstName} ${validatedData.lastName}`,
+      fullName: fullName(validatedData),
       email: validatedData.email,
       phone: validatedData.phone,
       serviceType: validatedData.serviceType,
@@ -248,24 +221,20 @@ export async function POST(request: NextRequest) {
       createdAt: booking.createdAt.toISOString(),
     };
 
-    // Send emails (fire-and-forget)
-    Promise.all([
+    // After the reply, but still inside this request: a function that has replied can be frozen before a send that was
+    // only started is finished. sendEmail reports its own failures.
+    after(() => Promise.all([
       sendEmail('bookings@disasterrecovery.com.au', emailTemplates.leadNotification(leadData)),
       sendEmail(validatedData.email, emailTemplates.leadConfirmation(leadData)),
-    ]).catch(error => {
-      log.error('email sending error', { error: error instanceof Error ? error.message : String(error) });
-    });
+    ]));
 
     // Return success response (same structure the frontend expects)
     return NextResponse.json({
       success: true,
-      message: validatedData.urgency === 'emergency'
-        ? 'Emergency booking confirmed. A contractor will be in contact as soon as possible.'
-        : 'Booking received. A contractor will be in touch to confirm your appointment.',
+      message: 'Booking request received. A contractor will be in touch to confirm the time.',
       booking: {
         reference: bookingRef,
-        status: booking.status === 'CONFIRMED' ? 'confirmed' : 'pending_confirmation',
-        estimatedArrival,
+        status: 'pending_confirmation',
         priority,
         assignedTeam: assignment.team,
       },
@@ -276,7 +245,7 @@ export async function POST(request: NextRequest) {
       log.warn('booking validation failed', { issues: error.errors.length });
       return NextResponse.json({
         success: false,
-        message: 'Validation error',
+        message: pleaseCheck(error),
         errors: error.errors.map(e => ({
           field: e.path.join('.'),
           message: e.message,
@@ -288,9 +257,10 @@ export async function POST(request: NextRequest) {
     captureException(error, { tags: { route: '/api/bookings/create' }, extra: { requestId: log.requestId } });
 
     return NextResponse.json({
-      success: false,
-      message: 'Failed to create booking. Please try again or lodge a claim at disasterrecovery.com.au/claim.',
+      success: mayBeSaved(error) ? undefined : false,
+      message: mayBeSaved(error)
+        ? unconfirmed('booking')
+        : 'Your booking was not saved. Your answers are still here, so please try again.',
     }, { status: 500 });
   }
 }
-

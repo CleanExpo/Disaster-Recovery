@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
@@ -9,7 +9,10 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
+import { takePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
+import { words } from '@/lib/validation/send-form';
 
 function LoginForm() {
   const router = useRouter();
@@ -27,6 +30,11 @@ function LoginForm() {
   const [showRegisteredBanner, setShowRegisteredBanner] = useState(
     searchParams.get('registered') === 'true',
   );
+  const [showResetBanner, setShowResetBanner] = useState(false);
+  // The address alone proves nothing: it can be kept, shared or refreshed.
+  useEffect(() => {
+    if (takePasswordChangedNotice()) setShowResetBanner(true);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,14 +52,12 @@ function LoginForm() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        setError(data?.error || 'Invalid email or password');
+        setError(words(data?.error, 'We could not sign you in. Please try again.'));
         return;
       }
 
       const redirectTo =
-        callbackUrl && callbackUrl.startsWith('/')
-          ? callbackUrl
-          : data?.redirectTo || '/account';
+        callbackUrl && callbackUrl.startsWith('/') ? callbackUrl : data?.redirectTo || '/account';
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -69,7 +75,10 @@ function LoginForm() {
         <>
           <p>
             Don&apos;t have an account?{' '}
-            <Link href="/signup" className="font-semibold text-[var(--ag-primary-blue)] hover:underline">
+            <Link
+              href="/signup"
+              className="font-semibold text-[var(--ag-primary-blue)] hover:underline"
+            >
               Sign up
             </Link>
           </p>
@@ -121,6 +130,25 @@ function LoginForm() {
           <button
             type="button"
             onClick={() => setShowRegisteredBanner(false)}
+            aria-label="Dismiss"
+            className="min-h-[44px] min-w-[44px] shrink-0 rounded"
+          >
+            <X className="mx-auto h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {showResetBanner && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-4 flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="flex-1">Password updated. Please sign in with your new password.</span>
+          <button
+            type="button"
+            onClick={() => setShowResetBanner(false)}
             aria-label="Dismiss"
             className="min-h-[44px] min-w-[44px] shrink-0 rounded"
           >
@@ -181,7 +209,7 @@ function LoginForm() {
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
             {error}
           </p>
         )}
