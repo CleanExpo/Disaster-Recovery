@@ -2,7 +2,7 @@
   "format": 2,
   "product": "Disaster Recovery",
   "environment": "local",
-  "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+  "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
   "deployment_source": "not a deployment: local production build of this commit on the MacBook, with a throwaway Postgres 16 and a stand-in for the email provider",
   "verifiers": [
     "claude",
@@ -19,18 +19,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-desktop-happy.jpg"
           ],
-          "note": "The desktop picture shows the full claim number below two headers, and the double press test found one claim with all answers and matching emails for the customer and desk."
+          "note": "The claim number is clear below the repeated header, and the test checked one claim after two presses, all saved answers and both emails."
         }
       }
     },
@@ -44,18 +44,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-tablet-happy.jpg"
           ],
-          "note": "The tablet picture shows the confirmation and claim number despite the repeated header, and the test checked one claim after two presses, all answers and both emails."
+          "note": "The tablet shows the full claim number, and the test matched every answer and both emails to the single claim saved after a double press."
         }
       }
     },
@@ -69,18 +69,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-phone-happy.jpg"
           ],
-          "note": "The phone picture fits the confirmation and claim number below both headers, and the test verified one claim after two presses, all answers and both emails."
+          "note": "Both headers fit above the readable claim number, and the test verified one claim after two presses, every stored answer and both emails."
         }
       }
     },
@@ -94,18 +94,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-desktop-invalid.jpg"
           ],
-          "note": "The warning gives a valid example above the retained 12, and the test checked every first step answer and found no claim."
+          "note": "The first step shows 12 and a clear example number, and the test checked every answer was kept and no claim was saved."
         }
       }
     },
@@ -119,18 +119,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-tablet-invalid.jpg"
           ],
-          "note": "The tablet shows 12 and a clear phone warning on step one, and the test found all answers intact and no saved claim."
+          "note": "The warning and the entry 12 are visible together, and the test checked all first-step answers and found no saved claim."
         }
       }
     },
@@ -144,18 +144,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-phone-invalid.jpg"
           ],
-          "note": "The phone warning wraps clearly over two lines, and the test checked that 12 and all other answers remained with no claim stored."
+          "note": "The full warning fits on two lines, and the test checked that 12 and every other answer remained further down with no claim saved."
         }
       }
     },
@@ -169,18 +169,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-desktop-unexpected.jpg"
           ],
-          "note": "The desktop picture shows the retry confirmation and claim number, and the test checked the visible outage warning, no initial save, all retained answers and one saved claim on retry."
+          "note": "The picture shows the successful retry and claim number, and the test checked the earlier warning, no initial save, all retained answers and one complete claim afterwards."
         }
       }
     },
@@ -194,18 +194,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-tablet-unexpected.jpg"
           ],
-          "note": "The tablet shows only the successful retry, and the test checked the unsaved claim warning, every answer across the steps and the change from zero claims to one."
+          "note": "The picture shows the successful retry and claim number, and the test checked the earlier warning, no initial save, all retained answers and one complete claim afterwards."
         }
       }
     },
@@ -219,18 +219,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J1-homeowner-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J1-homeowner-phone-unexpected.jpg"
           ],
-          "note": "The phone picture shows the retry result and full claim number, and the test verified the earlier warning, no initial claim, all retained answers and one complete claim on retry."
+          "note": "The picture shows the successful retry and claim number, and the test checked the earlier warning, no initial save, all retained answers and one complete claim afterwards."
         }
       }
     },
@@ -252,18 +252,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-desktop-happy.jpg"
           ],
-          "note": "The desktop shows the claim number and only Claim received highlighted at 13%, and the test matched the details and checked all eight stages and the absence of an assigned contractor."
+          "note": "Only Claim received is highlighted at 13%, and the test checked the claim details, the status of all eight stages and the absence of an assigned contractor."
         }
       }
     },
@@ -277,18 +277,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-tablet-happy.jpg"
           ],
-          "note": "The tablet shows the submitted claim at 13%, and the test matched its details and verified that only receipt was complete across all eight stages."
+          "note": "The tablet shows the submitted claim with only receipt highlighted, and the test checked the details and all eight stages including those below the screen."
         }
       }
     },
@@ -302,18 +302,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-phone-happy.jpg"
           ],
-          "note": "The phone shows the claim number, submitted status and 13% progress, and the test matched the details and checked that only receipt was complete across all eight stages."
+          "note": "The phone shows the claim number and 13% progress, and the test matched the details and confirmed only receipt was complete across all eight stages."
         }
       }
     },
@@ -327,18 +327,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-desktop-invalid.jpg"
           ],
-          "note": "The picture explains where to check the missing claim number, and the test followed the visible Lodge a claim link to the claim form."
+          "note": "The screen explains where to check the missing claim number, and the test followed the visible Lodge a claim link to a working form."
         }
       }
     },
@@ -352,18 +352,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-tablet-invalid.jpg"
           ],
-          "note": "The picture explains where to check the missing claim number, and the test followed the visible Lodge a claim link to the claim form."
+          "note": "The screen explains where to check the missing claim number, and the test followed the visible Lodge a claim link to a working form."
         }
       }
     },
@@ -377,18 +377,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-phone-invalid.jpg"
           ],
-          "note": "The picture explains where to check the missing claim number, and the test followed the visible Lodge a claim link to the claim form."
+          "note": "The screen explains where to check the missing claim number, and the test followed the visible Lodge a claim link to a working form."
         }
       }
     },
@@ -402,18 +402,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-desktop-unexpected.jpg"
           ],
-          "note": "The picture shows the connection warning and Try again button, and the test interrupted the first request and verified that retry restored the same claim and progress."
+          "note": "The picture shows the connection error and Try again button, and the test interrupted the first request and checked that retrying loaded the same stored claim."
         }
       }
     },
@@ -427,18 +427,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-tablet-unexpected.jpg"
           ],
-          "note": "The picture shows the connection warning and Try again button, and the test interrupted the first request and verified that retry restored the same claim and progress."
+          "note": "The picture shows the connection error and Try again button, and the test interrupted the first request and checked that retrying loaded the same stored claim."
         }
       }
     },
@@ -452,18 +452,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-phone-unexpected.jpg"
           ],
-          "note": "The picture shows the connection warning and Try again button, and the test interrupted the first request and verified that retry restored the same claim and progress."
+          "note": "The picture shows the connection error and Try again button, and the test interrupted the first request and checked that retrying loaded the same stored claim."
         }
       }
     },
@@ -477,18 +477,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-desktop-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-desktop-persistence.jpg"
           ],
-          "note": "The desktop picture shows the refreshed claim at 13%, and the test matched the number, details and progress to the original phone visit and the single saved claim."
+          "note": "The desktop shows the refreshed claim at 13%, and the test matched its number, details and progress to the phone visit and checked the saved record."
         }
       }
     },
@@ -502,18 +502,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-tablet-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-tablet-persistence.jpg"
           ],
-          "note": "The tablet shows the refreshed claim as submitted, and the test matched its number, answers and progress to the phone visit and checked the single stored record."
+          "note": "The tablet shows the refreshed claim at 13%, and the test checked the same claim on a separate phone, before and after reload on the tablet and in storage."
         }
       }
     },
@@ -527,18 +527,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J2-homeowner-phone-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J2-homeowner-phone-persistence.jpg"
           ],
-          "note": "The phone shows the refreshed claim at 13%, and the test checked the same number, details and progress on desktop and phone before confirming one stored claim."
+          "note": "The phone shows the refreshed claim at 13%, and the test matched its number, details and progress to the desktop visit and checked the saved record."
         }
       }
     },
@@ -552,18 +552,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-desktop-happy.jpg"
           ],
-          "note": "The picture confirms receipt, and the double press test found one enquiry with the exact two lines, contact details, service and urgency plus a matching visitor email."
+          "note": "The receipt is easy to read, and the test checked that two presses saved one enquiry with the original line break, service and urgency and sent the visitor a matching email."
         }
       }
     },
@@ -577,18 +577,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-tablet-happy.jpg"
           ],
-          "note": "The picture confirms receipt, and the double press test found one enquiry with the exact two lines, contact details, service and urgency plus a matching visitor email."
+          "note": "The receipt is easy to read, and the test checked that two presses saved one enquiry with the original line break, service and urgency and sent the visitor a matching email."
         }
       }
     },
@@ -602,18 +602,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-phone-happy.jpg"
           ],
-          "note": "The picture confirms receipt, and the double press test found one enquiry with the exact two lines, contact details, service and urgency plus a matching visitor email."
+          "note": "The receipt is easy to read, and the test checked that two presses saved one enquiry with the original line break, service and urgency and sent the visitor a matching email."
         }
       }
     },
@@ -627,18 +627,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-desktop-invalid.jpg"
           ],
-          "note": "The desktop shows 12 and a readable phone correction with an example, and the test confirmed refusal and found no enquiry."
+          "note": "The warning gives a valid example above the entry 12, and the test checked that the form refused it and saved no enquiry."
         }
       }
     },
@@ -652,18 +652,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-tablet-invalid.jpg"
           ],
-          "note": "The tablet shows the invalid 12 and the full phone warning above it, and the test verified that no enquiry was stored."
+          "note": "The tablet shows both 12 and the full correction message, and the test found no enquiry after the refusal."
         }
       }
     },
@@ -677,18 +677,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-phone-invalid.jpg"
           ],
-          "note": "The phone picture shows 12 and the complete two-line correction, and the test checked that the refusal left no enquiry."
+          "note": "The example number wraps clearly above the field containing 12, and the test confirmed refusal with no enquiry saved."
         }
       }
     },
@@ -702,18 +702,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-desktop-unexpected.jpg"
           ],
-          "note": "The picture shows only the successful retry, and the test checked the earlier warning, zero initial saves, all retained fields and Quote Only before finding one matching enquiry and email."
+          "note": "The picture shows the receipt after retry, and the test checked the earlier warning, no initial save, all retained fields including Quote Only and one matching enquiry afterwards."
         }
       }
     },
@@ -727,18 +727,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-tablet-unexpected.jpg"
           ],
-          "note": "The picture shows only the successful retry, and the test checked the earlier warning, zero initial saves, all retained fields and Quote Only before finding one matching enquiry and email."
+          "note": "The picture shows the receipt after retry, and the test checked the earlier warning, no initial save, all retained fields including Quote Only and one matching enquiry afterwards."
         }
       }
     },
@@ -752,18 +752,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J3-visitor-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J3-visitor-phone-unexpected.jpg"
           ],
-          "note": "The picture shows only the successful retry, and the test checked the earlier warning, zero initial saves, all retained fields and Quote Only before finding one matching enquiry and email."
+          "note": "The picture shows the receipt after retry, and the test checked the earlier warning, no initial save, all retained fields including Quote Only and one matching enquiry afterwards."
         }
       }
     },
@@ -785,18 +785,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-desktop-happy.jpg"
           ],
-          "note": "The picture says the requested 14:00 local time is unconfirmed, and the double press test matched one pending booking to the reference, time, estimate range and other choices."
+          "note": "The receipt says the requested 14:00 time is still unconfirmed, and the test checked that two presses saved one pending booking with the chosen details, local time, estimate range and matching reference."
         }
       }
     },
@@ -810,18 +810,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-tablet-happy.jpg"
           ],
-          "note": "The picture says the requested 14:00 local time is unconfirmed, and the double press test matched one pending booking to the reference, time, estimate range and other choices."
+          "note": "The receipt says the requested 14:00 time is still unconfirmed, and the test checked that two presses saved one pending booking with the chosen details, local time, estimate range and matching reference."
         }
       }
     },
@@ -835,18 +835,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-phone-happy.jpg"
           ],
-          "note": "The picture says the requested 14:00 local time is unconfirmed, and the double press test matched one pending booking to the reference, time, estimate range and other choices."
+          "note": "The receipt says the requested 14:00 time is still unconfirmed, and the test checked that two presses saved one pending booking with the chosen details, local time, estimate range and matching reference."
         }
       }
     },
@@ -860,18 +860,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-desktop-invalid.jpg"
           ],
-          "note": "The picture shows a clear phone correction on step four, and the test entered 12 on the previous step and verified refusal with no booking saved."
+          "note": "The fourth step clearly explains how to correct the phone number from the previous step, and the test checked that 12 was refused with no booking saved."
         }
       }
     },
@@ -885,18 +885,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-tablet-invalid.jpg"
           ],
-          "note": "The tablet shows the full phone warning above the final form, and the test checked that entering 12 led to refusal and no booking."
+          "note": "The tablet shows the full phone warning on step four, and the test checked that entering 12 on step three led to refusal and no booking."
         }
       }
     },
@@ -910,18 +910,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-phone-invalid.jpg"
           ],
-          "note": "The fourth step icon wraps onto another line but the phone correction is fully readable, and the test confirmed that 12 produced no booking."
+          "note": "The step icons wrap but the phone warning and example remain readable, and the test checked that 12 was refused with no booking saved."
         }
       }
     },
@@ -935,18 +935,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-desktop-unexpected.jpg"
           ],
-          "note": "The picture shows only the retry receipt with the time still unconfirmed, and the test checked the earlier warning, no initial booking, retained choices on all four steps and one matching booking on retry."
+          "note": "The picture shows the unconfirmed booking request after retry, and the test checked the outage warning, no initial save, the choices on all four steps and one matching pending booking afterwards."
         }
       }
     },
@@ -960,18 +960,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-tablet-unexpected.jpg"
           ],
-          "note": "The picture shows only the retry receipt with the time still unconfirmed, and the test checked the earlier warning, no initial booking, retained choices on all four steps and one matching booking on retry."
+          "note": "The picture shows the unconfirmed booking request after retry, and the test checked the outage warning, no initial save, the choices on all four steps and one matching pending booking afterwards."
         }
       }
     },
@@ -985,18 +985,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J4-visitor-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J4-visitor-phone-unexpected.jpg"
           ],
-          "note": "The picture shows only the retry receipt with the time still unconfirmed, and the test checked the earlier warning, no initial booking, retained choices on all four steps and one matching booking on retry."
+          "note": "The picture shows the unconfirmed booking request after retry, and the test checked the outage warning, no initial save, the choices on all four steps and one matching pending booking afterwards."
         }
       }
     },
@@ -1018,18 +1018,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-desktop-happy.jpg"
           ],
-          "note": "The desktop shows the matching profile, and the test checked that two presses created one account, the emailed link verified it and sign-in opened that account."
+          "note": "The signed-in profile is visible, and the test checked that two presses created one account, the emailed link verified it and sign-in opened /account."
         }
       }
     },
@@ -1043,18 +1043,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-tablet-happy.jpg"
           ],
-          "note": "The tablet shows the matching name and email, and the test verified one account after two presses, email confirmation through the link and successful sign-in."
+          "note": "The tablet shows the account and matching profile, and the test checked one account after two presses, verification through the email and successful sign-in."
         }
       }
     },
@@ -1068,18 +1068,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-phone-happy.jpg"
           ],
-          "note": "The phone shows Morgan Lake and Your account, and the test checked one account after two presses, the emailed verification link and the full profile after sign-in."
+          "note": "The phone shows the account heading and name, and the test checked one account after two presses, email verification and the full profile after sign-in."
         }
       }
     },
@@ -1093,18 +1093,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-desktop-invalid.jpg"
           ],
-          "note": "The picture shows the wrong password refusal, and the test also checked the visible signup mismatch warning, no account creation with mismatched passwords and redirection to sign-in when signed out."
+          "note": "The picture shows the wrong-password refusal, and the test also checked a visible password mismatch warning, no account from that attempt and a redirect to sign-in when signed out."
         }
       }
     },
@@ -1118,18 +1118,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-tablet-invalid.jpg"
           ],
-          "note": "The picture shows the wrong password refusal, and the test also checked the visible signup mismatch warning, no account creation with mismatched passwords and redirection to sign-in when signed out."
+          "note": "The picture shows the wrong-password refusal, and the test also checked a visible password mismatch warning, no account from that attempt and a redirect to sign-in when signed out."
         }
       }
     },
@@ -1143,18 +1143,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-phone-invalid.jpg"
           ],
-          "note": "The picture shows the wrong password refusal, and the test also checked the visible signup mismatch warning, no account creation with mismatched passwords and redirection to sign-in when signed out."
+          "note": "The picture shows the wrong-password refusal, and the test also checked a visible password mismatch warning, no account from that attempt and a redirect to sign-in when signed out."
         }
       }
     },
@@ -1168,18 +1168,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-desktop-unexpected.jpg"
           ],
-          "note": "The picture shows the signup warning and retry advice, and the test verified no initial account, the full retained name and email and one account with a verification email on retry."
+          "note": "The picture shows the retry advice and name, and the test checked the full email and name remained, no account was saved initially and retrying created one account with a verification email."
         }
       }
     },
@@ -1193,18 +1193,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-tablet-unexpected.jpg"
           ],
-          "note": "The picture shows the signup warning and retry advice, and the test verified no initial account, the full retained name and email and one account with a verification email on retry."
+          "note": "The picture shows the retry advice and name, and the test checked the full email and name remained, no account was saved initially and retrying created one account with a verification email."
         }
       }
     },
@@ -1218,18 +1218,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-phone-unexpected.jpg"
           ],
-          "note": "The picture shows the signup warning and retry advice, and the test verified no initial account, the full retained name and email and one account with a verification email on retry."
+          "note": "The picture shows the retry advice and name, and the test checked the full email and name remained, no account was saved initially and retrying created one account with a verification email."
         }
       }
     },
@@ -1243,18 +1243,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-desktop-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-desktop-persistence.jpg"
           ],
-          "note": "The desktop picture shows the returned profile, and the test checked sign-out, redirection to login and the same profile and user ID after signing back in."
+          "note": "The profile is visible after signing back in, and the test checked the signed-out redirect and matched the profile and stored user ID across both sign-ins."
         }
       }
     },
@@ -1268,18 +1268,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-tablet-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-tablet-persistence.jpg"
           ],
-          "note": "The tablet shows the profile after signing back in, and the test checked that sign-out blocked access and the same credentials reopened the original account."
+          "note": "The tablet shows the returning customer’s profile, and the test checked that signing out blocked access until the same details reopened the same account."
         }
       }
     },
@@ -1293,18 +1293,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J5-homeowner-phone-persistence.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J5-homeowner-phone-persistence.jpg"
           ],
-          "note": "The phone shows Morgan Lake signed back in, and the test verified the signed-out redirect and matched the full profile and user ID across both sign-ins."
+          "note": "The phone shows the returning customer’s name, and the test checked the signed-out redirect and matched the full profile and stored user ID across both sign-ins."
         }
       }
     },
@@ -1318,18 +1318,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-desktop-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-desktop-happy.jpg"
           ],
-          "note": "The picture shows the refusal on second use, and the test verified that the emailed link changed the password once, the old password failed and the new one opened the same account."
+          "note": "The picture shows the refusal when the emailed link was reused, and the test verified the first reset worked, the old password failed and the new one opened the same account."
         }
       }
     },
@@ -1343,18 +1343,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-tablet-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-tablet-happy.jpg"
           ],
-          "note": "The picture shows the refusal on second use, and the test verified that the emailed link changed the password once, the old password failed and the new one opened the same account."
+          "note": "The picture shows the refusal when the emailed link was reused, and the test verified the first reset worked, the old password failed and the new one opened the same account."
         }
       }
     },
@@ -1368,18 +1368,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-phone-happy.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-phone-happy.jpg"
           ],
-          "note": "The picture shows the refusal on second use, and the test verified that the emailed link changed the password once, the old password failed and the new one opened the same account."
+          "note": "The picture shows the refusal when the emailed link was reused, and the test verified the first reset worked, the old password failed and the new one opened the same account."
         }
       }
     },
@@ -1393,18 +1393,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-desktop-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-desktop-invalid.jpg"
           ],
-          "note": "The picture clearly refuses the invented link and offers a new one, and the test matched both notices and found mail only for the known address during the ten-second check."
+          "note": "The picture shows the made-up link was refused and offers a replacement, and the test matched both reset notices and checked for ten seconds that the unknown address received no email."
         }
       }
     },
@@ -1418,18 +1418,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-tablet-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-tablet-invalid.jpg"
           ],
-          "note": "The picture clearly refuses the invented link and offers a new one, and the test matched both notices and found mail only for the known address during the ten-second check."
+          "note": "The picture shows the made-up link was refused and offers a replacement, and the test matched both reset notices and checked for ten seconds that the unknown address received no email."
         }
       }
     },
@@ -1443,18 +1443,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-phone-invalid.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-phone-invalid.jpg"
           ],
-          "note": "The picture clearly refuses the invented link and offers a new one, and the test matched both notices and found mail only for the known address during the ten-second check."
+          "note": "The picture shows the made-up link was refused and offers a replacement, and the test matched both reset notices and checked for ten seconds that the unknown address received no email."
         }
       }
     },
@@ -1468,18 +1468,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-desktop-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-desktop-unexpected.jpg"
           ],
-          "note": "The picture says the reset link could not be sent and advises trying later, and the outage test found no success message or reset email."
+          "note": "The full warning says the reset link could not be sent, and the test checked that the outage produced no success message and no reset email."
         }
       }
     },
@@ -1493,18 +1493,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-tablet-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-tablet-unexpected.jpg"
           ],
-          "note": "The picture says the reset link could not be sent and advises trying later, and the outage test found no success message or reset email."
+          "note": "The full warning says the reset link could not be sent, and the test checked that the outage produced no success message and no reset email."
         }
       }
     },
@@ -1518,18 +1518,18 @@
       "runs": {
         "claude": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/claude/J6-homeowner-phone-unexpected.jpg"
           ]
         },
         "codex": {
           "result": "PASS",
-          "commit": "12b8b2336eebac889dda58a6e3d21fa203c4a729",
+          "commit": "4b0a3fa7ceb3ed6d7e28b550acc89b629d8d0434",
           "evidence": [
             "evidence/codex/J6-homeowner-phone-unexpected.jpg"
           ],
-          "note": "The picture says the reset link could not be sent and advises trying later, and the outage test found no success message or reset email."
+          "note": "The full warning says the reset link could not be sent, and the test checked that the outage produced no success message and no reset email."
         }
       }
     },

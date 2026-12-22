@@ -27,10 +27,10 @@ NOT PROVEN
 
 60 of 60 cells passed by both auditors, from 0. The remaining problem is that this was a local run. The cells were walked on
 the application code of
-`12b8b233`, just before it was committed; only two test time limits were added in between. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
+`4b0a3fa7`, just before it was committed; after that only test files changed. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
 was right each time (`disagreements.md`).
 
-Other checks on `12b8b233`: type-check and lint clean, unit tests 1,269 passed and 2 skipped, and 120 browser checks passed
+Other checks on 9c6a69ee (the same application code, three more tests): type-check and lint clean, unit tests 1,335 passed and 2 skipped, and 120 browser checks passed
 (Claude's journeys, plus the words on ten pages measured for readability, at three sizes).
 
 What was real in this run: the production build, a real Postgres 16, the real API and a real browser at three sizes. What was
@@ -68,7 +68,7 @@ Kind table (repeated-finding rule):
 | Text no one can read | Pages in `app/` now get the styles they ask for (the settings did not scan that folder). No shared sheet may colour a box or a blurred panel: `readable-text.test.ts`. Every journey, and every word on ten pages, is also measured in the browser. |
 | An answer accepted on the page that the server will refuse | One version of a claim is checked with the server's own schema before it is sent, saved or cleared. Box lengths come from the same schema. |
 | One claim living in two places | A claim the server refused stays in the queue, and only there, until the person removes it. The page shows why it was refused and the answers, to give again in a new claim. Opening it in the form was tried first and taken out: the two copies could disagree. |
-| The page says more than it knows about a saved claim | The waiting screen reads the queue itself each time. Only a claim number from the server shows "submitted", and a claim that has left with no answer heard is only called "no longer waiting on this device". Each attempt is recorded before it is sent, so a claim that was tried is never called unsent. |
+| The page says more than it knows about a saved claim | The waiting screen reads the queue itself each time. Only a claim number from the server shows "submitted", and a claim that has left with no answer heard is only called "no longer waiting on this device". Each attempt is recorded before it is sent, so a claim that was tried is never called unsent. The queue also counts the sends that got a definite no: a claim refused after a lost reply is not called refused for good, and the page asks the person to call before making another. |
 | Two tabs changing the same saved claim | A browser that cannot keep two tabs in order does not save claims to send later. It keeps the answers on the page, says the claim was not sent and gives the phone number. |
 | A clock guessed from the state alone | One function gives the clock from state and postcode, and a test holds it to every zone the IANA database lists for Australia, its territories and New Zealand. Where a postcode has more than one, the page asks. |
 | One person's claim shown to the next person on the same device | A refused claim shows no details until the email address on it is given. A phone number is not enough: an Australian and a New Zealand number can have the same digits. |
