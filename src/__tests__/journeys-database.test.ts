@@ -39,7 +39,14 @@ it('refuses a database that holds tables and is not marked as the throwaway one,
 it('marks an empty database, and takes one it marked before', async () => {
   const empty = database(false, 0);
   await throwaway(empty);
-  expect(changes(empty)).toEqual(['CREATE SCHEMA journey']);
+  expect(changes(empty)).toEqual([
+    'CREATE SCHEMA journey',
+    expect.stringMatching(/^COMMENT ON SCHEMA journey IS 'Disaster Recovery journeys/),
+  ]);
+  // A schema that only has the name is somebody else's: the comment is asked for too.
+  expect(empty.query.mock.calls[0][0]).toMatch(
+    /obj_description\(oid, 'pg_namespace'\) = 'Disaster/,
+  );
   const known = database(true, 30);
   await throwaway(known);
   expect(changes(known)).toEqual([]);

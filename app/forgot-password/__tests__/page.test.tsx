@@ -1,7 +1,6 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 
 const push = vi.hoisted(() => vi.fn());
 vi.mock('next/navigation', () => ({
@@ -15,7 +14,6 @@ const { default: Page } = await import('../page');
 
 afterEach(() => {
   cleanup();
-  forget('forgot-password sam@example.test');
   push.mockReset();
   vi.unstubAllGlobals();
 });
@@ -49,7 +47,7 @@ it.each([
   [500, { success: false, error: 'We could not send the reset link. Please try again later.' }],
 ])('a %s from our own server is told as it is', async (status, reply) => {
   send(async () => Response.json(reply, { status }));
-  expect(await screen.findByText(reply.error)).toBeVisible();
+  expect(await screen.findByRole('alert')).toHaveTextContent(reply.error);
 });
 
 it('says instructions were sent only when the server says so', async () => {
@@ -57,26 +55,11 @@ it('says instructions were sent only when the server says so', async () => {
   expect(await screen.findByRole('status')).toHaveTextContent('Instructions have been sent.');
 });
 
-it('after a lost reply, a refusal keeps the advice for that address, and not for another one', async () => {
-  const replies = [
-    new Response('{"succ'),
-    ...[1, 2].map(() =>
-      Response.json(
-        { success: false, error: 'We could not send the reset link.' },
-        { status: 500 },
-      ),
-    ),
-  ];
-  const form = send(async () => replies.shift()!, 'lost@example.test').querySelector('form')!;
-  await screen.findByRole('alert');
-  fireEvent.submit(form);
-  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
-    /check your inbox and junk folder/,
+it('a refusal says what an earlier try without an answer may have done', async () => {
+  send(async () =>
+    Response.json({ success: false, error: 'We could not send the reset link.' }, { status: 500 }),
   );
-  expect(screen.queryByText('We could not send the reset link.')).toBeNull();
-  fireEvent.change(form.querySelector('input[type=email]')!, {
-    target: { value: 'other@example.test' },
-  });
-  fireEvent.submit(form);
-  expect(await screen.findByText('We could not send the reset link.')).toBeVisible();
+  expect(await screen.findByText(/We could not send the reset link/)).toHaveTextContent(
+    /earlier try got no answer.*inbox and junk folder/,
+  );
 });

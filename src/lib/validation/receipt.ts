@@ -40,3 +40,7 @@ export function mayBeSaved(error: unknown): boolean {
 /** What a form says when it cannot know: the record may be saved, and sending it again may save a second one. */
 export const unconfirmed = (what: 'claim' | 'request' | 'booking') =>
   `We couldn\u2019t check that your ${what} reached us. Your answers are still here. Before you send it again, please call 1300 309 361.`;
+
+/** What goes with every definite no: it answers one try, and nobody here can know whether there was an earlier one. */
+export const earlierTry = (next: 'send it again' | 'make another claim') =>
+  `If an earlier try got no answer, it may have reached us, so please call 1300 309 361 before you ${next}.`;

@@ -2,7 +2,6 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 import ScheduleClient from '../ScheduleClient';
 
 vi.mock('@/lib/language-context', () => ({
@@ -11,7 +10,6 @@ vi.mock('@/lib/language-context', () => ({
 
 afterEach(() => {
   cleanup();
-  forget('booking');
   vi.unstubAllGlobals();
 });
 
@@ -71,43 +69,13 @@ it('says a booking was not sent when the server refused it', async () => {
   expect(await screen.findByText(/Your booking was not sent/)).toBeVisible();
 });
 
-it('after a lost reply, a refusal does not make the page call the booking unsent', async () => {
-  const send = vi
-    .fn<() => Promise<Response>>()
-    .mockResolvedValueOnce(new Response('{"succ', { status: 201 }))
-    .mockResolvedValueOnce(
+it('a refusal still says that an earlier try may have reached us', async () => {
+  await request(
+    vi.fn(async () =>
       Response.json({ success: false, message: 'Your booking was not sent.' }, { status: 400 }),
-    );
-  await request(send);
-  await screen.findByText(/check that your booking reached us/);
-  fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
-  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent('1300 309 361');
-  expect(screen.queryByText(/not sent|not saved/i)).toBeNull();
-});
-
-it.each([
-  [
-    'someone else',
-    { email: 'kim@example.test', phone: '0400 000 009' },
-    /Your booking was not sent/,
-  ],
-  [
-    'the same person, corrected',
-    { email: 'sam2@example.test', phone: '0400-000-000' },
-    /last try was not accepted/,
-  ],
-])('after a lost reply, a refused booking for %s', async (_, details, said) => {
-  const container = await request(
-    vi
-      .fn<() => Promise<Response>>()
-      .mockResolvedValueOnce(new Response('{"succ', { status: 201 }))
-      .mockResolvedValueOnce(new Response(null, { status: 429 })),
+    ),
   );
-  await screen.findByText(/check that your booking reached us/);
-  fireEvent.click(screen.getByRole('button', { name: /Previous/ }));
-  for (const [name, value] of Object.entries(details))
-    fireEvent.change(container.querySelector('[name="' + name + '"]')!, { target: { value } });
-  fireEvent.click(screen.getByRole('button', { name: /Next/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
-  expect(await screen.findByText(said)).toBeVisible();
+  expect(await screen.findByText(/Your booking was not sent/)).toHaveTextContent(
+    /earlier try got no answer, it may have reached us.*1300 309 361/,
+  );
 });

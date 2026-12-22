@@ -10,6 +10,7 @@ import {
 } from '@/components/auth/AuthPageChrome';
 import { sendForm, words } from '@/lib/validation/send-form';
 
+const EARLIER = 'If an earlier try got no answer, please check your inbox and junk folder first.';
 const UNCONFIRMED =
   'We could not confirm your request. Please check your inbox and junk folder before you try again.';
 
@@ -28,11 +29,11 @@ export default function ForgotPasswordPage() {
     setDevHint('');
     try {
       const sent = await sendForm(
-        `forgot-password ${email.trim().toLowerCase()}`,
         '/api/auth/forgot-password',
         { email },
         {
           unknown: UNCONFIRMED,
+          earlier: EARLIER,
           refused: 'We could not send the reset link. Please try again.',
           from: 'error',
         },

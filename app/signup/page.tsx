@@ -12,6 +12,8 @@ import {
 } from '@/components/auth/AuthPageChrome';
 import { sendForm } from '@/lib/validation/send-form';
 
+const EARLIER =
+  'If an earlier try got no answer, your account may be there already, so please try to sign in first.';
 const UNCONFIRMED =
   'We could not tell whether your account was created. Please try to sign in, or try again in a moment.';
 
@@ -45,10 +47,14 @@ function SignupForm() {
     try {
       const { name, email, password } = formData;
       const sent = await sendForm(
-        `signup ${email.trim().toLowerCase()}`,
         '/api/auth/signup',
         { name, email, password },
-        { unknown: UNCONFIRMED, refused: 'We could not create your account.', from: 'error' },
+        {
+          unknown: UNCONFIRMED,
+          earlier: EARLIER,
+          refused: 'We could not create your account.',
+          from: 'error',
+        },
       );
       if (sent.saved) router.push('/login?registered=true');
       else setError(sent.message);

@@ -56,8 +56,8 @@ import {
   whereIsClaim,
   type ClaimPlace,
 } from '@/lib/offline-queue';
-import { unconfirmed } from '@/lib/validation/receipt';
-import { forget, mayBeWithUs, sendForm } from '@/lib/validation/send-form';
+import { earlierTry, unconfirmed } from '@/lib/validation/receipt';
+import { sendForm } from '@/lib/validation/send-form';
 import { bringIntoView } from '@/lib/bring-into-view';
 import { maxLengthOf } from '@/lib/validation/limits';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
@@ -250,16 +250,16 @@ const EMPTY_CLAIM = {
 /** Each box stops where the server's own rule does. */
 const most = (field: keyof typeof EMPTY_CLAIM) => maxLengthOf(claimSubmitSchema, field);
 
-const NOT_SENT = 'Your claim was not sent. Your answers are still here, so please try again.';
+const NOT_SENT =
+  'Your claim was not sent this time. Your answers are still here, so please try again.';
 const CANNOT_KEEP = 'This browser can\u2019t keep your claim to send it later.';
-const NOT_KEPT = `${NOT_SENT} ${CANNOT_KEEP} If it\u2019s urgent, call 1300 309 361.`;
+const NOT_KEPT = `${NOT_SENT} ${CANNOT_KEEP} If it\u2019s urgent, call 1300 309 361. ${earlierTry('send it again')}`;
 
 /** What is known of a claim saved here to be sent later, from where the queue has it. */
 const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
   waiting: {
     title: 'Claim saved on this device',
-    message:
-      'Your claim has not been sent yet. Your claim is saved on this device, and we\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361.',
+    message: `Your claim is saved on this device and has not been sent yet. We\u2019ll send it automatically as soon as you\u2019re back online. Keep this app installed until then. If it\u2019s urgent, call 1300 309 361. ${earlierTry('make another claim')}`,
   },
   tried: {
     title: 'Claim saved on this device',
@@ -268,8 +268,7 @@ const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
   },
   refused: {
     title: 'Claim not accepted',
-    message:
-      'Your claim was not accepted, so please start a new one with the answer below corrected. Your answers are saved on this device. If it\u2019s urgent, call 1300 309 361.',
+    message: `Your claim was not accepted, so please start a new one with the answer below corrected. Your answers are saved on this device. ${earlierTry('make another claim')}`,
   },
   'refused-unsure': {
     title: 'Please call us about your claim',
@@ -287,12 +286,6 @@ const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
       'We couldn\u2019t check whether your claim is still waiting on this device. Please reload the page, or call 1300 309 361 before you make another claim.',
   },
 };
-
-/** Whose claim it is, for the memory of earlier tries. */
-const whoOf = (answers: { email?: unknown; phone?: unknown }) => [
-  String(answers.email ?? ''),
-  String(answers.phone ?? ''),
-];
 
 function OnlineClaimPageOriginal() {
   const searchParams = useSearchParams();
@@ -408,7 +401,6 @@ function OnlineClaimPageOriginal() {
   const [slot, setSlotState] = useState<DraftSlot>('checking');
   const slotRef = useRef<DraftSlot>('checking');
   const offeredDraftRef = useRef<ClaimDraft | null>(null);
-  const [offeredUnsure, setOfferedUnsure] = useState(false);
   const [offeredSavedAt, setOfferedSavedAt] = useState<number | null>(null);
   // "Start a new claim" removes the saved claim first; the form opens only once
   // that removal has committed, so the page never says it is gone when it is not.
@@ -468,7 +460,6 @@ function OnlineClaimPageOriginal() {
     (draft: ClaimDraft) => {
       offeredDraftRef.current = draft;
       setOfferedSavedAt(draft.savedAt);
-      setOfferedUnsure(mayBeWithUs('claim', whoOf(draft.formData)));
       setSlot('offered');
     },
     [setSlot],
@@ -678,7 +669,6 @@ function OnlineClaimPageOriginal() {
     setClearing('idle');
     offeredDraftRef.current = null;
     setOfferedSavedAt(null);
-    if (offered) forget('claim', whoOf(offered.formData));
     // The removal committed with the slot empty.
     takeOwnership(null);
   };
@@ -795,18 +785,16 @@ function OnlineClaimPageOriginal() {
     if (isOfflineQueueEnabled()) {
       const online = await bridgeIsOnline();
       if (!online) {
-        const triedBefore = mayBeWithUs('claim', whoOf(formData));
-        const enq = await enqueueClaim(claim, { triedBefore });
+        const enq = await enqueueClaim(claim);
         sending.current = false;
         setSubmitting(false);
         if (enq.ok) {
-          forget('claim', whoOf(formData)); // The queue has the doubt now.
           closeSlot();
-          setPlace(triedBefore ? 'tried' : 'waiting'); // Until the queue is read.
+          setPlace('waiting'); // Until the queue is read.
           setWaitingFor(enq.id);
         } else {
           // Nothing was tried now, so that much is known. A post from here could be saved and its answer lost.
-          setSubmissionError(triedBefore ? `${CANNOT_KEEP} ${unconfirmed('claim')}` : NOT_KEPT);
+          setSubmissionError(NOT_KEPT);
         }
         return;
       }
@@ -814,10 +802,10 @@ function OnlineClaimPageOriginal() {
 
     try {
       // Only a claim number proves the claim was saved.
-      const sent = await sendForm('claim', '/api/claims/submit', claim, {
+      const sent = await sendForm('/api/claims/submit', claim, {
         unknown: unconfirmed('claim'),
         refused: NOT_SENT,
-        who: whoOf(formData),
+        earlier: earlierTry('send it again'),
         from: 'error',
         id: (reply) => reply.claimId,
       });
@@ -829,7 +817,7 @@ function OnlineClaimPageOriginal() {
         setStep(5); // Success step
       } else if (sent.refused && sent.status === 429) {
         setSubmissionError(
-          `Your claim was not sent because there were too many tries. Please try again in ${sent.retryAfter} seconds.`,
+          `Your claim was not sent this time, because there were too many tries. Please try again in ${sent.retryAfter} seconds. ${earlierTry('send it again')}`,
         );
       } else {
         setSubmissionError(sent.message);
@@ -1222,11 +1210,9 @@ function OnlineClaimPageOriginal() {
           >
             <p className="text-sm text-blue-900">
               You have a claim saved on this device from{' '}
-              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong>
-              {offeredUnsure
-                ? '. It may already have reached us. Before you send it again, please call 1300 309 361 to check.'
-                : ' that has not been sent.'}{' '}
-              Would you like to continue it?
+              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong>. If
+              you sent it and got no claim number, it may have reached us, so please call 1300 309
+              361 before you send it again. Would you like to continue it?
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button

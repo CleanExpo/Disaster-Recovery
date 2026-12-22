@@ -446,15 +446,6 @@ describe('offline-queue', () => {
     expect(await mod.whereIsClaim(id)).toBe('refused');
   });
 
-  it('a claim the form had already tried to send keeps that doubt in the queue', async () => {
-    const mod = await loadQueue();
-    const queued = await mod.enqueueClaim({ fullName: 'Again', ...ACK }, { triedBefore: true });
-    const id = queued.ok ? queued.id : '';
-    expect(await mod.whereIsClaim(id)).toBe('tried');
-    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
-    expect(await mod.whereIsClaim(id)).toBe('refused-unsure');
-  });
-
   it('a claim queued by an older version keeps its doubt when it is refused', async () => {
     const mod = await loadQueue();
     const queued = await mod.enqueueClaim({ fullName: 'Older', ...ACK });

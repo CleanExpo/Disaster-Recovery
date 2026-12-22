@@ -1,6 +1,6 @@
 'use client';
 
-import { unconfirmed } from '@/lib/validation/receipt';
+import { earlierTry, unconfirmed } from '@/lib/validation/receipt';
 import { sendForm } from '@/lib/validation/send-form';
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
@@ -23,7 +23,8 @@ import {
   Zap,
 } from 'lucide-react';
 
-const NOT_SENT = 'Your request was not sent. Your answers are still here, so please try again.';
+const NOT_SENT =
+  'Your request was not sent this time. Your answers are still here, so please try again.';
 
 function ModernContactPageOriginal() {
   const [formData, setFormData] = useState({
@@ -102,7 +103,6 @@ function ModernContactPageOriginal() {
 
     try {
       const sent = await sendForm(
-        'contact',
         '/api/contact/submit',
         {
           ...formData,
@@ -122,7 +122,7 @@ function ModernContactPageOriginal() {
         {
           unknown: unconfirmed('request'),
           refused: NOT_SENT,
-          who: [formData.email, formData.phone],
+          earlier: earlierTry('send it again'),
           from: 'message',
           id: (reply) => reply.submissionId,
         },

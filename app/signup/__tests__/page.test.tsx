@@ -1,7 +1,6 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 
 const push = vi.hoisted(() => vi.fn());
 vi.mock('next/navigation', () => ({
@@ -15,7 +14,6 @@ const { default: Page } = await import('../page');
 
 afterEach(() => {
   cleanup();
-  forget('signup sam@example.test');
   push.mockReset();
   vi.unstubAllGlobals();
 });
@@ -44,7 +42,7 @@ it.each(UNKNOWN)('when %s, does not say whether the account was made', async (_,
 
 it('tells our own refusal as it is', async () => {
   send(async () => Response.json({ error: 'User already exists' }, { status: 400 }));
-  expect(await screen.findByText('User already exists')).toBeVisible();
+  expect(await screen.findByText(/^User already exists/)).toBeVisible();
 });
 
 it('goes to sign in only when the server says the account was made', async () => {
@@ -52,26 +50,11 @@ it('goes to sign in only when the server says the account was made', async () =>
   await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/login?registered=true'));
 });
 
-it('after a lost reply, a refusal keeps the advice for that address, and not for another one', async () => {
-  const replies = [
-    new Response('{"succ'),
-    ...[1, 2].map(() =>
-      Response.json(
-        { success: false, error: 'We could not create your account.' },
-        { status: 500 },
-      ),
-    ),
-  ];
-  const form = send(async () => replies.shift()!, 'lost@example.test').querySelector('form')!;
-  await screen.findByRole('alert');
-  fireEvent.submit(form);
-  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
-    /could not tell whether your account/,
+it('a refusal says what an earlier try without an answer may have done', async () => {
+  send(async () =>
+    Response.json({ success: false, error: 'We could not create your account.' }, { status: 500 }),
   );
-  expect(screen.queryByText('We could not create your account.')).toBeNull();
-  fireEvent.change(form.querySelector('input[type=email]')!, {
-    target: { value: 'other@example.test' },
-  });
-  fireEvent.submit(form);
-  expect(await screen.findByText('We could not create your account.')).toBeVisible();
+  expect(await screen.findByText(/We could not create your account/)).toHaveTextContent(
+    /earlier try got no answer.*try to sign in/,
+  );
 });

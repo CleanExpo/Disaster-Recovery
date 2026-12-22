@@ -33,10 +33,11 @@ import { bringIntoView } from '@/lib/bring-into-view';
 import { clocksAt, localDay } from '@/lib/local-time';
 import { AS_SOON_AS_POSSIBLE, bookingSchema } from '@/lib/validation/booking';
 import { maxLengthOf } from '@/lib/validation/limits';
-import { unconfirmed } from '@/lib/validation/receipt';
+import { earlierTry, unconfirmed } from '@/lib/validation/receipt';
 import { sendForm } from '@/lib/validation/send-form';
 
-const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
+const NOT_SENT =
+  'Your booking was not sent this time. Your answers are still here, so please try again.';
 
 /** What the server said about a booking it saved. */
 // As sent, not as the form reads now.
@@ -246,7 +247,6 @@ function SchedulePageOriginal() {
     try {
       // Only a reference proves the booking was saved.
       const sent = await sendForm(
-        'booking',
         '/api/bookings/create',
         {
           serviceType: formData.serviceType,
@@ -274,7 +274,7 @@ function SchedulePageOriginal() {
         {
           unknown: unconfirmed('booking'),
           refused: NOT_SENT,
-          who: [formData.email, formData.phone],
+          earlier: earlierTry('send it again'),
           from: 'message',
           id: (reply) => (reply.booking as { reference?: unknown } | null | undefined)?.reference,
         },

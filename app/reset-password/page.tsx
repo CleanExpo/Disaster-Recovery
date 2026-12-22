@@ -12,6 +12,8 @@ import {
 } from '@/components/auth/AuthPageChrome';
 import { sendForm } from '@/lib/validation/send-form';
 
+const EARLIER =
+  'If an earlier try got no answer, your password may have changed already, so please try signing in with the new one.';
 const UNCONFIRMED =
   'We could not confirm that your password changed. Please try signing in with the new one.';
 
@@ -36,10 +38,9 @@ function ResetPasswordForm() {
     setLoading(true);
     try {
       const sent = await sendForm(
-        `reset-password ${token.trim()}`,
         '/api/auth/reset-password',
         { token, password },
-        { unknown: UNCONFIRMED, refused: 'Reset failed', from: 'error' },
+        { unknown: UNCONFIRMED, earlier: EARLIER, refused: 'Reset failed', from: 'error' },
       );
       if (!sent.saved) {
         setError(sent.message);

@@ -2,7 +2,6 @@
 import React, { Suspense } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 import { clearDraft, loadDraft, saveDraft } from '@/lib/offline-store';
 import { CALLOUT_FEE_ACK_LABEL } from '@/lib/claims/callout-fee-notice';
 import type { ClaimPlace, QueuedClaim, QueueEvent } from '@/lib/offline-queue';
@@ -122,7 +121,6 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  forget('claim');
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -203,7 +201,7 @@ describe('a claim sent online', () => {
     await answer(async () =>
       Response.json({ success: false, error: 'We could not save your claim.' }, { status: 500 }),
     );
-    expect(await screen.findByText('We could not save your claim.')).toBeVisible();
+    expect(await screen.findByText(/^We could not save your claim\. If an earlier/)).toBeVisible();
   });
 
   it('is not said to be unsent because the device was offline a moment before', async () => {
@@ -354,7 +352,9 @@ describe('offline, when this browser cannot keep a claim to send later', () => {
     queue.enqueueClaim.mockResolvedValue({ ok: false, reason: 'no-locks' });
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
     await submitDraft('');
-    const notice = screen.getByText(/Your claim was not sent\. Your answers are still here/);
+    const notice = screen.getByText(
+      /Your claim was not sent this time\. Your answers are still here/,
+    );
     // Said only because nothing was tried.
     expect(fetch).not.toHaveBeenCalled();
     expect(notice).toHaveTextContent('1300 309 361');
@@ -405,23 +405,22 @@ describe('a second try, after the reply to the first was lost', () => {
     return fetched;
   };
   const stillUnsure = async () => {
-    expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
-      /earlier one may have been.*1300 309 361/,
+    expect(await screen.findByText(/earlier try got no answer/)).toHaveTextContent(
+      /may have reached us.*1300 309 361/,
     );
-    expect(screen.queryByText(/not sent|not saved|could not save/i)).toBeNull();
   };
 
   it.each([
     [429, null],
     [400, { success: false, error: 'Your claim was not saved.' }],
     [503, { success: false, error: 'We could not save your claim.' }],
-  ])('a %s does not make the page call the claim unsent', async (status, body) => {
+  ])('a %s still says that the first may have reached us', async (status, body) => {
     (await lost()).mockResolvedValueOnce(new Response(JSON.stringify(body), { status }));
     await press('Submit Claim');
     await stillUnsure();
   });
 
-  it('the doubt outlives the page, like the draft it belongs to', async () => {
+  it('so does a refusal on a page opened again', async () => {
     await lost();
     cleanup();
     vi.stubGlobal(
@@ -432,32 +431,15 @@ describe('a second try, after the reply to the first was lost', () => {
     await stillUnsure();
   });
 
-  it('made offline, the queue is told that the claim may have arrived', async () => {
+  it.each(['waiting', 'refused'])('made offline, the %s claim says it too', async (place) => {
     await lost();
     queue.online = false;
+    queue.place = place;
     await press('Submit Claim');
-    expect(queue.enqueueClaim).toHaveBeenCalledWith(expect.anything(), { triedBefore: true });
-  });
-
-  it('made offline, the page never says unsent while it looks the claim up', async () => {
-    await lost();
-    queue.online = false;
-    queue.place = new Promise(() => {}) as never; // The look-up is slow.
-    await press('Submit Claim');
-    expect(await screen.findByText(/could not confirm that it arrived/)).toBeVisible();
-    expect(screen.queryByText(/not been sent/i)).toBeNull();
-  });
-
-  it('someone else’s claim, made offline, is not called tried', async () => {
-    await lost();
-    cleanup();
-    queue.online = false;
-    await submitDraft('', { email: 'kim@example.test', phone: '0412 345 679' });
-    expect(queue.enqueueClaim).toHaveBeenCalledWith(expect.anything(), { triedBefore: false });
-    // And the first person's try is still remembered.
-    cleanup();
-    await submitDraft('');
-    expect(queue.enqueueClaim).toHaveBeenLastCalledWith(expect.anything(), { triedBefore: true });
+    expect(await screen.findByText(/earlier try got no answer/)).toHaveTextContent(
+      /may have reached us.*1300 309 361/,
+    );
+    expect(queue.enqueueClaim).toHaveBeenCalledTimes(1);
   });
 
   it('the saved claim is not offered as unsent', async () => {
@@ -465,7 +447,7 @@ describe('a second try, after the reply to the first was lost', () => {
     cleanup();
     render(<ClaimFormClient />);
     const offer = await screen.findByRole('region', { name: 'Saved claim found' });
-    expect(offer).toHaveTextContent(/may already have reached us.*1300 309 361/);
+    expect(offer).toHaveTextContent(/got no claim number, it may have reached us.*1300 309 361/);
     expect(offer).not.toHaveTextContent(/not been sent/);
   });
 
@@ -475,8 +457,7 @@ describe('a second try, after the reply to the first was lost', () => {
     queue.enqueueClaim.mockResolvedValue({ ok: false, reason: 'no-locks' });
     await press('Submit Claim');
     expect(await screen.findByText(/can.t keep your claim to send it later/)).toHaveTextContent(
-      /check that your claim reached us.*1300 309 361/,
+      /earlier try got no answer, it may have reached us.*1300 309 361/,
     );
-    expect(screen.queryByText(/not sent/i)).toBeNull();
   });
 });

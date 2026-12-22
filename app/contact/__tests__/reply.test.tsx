@@ -3,7 +3,6 @@ import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MotionGlobalConfig } from 'framer-motion';
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 import ContactClient from '../ContactClient';
 
 vi.mock('@/lib/language-context', () => ({
@@ -15,7 +14,6 @@ MotionGlobalConfig.skipAnimations = true;
 
 afterEach(() => {
   cleanup();
-  forget('contact');
   vi.unstubAllGlobals();
 });
 
@@ -53,7 +51,7 @@ it.each([
   ['our own refusal', { success: false, message: 'Your request was not saved.' }, 500],
   ['a busy gateway', null, 429],
 ])(
-  'after a lost reply, %s does not make the page call the request unsent',
+  'after a lost reply, %s still says that the first may have reached us',
   async (_, body, status) => {
     const reply = vi
       .fn<() => Promise<Response>>()
@@ -62,10 +60,9 @@ it.each([
     const again = await send(reply);
     await screen.findByText(/check that your request reached us/);
     again();
-    expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
-      /earlier one may have been.*1300 309 361/,
+    expect(await screen.findByText(/earlier try got no answer/)).toHaveTextContent(
+      /may have reached us.*1300 309 361/,
     );
-    expect(screen.queryByText(/not sent|not saved/i)).toBeNull();
   },
 );
 

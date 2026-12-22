@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import ContactCheck from '@/components/claim/ContactCheck';
 import { claimProblem } from '@/lib/claims/claim-payload';
 import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
-import { mayHaveArrived } from '@/lib/validation/receipt';
+import { earlierTry, mayHaveArrived } from '@/lib/validation/receipt';
 import {
   canUseQueue,
   isOfflineQueueEnabled,
@@ -163,7 +163,7 @@ export default function RefusedClaimsPanel(): JSX.Element | null {
               <p className="mt-2">
                 {mayHaveArrived(claim)
                   ? 'The last time we tried to send this claim it was not accepted, but an earlier try may have reached us. Before you make another claim, please call 1300 309 361 to check.'
-                  : 'To make this claim, start a new one with that corrected, or call 1300 309 361. When the new claim is sent, you can remove this one.'}
+                  : `To make this claim, start a new one with that corrected. When the new claim is sent, you can remove this one. ${earlierTry('make another claim')}`}
               </p>
               <dl className="mt-3 space-y-1">
                 {answersIn(claim.payload).map(([question, answer]) => (

@@ -156,6 +156,9 @@ it('shows a claim refused while the page is open', async () => {
   q.read.mockResolvedValue({ ok: true, items: [older] });
   q.listeners.forEach((tell) => tell());
   expect(await screen.findByText(/A claim saved on this device was not accepted/)).toBeVisible();
+  await claimant('joe@example.test');
+  // The queue knows its own tries, not one the form made before it.
+  expect(screen.getByText(/earlier try got no answer, it may have reached us/)).toBeVisible();
 });
 
 it('says when the device could not be read', async () => {

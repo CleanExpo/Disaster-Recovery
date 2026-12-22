@@ -340,8 +340,6 @@ function genId(): string {
  */
 export async function enqueueClaim(
   payload: Record<string, unknown>,
-  /** The form had sent this claim before, and got no definite answer: that try counts here too. */
-  { triedBefore = false } = {},
 ): Promise<{ ok: true; id: string } | { ok: false; reason: string }> {
   if (!FLAG_ENABLED) return { ok: false, reason: 'flag-off' };
   if (!hasIDB()) return { ok: false, reason: 'no-idb' };
@@ -350,7 +348,7 @@ export async function enqueueClaim(
     id: genId(),
     payload,
     queuedAt: Date.now(),
-    attempts: triedBefore ? 1 : 0,
+    attempts: 0,
     answeredNo: 0,
   };
   try {

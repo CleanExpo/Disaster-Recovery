@@ -10,13 +10,6 @@ function read(typed: string) {
   return { digits, code, local: code ? `0${rest}` : digits };
 }
 
-/** What a number can stand for, to compare two of them: without a country code it can be either country's. */
-export function phoneMeans(typed: string): string[] {
-  const { digits, code, local } = read(typed);
-  if (code) return [`${code} ${local}`];
-  return digits.startsWith('0') ? [`61 ${digits}`, `64 ${digits}`] : [digits].filter(Boolean);
-}
-
 /** A number someone could ring back: Australian, New Zealand, or any international number written with its +. */
 export function isReachablePhone(typed: string): boolean {
   // A country code says whose rule applies. Without one, either country's number is fine.

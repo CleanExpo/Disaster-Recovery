@@ -1,7 +1,6 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget } from '@/lib/validation/send-form';
 
 const push = vi.hoisted(() => vi.fn());
 const link = vi.hoisted(() => ({ search: 'token=t' }));
@@ -16,7 +15,6 @@ const { default: ResetPasswordPage } = await import('../page');
 
 afterEach(() => {
   cleanup();
-  forget('reset-password t');
   link.search = 'token=t';
   vi.unstubAllGlobals();
 });
@@ -59,7 +57,7 @@ it.each([408, 500, 504])('does not believe success on a %s', async (status) => {
   expect(push).not.toHaveBeenCalled();
 });
 
-it('after a lost reply, a used link is not told as a failed reset', async () => {
+it('after a lost reply, a used link says that the password may have changed already', async () => {
   const replies = [
     new Response('{"succ'),
     Response.json({ error: 'Invalid or expired reset link' }, { status: 400 }),
@@ -72,25 +70,7 @@ it('after a lost reply, a used link is not told as a failed reset', async () => 
   fireEvent.submit(container.querySelector('form')!);
   await screen.findByText(/could not confirm that your password changed/);
   fireEvent.submit(container.querySelector('form')!);
-  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
-    /try signing in with the new one/,
+  expect(await screen.findByText(/Invalid or expired/)).toHaveTextContent(
+    /earlier try got no answer.*may have changed already.*signing in with the new one/,
   );
-  expect(screen.queryByText(/Invalid or expired/)).toBeNull();
-});
-
-it('a token pasted with a space is the same token without it', async () => {
-  link.search = '';
-  const replies = [new Response('{"succ'), new Response(null, { status: 429 })];
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async () => replies.shift()!),
-  );
-  const { container } = render(<ResetPasswordPage />);
-  const box = screen.getByLabelText('Reset token');
-  fireEvent.change(box, { target: { value: 't ' } });
-  fireEvent.submit(container.querySelector('form')!);
-  await screen.findByText(/could not confirm that your password changed/);
-  fireEvent.change(box, { target: { value: 't' } });
-  fireEvent.submit(container.querySelector('form')!);
-  expect(await screen.findByText(/last try was not accepted/)).toBeVisible();
 });
