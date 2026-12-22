@@ -27,10 +27,10 @@ NOT PROVEN
 
 60 of 60 cells passed by both auditors, from 0. The remaining problem is that this was a local run. The cells were walked on
 the application code of
-`4b0a3fa7`, just before it was committed; after that only test files changed. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
+`88e377bf`, with the journeys of `eda0fab8`. The two auditors disagreed along the way (30 cells in the first two rounds, 6 in the fourth), and Codex
 was right each time (`disagreements.md`).
 
-Other checks on 9c6a69ee (the same application code, three more tests): type-check and lint clean, unit tests 1,335 passed and 2 skipped, and 120 browser checks passed
+Other checks on the same commit: type-check and lint clean, unit tests 1,372 passed and 2 skipped, and 120 browser checks passed
 (Claude's journeys, plus the words on ten pages measured for readability, at three sizes).
 
 What was real in this run: the production build, a real Postgres 16, the real API and a real browser at three sizes. What was
