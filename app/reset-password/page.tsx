@@ -10,7 +10,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
-import { notSaved } from '@/lib/validation/receipt';
+import { confirmed, notSaved } from '@/lib/validation/receipt';
 
 const UNCONFIRMED =
   'We could not confirm that your password changed. Please try signing in with the new one.';
@@ -40,13 +40,9 @@ function ResetPasswordForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, password }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok && notSaved(res.status, data ?? null)) {
-        setError(data?.error || 'Reset failed');
-        return;
-      }
-      if (data?.success !== true) {
-        setError(UNCONFIRMED);
+      const data = await res.json().catch(() => null);
+      if (!confirmed(res.ok, data)) {
+        setError(notSaved(res.status, data) ? data?.error || 'Reset failed' : UNCONFIRMED);
         return;
       }
       leavePasswordChangedNotice();

@@ -191,7 +191,7 @@ describe('POST /api/bookings/create', () => {
   });
 
   it('says a booking was not saved when the database refuses it, and sends no email', async () => {
-    create.mockRejectedValue(new Error('down'));
+    create.mockRejectedValue(new Error('PostgresError { code: "23514", message: "no" }'));
     const res = await book();
     expect(res.status).toBe(500);
     expect((await res.json()).message).toMatch(/not saved/);

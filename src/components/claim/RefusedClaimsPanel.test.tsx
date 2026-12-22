@@ -31,6 +31,7 @@ const older = {
   },
   queuedAt: 1,
   attempts: 1,
+  answeredNo: 1,
   lastError: 'HTTP 400',
 };
 
@@ -161,4 +162,16 @@ it('says when the device could not be read', async () => {
   q.read.mockResolvedValue({ ok: false, reason: 'no-idb' });
   render(<RefusedClaimsPanel />);
   expect(await screen.findByRole('status')).toHaveTextContent(/couldn.t check this device/);
+});
+
+it('does not say a claim was not accepted, or to make another, when an earlier try may have arrived', async () => {
+  q.read.mockResolvedValue({ ok: true, items: [{ ...older, attempts: 2, answeredNo: 1 }] });
+  render(<RefusedClaimsPanel />);
+  expect(await screen.findByText(/needs to be checked/)).toBeVisible();
+  await claimant('joe@example.test');
+  expect(screen.getByText(/an earlier try may have reached us/)).toHaveTextContent(
+    /Before you make another claim, please call 1300 309 361/,
+  );
+  expect(document.body.textContent).not.toMatch(/was not accepted\b(?!, but)|start a new one/);
+  expect(screen.getByText(/42 Example Street/)).toBeVisible();
 });

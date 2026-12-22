@@ -92,6 +92,7 @@ const refused = (payload: Record<string, unknown>): QueuedClaim => ({
   payload,
   queuedAt: 1,
   attempts: 1,
+  answeredNo: 1,
   lastError: 'HTTP 400',
 });
 
@@ -123,10 +124,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function submitDraft(assessorDetails: string) {
+async function submitDraft(assessorDetails: string, others: object = {}) {
   vi.mocked(loadDraft).mockResolvedValue({
     id: 'current',
-    formData: { ...answers, assessorDetails },
+    formData: { ...answers, assessorDetails, ...others },
     step: 4,
     savedAt: Date.now(),
     synced: false,
@@ -155,6 +156,21 @@ describe('before an offline claim is saved to be sent', () => {
     expect(clearDraft).toHaveBeenCalled();
   });
 });
+
+it.each([
+  'privacyCollectionNotice',
+  'understandPlatformRole',
+  'acceptContractorCommunication',
+  'agreeToTerms',
+])(
+  'a resumed claim without %s is not saved to be sent, and the page asks for it',
+  async (missing) => {
+    await submitDraft('', { [missing]: false });
+    expect(screen.getByText(/please confirm the privacy notice and agreements/)).toBeVisible();
+    expect(queue.enqueueClaim).not.toHaveBeenCalled();
+    expect(clearDraft).not.toHaveBeenCalled();
+  },
+);
 
 const tell = (event: QueueEvent) =>
   act(async () => queue.listeners.forEach((listener) => listener(event)));
@@ -244,6 +260,19 @@ describe('a claim waiting on this device', () => {
       'href',
       '/claim',
     );
+    expect(await screen.findByLabelText(/email address on the claim/i)).toBeVisible();
+  });
+
+  it('does not say to start again when an earlier try may have arrived', async () => {
+    await submitDraft('');
+    queue.place = 'refused-unsure';
+    queue.refused = [{ ...refused({ ...answers, assessorDetails: '' }), attempts: 2 }];
+    await tell({ type: 'replay-deadletter', id: 'q_new', error: 'HTTP 400', unsure: true });
+    expect(screen.getByText(/an earlier try may have reached us/)).toHaveTextContent(
+      /Before you make another claim, please call 1300 309 361/,
+    );
+    expect(screen.queryByRole('link', { name: 'Start a new claim' })).toBeNull();
+    expect(screen.queryByText(/was not accepted, so/)).toBeNull();
     expect(await screen.findByLabelText(/email address on the claim/i)).toBeVisible();
   });
 

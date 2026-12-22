@@ -269,6 +269,11 @@ const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
     message:
       'Your claim was not accepted, so please start a new one with the answer below corrected. Your answers are saved on this device. If it\u2019s urgent, call 1300 309 361.',
   },
+  'refused-unsure': {
+    title: 'Please call us about your claim',
+    message:
+      'The last time we tried to send your claim it was not accepted, but an earlier try may have reached us. Before you make another claim, please call 1300 309 361 to check. Your answers are saved on this device.',
+  },
   gone: {
     title: 'Claim no longer waiting',
     message:

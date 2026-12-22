@@ -50,14 +50,12 @@ function LoginForm() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        setError(data?.error || 'Invalid email or password');
+        setError(data?.error || 'We could not sign you in. Please try again.');
         return;
       }
 
       const redirectTo =
-        callbackUrl && callbackUrl.startsWith('/')
-          ? callbackUrl
-          : data?.redirectTo || '/account';
+        callbackUrl && callbackUrl.startsWith('/') ? callbackUrl : data?.redirectTo || '/account';
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -75,7 +73,10 @@ function LoginForm() {
         <>
           <p>
             Don&apos;t have an account?{' '}
-            <Link href="/signup" className="font-semibold text-[var(--ag-primary-blue)] hover:underline">
+            <Link
+              href="/signup"
+              className="font-semibold text-[var(--ag-primary-blue)] hover:underline"
+            >
               Sign up
             </Link>
           </p>

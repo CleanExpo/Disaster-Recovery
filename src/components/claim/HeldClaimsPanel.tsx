@@ -30,12 +30,14 @@ import { sendQueuedClaim } from '@/lib/claims/send-queued-claim';
 import { CALLOUT_FEE_ACK_LABEL, CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 const DR_CALL_CLAUSE = ', or call 1300 309 361';
 
-type Outcome = 'sent' | 'waiting' | 'not-accepted' | 'removed';
+type Outcome = 'sent' | 'waiting' | 'not-accepted' | 'unsure' | 'removed';
 
 const OUTCOME_TEXT: Record<Outcome, string> = {
   sent: 'Claim sent. A contractor will be in touch.',
   waiting: 'Saved with your tick. We’ll send it as soon as you’re back online.',
   'not-accepted': `We couldn’t send this claim. Please start a new claim with the answers corrected${DR_CALL_CLAUSE}.`,
+  unsure:
+    'We couldn’t confirm whether this claim reached us. Before you make another claim, please call 1300 309 361 to check.',
   removed: 'Claim removed from this device.',
 };
 

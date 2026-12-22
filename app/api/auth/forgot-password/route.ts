@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     });
     captureException(error, { tags: { route: '/api/auth/forgot-password' } });
     return NextResponse.json(
-      { error: 'We could not send the reset link. Please try again in a few minutes.' },
+      { success: false, error: 'We could not send the reset link. Please try again in a few minutes.' },
       { status: 500 },
     );
   }

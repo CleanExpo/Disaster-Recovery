@@ -2,6 +2,7 @@ import { writeEnquiryFromClaimBody } from '@/lib/claims/enquiry-fallback';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
 import { pleaseCheck } from '@/lib/validation/please-check';
+import { mayBeSaved, unconfirmed } from '@/lib/validation/receipt';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
 import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
 import { getCallerIdentity } from '@/lib/auth/require-session';
@@ -364,6 +365,7 @@ export async function POST(request: NextRequest) {
     // is best-effort for ops promotion — anonymous public forms usually fail FK checks.
     let enquiryId: string | null = null;
     let enquiryError: unknown = null;
+    let unknown = false;
     let insuranceClaimId: string | null = null;
 
     try {
@@ -375,6 +377,7 @@ export async function POST(request: NextRequest) {
       trackClaim = buildTrackClaimFromInput(fallback.enquiryId, body, fallback.writtenAt, false);
     } catch (err) {
       enquiryError = err;
+      unknown = mayBeSaved(err);
       log.warn('enquiry funnel write failed; attempting InsuranceClaimAU', {
         error: err instanceof Error ? err.message : String(err),
       });
@@ -430,6 +433,7 @@ export async function POST(request: NextRequest) {
         newStatus: 'SUBMITTED',
       });
     } catch (dbError) {
+      unknown ||= mayBeSaved(dbError);
       if (!trackClaim) {
         log.warn('InsuranceClaimAU write failed and no Enquiry track id yet', {
           error: dbError instanceof Error ? dbError.message : String(dbError),
@@ -476,9 +480,10 @@ export async function POST(request: NextRequest) {
       });
       return NextResponse.json(
         {
-          success: false,
-          error:
-            'We could not save your claim right now. Please try again shortly, or call us if the problem continues.',
+          success: unknown ? undefined : false,
+          error: unknown
+            ? unconfirmed('claim')
+            : 'We could not save your claim right now. Please try again shortly, or call us if the problem continues.',
           code: 'CLAIM_PERSISTENCE_FAILED',
         },
         { status: 503 },
@@ -586,9 +591,8 @@ export async function POST(request: NextRequest) {
     });
     return NextResponse.json(
       {
-        success: false,
-        error:
-          'We could not save your claim right now. Your answers are still here, so please try again in a few minutes.',
+        // This can come after the save, so it does not say that the claim was not saved.
+        error: unconfirmed('claim'),
       },
       { status: 500 },
     );

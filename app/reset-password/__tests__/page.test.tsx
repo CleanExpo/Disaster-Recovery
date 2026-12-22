@@ -43,3 +43,14 @@ it.each([
   fireEvent.submit(container.querySelector('form')!);
   expect(await screen.findByText(/could not confirm that your password changed/)).toBeVisible();
 });
+
+it.each([408, 500, 504])('does not believe success on a %s', async (status) => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => Response.json({ success: true }, { status })),
+  );
+  const { container } = render(<ResetPasswordPage />);
+  fireEvent.submit(container.querySelector('form')!);
+  expect(await screen.findByText(/could not confirm that your password changed/)).toBeVisible();
+  expect(push).not.toHaveBeenCalled();
+});

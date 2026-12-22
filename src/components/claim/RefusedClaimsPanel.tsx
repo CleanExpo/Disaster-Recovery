@@ -13,6 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import ContactCheck from '@/components/claim/ContactCheck';
 import { claimProblem } from '@/lib/claims/claim-payload';
 import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
+import { mayHaveArrived } from '@/lib/validation/receipt';
 import {
   canUseQueue,
   isOfflineQueueEnabled,
@@ -116,13 +117,17 @@ export default function RefusedClaimsPanel(): JSX.Element | null {
 
   return (
     <section
-      aria-label="Claims not accepted"
+      aria-label="Claims saved on this device that need attention"
       className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950"
     >
       <h2 className="mb-2 text-base font-bold">
-        {refused.length === 1
-          ? 'A claim saved on this device was not accepted'
-          : `${refused.length} claims saved on this device were not accepted`}
+        {refused.some((claim) => mayHaveArrived(claim))
+          ? refused.length === 1
+            ? 'A claim saved on this device needs to be checked'
+            : `${refused.length} claims saved on this device need to be checked`
+          : refused.length === 1
+            ? 'A claim saved on this device was not accepted'
+            : `${refused.length} claims saved on this device were not accepted`}
       </h2>
       <ul className="space-y-4">
         {refused.map((claim) => {
@@ -156,8 +161,9 @@ export default function RefusedClaimsPanel(): JSX.Element | null {
                   'We could not accept this claim. Please call us about it.'}
               </p>
               <p className="mt-2">
-                To make this claim, start a new one with that corrected, or call 1300 309 361. When
-                the new claim is sent, you can remove this one.
+                {mayHaveArrived(claim)
+                  ? 'The last time we tried to send this claim it was not accepted, but an earlier try may have reached us. Before you make another claim, please call 1300 309 361 to check.'
+                  : 'To make this claim, start a new one with that corrected, or call 1300 309 361. When the new claim is sent, you can remove this one.'}
               </p>
               <dl className="mt-3 space-y-1">
                 {answersIn(claim.payload).map(([question, answer]) => (

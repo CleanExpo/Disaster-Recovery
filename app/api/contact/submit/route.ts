@@ -8,6 +8,7 @@ import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent } from '@/lib/compliance/events';
 import { phoneSchema } from '@/lib/validation/phone';
 import { pleaseCheck } from '@/lib/validation/please-check';
+import { mayBeSaved, unconfirmed } from '@/lib/validation/receipt';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters'),
@@ -155,8 +156,10 @@ export async function POST(request: NextRequest) {
     captureException(error, { tags: { route: '/api/contact/submit' }, extra: { requestId: log.requestId } });
 
     return NextResponse.json({
-      success: false,
-      message: 'Your request was not saved. Your answers are still here, so please try again.' }, { status: 500 });
+      success: mayBeSaved(error) ? undefined : false,
+      message: mayBeSaved(error)
+        ? unconfirmed('request')
+        : 'Your request was not saved. Your answers are still here, so please try again.' }, { status: 500 });
   }
 }
 

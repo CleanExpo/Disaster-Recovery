@@ -16,6 +16,7 @@ import {
   type BookingInput,
 } from '@/lib/validation/booking';
 import { pleaseCheck } from '@/lib/validation/please-check';
+import { mayBeSaved, unconfirmed } from '@/lib/validation/receipt';
 
 const DATE_AND_TIME = 'Please check the date and time. That time does not exist at the property.';
 const WHICH_CLOCK = 'Please say which clock the property uses. Places in that postcode keep different times.';
@@ -256,8 +257,10 @@ export async function POST(request: NextRequest) {
     captureException(error, { tags: { route: '/api/bookings/create' }, extra: { requestId: log.requestId } });
 
     return NextResponse.json({
-      success: false,
-      message: 'Your booking was not saved. Your answers are still here, so please try again.',
+      success: mayBeSaved(error) ? undefined : false,
+      message: mayBeSaved(error)
+        ? unconfirmed('booking')
+        : 'Your booking was not saved. Your answers are still here, so please try again.',
     }, { status: 500 });
   }
 }

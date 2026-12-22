@@ -408,6 +408,54 @@ describe('offline-queue', () => {
     expect(await mod.whereIsClaim(id)).toBe('tried');
   });
 
+  const saidNo = async () =>
+    Response.json({ success: false, error: 'Please check the phone number' }, { status: 400 });
+
+  it.each([
+    ['the reply was lost', async () => Promise.reject(new TypeError('Failed to fetch'))],
+    ['a gateway gave up', async () => new Response('<html>', { status: 504 })],
+    ['another network answered', async () => new Response('<html>', { status: 200 })],
+  ])('a refusal after %s does not say the claim never arrived', async (_, first) => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Twice', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const heard: unknown[] = [];
+    mod.onQueueEvent((event) => heard.push(event));
+    await mod.replayQueue({ fetchImpl: vi.fn(first) });
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused-unsure');
+    expect(heard).toContainEqual(
+      expect.objectContaining({ type: 'replay-deadletter', unsure: true }),
+    );
+  });
+
+  it.each([
+    ['the first try', []],
+    ['a try the server said it did not save', [503]],
+    ['a try it was too busy to take', [429]],
+  ])('a refusal of %s is a plain refusal', async (_, before) => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Once', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    for (const status of before)
+      await mod.replayQueue({
+        fetchImpl: vi.fn(async () => Response.json({ success: false }, { status })),
+      });
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused');
+  });
+
+  it('a claim queued by an older version keeps its doubt when it is refused', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Older', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const older = { id, payload: { fullName: 'Older', ...ACK }, queuedAt: 1, attempts: 0 };
+    await inStore('pending', (s) => s.put(older));
+    await mod.replayQueue({ fetchImpl: vi.fn(saidNo) });
+    expect(await mod.whereIsClaim(id)).toBe('refused-unsure');
+  });
+
   it('a claim is finished with as soon as the server says 201, even if the page closes before the rest arrives', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Stalled', ...ACK });

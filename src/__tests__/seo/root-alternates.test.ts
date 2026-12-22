@@ -14,7 +14,7 @@ describe('root layout alternates', () => {
   it('root layout declares no language alternates', async () => {
     const { metadata } = await import('../../../app/layout');
     expect(metadata.alternates?.languages).toBeUndefined();
-  }, 120_000); // the first load of the whole layout is slow on a busy disk
+  });
 
   it('root layout sets no canonical that other pages would inherit', async () => {
     const { metadata } = await import('../../../app/layout');

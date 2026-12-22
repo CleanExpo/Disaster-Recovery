@@ -8,6 +8,10 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { confirmed, notSaved } from '@/lib/validation/receipt';
+
+const UNCONFIRMED =
+  'We could not confirm your request. Please check your inbox and junk folder before you try again.';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -28,9 +32,13 @@ export default function ForgotPasswordPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error || 'We could not send the reset link. Please try again.');
+      const data = await res.json().catch(() => null);
+      if (!confirmed(res.ok, data)) {
+        setError(
+          notSaved(res.status, data)
+            ? data?.error || 'We could not send the reset link. Please try again.'
+            : UNCONFIRMED,
+        );
         return;
       }
       setMessage(
@@ -39,7 +47,7 @@ export default function ForgotPasswordPage() {
       );
       if (data.resetPath) setDevHint(data.resetPath as string);
     } catch {
-      setError('We could not send the reset link. Please try again.');
+      setError(UNCONFIRMED);
     } finally {
       setLoading(false);
     }
@@ -52,7 +60,10 @@ export default function ForgotPasswordPage() {
         title="Forgot password"
         subtitle="Enter your email and we will send reset instructions if an account exists."
         footer={
-          <Link href="/login" className="font-semibold text-[var(--ag-primary-blue)] hover:underline">
+          <Link
+            href="/login"
+            className="font-semibold text-[var(--ag-primary-blue)] hover:underline"
+          >
             Back to sign in
           </Link>
         }

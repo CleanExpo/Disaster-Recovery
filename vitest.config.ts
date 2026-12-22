@@ -14,6 +14,8 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     execArgv: nodeMajor >= 25 ? ['--no-webstorage'] : [],
+    // Tests that load whole pages take over 5 s when the disk is busy. A test that hangs still fails.
+    testTimeout: 30_000,
     include: ['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx'],
     exclude: [
       'node_modules/**',

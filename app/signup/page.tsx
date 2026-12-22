@@ -10,6 +10,10 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { confirmed, notSaved } from '@/lib/validation/receipt';
+
+const UNCONFIRMED =
+  'We could not tell whether your account was created. Please try to sign in, or try again in a moment.';
 
 function SignupForm() {
   const router = useRouter();
@@ -49,21 +53,17 @@ function SignupForm() {
         }),
       });
 
-      const contentType = response.headers.get('content-type') ?? '';
-      if (!contentType.includes('application/json')) {
-        throw new Error(
-          'We could not tell whether your account was created. Please try to sign in, or try again in a moment.',
+      const data = await response.json().catch(() => null);
+      if (!confirmed(response.ok, data)) {
+        setError(
+          notSaved(response.status, data) ? data?.error || 'Failed to create account' : UNCONFIRMED,
         );
-      }
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Failed to create account');
+        return;
       }
 
       router.push('/login?registered=true');
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'An error occurred. Please try again.');
+    } catch {
+      setError(UNCONFIRMED);
     } finally {
       sending.current = false;
       setIsLoading(false);

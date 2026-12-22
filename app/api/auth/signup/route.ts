@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { requestLogger, captureException } from '@/lib/observability';
 import { logComplianceEvent, hashIdentifier } from '@/lib/compliance/events';
 import { sendEmail, emailTemplates } from '@/lib/email';
+import { mayBeSaved } from '@/lib/validation/receipt';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -82,6 +83,7 @@ export async function POST(req: Request) {
       process.env.NODE_ENV !== 'production' || process.env.AUTH_EXPOSE_VERIFY_TOKEN === 'true';
 
     return NextResponse.json({
+      success: true,
       message: 'User created successfully. Check your email to verify your account.',
       user: {
         id: user.id,
@@ -98,7 +100,9 @@ export async function POST(req: Request) {
       extra: { requestId: log.requestId },
     });
     return NextResponse.json(
-      { error: 'We could not create your account. Please try again in a few minutes.' },
+      mayBeSaved(error)
+        ? { error: 'We could not tell whether your account was created. Please try to sign in.' }
+        : { success: false, error: 'We could not create your account. Please try again in a few minutes.' },
       { status: 500 },
     );
   }

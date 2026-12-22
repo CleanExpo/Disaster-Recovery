@@ -19,7 +19,7 @@
  * No npm deps — hand-rolled IDB wrapper below (~40 lines).
  */
 
-import { receipt } from '@/lib/validation/receipt';
+import { mayHaveArrived, notSaved, receipt } from '@/lib/validation/receipt';
 
 const DB_NAME = 'dr-offline-queue';
 const DB_VERSION = 1;
@@ -35,6 +35,8 @@ export interface QueuedClaim {
   payload: Record<string, unknown>;
   queuedAt: number;
   attempts: number;
+  /** How many of those attempts got a definite no: the claim was not saved. Missing on claims from an older version. */
+  answeredNo?: number;
   lastError?: string;
   /** What the server asked the customer to check when it refused this claim. */
   refusal?: string;
@@ -51,7 +53,7 @@ export type QueueEvent =
   | { type: 'replay-attempt'; id: string }
   | { type: 'replay-success'; id: string; remaining: number; claimId?: string }
   | { type: 'replay-retry'; id: string; error: string }
-  | { type: 'replay-deadletter'; id: string; error: string; refusal?: string }
+  | { type: 'replay-deadletter'; id: string; error: string; refusal?: string; unsure?: boolean }
   | { type: 'replay-held'; id: string; reason: 'callout-fee-acknowledgement-missing' }
   | { type: 'removed'; id: string; remaining: number }
   | { type: 'replay-complete'; successes: number; failures: number };
@@ -347,6 +349,7 @@ export async function enqueueClaim(
     payload,
     queuedAt: Date.now(),
     attempts: 0,
+    answeredNo: 0,
   };
   try {
     await putItem(STORE_PENDING, item);
@@ -522,6 +525,10 @@ export type ReplayResult = {
 // Too slow, too early, too many: the claim itself was not refused.
 const TRY_LATER = [408, 425, 429];
 
+/** The attempt just made is already counted; this counts the answer to it. An older claim has no count, and gets none. */
+const answeredNo = (claim: QueuedClaim): QueuedClaim =>
+  claim.answeredNo === undefined ? claim : { ...claim, answeredNo: claim.answeredNo + 1 };
+
 let replayRunning: Promise<ReplayResult> | null = null;
 let replayFollowUp: Promise<ReplayResult> | null = null;
 
@@ -686,22 +693,24 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       if (res.status >= 400 && res.status < 500 && !TRY_LATER.includes(res.status)) {
         const refusal = typeof reply?.error === 'string' ? reply.error : undefined;
         const error = `HTTP ${res.status}`;
-        const moved = await moveItem(STORE_PENDING, STORE_DEAD, item.id, (current) =>
-          isRetired(current)
-            ? null
-            : { ...current, attempts: item.attempts + 1, lastError: error, refusal },
-        );
+        let unsure = false;
+        const moved = await moveItem(STORE_PENDING, STORE_DEAD, item.id, (current) => {
+          if (isRetired(current)) return null;
+          const next = { ...answeredNo(current), lastError: error, refusal };
+          unsure = mayHaveArrived(next);
+          return next;
+        });
         // Another tab finished with it while this answer was on its way: that stands.
         if (!moved) continue;
         deadLettered += 1;
-        emit({ type: 'replay-deadletter', id: item.id, error, refusal });
+        emit({ type: 'replay-deadletter', id: item.id, error, refusal, unsure });
         continue;
       }
 
       // Not saved, and not refused either: keep it for the next cycle.
+      const no = notSaved(res.status, reply);
       await updateExisting(STORE_PENDING, item.id, (current) => ({
-        ...current,
-        attempts: item.attempts + 1,
+        ...(no ? answeredNo(current) : current),
         lastError: `HTTP ${res.status}`,
       }));
       failures += 1;
@@ -711,7 +720,6 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       const msg = err instanceof Error ? err.message : 'network-error';
       await updateExisting(STORE_PENDING, item.id, (current) => ({
         ...current,
-        attempts: item.attempts + 1,
         lastError: msg,
       })).catch(() => false);
       failures += 1;
@@ -744,7 +752,7 @@ export async function readRefusedClaims(): Promise<
 }
 
 /** waiting: no send tried yet. tried: a send was tried and it is kept to try again. refused: the server would not take it. gone: this queue no longer has it. */
-export type ClaimPlace = 'waiting' | 'tried' | 'refused' | 'gone' | 'unknown';
+export type ClaimPlace = 'waiting' | 'tried' | 'refused' | 'refused-unsure' | 'gone' | 'unknown';
 
 /** Where one claim is now, from the stores themselves. 'unknown' when they could not be read. */
 export async function whereIsClaim(id: string): Promise<ClaimPlace> {
@@ -753,8 +761,10 @@ export async function whereIsClaim(id: string): Promise<ClaimPlace> {
       (await listItems(store)).find((item) => item.id === id && !isRetired(item));
     // In this order: a refusal moves the claim from the first store to the second.
     const kept = await find(STORE_PENDING);
-    if (kept) return kept.attempts > 0 ? 'tried' : 'waiting';
-    return (await find(STORE_DEAD)) ? 'refused' : 'gone';
+    if (kept) return mayHaveArrived(kept) ? 'tried' : 'waiting';
+    const no = await find(STORE_DEAD);
+    if (!no) return 'gone';
+    return mayHaveArrived(no) ? 'refused-unsure' : 'refused';
   } catch {
     return 'unknown';
   }

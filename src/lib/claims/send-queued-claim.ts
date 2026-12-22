@@ -1,6 +1,6 @@
 import { onQueueEvent, replayQueue, type QueueEvent } from '@/lib/offline-queue';
 
-export type Sent = { outcome: 'sent' | 'waiting' | 'not-accepted' };
+export type Sent = { outcome: 'sent' | 'waiting' | 'not-accepted' | 'unsure' };
 
 /** Run one replay and report what happened to `id`. */
 export async function sendQueuedClaim(id: string): Promise<Sent> {
@@ -10,7 +10,7 @@ export async function sendQueuedClaim(id: string): Promise<Sent> {
     if (event.type === 'replay-success') result = { outcome: 'sent' };
     // A receipt stands whatever comes after it.
     else if (event.type === 'replay-deadletter' && result.outcome !== 'sent')
-      result = { outcome: 'not-accepted' };
+      result = { outcome: event.unsure ? 'unsure' : 'not-accepted' };
   });
   try {
     await replayQueue();
