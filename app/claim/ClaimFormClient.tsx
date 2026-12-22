@@ -678,7 +678,7 @@ function OnlineClaimPageOriginal() {
     setClearing('idle');
     offeredDraftRef.current = null;
     setOfferedSavedAt(null);
-    forget('claim', whoOf(offered?.formData ?? {}));
+    if (offered) forget('claim', whoOf(offered.formData));
     // The removal committed with the slot empty.
     takeOwnership(null);
   };

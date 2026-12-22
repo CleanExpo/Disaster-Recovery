@@ -2,7 +2,7 @@
  * The one way a public form is sent. It knows every try of that form, so a refusal of the last one never makes the page
  * forget that an earlier one may have been saved. A page shows `message` as it is, and works nothing out for itself.
  */
-import { samePhone } from './phone';
+import { phoneMeans } from './phone';
 import { confirmed, notSaved, receipt } from './receipt';
 
 // Tries without a definite answer, each on its own, so an answer to one says nothing about another. A claim's tries are also
@@ -13,9 +13,11 @@ const KEPT = 'claim';
 const KEY = 'dr-claim-may-have-arrived';
 const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
+const recent = (t: Try) => Date.now() - t.at < MONTH_MS;
 function kept(): Record<string, Try> {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Try>;
+    const all = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Try>;
+    return Object.fromEntries(Object.entries(all).filter(([, t]) => recent(t)));
   } catch {
     return {};
   }
@@ -30,20 +32,25 @@ function keep(all: Record<string, Try>) {
 }
 
 /** An email address or phone number, spelled one way and shortened to a mark, so the browser keeps nobody's details. */
-const mark = (detail: string) => {
-  const one = detail.includes('@') ? detail.trim().toLowerCase() : samePhone(detail);
-  return one && [...one].reduce((n, c) => ((n * 33) ^ c.charCodeAt(0)) >>> 0, 5381).toString(36);
-};
-const marks = (who: string[]) => who.map(mark).filter(Boolean);
+const mark = (one: string) =>
+  [...one].reduce((n, c) => ((n * 33) ^ c.charCodeAt(0)) >>> 0, 5381).toString(36);
+const marks = (who: string[]) =>
+  who
+    .flatMap((detail) =>
+      detail.includes('@') ? [detail.trim().toLowerCase()] : phoneMeans(detail),
+    )
+    .map(mark);
 
-/** The unanswered tries of a form by one person. One detail in common is enough: the other may be a correction. */
-function open(form: string, who: string[]): string[] {
+/** The unanswered tries of a form: all, or one person's. One detail in common is enough: the other may be a correction. */
+function open(form: string, who?: string[]): string[] {
   const all: Array<[string, Try]> = [...page].filter(([, t]) => t.form === form);
   if (form === KEPT) all.push(...Object.entries(kept()));
-  const his = marks(who);
+  const theirs = who && marks(who);
+  // Two tries that name nobody are one person's.
+  const same = (one: string[], two: string[]) =>
+    one.some((x) => two.includes(x)) || !(one.length || two.length);
   return all
-    .filter(([, t]) => Date.now() - t.at < MONTH_MS)
-    .filter(([, t]) => !his.length || !t.who.length || t.who.some((x) => his.includes(x)))
+    .filter(([, t]) => recent(t) && (!theirs || same(t.who, theirs)))
     .map(([id]) => id);
 }
 function settle(form: string, ids: string[]) {
@@ -53,10 +60,10 @@ function settle(form: string, ids: string[]) {
 }
 
 /** True when some earlier try of this form, by this person, may have been saved. */
-export const mayBeWithUs = (form: string, who: string[] = []) => open(form, who).length > 0;
+export const mayBeWithUs = (form: string, who?: string[]) => open(form, who).length > 0;
 
 /** The form was saved, handed to the queue, or given up by the person. */
-export const forget = (form: string, who: string[] = []) => settle(form, open(form, who));
+export const forget = (form: string, who?: string[]) => settle(form, open(form, who));
 
 /** Text from a reply, when it is text. Anything else cannot be shown. */
 export const words = (said: unknown, otherwise: string): string =>
@@ -92,6 +99,7 @@ export async function sendForm(
   },
 ): Promise<Sent> {
   // Before it goes: a page that is closed while it waits leaves the try behind.
+  const earlier = open(form, say.who);
   const id = `${Date.now()} ${Math.random()}`;
   const now = { who: marks(say.who ?? []), at: Date.now() };
   page.set(id, { ...now, form });
@@ -111,7 +119,7 @@ export async function sendForm(
     reply = await response.json().catch(() => null);
     const number = say.id ? receipt(response.ok, reply, reply && say.id(reply)) : 'done';
     if (reply && number && confirmed(response.ok, reply)) {
-      forget(form, say.who);
+      settle(form, [...earlier, id]);
       return { saved: true, id: number, reply };
     }
   } catch {

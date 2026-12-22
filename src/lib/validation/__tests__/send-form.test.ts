@@ -136,3 +136,56 @@ it.each([
   expect(source).toContain('await sendForm(');
   expect(source).not.toMatch(/\bfetch\(|\b(notSaved|confirmed|receipt)\(/);
 });
+
+it('a person without any detail yet is nobody we know, and giving up their claim keeps the others', async () => {
+  await send('claim', LOST);
+  const { mayBeWithUs, forget, sendForm } = await import('../send-form');
+  forget('claim');
+  vi.stubGlobal('fetch', vi.fn(LOST));
+  await sendForm('claim', '/api/x', {}, { ...say, who: ['a@example.com', '0400 000 001'] });
+  expect(mayBeWithUs('claim', ['', ''])).toBe(false);
+  forget('claim', ['', '']);
+  expect(mayBeWithUs('claim', ['a@example.com', ''])).toBe(true);
+});
+
+it('a late receipt settles the tries before it, not one made after it', async () => {
+  const { sendForm } = await import('../send-form');
+  const who = ['a@example.com', '0400 000 001'];
+  let receive = (_: Response) => {};
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => new Promise<Response>((done) => (receive = done))),
+  );
+  const slow = sendForm('claim', '/api/x', {}, { ...say, who });
+  await load(); // The other tab.
+  const other = await import('../send-form');
+  vi.stubGlobal('fetch', vi.fn(LOST));
+  await other.sendForm('claim', '/api/x', {}, { ...say, who });
+  receive(await YES());
+  expect((await slow).saved).toBe(true);
+  await load();
+  expect((await import('../send-form')).mayBeWithUs('claim', who)).toBe(true);
+});
+
+it.each([
+  ['+61 2 9123 4567', '+64 29 123 4567', false],
+  ['+61 2 9123 4567', '02 9123 4567', true],
+  ['0291234567', '+64 29 123 4567', true],
+  ['+1 202 555 0100', '+1 202 555 0101', false],
+])('%s and %s: the same number is %s', async (one, two, same) => {
+  const { sendForm, mayBeWithUs } = await import('../send-form');
+  vi.stubGlobal('fetch', vi.fn(LOST));
+  await sendForm('contact', '/api/x', {}, { ...say, who: ['', one] });
+  expect(mayBeWithUs('contact', ['', two])).toBe(same);
+});
+
+it('a try older than a month is not kept', async () => {
+  await send('claim', LOST);
+  const [old] = Object.keys(JSON.parse(localStorage.getItem('dr-claim-may-have-arrived')!));
+  await load();
+  const later = Date.now() + 31 * 24 * 60 * 60 * 1000;
+  vi.spyOn(Date, 'now').mockReturnValue(later);
+  await send('claim', LOST);
+  vi.restoreAllMocks();
+  expect(localStorage.getItem('dr-claim-may-have-arrived')).not.toContain(old);
+});
