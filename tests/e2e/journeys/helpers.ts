@@ -134,18 +134,34 @@ export async function seenWithoutScrolling(target: Locator) {
   await expect(target).toBeInViewport({ ratio: 1 });
   const covered = () =>
     target.evaluate((el) => {
+      // Only something painted hides words. The empty edge of the next paragraph's box often laps a heading by a few pixels.
+      const painted = (cover: Element) => {
+        for (let box: Element | null = cover; box && !box.contains(el); box = box.parentElement) {
+          const style = getComputedStyle(box);
+          const clear = /^(transparent|rgba\(.*, 0\))$/.test(style.backgroundColor);
+          if (!clear || style.backgroundImage !== 'none' || style.backdropFilter !== 'none')
+            return true;
+          if (box.matches('img, svg, svg *, video, canvas, iframe')) return true;
+        }
+        return false;
+      };
       const range = document.createRange();
       range.selectNodeContents(el);
       return [...range.getClientRects()]
         .filter((line) => line.width > 4 && line.height > 4)
-        .filter((line) => {
-          const ends = [line.left + 2, line.right - 2].flatMap((x) =>
-            [line.top + 3, line.bottom - 3].map((y) => document.elementFromPoint(x, y)),
-          );
-          return ends.some((top) => !top || !(el.contains(top) || top.contains(el)));
-        }).length;
+        .flatMap((line) =>
+          [line.left + 2, line.right - 2].flatMap((x) =>
+            [line.top + 3, line.bottom - 3].map((y) => {
+              const top = document.elementFromPoint(x, y);
+              if (!top) return `off the screen at ${x},${y}`;
+              if (el.contains(top) || !painted(top)) return '';
+              return `${top.tagName} "${top.textContent?.slice(0, 40)}" at ${x},${y}`;
+            }),
+          ),
+        )
+        .filter(Boolean);
     });
-  await expect.poll(covered, { message: 'lines with something over them' }).toBe(0);
+  await expect.poll(covered, { message: 'what is over the words' }).toEqual([]);
 }
 
 export async function noSidewaysScroll(page: Page) {
