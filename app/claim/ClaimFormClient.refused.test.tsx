@@ -2,6 +2,7 @@
 import React, { Suspense } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { forget } from '@/lib/validation/send-form';
 import { clearDraft, loadDraft, saveDraft } from '@/lib/offline-store';
 import { CALLOUT_FEE_ACK_LABEL } from '@/lib/claims/callout-fee-notice';
 import type { ClaimPlace, QueuedClaim, QueueEvent } from '@/lib/offline-queue';
@@ -111,6 +112,7 @@ beforeEach(() => {
   vi.mocked(loadDraft).mockReset().mockResolvedValue(null);
   vi.mocked(saveDraft).mockReset().mockResolvedValue(undefined);
   vi.mocked(clearDraft).mockReset().mockResolvedValue('removed');
+  localStorage.clear();
   queue.refused = [];
   queue.place = 'waiting';
   queue.enqueueClaim.mockReset().mockResolvedValue({ ok: true, id: 'q_new' });
@@ -120,6 +122,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  forget('claim');
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -388,5 +391,62 @@ describe('while a claim is being sent', () => {
     await submitDraft('');
     expect(screen.queryByRole('region', { name: 'Claim submitted successfully' })).toBeNull();
     expect(clearDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe('a second try, after the reply to the first was lost', () => {
+  const lost = async () => {
+    queue.online = true;
+    const fetched = vi.fn<() => Promise<Response>>();
+    fetched.mockResolvedValueOnce(new Response('{"succ', { status: 201 }));
+    vi.stubGlobal('fetch', fetched);
+    await submitDraft('');
+    await screen.findByText(/check that your claim reached us/);
+    return fetched;
+  };
+  const stillUnsure = async () => {
+    expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
+      /earlier one may have been.*1300 309 361/,
+    );
+    expect(screen.queryByText(/not sent|not saved|could not save/i)).toBeNull();
+  };
+
+  it.each([
+    [429, null],
+    [400, { success: false, error: 'Your claim was not saved.' }],
+    [503, { success: false, error: 'We could not save your claim.' }],
+  ])('a %s does not make the page call the claim unsent', async (status, body) => {
+    (await lost()).mockResolvedValueOnce(new Response(JSON.stringify(body), { status }));
+    await press('Submit Claim');
+    await stillUnsure();
+  });
+
+  it('the doubt outlives the page, like the draft it belongs to', async () => {
+    await lost();
+    cleanup();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 429 })),
+    );
+    await submitDraft('');
+    await stillUnsure();
+  });
+
+  it('made offline, the queue is told that the claim may have arrived', async () => {
+    await lost();
+    queue.online = false;
+    await press('Submit Claim');
+    expect(queue.enqueueClaim).toHaveBeenCalledWith(expect.anything(), { triedBefore: true });
+  });
+
+  it('made offline where nothing can be kept, still says that the first may have arrived', async () => {
+    await lost();
+    queue.online = false;
+    queue.enqueueClaim.mockResolvedValue({ ok: false, reason: 'no-locks' });
+    await press('Submit Claim');
+    expect(await screen.findByText(/can.t keep your claim to send it later/)).toHaveTextContent(
+      /check that your claim reached us.*1300 309 361/,
+    );
+    expect(screen.queryByText(/not sent/i)).toBeNull();
   });
 });

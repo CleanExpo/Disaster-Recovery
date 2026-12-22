@@ -1,6 +1,7 @@
 'use client';
 
-import { notSaved, receipt, unconfirmed } from '@/lib/validation/receipt';
+import { unconfirmed } from '@/lib/validation/receipt';
+import { sendForm } from '@/lib/validation/send-form';
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
 import Link from 'next/link';
@@ -100,12 +101,10 @@ function ModernContactPageOriginal() {
     setError(null); // Clear any previous errors
 
     try {
-      const response = await fetch('/api/contact/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+      const sent = await sendForm(
+        'contact',
+        '/api/contact/submit',
+        {
           ...formData,
           urgency: formData.urgency,
           service: formData.service.toLowerCase().replace(/ /g, '').includes('water')
@@ -119,13 +118,15 @@ function ModernContactPageOriginal() {
                   : formData.service.toLowerCase().includes('biohazard')
                     ? 'biohazard'
                     : 'other',
-        }),
-      });
-
-      const data = await response.json().catch(() => null);
-
-      const submissionId = receipt(response.ok, data, data?.submissionId);
-      if (submissionId) {
+        },
+        {
+          unknown: unconfirmed('request'),
+          refused: NOT_SENT,
+          from: 'message',
+          id: (reply) => reply.submissionId,
+        },
+      );
+      if (sent.saved) {
         setSubmitted(true);
         trackLead({
           content_name: 'contact_form',
@@ -135,15 +136,11 @@ function ModernContactPageOriginal() {
         });
         // Store submission ID for tracking
         if (typeof window !== 'undefined') {
-          localStorage.setItem('lastSubmissionId', submissionId);
+          localStorage.setItem('lastSubmissionId', sent.id);
         }
       } else {
-        setError(
-          notSaved(response.status, data) ? data?.message || NOT_SENT : unconfirmed('request'),
-        );
+        setError(sent.message);
       }
-    } catch {
-      setError(unconfirmed('request'));
     } finally {
       sending.current = false;
       setIsSubmitting(false);

@@ -56,7 +56,8 @@ import {
   whereIsClaim,
   type ClaimPlace,
 } from '@/lib/offline-queue';
-import { notSaved, receipt, unconfirmed } from '@/lib/validation/receipt';
+import { unconfirmed } from '@/lib/validation/receipt';
+import { forget, mayBeWithUs, sendForm } from '@/lib/validation/send-form';
 import { bringIntoView } from '@/lib/bring-into-view';
 import { maxLengthOf } from '@/lib/validation/limits';
 import { claimSubmitSchema } from '@/lib/validation/schemas';
@@ -250,7 +251,8 @@ const EMPTY_CLAIM = {
 const most = (field: keyof typeof EMPTY_CLAIM) => maxLengthOf(claimSubmitSchema, field);
 
 const NOT_SENT = 'Your claim was not sent. Your answers are still here, so please try again.';
-const NOT_KEPT = `${NOT_SENT} This browser can\u2019t keep your claim to send it later. If it\u2019s urgent, call 1300 309 361.`;
+const CANNOT_KEEP = 'This browser can\u2019t keep your claim to send it later.';
+const NOT_KEPT = `${NOT_SENT} ${CANNOT_KEEP} If it\u2019s urgent, call 1300 309 361.`;
 
 /** What is known of a claim saved here to be sent later, from where the queue has it. */
 const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
@@ -668,6 +670,7 @@ function OnlineClaimPageOriginal() {
     setClearing('idle');
     offeredDraftRef.current = null;
     setOfferedSavedAt(null);
+    forget('claim');
     // The removal committed with the slot empty.
     takeOwnership(null);
   };
@@ -784,57 +787,44 @@ function OnlineClaimPageOriginal() {
     if (isOfflineQueueEnabled()) {
       const online = await bridgeIsOnline();
       if (!online) {
-        const enq = await enqueueClaim(claim);
+        const triedBefore = mayBeWithUs('claim');
+        const enq = await enqueueClaim(claim, { triedBefore });
         sending.current = false;
         setSubmitting(false);
         if (enq.ok) {
+          forget('claim'); // The queue has the doubt now.
           closeSlot();
           setWaitingFor(enq.id);
         } else {
-          // Nothing was tried, so this is known. A post from here could be saved and its answer lost.
-          setSubmissionError(NOT_KEPT);
+          // Nothing was tried now, so that much is known. A post from here could be saved and its answer lost.
+          setSubmissionError(triedBefore ? `${CANNOT_KEEP} ${unconfirmed('claim')}` : NOT_KEPT);
         }
         return;
       }
     }
 
     try {
-      const response = await fetch('/api/claims/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(claim),
-      });
-
-      const result = await response.json().catch(() => ({}));
-
       // Only a claim number proves the claim was saved.
-      const saved = receipt(response.ok, result, result?.claimId);
-      if (saved) {
+      const sent = await sendForm('claim', '/api/claims/submit', claim, {
+        unknown: unconfirmed('claim'),
+        refused: NOT_SENT,
+        from: 'error',
+        id: (reply) => reply.claimId,
+      });
+      if (sent.saved) {
         closeSlot();
-        setClaimId(saved);
+        setClaimId(sent.id);
         // Phase 2 PR #6 — Medium haptic on submit success (RA-1633). No-op on web.
         void mediumTap();
         setStep(5); // Success step
-      } else if (!notSaved(response.status, result)) {
-        setSubmissionError(unconfirmed('claim'));
-      } else if (response.status === 400) {
+      } else if (sent.refused && sent.status === 429) {
         setSubmissionError(
-          result.error ||
-            'Some details look incomplete or invalid. Please check the form and try again.',
-        );
-        setStep(1);
-      } else if (response.status === 429) {
-        const seconds = Number(response.headers.get('Retry-After')) || 60;
-        setSubmissionError(
-          `Your claim was not sent because there were too many tries. Please try again in ${seconds} seconds.`,
+          `Your claim was not sent because there were too many tries. Please try again in ${sent.retryAfter} seconds.`,
         );
       } else {
-        setSubmissionError(result?.error || NOT_SENT);
+        setSubmissionError(sent.message);
+        if (sent.refused && sent.status === 400) setStep(1);
       }
-    } catch {
-      // The claim may have been saved before the connection dropped.
-      setSubmissionError(unconfirmed('claim'));
     } finally {
       sending.current = false;
       setSubmitting(false);

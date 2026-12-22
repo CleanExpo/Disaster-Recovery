@@ -8,7 +8,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
-import { confirmed, notSaved } from '@/lib/validation/receipt';
+import { sendForm, words } from '@/lib/validation/send-form';
 
 const UNCONFIRMED =
   'We could not confirm your request. Please check your inbox and junk folder before you try again.';
@@ -27,27 +27,27 @@ export default function ForgotPasswordPage() {
     setMessage('');
     setDevHint('');
     try {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!confirmed(res.ok, data)) {
-        setError(
-          notSaved(res.status, data)
-            ? data?.error || 'We could not send the reset link. Please try again.'
-            : UNCONFIRMED,
-        );
+      const sent = await sendForm(
+        `forgot-password ${email.trim().toLowerCase()}`,
+        '/api/auth/forgot-password',
+        { email },
+        {
+          unknown: UNCONFIRMED,
+          refused: 'We could not send the reset link. Please try again.',
+          from: 'error',
+        },
+      );
+      if (!sent.saved) {
+        setError(sent.message);
         return;
       }
       setMessage(
-        data.message ||
+        words(
+          sent.reply.message,
           'If an account exists for that email, password reset instructions have been sent.',
+        ),
       );
-      if (data.resetPath) setDevHint(data.resetPath as string);
-    } catch {
-      setError(UNCONFIRMED);
+      setDevHint(words(sent.reply.resetPath, ''));
     } finally {
       setLoading(false);
     }
@@ -77,6 +77,7 @@ export default function ForgotPasswordPage() {
               id="email"
               type="email"
               required
+              disabled={loading}
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}

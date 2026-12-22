@@ -2,6 +2,7 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { forget } from '@/lib/validation/send-form';
 import ScheduleClient from '../ScheduleClient';
 
 vi.mock('@/lib/language-context', () => ({
@@ -10,6 +11,7 @@ vi.mock('@/lib/language-context', () => ({
 
 afterEach(() => {
   cleanup();
+  forget('booking');
   vi.unstubAllGlobals();
 });
 
@@ -67,4 +69,18 @@ it.each([
 it('says a booking was not sent when the server refused it', async () => {
   await request(vi.fn(async () => new Response(null, { status: 429 })));
   expect(await screen.findByText(/Your booking was not sent/)).toBeVisible();
+});
+
+it('after a lost reply, a refusal does not make the page call the booking unsent', async () => {
+  const send = vi
+    .fn<() => Promise<Response>>()
+    .mockResolvedValueOnce(new Response('{"succ', { status: 201 }))
+    .mockResolvedValueOnce(
+      Response.json({ success: false, message: 'Your booking was not sent.' }, { status: 400 }),
+    );
+  await request(send);
+  await screen.findByText(/check that your booking reached us/);
+  fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
+  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent('1300 309 361');
+  expect(screen.queryByText(/not sent|not saved/i)).toBeNull();
 });

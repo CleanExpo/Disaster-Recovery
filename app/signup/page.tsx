@@ -10,7 +10,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
-import { confirmed, notSaved } from '@/lib/validation/receipt';
+import { sendForm } from '@/lib/validation/send-form';
 
 const UNCONFIRMED =
   'We could not tell whether your account was created. Please try to sign in, or try again in a moment.';
@@ -43,27 +43,15 @@ function SignupForm() {
     sending.current = true;
     setIsLoading(true);
     try {
-      const response = await fetch('/api/auth/signup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-        }),
-      });
-
-      const data = await response.json().catch(() => null);
-      if (!confirmed(response.ok, data)) {
-        setError(
-          notSaved(response.status, data) ? data?.error || 'Failed to create account' : UNCONFIRMED,
-        );
-        return;
-      }
-
-      router.push('/login?registered=true');
-    } catch {
-      setError(UNCONFIRMED);
+      const { name, email, password } = formData;
+      const sent = await sendForm(
+        `signup ${email.trim().toLowerCase()}`,
+        '/api/auth/signup',
+        { name, email, password },
+        { unknown: UNCONFIRMED, refused: 'We could not create your account.', from: 'error' },
+      );
+      if (sent.saved) router.push('/login?registered=true');
+      else setError(sent.message);
     } finally {
       sending.current = false;
       setIsLoading(false);

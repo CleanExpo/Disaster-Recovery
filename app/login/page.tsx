@@ -11,6 +11,7 @@ import {
 } from '@/components/auth/AuthPageChrome';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
 import { takePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
+import { words } from '@/lib/validation/send-form';
 
 function LoginForm() {
   const router = useRouter();
@@ -50,7 +51,7 @@ function LoginForm() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        setError(data?.error || 'We could not sign you in. Please try again.');
+        setError(words(data?.error, 'We could not sign you in. Please try again.'));
         return;
       }
 

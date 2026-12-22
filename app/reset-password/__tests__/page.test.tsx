@@ -1,6 +1,7 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { forget } from '@/lib/validation/send-form';
 
 const push = vi.hoisted(() => vi.fn());
 vi.mock('next/navigation', () => ({
@@ -14,6 +15,7 @@ const { default: ResetPasswordPage } = await import('../page');
 
 afterEach(() => {
   cleanup();
+  forget('reset-password t');
   vi.unstubAllGlobals();
 });
 
@@ -53,4 +55,23 @@ it.each([408, 500, 504])('does not believe success on a %s', async (status) => {
   fireEvent.submit(container.querySelector('form')!);
   expect(await screen.findByText(/could not confirm that your password changed/)).toBeVisible();
   expect(push).not.toHaveBeenCalled();
+});
+
+it('after a lost reply, a used link is not told as a failed reset', async () => {
+  const replies = [
+    new Response('{"succ'),
+    Response.json({ error: 'Invalid or expired reset link' }, { status: 400 }),
+  ];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => replies.shift()!),
+  );
+  const { container } = render(<ResetPasswordPage />);
+  fireEvent.submit(container.querySelector('form')!);
+  await screen.findByText(/could not confirm that your password changed/);
+  fireEvent.submit(container.querySelector('form')!);
+  expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent(
+    /try signing in with the new one/,
+  );
+  expect(screen.queryByText(/Invalid or expired/)).toBeNull();
 });

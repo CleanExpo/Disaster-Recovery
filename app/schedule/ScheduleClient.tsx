@@ -33,7 +33,8 @@ import { bringIntoView } from '@/lib/bring-into-view';
 import { clocksAt, localDay } from '@/lib/local-time';
 import { AS_SOON_AS_POSSIBLE, bookingSchema } from '@/lib/validation/booking';
 import { maxLengthOf } from '@/lib/validation/limits';
-import { notSaved, receipt, unconfirmed } from '@/lib/validation/receipt';
+import { unconfirmed } from '@/lib/validation/receipt';
+import { sendForm } from '@/lib/validation/send-form';
 
 const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
 
@@ -243,10 +244,11 @@ function SchedulePageOriginal() {
 
     const [firstName, ...otherNames] = formData.name.trim().split(/\s+/);
     try {
-      const response = await fetch('/api/bookings/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      // Only a reference proves the booking was saved.
+      const sent = await sendForm(
+        'booking',
+        '/api/bookings/create',
+        {
           serviceType: formData.serviceType,
           urgency: formData.urgency,
           propertyType: formData.propertyType,
@@ -268,21 +270,16 @@ function SchedulePageOriginal() {
           insuranceProvider:
             (formData.hasInsurance && formData.insuranceProvider?.trim()) || undefined,
           additionalNotes: formData.description.trim() || undefined,
-        }),
-      });
-      const data = await response.json().catch(() => null);
-
-      // Only a reference proves the booking was saved.
-      const reference = receipt(response.ok, data, data?.booking?.reference);
-      if (reference) {
-        setSaved({ reference, date: formData.date, time: formData.time });
-        return;
-      }
-      setError(
-        notSaved(response.status, data) ? data?.message || NOT_SENT : unconfirmed('booking'),
+        },
+        {
+          unknown: unconfirmed('booking'),
+          refused: NOT_SENT,
+          from: 'message',
+          id: (reply) => (reply.booking as { reference?: unknown } | null | undefined)?.reference,
+        },
       );
-    } catch {
-      setError(unconfirmed('booking'));
+      if (sent.saved) setSaved({ reference: sent.id, date: formData.date, time: formData.time });
+      else setError(sent.message);
     } finally {
       sending.current = false;
       setIsSubmitting(false);

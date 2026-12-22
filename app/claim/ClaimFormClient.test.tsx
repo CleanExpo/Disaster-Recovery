@@ -187,11 +187,9 @@ describe('call-out fee explainer and required tick box', () => {
   });
 
   it('sends calloutFeeAcknowledged: true and no fee amount to the server', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ success: true, claimId: 'claim-123' }),
-    });
+    const fetchMock = vi.fn<typeof fetch>(async () =>
+      Response.json({ success: true, claimId: 'claim-123' }, { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     try {
       await resumeAtStep(4, { ...completeDraft, ...HIDDEN_INSURANCE });
@@ -248,11 +246,9 @@ async function submitAtReview() {
 
 describe('saved-claim lifecycle', () => {
   it('R1 a claim the server accepted is never autosaved back as a draft', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 201,
-      json: async () => ({ success: true, claimId: 'claim-sent' }),
-    });
+    const fetchMock = vi.fn<typeof fetch>(async () =>
+      Response.json({ success: true, claimId: 'claim-sent' }, { status: 201 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     try {
       await resumeAtStep(4, completeDraft);
@@ -440,11 +436,9 @@ describe('saved-claim lifecycle', () => {
   });
 
   it('R3 sending a claim started without saving never deletes the earlier saved claim', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 201,
-      json: async () => ({ success: true, claimId: 'claim-sent' }),
-    });
+    const fetchMock = vi.fn<typeof fetch>(async () =>
+      Response.json({ success: true, claimId: 'claim-sent' }, { status: 201 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     vi.mocked(useSearchParams).mockReturnValue(
       new URLSearchParams('demo=auto') as unknown as ReturnType<typeof useSearchParams>,
