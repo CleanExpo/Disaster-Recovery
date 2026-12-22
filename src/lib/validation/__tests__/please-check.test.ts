@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PHONE_MESSAGE } from '../phone';
+import { bookingSchema } from '../booking';
 import { pleaseCheck } from '../please-check';
 import { claimSubmitSchema } from '../schemas';
 
@@ -24,6 +25,20 @@ describe('pleaseCheck', () => {
     expect(said({ email: 'nope' })).toBe('Please check the email address.');
     expect(said({ postcode: '12' })).toBe('Please check the postcode.');
     expect(said({ damageTypes: [] })).toBe('Please check the type of damage.');
+  });
+
+  it.each([
+    ['propertyType', 'the property type'],
+    ['preferredContact', 'the preferred contact method'],
+    ['hasInsurance', 'the insurance answer'],
+    ['estimatedDamage', 'the estimated damage'],
+    ['clock', 'the clock the property uses'],
+  ])('names the booking answer %s', (field, name) => {
+    const result = bookingSchema.safeParse({ [field]: 7 });
+    if (result.success) throw new Error('expected a refusal');
+    const issues = result.error.issues.filter((issue) => issue.path[0] === field);
+    expect(issues).toHaveLength(1);
+    expect(pleaseCheck({ issues })).toBe(`Please check ${name}.`);
   });
 
   it('keeps a message that was written for customers', () => {

@@ -33,7 +33,7 @@ import { bringIntoView } from '@/lib/bring-into-view';
 import { clocksAt, localDay } from '@/lib/local-time';
 import { AS_SOON_AS_POSSIBLE, bookingSchema } from '@/lib/validation/booking';
 import { maxLengthOf } from '@/lib/validation/limits';
-import { receipt } from '@/lib/validation/receipt';
+import { notSaved, receipt, unconfirmed } from '@/lib/validation/receipt';
 
 const NOT_SENT = 'Your booking was not sent. Your answers are still here, so please try again.';
 
@@ -278,9 +278,11 @@ function SchedulePageOriginal() {
         setSaved({ reference, date: formData.date, time: formData.time });
         return;
       }
-      setError((!response.ok && data?.message) || NOT_SENT);
+      setError(
+        notSaved(response.status, data) ? data?.message || NOT_SENT : unconfirmed('booking'),
+      );
     } catch {
-      setError(NOT_SENT);
+      setError(unconfirmed('booking'));
     } finally {
       sending.current = false;
       setIsSubmitting(false);

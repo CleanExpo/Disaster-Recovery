@@ -3,15 +3,16 @@
 /**
  * Claims sent from this device's queue that the server refused, claims queued by an older version of the form included.
  * Others may use this device, so whose claim it is, and what is in it, is shown only to a person who gives the email
- * address or phone number on it. Then it says why it was refused, and opens in the claim form to be corrected.
+ * address on it. Then it says why it was refused and shows the answers, to give again in a new claim. The
+ * refused copy itself is only ever read here, or removed.
  *
  * Gated behind NEXT_PUBLIC_IOS_NATIVE_BRIDGE_ENABLED; renders null when off.
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import ContactCheck from '@/components/claim/ContactCheck';
-import { isTheirs } from '@/lib/claims/claim-contact';
 import { claimProblem } from '@/lib/claims/claim-payload';
+import { withoutHiddenInsurance } from '@/lib/claims/hidden-insurance';
 import {
   canUseQueue,
   isOfflineQueueEnabled,
@@ -21,27 +22,45 @@ import {
   type QueuedClaim,
 } from '@/lib/offline-queue';
 
-const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+/** The questions as the claim form asks them, in its order. */
+const QUESTIONS = {
+  fullName: 'Full name',
+  phone: 'Phone number',
+  email: 'Email address',
+  preferredContact: 'Preferred contact method',
+  propertyAddress: 'Property address',
+  suburb: 'Suburb',
+  state: 'State',
+  postcode: 'Postcode',
+  propertyType: 'Property type',
+  accessInstructions: 'Access instructions',
+  damageTypes: 'Type of damage',
+  damageDate: 'Date of the damage',
+  urgencyLevel: 'Urgency level',
+  damageDescription: 'Description of the damage',
+  hazards: 'Safety hazards',
+  affectedAreas: 'Affected areas',
+  insuranceCompany: 'Insurance company',
+  policyNumber: 'Policy number',
+  insuranceClaimNumber: 'Insurance claim number',
+  excessAmount: 'Excess amount',
+  assessorDetails: 'Assessor details',
+};
+
+const answersIn = (payload: Record<string, unknown>) => {
+  const shown: Record<string, unknown> = withoutHiddenInsurance(payload);
+  return Object.entries(QUESTIONS)
+    .map(([field, question]) => [question, [shown[field] ?? []].flat().join(', ').trim()])
+    .filter(([, answer]) => answer);
+};
 
 const BUTTON = 'rounded-lg px-4 py-2 font-semibold disabled:opacity-50';
 const PLAIN_BUTTON = `${BUTTON} border border-gray-300 bg-white text-gray-700`;
 
-/** busy: the form holds another claim. gone: another tab took this one. failed: this device could not store it. */
-export type Opened = 'opened' | 'busy' | 'gone' | 'failed';
+/** By email only: an Australian and a New Zealand phone number can be the same digits. Every claim has an email address. */
+const email = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
 
-const NOT_OPENED: Record<Exclude<Opened, 'opened'>, string> = {
-  busy: 'Please finish the other claim on this device first. This one stays saved here.',
-  gone: 'This claim was opened, sent or removed in another tab. Reload the page to check, or call 1300 309 361.',
-  failed:
-    'We could not open this claim. It is still saved on this device. Please try again, or call 1300 309 361.',
-};
-
-interface Props {
-  /** Makes the claim the draft in the form. */
-  onCorrect: (claim: QueuedClaim) => Promise<Opened>;
-}
-
-export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | null {
+export default function RefusedClaimsPanel(): JSX.Element | null {
   const [readable, setReadable] = useState(true);
   const [refused, setRefused] = useState<QueuedClaim[]>([]);
   const [shown, setShown] = useState<string[]>([]);
@@ -61,14 +80,9 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
   }, [refresh]);
 
   const show = (claim: QueuedClaim, contact: string) => {
-    const theirs = isTheirs(claim.payload, contact);
+    const theirs = email(contact) !== '' && email(contact) === email(claim.payload.email);
     if (theirs) setShown((all) => [...all, claim.id]);
     return theirs;
-  };
-
-  const correct = async (claim: QueuedClaim) => {
-    const outcome = await onCorrect(claim);
-    setError(outcome === 'opened' ? null : { id: claim.id, message: NOT_OPENED[outcome] });
   };
 
   const remove = async (claim: QueuedClaim) => {
@@ -93,8 +107,8 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
         role="status"
         className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
       >
-        We couldn’t check this device for claims that still need to be corrected. Reload the page to
-        try again, or call 1300 309 361.
+        We couldn’t check this device for claims that were not accepted. Reload the page to try
+        again, or call 1300 309 361.
       </div>
     );
   }
@@ -102,17 +116,16 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
 
   return (
     <section
-      aria-label="Claims to correct"
+      aria-label="Claims not accepted"
       className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950"
     >
       <h2 className="mb-2 text-base font-bold">
         {refused.length === 1
-          ? 'A claim saved on this device was not sent'
-          : `${refused.length} claims saved on this device were not sent`}
+          ? 'A claim saved on this device was not accepted'
+          : `${refused.length} claims saved on this device were not accepted`}
       </h2>
       <ul className="space-y-4">
         {refused.map((claim) => {
-          const { payload } = claim;
           if (!shown.includes(claim.id)) {
             return (
               <li
@@ -121,7 +134,7 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
               >
                 <ContactCheck
                   id={`refused-contact-${claim.id}`}
-                  label="To see it, enter the email address or phone number on the claim"
+                  label="To see it, enter the email address on the claim"
                   onGiven={(contact) => show(claim, contact)}
                 />
               </li>
@@ -132,28 +145,30 @@ export default function RefusedClaimsPanel({ onCorrect }: Props): JSX.Element | 
               {error.message}
             </p>
           );
-          const place = [payload.suburb, payload.state, payload.postcode].map(text);
           return (
             <li
               key={claim.id}
               className="rounded-lg border border-amber-200 bg-white p-3 text-sm text-gray-900"
             >
-              <p className="font-semibold">{text(payload.fullName) || 'Saved claim'}</p>
-              <p className="text-gray-700">{place.filter(Boolean).join(' ')}</p>
-              <p className="mt-2">
-                {claimProblem(payload)?.message ??
-                  claim.refusal ??
-                  'Please open it and check your answers.'}
+              <p className="font-semibold">
+                {claim.refusal ??
+                  claimProblem(claim.payload)?.message ??
+                  'We could not accept this claim. Please call us about it.'}
               </p>
+              <p className="mt-2">
+                To make this claim, start a new one with that corrected, or call 1300 309 361. When
+                the new claim is sent, you can remove this one.
+              </p>
+              <dl className="mt-3 space-y-1">
+                {answersIn(claim.payload).map(([question, answer]) => (
+                  <div key={question}>
+                    <dt className="inline font-semibold">{question}: </dt>
+                    <dd className="inline whitespace-pre-wrap break-words">{answer}</dd>
+                  </div>
+                ))}
+              </dl>
               {problem}
               <div className="mt-3 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => void correct(claim)}
-                  className={`${BUTTON} bg-blue-600 text-white`}
-                >
-                  Correct this claim
-                </button>
                 {confirmRemove === claim.id ? (
                   <>
                     <button

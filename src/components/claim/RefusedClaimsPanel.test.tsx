@@ -41,69 +41,94 @@ beforeEach(() => {
 afterEach(cleanup);
 
 const claimant = async (contact: string) => {
-  fireEvent.change(await screen.findByLabelText(/email address or phone number on the claim/i), {
+  fireEvent.change(await screen.findByLabelText(/email address on the claim/i), {
     target: { value: contact },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Show this claim' }));
 };
 
-it('shows nobody whose claim it is until they give the email or phone number on it', async () => {
-  const onCorrect = vi.fn(async () => 'opened' as const);
-  render(<RefusedClaimsPanel onCorrect={onCorrect} />);
+it('shows nobody whose claim it is until they give the email address on it', async () => {
+  render(<RefusedClaimsPanel />);
   await claimant('someone@example.test');
   expect(screen.getByRole('alert')).toHaveTextContent(/does not match/);
   expect(document.body.textContent).not.toMatch(/Joe|42 Example|assessor/i);
-  expect(screen.queryByRole('button', { name: 'Correct this claim' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Remove from this device' })).toBeNull();
 });
 
-it.each([
-  ['0212345678', 'NSW', '+64 2 1234 5678'],
-  ['+64 21 234 567', 'NZ', '021 234 567', 'opens'],
-  ['021 234 567', 'NZ', '+61 21 234 567'],
-])('the country is part of the number: %s in %s, given %s', async (phone, state, given, opens?) => {
+// +64 29 123 4567 and Sydney's 02 9123 4567 are the same digits, so no phone number can say whose claim it is.
+it.each(['0412345678', '+61 412 345 678', '02 9123 4567', '', '@'])(
+  '"%s" does not open it, whatever phone number is on the claim',
+  async (contact) => {
+    q.read.mockResolvedValue({
+      ok: true,
+      items: [
+        older,
+        {
+          ...older,
+          id: 'q_nz',
+          payload: { ...older.payload, phone: '+64 29 123 4567', state: 'NZ' },
+        },
+      ],
+    });
+    render(<RefusedClaimsPanel />);
+    for (const box of await screen.findAllByLabelText(/email address on the claim/i))
+      fireEvent.change(box, { target: { value: contact } });
+    for (const show of screen.getAllByRole('button', { name: 'Show this claim' }))
+      fireEvent.click(show);
+    expect(screen.queryByRole('button', { name: 'Remove from this device' })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Joe|42 Example/);
+  },
+);
+
+it.each(['joe@example.test', ' JOE@Example.test '])(
+  '%s opens it: why it was refused, what to do, and every answer to read',
+  async (contact) => {
+    render(<RefusedClaimsPanel />);
+    await claimant(contact);
+    expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
+    expect(screen.getByText(/start a new one with that corrected/)).toHaveTextContent(
+      '1300 309 361',
+    );
+    for (const answer of [
+      'Joe Smith',
+      '0412345678',
+      'joe@example.test',
+      '42 Example Street',
+      'Water/Flood Damage',
+      'Burst pipe',
+      'a'.repeat(1001),
+    ])
+      expect(screen.getByText(answer)).toBeVisible();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Remove from this device',
+    ]);
+  },
+);
+
+it('gives the reason the server gave', async () => {
   q.read.mockResolvedValue({
     ok: true,
-    items: [{ ...older, payload: { ...older.payload, phone, state } }],
+    items: [{ ...older, refusal: 'Please check the postcode.' }],
   });
-  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
-  await claimant(given);
-  expect(screen.queryAllByRole('button', { name: 'Correct this claim' })).toHaveLength(
-    opens ? 1 : 0,
-  );
-});
-
-it.each([
-  'joe@example.test',
-  ' JOE@Example.test ',
-  '0412 345 678',
-  '+61 412 345 678',
-  '+61 (0)412 345 678',
-  '0061 412 345 678',
-  '61412345678',
-])('%s opens it: why it was not sent, and a way to correct it', async (contact) => {
-  const onCorrect = vi.fn(async () => 'opened' as const);
-  render(<RefusedClaimsPanel onCorrect={onCorrect} />);
-  await claimant(contact);
-  expect(await screen.findByText(/Please shorten the assessor details/)).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
-  await waitFor(() => expect(onCorrect).toHaveBeenCalledWith(older));
-  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-});
-
-it.each([
-  ['busy', /finish the other claim on this device first/],
-  ['gone', /opened, sent or removed in another tab/],
-  ['failed', /could not open this claim/],
-] as const)('says so when it could not be opened: %s', async (outcome, words) => {
-  render(<RefusedClaimsPanel onCorrect={async () => outcome} />);
+  render(<RefusedClaimsPanel />);
   await claimant('joe@example.test');
-  fireEvent.click(screen.getByRole('button', { name: 'Correct this claim' }));
-  expect((await screen.findByRole('alert')).textContent).toMatch(words);
+  expect(screen.getByText('Please check the postcode.')).toBeVisible();
+});
+
+it('leaves out insurance answers the customer had hidden', async () => {
+  q.read.mockResolvedValue({
+    ok: true,
+    items: [{ ...older, payload: { ...older.payload, hasInsurance: false, policyNumber: 'P-1' } }],
+  });
+  render(<RefusedClaimsPanel />);
+  await claimant('joe@example.test');
+  expect(screen.getByText('42 Example Street')).toBeVisible();
+  expect(screen.queryByText('P-1')).toBeNull();
 });
 
 it('removes a claim only after a second answer', async () => {
-  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  render(<RefusedClaimsPanel />);
   await claimant('joe@example.test');
   fireEvent.click(screen.getByRole('button', { name: 'Remove from this device' }));
   expect(q.remove).not.toHaveBeenCalled();
@@ -115,7 +140,7 @@ it('removes a claim only after a second answer', async () => {
 
 it('says so when a claim could not be removed', async () => {
   q.remove.mockResolvedValue(false);
-  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  render(<RefusedClaimsPanel />);
   await claimant('joe@example.test');
   fireEvent.click(screen.getByRole('button', { name: 'Remove from this device' }));
   fireEvent.click(screen.getByRole('button', { name: 'Yes, remove it' }));
@@ -125,15 +150,15 @@ it('says so when a claim could not be removed', async () => {
 
 it('shows a claim refused while the page is open', async () => {
   q.read.mockResolvedValue({ ok: true, items: [] });
-  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  render(<RefusedClaimsPanel />);
   await waitFor(() => expect(q.read).toHaveBeenCalled());
   q.read.mockResolvedValue({ ok: true, items: [older] });
   q.listeners.forEach((tell) => tell());
-  expect(await screen.findByText(/A claim saved on this device was not sent/)).toBeVisible();
+  expect(await screen.findByText(/A claim saved on this device was not accepted/)).toBeVisible();
 });
 
 it('says when the device could not be read', async () => {
   q.read.mockResolvedValue({ ok: false, reason: 'no-idb' });
-  render(<RefusedClaimsPanel onCorrect={async () => 'opened'} />);
+  render(<RefusedClaimsPanel />);
   expect(await screen.findByRole('status')).toHaveTextContent(/couldn.t check this device/);
 });

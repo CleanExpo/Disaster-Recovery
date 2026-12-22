@@ -362,7 +362,7 @@ describe('offline-queue', () => {
 
   it.each([
     ['a web page', () => new Response('<html>Sign in to this network</html>')],
-    ['an empty reply', () => new Response(null, { status: 201 })],
+    ['an empty reply', () => new Response(null, { status: 200 })],
     ['no claim number', () => Response.json({ success: true })],
     ['a blank claim number', () => Response.json({ success: true, claimId: '  ' })],
     ['a refusal with a number', () => Response.json({ success: false, claimId: 'old' })],
@@ -375,65 +375,95 @@ describe('offline-queue', () => {
     expect(await mod.getQueueSize()).toBe(1);
   });
 
-  it('two tabs cannot both take the same refused claim', async () => {
+  it.each([
+    ['cut off', () => new Response('{"success":tr', { status: 201 })],
+    ['empty', () => new Response(null, { status: 201 })],
+  ])('a claim the server created is never sent again when its reply is %s', async (_, reply) => {
     const mod = await loadQueue();
-    const { id } = await refusedOne(mod, { fullName: 'Once' });
-    const keep = vi.fn(async () => {});
-    const taken = await Promise.all([
-      mod.takeRefusedClaim(id, keep),
-      mod.takeRefusedClaim(id, keep),
-    ]);
-    expect(taken.sort()).toEqual(['gone', 'taken']);
-    expect(keep).toHaveBeenCalledTimes(1);
+    const queued = await mod.enqueueClaim({ fullName: 'Created', ...ACK });
+    const heard: unknown[] = [];
+    mod.onQueueEvent((event) => heard.push(event));
+    const fetchImpl = vi.fn().mockImplementation(async () => reply());
+    expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ successes: 1, failures: 0 });
+    await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(await mod.whereIsClaim(queued.ok ? queued.id : '')).toBe('gone');
+    expect(heard).toContainEqual(
+      expect.objectContaining({ type: 'replay-success', claimId: undefined }),
+    );
   });
 
-  it('separate tabs: one takes a refused claim, and the other neither takes, removes nor sends it', async () => {
-    const one = await loadQueue();
-    const { id } = await refusedOne(one, { fullName: 'Once' });
-    vi.resetModules();
-    const two = await loadQueue();
-    const keep = vi.fn(() => new Promise<void>((done) => setTimeout(done, 20)));
-    const send = vi.fn();
-    const outcome = await Promise.all([
-      one.takeRefusedClaim(id, keep),
-      two.takeRefusedClaim(id, keep),
-      two.removeRefusedClaim(id),
-      two.replayQueue({ fetchImpl: send }),
-    ]);
-    expect(outcome.slice(0, 3)).toEqual(['taken', 'gone', false]);
-    expect(keep).toHaveBeenCalledTimes(1);
-    expect(send).not.toHaveBeenCalled();
-  });
-
-  it('a receipt for a claim that was taken meanwhile is kept, also after a reload', async () => {
-    installLocks(false);
-    const one = await loadQueue();
-    await one.enqueueClaim({ fullName: 'Late', ...ACK });
-    vi.resetModules();
-    const two = await loadQueue();
-    let answer = () => {};
-    const late = one.replayQueue({
-      fetchImpl: () => new Promise((done) => (answer = () => void accepted().then(done))),
+  it('a claim is known to have been tried from before the first send, whatever becomes of the answer', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Tried', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    let during = '';
+    const fetchImpl = vi.fn(async () => {
+      during = await mod.whereIsClaim(id);
+      return new Response('<html>', { status: 504 });
     });
-    await new Promise((done) => setTimeout(done, 20));
-    await two.replayQueue({ fetchImpl: refusal() });
-    const read = await two.readRefusedClaims();
-    const id = read.ok ? read.items[0]!.id : '';
-    expect(await two.takeRefusedClaim(id, async () => {})).toBe('taken');
-    expect(two.receiptFor(id)).toBeUndefined();
-    answer();
-    await late;
-    expect(two.receiptFor(id)).toBe('claim-1');
-    vi.resetModules();
-    expect((await loadQueue()).receiptFor(id)).toBe('claim-1');
+    await mod.replayQueue({ fetchImpl });
+    expect(during).toBe('tried');
+    expect(await mod.whereIsClaim(id)).toBe('tried');
   });
 
-  it('a claim sent in the usual way leaves no receipt behind', async () => {
+  it('a claim is finished with as soon as the server says 201, even if the page closes before the rest arrives', async () => {
     const mod = await loadQueue();
-    const queued = await mod.enqueueClaim({ fullName: 'Usual', ...ACK });
-    await mod.replayQueue({ fetchImpl: accepted });
-    expect(mod.receiptFor(queued.ok ? queued.id : '')).toBeUndefined();
-    expect(localStorage).toHaveLength(0);
+    await mod.enqueueClaim({ fullName: 'Stalled', ...ACK });
+    const stalled = new Response(new ReadableStream({ start: () => {} }), { status: 201 });
+    void mod.replayQueue({ fetchImpl: vi.fn(async () => stalled) });
+    await vi.waitFor(async () => expect(await mod.getQueueSize()).toBe(0));
+    vi.resetModules();
+    const reopened = await loadQueue();
+    const again = vi.fn();
+    installLocks(false);
+    await reopened.replayQueue({ fetchImpl: again });
+    expect(again).not.toHaveBeenCalled();
+  });
+
+  it('says a send is under way before it starts, and does not start one it could not write down', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Noted', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    const heard: string[] = [];
+    mod.onQueueEvent((event) => heard.push(event.type));
+    let before: string[] = [];
+    const fetchImpl = vi.fn(async () => {
+      before = [...heard];
+      return new Response(null, { status: 503 });
+    });
+    faults.put = true;
+    expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ failures: 1 });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    faults.put = false;
+    heard.length = 0;
+    await mod.replayQueue({ fetchImpl });
+    expect(before).toEqual(['replay-start', 'replay-attempt']);
+    expect(await mod.whereIsClaim(id)).toBe('tried');
+  });
+
+  it('says where a claim is now, from the stores and not from what was heard', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Where', ...ACK });
+    const id = queued.ok ? queued.id : '';
+    expect(await mod.whereIsClaim(id)).toBe('waiting');
+    await mod.replayQueue({ fetchImpl: refusal() });
+    expect(await mod.whereIsClaim(id)).toBe('refused');
+    faults.getAll = true;
+    expect(await mod.whereIsClaim(id)).toBe('unknown');
+    faults.getAll = false;
+    await mod.removeRefusedClaim(id);
+    expect(await mod.whereIsClaim(id)).toBe('gone');
+  });
+
+  it('a claim the server accepted is not said to be waiting when it could not be deleted', async () => {
+    const mod = await loadQueue();
+    const queued = await mod.enqueueClaim({ fullName: 'Accepted', ...ACK });
+    if (!queued.ok) throw new Error('not queued');
+    faults.delete = true;
+    expect(await mod.replayQueue({ fetchImpl: accepted })).toMatchObject({ successes: 1 });
+    expect(await mod.whereIsClaim(queued.id)).toBe('gone');
   });
 
   describe('in a browser that cannot keep two tabs apart', () => {
@@ -457,15 +487,11 @@ describe('offline-queue', () => {
       const before = [await rows('pending'), await rows('deadletter')];
       removeLocks();
       const fetchImpl = vi.fn();
-      const keep = vi.fn();
       expect(await mod.replayQueue({ fetchImpl })).toMatchObject({ successes: 0, failures: 0 });
       expect(await mod.acknowledgeHeldClaim(heldId)).toBe(false);
       expect(await mod.removeQueuedClaim(heldId)).toBe(false);
       expect(await mod.removeRefusedClaim(id)).toBe(false);
-      await expect(mod.takeRefusedClaim(id, keep)).rejects.toThrow('no-locks');
-      await expect(mod.retireClaim(id)).rejects.toThrow('no-locks');
       expect(fetchImpl).not.toHaveBeenCalled();
-      expect(keep).not.toHaveBeenCalled();
       expect([await rows('pending'), await rows('deadletter')]).toEqual(before);
       expect(await mod.readUnsentCount()).toEqual({ ok: true, count: 3 });
       faults.getAll = true;
@@ -486,43 +512,16 @@ describe('offline-queue', () => {
       try {
         render(createElement(Banner));
         render(createElement(Held));
-        render(createElement(Refused, { onCorrect: async () => 'failed' as const }));
-        const notice = await screen.findByText(/3 claims saved on this device have not been sent/);
+        render(createElement(Refused));
+        const notice = await screen.findByText(/3 claims are still saved on this device/);
         expect(notice).toHaveTextContent('1300 309 361');
         await new Promise((done) => setTimeout(done, 30));
         expect(screen.queryAllByRole('button')).toEqual([]);
-        expect(document.body.textContent).not.toMatch(/Person|automatically/);
+        expect(document.body.textContent).not.toMatch(/Person|automatically|not been sent/);
       } finally {
         cleanup();
       }
-    });
-  });
-
-  it('a refused claim stays when it could not be kept elsewhere', async () => {
-    const mod = await loadQueue();
-    const { id } = await refusedOne(mod, { fullName: 'Stay' });
-    const keep = () => Promise.reject(new Error('full'));
-    await expect(mod.takeRefusedClaim(id, keep)).rejects.toThrow('full');
-    const read = await mod.readRefusedClaims();
-    expect(read.ok && read.items.map((i) => i.id)).toEqual([id]);
-  });
-
-  it('a claim taken is not offered again when its refused copy could not be deleted, nor after a reload', async () => {
-    const mod = await loadQueue();
-    const { id } = await refusedOne(mod, { fullName: 'Taken' });
-    faults.delete = true;
-    expect(await mod.takeRefusedClaim(id, async () => {})).toBe('taken');
-    expect(await mod.readRefusedClaims()).toEqual({ ok: true, items: [] });
-    vi.resetModules();
-    const reloaded = await loadQueue();
-    const fetchImpl = vi.fn();
-    await reloaded.replayQueue({ fetchImpl });
-    expect(await reloaded.readRefusedClaims()).toEqual({ ok: true, items: [] });
-    faults.delete = false;
-    await reloaded.replayQueue({ fetchImpl });
-    expect(await rows('deadletter')).toEqual([]);
-    expect(localStorage.getItem('dr-offline-queue-accepted')).toBeNull();
-    expect(fetchImpl).not.toHaveBeenCalled();
+    }, 30_000); // loads the page parts inside the test, which is slow on a busy disk
   });
 
   // The rules for two answers to one claim stand even if two tabs were ever to send it.
@@ -558,14 +557,14 @@ describe('offline-queue', () => {
     expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
   });
 
-  it('a claim accepted after another tab was refused is no longer offered for correction', async () => {
+  it('a claim accepted after another tab was refused is no longer shown as refused', async () => {
     const { result, queue } = await twoTabs(refusal(), accepted);
     expect(result.successes).toBe(1);
     expect(await queue.readRefusedClaims()).toEqual({ ok: true, items: [] });
     expect(await rows('deadletter')).toEqual([]);
   });
 
-  it('a claim still waiting to be sent is not also offered for correction, and one receipt clears both copies', async () => {
+  it('a claim still waiting to be sent is not also shown as refused, and one receipt clears both copies', async () => {
     const mod = await loadQueue();
     // Older versions of the queue could leave a claim in both places.
     const { id } = await refusedOne(mod, { fullName: 'Both' });
@@ -665,13 +664,12 @@ describe('offline-queue', () => {
   it('R2 an accepted claim is not sent again after a reload when both cleanup writes failed', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
-      );
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     expect((await mod.replayQueue({ fetchImpl })).successes).toBe(1);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
 
@@ -694,15 +692,17 @@ describe('offline-queue', () => {
   it('R2 an accepted claim is not sent again in the same page even when no storage works', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
-      );
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     vi.stubGlobal('localStorage', brokenStorage);
     await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Writes work again, so only the accepted marker can stop a second send.
+    faults.put = false;
     await mod.replayQueue({ fetchImpl });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
@@ -710,14 +710,16 @@ describe('offline-queue', () => {
   it('R2 an accepted marker survives a failed delete and a failed read', async () => {
     const mod = await loadQueue();
     await mod.enqueueClaim({ fullName: 'Accepted Claim', ...ACK });
-    const fetchImpl = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 }),
-      );
+    // Storage fails after the attempt is recorded, while the claim is being sent.
+    const fetchImpl = vi.fn().mockImplementation(async () => {
+      faults.put = true;
+      return new Response(JSON.stringify({ success: true, claimId: 'claim-1' }), { status: 201 });
+    });
     faults.delete = true;
-    faults.put = true;
     await mod.replayQueue({ fetchImpl });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // Writes work again, so only the accepted marker can stop a second send.
+    faults.put = false;
     faults.getAll = true;
     await mod.replayQueue({ fetchImpl }).catch(() => undefined);
     faults.getAll = false;

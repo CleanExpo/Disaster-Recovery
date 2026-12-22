@@ -236,5 +236,5 @@ describe('text on light template pages', () => {
       paleText(readFileSync(f, 'utf8'), relative(ROOT, f).replaceAll('\\', '/')),
     );
     expect(found).toEqual([]);
-  });
+  }, 120_000); // reads every page file, which is slow on a busy disk
 });

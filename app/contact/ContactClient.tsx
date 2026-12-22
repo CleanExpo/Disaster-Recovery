@@ -1,6 +1,6 @@
 'use client';
 
-import { receipt } from '@/lib/validation/receipt';
+import { notSaved, receipt, unconfirmed } from '@/lib/validation/receipt';
 import { AntigravityNavbar } from '@/components/antigravity';
 import { AntigravityFooter } from '@/components/antigravity';
 import Link from 'next/link';
@@ -21,6 +21,8 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
+
+const NOT_SENT = 'Your request was not sent. Your answers are still here, so please try again.';
 
 function ModernContactPageOriginal() {
   const [formData, setFormData] = useState({
@@ -137,12 +139,11 @@ function ModernContactPageOriginal() {
         }
       } else {
         setError(
-          (!response.ok && data?.message) ||
-            'Your request was not sent. Your answers are still here, so please try again.',
+          notSaved(response.status, data) ? data?.message || NOT_SENT : unconfirmed('request'),
         );
       }
     } catch {
-      setError('Your request was not sent. Please check your connection and try again.');
+      setError(unconfirmed('request'));
     } finally {
       sending.current = false;
       setIsSubmitting(false);

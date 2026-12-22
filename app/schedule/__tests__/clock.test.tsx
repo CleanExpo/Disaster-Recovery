@@ -81,15 +81,15 @@ it.each(['address', 'suburb'])('asks again when the %s changes', (name) => {
 });
 
 it.each([
-  { success: false, booking: { reference: 'old' } },
-  { success: true, booking: { reference: '  ' } },
-  { booking: { reference: 'old' } },
-])('%j is not a receipt, and the answers stay', async (reply) => {
+  [{ success: false, booking: { reference: 'old' } }, /Your booking was not sent/],
+  [{ success: true, booking: { reference: '  ' } }, /check that your booking reached us/],
+  [{ booking: { reference: 'old' } }, /check that your booking reached us/],
+])('%j is not a receipt', async (reply, said) => {
   send.mockImplementation(async () => Response.json(reply));
   fill(/09:00/, '2000');
   next();
   fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
-  expect(await screen.findByText(/was not sent|could not|not saved/i)).toBeVisible();
+  expect(await screen.findByText(said)).toBeVisible();
   expect(screen.queryByText(/Booking request received/)).toBeNull();
 });
 

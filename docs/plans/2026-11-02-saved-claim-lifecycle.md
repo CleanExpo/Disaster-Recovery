@@ -149,9 +149,9 @@ Readers and writers of the draft slot after this change:
                                    ▼
  legacy item (no tick) ──▶ held ──(homeowner ticks in panel)──▶ queued
                             │                                     │
-                            └──(homeowner removes)──▶ gone        ├─(replay 2xx)──▶ sent ──▶ gone
-                                                                  ├─(replay 5xx / network)──▶ queued (attempts + 1)
-                                                                  └─(replay 4xx)──▶ dead-letter (existing banner)
+                            └──(homeowner removes)──▶ gone        ├─(claim number, or 201)──▶ sent ──▶ gone
+                                                                  ├─(5xx, 408, 425, 429, network, other 2xx)──▶ queued (attempts + 1)
+                                                                  └─(any other 4xx)──▶ refused (read, or removed)
 ```
 
 Rules:
@@ -175,7 +175,8 @@ Rules:
    are not sent, changed or deleted: `OfflineQueueBanner` counts them and says they cannot be sent
    from that browser. Browsers with Web Locks: Chrome 69, Edge 79, Firefox 96 and Safari 15.4 or
    later, over HTTPS (caniuse.com/mdn-api_navigator_locks, read 22/12/2026).
-4. **An accepted claim is never sent twice.** On a 2xx the item's id is first written to an
+4. **An accepted claim is never sent twice.** On a claim number from the server, or a 201
+   whose reply was cut off (only this site's own route answers 201), the item's id is first written to an
    accepted marker held outside IndexedDB (localStorage, plus memory for the page), then the
    item is deleted. If the delete fails, the item is also marked `acceptedAt` where possible.
    Every later replay skips a marked item and only retries the delete. A marker is removed
@@ -183,7 +184,7 @@ Rules:
    read never removes one. The run counts it as a success, so the homeowner is told it was
    sent, and it is not counted as waiting. Added after review round 1 on 02d100d2 (both
    cleanup writes failing let a reload resend the claim). Residual: if IndexedDB and
-   localStorage both fail and the page reloads, or the page closes between the server's 2xx
+   localStorage both fail and the page reloads, or the page closes between the server's answer
    and the marker write, the claim can be sent again. Every replay now sends the queue id as
    `x-offline-claim-id`; a server that records that key with a unique constraint would close
    the gap. That needs a database migration, so it is a founder-gated follow-up.
@@ -201,6 +202,17 @@ Rules:
 8. **Queue writes report the truth.** `acknowledgeHeldClaim` and `removeQueuedClaim` return
    `false` when the flag is off, IndexedDB is unavailable, the item is not on the device or is
    no longer held (checked in the same transaction as the write), or the write fails. The panel only says "removed" or "sending" on `true`.
+9. **A refused claim lives in one place.** It stays in the queue's refused store until the homeowner removes it. The form
+   never takes it over, and a draft never comes from it. `RefusedClaimsPanel` shows it to a person who gives the email
+   address on it (an Australian and a New Zealand phone number can be the same digits): the server's reason, the answers to read, the phone number, and "Remove from this
+   device". To make that claim, the homeowner starts a new one. An earlier version opened the refused claim in the form,
+   so one claim lived in the queue and in the draft at once, and each review found another way for the two to disagree.
+10. **The waiting screen says only what is known.** Where the claim is comes from the stores (`whereIsClaim`), read again on
+    every queue event, when the page is shown again and when the device is online again. Only a claim number from the
+    server shows "submitted", and nothing after it takes that back. A claim that has left the queue with no answer heard in
+    this tab is "no longer waiting on this device": the page does not say whether it was sent. Each send is written down
+    before it is tried, so a claim whose answer was lost is called "tried", never "not sent". "Not sent" is said only when
+    nothing was tried, or when the server itself refused it (`notSaved` in `src/lib/validation/receipt.ts`).
 
 Failures:
 
@@ -209,9 +221,9 @@ Failures:
 | IndexedDB unavailable at panel load | "We couldn't check this device for claims saved earlier" notice; nothing else changes |
 | Acknowledge write fails             | panel shows an error, item stays held, tick stays as the homeowner left it            |
 | Offline when ticked                 | item is queued; panel says it will be sent when back online                           |
-| Server 5xx / network error          | item stays queued; panel says it will retry                                           |
-| Server 4xx                          | item moves to dead-letter; the existing `OfflineQueueBanner` shows it                 |
-| Delete fails after 2xx              | accepted marker written first; never resent; panel says sent                          |
+| 5xx, 408, 425, 429, network error   | item stays queued; panel says it will retry                                           |
+| Any other 4xx                       | item moves to the refused store; `RefusedClaimsPanel` says why (rule 9)               |
+| Delete fails after it was accepted  | accepted marker written first; never resent; panel says sent                          |
 | Remove fails                        | panel shows an error; item stays                                                      |
 
 ## Regression tests

@@ -9,7 +9,7 @@ interface Props {
   onGiven: (contact: string) => boolean;
 }
 
-/** Others may use this device: a claim is shown to a person who gives the email address or phone number on it. */
+/** Others may use this device: a claim is shown to a person who gives the email address on it. */
 export default function ContactCheck({ id, label, onGiven }: Props): JSX.Element {
   const [contact, setContact] = useState('');
   const [wrong, setWrong] = useState(false);

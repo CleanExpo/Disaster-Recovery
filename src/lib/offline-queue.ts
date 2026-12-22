@@ -48,7 +48,8 @@ export interface QueuedClaim {
 export type QueueEvent =
   | { type: 'enqueued'; id: string; size: number }
   | { type: 'replay-start'; size: number }
-  | { type: 'replay-success'; id: string; remaining: number; claimId: string }
+  | { type: 'replay-attempt'; id: string }
+  | { type: 'replay-success'; id: string; remaining: number; claimId?: string }
   | { type: 'replay-retry'; id: string; error: string }
   | { type: 'replay-deadletter'; id: string; error: string; refusal?: string }
   | { type: 'replay-held'; id: string; reason: 'callout-fee-acknowledgement-missing' }
@@ -249,47 +250,9 @@ function moveItem(
   );
 }
 
-// ── Receipts for claims that are no longer here ─────────────────────────
-// When the server accepts a claim another page has already taken over, the claim number is kept, so that page can show
-// it instead of sending the claim again.
-
-const RECEIPTS_KEY = 'dr-offline-queue-receipts';
-const RECEIPTS_KEPT = 20;
-const receiptsThisPage = new Map<string, string>();
-
-function readReceipts(): Map<string, string> {
-  const kept = new Map<string, string>();
-  try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(RECEIPTS_KEY) ?? '[]');
-    for (const entry of Array.isArray(parsed) ? parsed : []) {
-      if (Array.isArray(entry) && typeof entry[0] === 'string' && typeof entry[1] === 'string')
-        kept.set(entry[0], entry[1]);
-    }
-  } catch {
-    /* localStorage unavailable or corrupt: this page's own receipts still apply */
-  }
-  receiptsThisPage.forEach((claimId, id) => kept.set(id, claimId));
-  return kept;
-}
-
-function keepReceipt(id: string, claimId: string): void {
-  receiptsThisPage.set(id, claimId);
-  try {
-    localStorage.setItem(RECEIPTS_KEY, JSON.stringify([...readReceipts()].slice(-RECEIPTS_KEPT)));
-  } catch {
-    /* best effort; this page still has it, and the other tabs are told */
-  }
-}
-
-/** The claim number the server gave a claim after it was taken out of this queue, if it did. */
-export function receiptFor(id: string): string | undefined {
-  return readReceipts().get(id);
-}
-
 // ── Accepted-claim markers ──────────────────────────────────────────────
-// When this queue is finished with a claim (the server accepted it, or it is
-// now the draft in the form) but IndexedDB cannot delete it, the claim must
-// still never be sent or offered again. `retire` is the only way out of both
+// When the server accepted a claim but IndexedDB cannot delete it, the claim
+// must still never be sent or shown as refused. `retire` is the only way out of both
 // stores, and nothing brings a retired claim back. The marker is written
 // BEFORE the delete, to storage independent of IndexedDB (localStorage, plus
 // memory for this page), and removed only after a delete is confirmed or a
@@ -359,16 +322,6 @@ const isRetired = (item: QueuedClaim) =>
 
 async function listItems(storeName: string): Promise<QueuedClaim[]> {
   return tx<QueuedClaim[]>(storeName, 'readonly', (s) => s.getAll() as IDBRequest<QueuedClaim[]>);
-}
-
-/** Whether either store holds the claim. False when it could not be read. */
-async function isHere(id: string): Promise<boolean> {
-  try {
-    const items = [...(await listItems(STORE_PENDING)), ...(await listItems(STORE_DEAD))];
-    return items.some((item) => item.id === id);
-  } catch {
-    return false;
-  }
 }
 
 // ── Public API ──────────────────────────────────────────────────────────
@@ -550,7 +503,7 @@ interface ReplayDeps {
 /**
  * Replay every queued submission in FIFO order. Returns summary counts.
  * A claim the server refuses (4xx) moves to the dead-letter store, where
- * RefusedClaimsPanel offers it to be corrected. On a network error, a 5xx, or
+ * RefusedClaimsPanel says why and shows its answers. On a network error, a 5xx, or
  * a reply that only means "later", it stays in the queue for the next replay.
  *
  * Each replay tags the body with `_offlineMeta` — the server-side
@@ -683,6 +636,19 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
       },
     };
 
+    // Written before the send: if the page closes or the answer is lost, the claim may be with the server. A send that
+    // cannot be written down is not made.
+    const noted = await updateExisting(STORE_PENDING, item.id, (current) => ({
+      ...current,
+      attempts: item.attempts + 1,
+    })).catch(() => false);
+    if (!noted) {
+      failures += 1;
+      emit({ type: 'replay-retry', id: item.id, error: 'not-written' });
+      continue;
+    }
+    emit({ type: 'replay-attempt', id: item.id });
+
     try {
       const res = await fetchImpl(CLAIM_SUBMIT_URL, {
         method: 'POST',
@@ -698,23 +664,25 @@ async function runReplay(deps: ReplayDeps): Promise<ReplayResult> {
         body: JSON.stringify(body),
       });
 
+      // Only this site answers 201, once the claim is saved. Finished with here, before the rest of the reply can be lost.
+      const created = res.status === 201;
+      if (created) await retire(item.id);
+
       const reply: { success?: unknown; claimId?: unknown; error?: unknown } | null = await res
         .json()
         .catch(() => null);
 
       // Only a claim number proves the claim was saved: a network's sign-in page answers 200 too.
       const claimId = receipt(res.ok, reply, reply?.claimId);
-      if (claimId) {
-        // Taken out of the queue while this answer was on its way: whoever has it now needs the receipt.
-        if (!(await isHere(item.id))) keepReceipt(item.id, claimId);
-        await retire(item.id);
+      if (claimId || created) {
+        if (!created) await retire(item.id);
         successes += 1;
         const remaining = await getQueueSize();
-        emit({ type: 'replay-success', id: item.id, remaining, claimId });
+        emit({ type: 'replay-success', id: item.id, remaining, claimId: claimId ?? undefined });
         continue;
       }
 
-      // Refused as it stands: keep it where the customer can correct it.
+      // Refused as it stands: keep it where the customer can see why.
       if (res.status >= 400 && res.status < 500 && !TRY_LATER.includes(res.status)) {
         const refusal = typeof reply?.error === 'string' ? reply.error : undefined;
         const error = `HTTP ${res.status}`;
@@ -775,33 +743,21 @@ export async function readRefusedClaims(): Promise<
   }
 }
 
-/**
- * Hand a refused claim over: `keep` stores it elsewhere, and only then does it leave the queue. The check, `keep` and
- * the leaving are one turn, so one tab gets it and the others are told 'gone'. Rejects, with the claim still here, when
- * it could not be read or kept.
- */
-export async function takeRefusedClaim(
-  id: string,
-  keep: () => Promise<void>,
-): Promise<'taken' | 'gone'> {
-  const taken = await exclusive(async () => {
-    const read = await readRefusedClaims();
-    if (!read.ok) throw new Error(read.reason);
-    if (!read.items.some((item) => item.id === id)) return false;
-    await keep();
-    await retire(id);
-    return true;
-  });
-  if (!taken) return 'gone';
-  emit({ type: 'removed', id, remaining: await getQueueSize() });
-  return 'taken';
-}
+/** waiting: no send tried yet. tried: a send was tried and it is kept to try again. refused: the server would not take it. gone: this queue no longer has it. */
+export type ClaimPlace = 'waiting' | 'tried' | 'refused' | 'gone' | 'unknown';
 
-/** The claim now lives somewhere else (the draft, or a newer send), so no copy of it may stay in this queue. */
-export async function retireClaim(id: string): Promise<void> {
-  if (!FLAG_ENABLED || !hasIDB()) return;
-  await exclusive(() => retire(id));
-  emit({ type: 'removed', id, remaining: await getQueueSize() });
+/** Where one claim is now, from the stores themselves. 'unknown' when they could not be read. */
+export async function whereIsClaim(id: string): Promise<ClaimPlace> {
+  try {
+    const find = async (store: string) =>
+      (await listItems(store)).find((item) => item.id === id && !isRetired(item));
+    // In this order: a refusal moves the claim from the first store to the second.
+    const kept = await find(STORE_PENDING);
+    if (kept) return kept.attempts > 0 ? 'tried' : 'waiting';
+    return (await find(STORE_DEAD)) ? 'refused' : 'gone';
+  } catch {
+    return 'unknown';
+  }
 }
 
 /** Take a refused claim off this device because the customer asked. True only when it was deleted. */

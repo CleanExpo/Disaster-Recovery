@@ -35,7 +35,7 @@ type Outcome = 'sent' | 'waiting' | 'not-accepted' | 'removed';
 const OUTCOME_TEXT: Record<Outcome, string> = {
   sent: 'Claim sent. A contractor will be in touch.',
   waiting: 'Saved with your tick. We’ll send it as soon as you’re back online.',
-  'not-accepted': `We couldn’t send this claim. You can correct it on this page${DR_CALL_CLAUSE}.`,
+  'not-accepted': `We couldn’t send this claim. Please start a new claim with the answers corrected${DR_CALL_CLAUSE}.`,
   removed: 'Claim removed from this device.',
 };
 

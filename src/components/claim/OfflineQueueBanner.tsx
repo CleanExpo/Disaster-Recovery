@@ -63,8 +63,8 @@ export default function OfflineQueueBanner(): JSX.Element | null {
     if (pending === 0 && !unreadable) return null;
     const saved =
       pending === 1
-        ? '1 claim saved on this device has not been sent, and cannot be sent from this browser.'
-        : `${pending} claims saved on this device have not been sent, and cannot be sent from this browser.`;
+        ? '1 claim is still saved on this device, and cannot be sent from this browser.'
+        : `${pending} claims are still saved on this device, and cannot be sent from this browser.`;
     return (
       <div
         role="status"
