@@ -8,6 +8,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
 import { sendForm, words } from '@/lib/validation/send-form';
 
 const EARLIER = 'If an earlier try got no answer, please check your inbox and junk folder first.';
@@ -86,12 +87,12 @@ export default function ForgotPasswordPage() {
             />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
               {error}
             </p>
           )}
           {message && (
-            <p role="status" className="text-sm text-emerald-700">
+            <p ref={bringIntoView} role="status" className="text-sm text-emerald-700">
               {message}
             </p>
           )}

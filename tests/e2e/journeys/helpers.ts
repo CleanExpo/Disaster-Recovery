@@ -128,10 +128,24 @@ export function countPosts(page: Page, apiPath: string): () => number {
   return () => n;
 }
 
-/** The customer can see all of it without scrolling. */
+/** The customer can see all of it without scrolling: every line is on the screen, and nothing lies over it. */
 export async function seenWithoutScrolling(target: Locator) {
   await expect(target).toBeVisible();
   await expect(target).toBeInViewport({ ratio: 1 });
+  const covered = () =>
+    target.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()]
+        .filter((line) => line.width > 4 && line.height > 4)
+        .filter((line) => {
+          const ends = [line.left + 2, line.right - 2].flatMap((x) =>
+            [line.top + 3, line.bottom - 3].map((y) => document.elementFromPoint(x, y)),
+          );
+          return ends.some((top) => !top || !(el.contains(top) || top.contains(el)));
+        }).length;
+    });
+  await expect.poll(covered, { message: 'lines with something over them' }).toBe(0);
 }
 
 export async function noSidewaysScroll(page: Page) {

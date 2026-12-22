@@ -9,6 +9,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
 import { AntigravityFooter, AntigravityNavbar } from '@/components/antigravity';
 import { takePasswordChangedNotice } from '@/lib/auth/password-changed-notice';
 import { words } from '@/lib/validation/send-form';
@@ -208,7 +209,7 @@ function LoginForm() {
         </label>
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
             {error}
           </p>
         )}

@@ -10,6 +10,7 @@ import {
   authInputClassName,
   authPrimaryButtonClassName,
 } from '@/components/auth/AuthPageChrome';
+import { bringIntoView } from '@/lib/bring-into-view';
 import { sendForm } from '@/lib/validation/send-form';
 
 const EARLIER =
@@ -180,7 +181,7 @@ function SignupForm() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-red-600">
+            <p ref={bringIntoView} role="alert" className="text-sm text-red-600">
               {error}
             </p>
           )}
