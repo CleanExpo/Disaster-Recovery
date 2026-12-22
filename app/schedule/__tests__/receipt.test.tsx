@@ -84,3 +84,30 @@ it('after a lost reply, a refusal does not make the page call the booking unsent
   expect(await screen.findByText(/last try was not accepted/)).toHaveTextContent('1300 309 361');
   expect(screen.queryByText(/not sent|not saved/i)).toBeNull();
 });
+
+it.each([
+  [
+    'someone else',
+    { email: 'kim@example.test', phone: '0400 000 009' },
+    /Your booking was not sent/,
+  ],
+  [
+    'the same person, corrected',
+    { email: 'sam2@example.test', phone: '0400-000-000' },
+    /last try was not accepted/,
+  ],
+])('after a lost reply, a refused booking for %s', async (_, details, said) => {
+  const container = await request(
+    vi
+      .fn<() => Promise<Response>>()
+      .mockResolvedValueOnce(new Response('{"succ', { status: 201 }))
+      .mockResolvedValueOnce(new Response(null, { status: 429 })),
+  );
+  await screen.findByText(/check that your booking reached us/);
+  fireEvent.click(screen.getByRole('button', { name: /Previous/ }));
+  for (const [name, value] of Object.entries(details))
+    fireEvent.change(container.querySelector('[name="' + name + '"]')!, { target: { value } });
+  fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Request Booking/ }));
+  expect(await screen.findByText(said)).toBeVisible();
+});

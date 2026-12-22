@@ -439,6 +439,36 @@ describe('a second try, after the reply to the first was lost', () => {
     expect(queue.enqueueClaim).toHaveBeenCalledWith(expect.anything(), { triedBefore: true });
   });
 
+  it('made offline, the page never says unsent while it looks the claim up', async () => {
+    await lost();
+    queue.online = false;
+    queue.place = new Promise(() => {}) as never; // The look-up is slow.
+    await press('Submit Claim');
+    expect(await screen.findByText(/could not confirm that it arrived/)).toBeVisible();
+    expect(screen.queryByText(/not been sent/i)).toBeNull();
+  });
+
+  it('someone else’s claim, made offline, is not called tried', async () => {
+    await lost();
+    cleanup();
+    queue.online = false;
+    await submitDraft('', { email: 'kim@example.test', phone: '0412 345 679' });
+    expect(queue.enqueueClaim).toHaveBeenCalledWith(expect.anything(), { triedBefore: false });
+    // And the first person's try is still remembered.
+    cleanup();
+    await submitDraft('');
+    expect(queue.enqueueClaim).toHaveBeenLastCalledWith(expect.anything(), { triedBefore: true });
+  });
+
+  it('the saved claim is not offered as unsent', async () => {
+    await lost();
+    cleanup();
+    render(<ClaimFormClient />);
+    const offer = await screen.findByRole('region', { name: 'Saved claim found' });
+    expect(offer).toHaveTextContent(/may already have reached us.*1300 309 361/);
+    expect(offer).not.toHaveTextContent(/not been sent/);
+  });
+
   it('made offline where nothing can be kept, still says that the first may have arrived', async () => {
     await lost();
     queue.online = false;

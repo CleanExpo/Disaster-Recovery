@@ -288,6 +288,12 @@ const WAITING: Record<ClaimPlace, { title: string; message: string }> = {
   },
 };
 
+/** Whose claim it is, for the memory of earlier tries. */
+const whoOf = (answers: { email?: unknown; phone?: unknown }) => [
+  String(answers.email ?? ''),
+  String(answers.phone ?? ''),
+];
+
 function OnlineClaimPageOriginal() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
@@ -402,6 +408,7 @@ function OnlineClaimPageOriginal() {
   const [slot, setSlotState] = useState<DraftSlot>('checking');
   const slotRef = useRef<DraftSlot>('checking');
   const offeredDraftRef = useRef<ClaimDraft | null>(null);
+  const [offeredUnsure, setOfferedUnsure] = useState(false);
   const [offeredSavedAt, setOfferedSavedAt] = useState<number | null>(null);
   // "Start a new claim" removes the saved claim first; the form opens only once
   // that removal has committed, so the page never says it is gone when it is not.
@@ -461,6 +468,7 @@ function OnlineClaimPageOriginal() {
     (draft: ClaimDraft) => {
       offeredDraftRef.current = draft;
       setOfferedSavedAt(draft.savedAt);
+      setOfferedUnsure(mayBeWithUs('claim', whoOf(draft.formData)));
       setSlot('offered');
     },
     [setSlot],
@@ -670,7 +678,7 @@ function OnlineClaimPageOriginal() {
     setClearing('idle');
     offeredDraftRef.current = null;
     setOfferedSavedAt(null);
-    forget('claim');
+    forget('claim', whoOf(offered?.formData ?? {}));
     // The removal committed with the slot empty.
     takeOwnership(null);
   };
@@ -787,13 +795,14 @@ function OnlineClaimPageOriginal() {
     if (isOfflineQueueEnabled()) {
       const online = await bridgeIsOnline();
       if (!online) {
-        const triedBefore = mayBeWithUs('claim');
+        const triedBefore = mayBeWithUs('claim', whoOf(formData));
         const enq = await enqueueClaim(claim, { triedBefore });
         sending.current = false;
         setSubmitting(false);
         if (enq.ok) {
-          forget('claim'); // The queue has the doubt now.
+          forget('claim', whoOf(formData)); // The queue has the doubt now.
           closeSlot();
+          setPlace(triedBefore ? 'tried' : 'waiting'); // Until the queue is read.
           setWaitingFor(enq.id);
         } else {
           // Nothing was tried now, so that much is known. A post from here could be saved and its answer lost.
@@ -808,6 +817,7 @@ function OnlineClaimPageOriginal() {
       const sent = await sendForm('claim', '/api/claims/submit', claim, {
         unknown: unconfirmed('claim'),
         refused: NOT_SENT,
+        who: whoOf(formData),
         from: 'error',
         id: (reply) => reply.claimId,
       });
@@ -1212,8 +1222,11 @@ function OnlineClaimPageOriginal() {
           >
             <p className="text-sm text-blue-900">
               You have a claim saved on this device from{' '}
-              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong> that
-              has not been sent. Would you like to continue it?
+              <strong>{offeredSavedAt !== null ? formatDraftTime(offeredSavedAt) : ''}</strong>
+              {offeredUnsure
+                ? '. It may already have reached us. Before you send it again, please call 1300 309 361 to check.'
+                : ' that has not been sent.'}{' '}
+              Would you like to continue it?
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button

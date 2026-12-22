@@ -68,3 +68,22 @@ it.each([
     expect(screen.queryByText(/not sent|not saved/i)).toBeNull();
   },
 );
+
+it('a browser that keeps nothing still shows the receipt', async () => {
+  const kept = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('blocked');
+  });
+  const errors: unknown[] = [];
+  const caught = (e: unknown) => void errors.push(e);
+  process.on('unhandledRejection', caught);
+  try {
+    await send(vi.fn(async () => Response.json({ success: true, submissionId: 'c-1' })));
+    expect(await screen.findByText('Request Received!')).toBeVisible();
+    expect(kept).toHaveBeenCalled();
+    await new Promise((done) => setTimeout(done, 20));
+  } finally {
+    process.off('unhandledRejection', caught);
+    kept.mockRestore();
+  }
+  expect(errors).toEqual([]);
+});

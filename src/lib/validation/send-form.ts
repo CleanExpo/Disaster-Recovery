@@ -2,37 +2,61 @@
  * The one way a public form is sent. It knows every try of that form, so a refusal of the last one never makes the page
  * forget that an earlier one may have been saved. A page shows `message` as it is, and works nothing out for itself.
  */
+import { samePhone } from './phone';
 import { confirmed, notSaved, receipt } from './receipt';
 
-// Forms with a try that got no definite answer. The answers to a claim outlive the page, as a draft, and so does its doubt.
-const doubts = new Set<string>();
+// Tries without a definite answer, each on its own, so an answer to one says nothing about another. A claim's tries are also
+// kept in this browser, because its answers outlive the page as a draft.
+type Try = { who: string[]; at: number };
+const page = new Map<string, Try & { form: string }>();
 const KEPT = 'claim';
 const KEY = 'dr-claim-may-have-arrived';
+const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
-/** True when some earlier try of this form may have been saved. */
-export function mayBeWithUs(form: string): boolean {
-  if (doubts.has(form)) return true;
+function kept(): Record<string, Try> {
   try {
-    return form === KEPT && localStorage.getItem(KEY) !== null;
+    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Try>;
   } catch {
-    return false;
+    return {};
   }
 }
-
-function doubt(form: string, on: boolean) {
-  if (on) doubts.add(form);
-  else doubts.delete(form);
-  if (form !== KEPT) return;
+function keep(all: Record<string, Try>) {
   try {
-    if (on) localStorage.setItem(KEY, '1');
+    if (Object.keys(all).length) localStorage.setItem(KEY, JSON.stringify(all));
     else localStorage.removeItem(KEY);
   } catch {
     // A browser that keeps nothing still has this page's own memory.
   }
 }
 
+/** An email address or phone number, spelled one way and shortened to a mark, so the browser keeps nobody's details. */
+const mark = (detail: string) => {
+  const one = detail.includes('@') ? detail.trim().toLowerCase() : samePhone(detail);
+  return one && [...one].reduce((n, c) => ((n * 33) ^ c.charCodeAt(0)) >>> 0, 5381).toString(36);
+};
+const marks = (who: string[]) => who.map(mark).filter(Boolean);
+
+/** The unanswered tries of a form by one person. One detail in common is enough: the other may be a correction. */
+function open(form: string, who: string[]): string[] {
+  const all: Array<[string, Try]> = [...page].filter(([, t]) => t.form === form);
+  if (form === KEPT) all.push(...Object.entries(kept()));
+  const his = marks(who);
+  return all
+    .filter(([, t]) => Date.now() - t.at < MONTH_MS)
+    .filter(([, t]) => !his.length || !t.who.length || t.who.some((x) => his.includes(x)))
+    .map(([id]) => id);
+}
+function settle(form: string, ids: string[]) {
+  ids.forEach((id) => page.delete(id));
+  if (form === KEPT)
+    keep(Object.fromEntries(Object.entries(kept()).filter(([id]) => !ids.includes(id))));
+}
+
+/** True when some earlier try of this form, by this person, may have been saved. */
+export const mayBeWithUs = (form: string, who: string[] = []) => open(form, who).length > 0;
+
 /** The form was saved, handed to the queue, or given up by the person. */
-export const forget = (form: string) => doubt(form, false);
+export const forget = (form: string, who: string[] = []) => settle(form, open(form, who));
 
 /** Text from a reply, when it is text. Anything else cannot be shown. */
 export const words = (said: unknown, otherwise: string): string =>
@@ -59,15 +83,19 @@ export async function sendForm(
     unknown: string;
     /** A definite no without words of its own. */
     refused: string;
+    /** The person's email address and phone number, on a form that one page may send for several people. */
+    who?: string[];
     /** The field of the reply that holds the words for the person. */
     from: 'message' | 'error';
     /** The number that proves the record was saved, for a form that gets one. */
     id?: (reply: NonNullable<Reply>) => unknown;
   },
 ): Promise<Sent> {
-  const earlier = mayBeWithUs(form);
-  // Before it goes: a page that is closed while it waits leaves the doubt behind.
-  doubt(form, true);
+  // Before it goes: a page that is closed while it waits leaves the try behind.
+  const id = `${Date.now()} ${Math.random()}`;
+  const now = { who: marks(say.who ?? []), at: Date.now() };
+  page.set(id, { ...now, form });
+  if (form === KEPT) keep({ ...kept(), [id]: now });
   let status = 0;
   let retryAfter = 0;
   let reply: Reply = null;
@@ -81,17 +109,18 @@ export async function sendForm(
     status = response.status;
     retryAfter = Number(response.headers.get('Retry-After')) || 60;
     reply = await response.json().catch(() => null);
-    const id = say.id ? receipt(response.ok, reply, reply && say.id(reply)) : 'done';
-    if (reply && id && confirmed(response.ok, reply)) {
-      forget(form);
-      return { saved: true, id, reply };
+    const number = say.id ? receipt(response.ok, reply, reply && say.id(reply)) : 'done';
+    if (reply && number && confirmed(response.ok, reply)) {
+      forget(form, say.who);
+      return { saved: true, id: number, reply };
     }
   } catch {
     // The connection dropped. The form may have been saved before it did.
   }
   const no = notSaved(status, reply);
-  if (no && !earlier) {
-    forget(form);
+  // A definite no settles this try, and only this one.
+  if (no) settle(form, [id]);
+  if (no && !mayBeWithUs(form, say.who)) {
     const message = words(reply?.[say.from], say.refused);
     return { saved: false, refused: true, status, retryAfter, message };
   }

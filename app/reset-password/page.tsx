@@ -36,7 +36,7 @@ function ResetPasswordForm() {
     setLoading(true);
     try {
       const sent = await sendForm(
-        `reset-password ${token}`,
+        `reset-password ${token.trim()}`,
         '/api/auth/reset-password',
         { token, password },
         { unknown: UNCONFIRMED, refused: 'Reset failed', from: 'error' },

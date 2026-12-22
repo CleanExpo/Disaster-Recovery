@@ -4,9 +4,10 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { forget } from '@/lib/validation/send-form';
 
 const push = vi.hoisted(() => vi.fn());
+const link = vi.hoisted(() => ({ search: 'token=t' }));
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push }),
-  useSearchParams: () => new URLSearchParams('token=t'),
+  useSearchParams: () => new URLSearchParams(link.search),
 }));
 vi.mock('@/lib/language-context', () => ({
   useLanguage: () => ({ language: 'en', isEnglish: true }),
@@ -16,6 +17,7 @@ const { default: ResetPasswordPage } = await import('../page');
 afterEach(() => {
   cleanup();
   forget('reset-password t');
+  link.search = 'token=t';
   vi.unstubAllGlobals();
 });
 
@@ -74,4 +76,21 @@ it('after a lost reply, a used link is not told as a failed reset', async () => 
     /try signing in with the new one/,
   );
   expect(screen.queryByText(/Invalid or expired/)).toBeNull();
+});
+
+it('a token pasted with a space is the same token without it', async () => {
+  link.search = '';
+  const replies = [new Response('{"succ'), new Response(null, { status: 429 })];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => replies.shift()!),
+  );
+  const { container } = render(<ResetPasswordPage />);
+  const box = screen.getByLabelText('Reset token');
+  fireEvent.change(box, { target: { value: 't ' } });
+  fireEvent.submit(container.querySelector('form')!);
+  await screen.findByText(/could not confirm that your password changed/);
+  fireEvent.change(box, { target: { value: 't' } });
+  fireEvent.submit(container.querySelector('form')!);
+  expect(await screen.findByText(/last try was not accepted/)).toBeVisible();
 });

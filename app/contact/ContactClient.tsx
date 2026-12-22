@@ -122,6 +122,7 @@ function ModernContactPageOriginal() {
         {
           unknown: unconfirmed('request'),
           refused: NOT_SENT,
+          who: [formData.email, formData.phone],
           from: 'message',
           id: (reply) => reply.submissionId,
         },
@@ -135,8 +136,10 @@ function ModernContactPageOriginal() {
           urgency: formData.urgency,
         });
         // Store submission ID for tracking
-        if (typeof window !== 'undefined') {
+        try {
           localStorage.setItem('lastSubmissionId', sent.id);
+        } catch {
+          // The request is saved, also in a browser that keeps nothing.
         }
       } else {
         setError(sent.message);

@@ -52,6 +52,56 @@ it('only the doubt about a claim outlives the page, because only its answers do'
   expect(await send('contact', NO)).toEqual(['We said no.']);
 });
 
+it('the doubt about a claim outlives its draft, and ends after a month', async () => {
+  await send('claim', LOST);
+  await load();
+  const day = 24 * 60 * 60 * 1000,
+    now = Date.now();
+  vi.spyOn(Date, 'now').mockReturnValue(now + 29 * day);
+  expect(await send('claim', NO)).toEqual([EARLIER]);
+  const later = now + 31 * day;
+  vi.spyOn(Date, 'now').mockReturnValue(later);
+  expect(await send('claim', NO)).toEqual(['We said no.']);
+  vi.restoreAllMocks();
+});
+
+it('a refusal in one tab leaves the doubt of a later try in another', async () => {
+  const { sendForm } = await import('../send-form');
+  let refuse = (_: Response) => {};
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => new Promise<Response>((done) => (refuse = done))),
+  );
+  const slow = sendForm('claim', '/api/x', {}, say);
+  await load(); // The other tab.
+  await send('claim', LOST);
+  refuse(await NO());
+  await slow;
+  await load();
+  expect(await send('claim', NO)).toEqual([EARLIER]);
+});
+
+it.each(['contact', 'claim'])(
+  '%s: one person’s lost try says nothing about another person’s, but a corrected detail is the same person',
+  async (form) => {
+    const { sendForm } = await import('../send-form');
+    const from = async (who: string[], reply: () => Promise<Response>) => {
+      vi.stubGlobal('fetch', vi.fn(reply));
+      const sent = await sendForm(form, '/api/x', {}, { ...say, who });
+      return sent.saved ? sent.id : sent.message;
+    };
+    await from(['a@example.com', '0400 000 001'], LOST);
+    expect(await from(['b@example.com', '0400 000 002'], NO)).toBe('We said no.');
+    expect(await from(['B@example.com ', '0400 000 002'], YES)).toBe('r-1');
+    expect(await from(['corrected@example.com', '0400000001'], NO)).toBe(EARLIER);
+    expect(await from([' A@example.com', '0400 000 003'], NO)).toBe(EARLIER);
+    for (const phone of ['0400-000-001', '(0400) 000.001', '+61 400 000 001', '+61 0400 000 001'])
+      expect(await from(['corrected@example.com', phone], NO), phone).toBe(EARLIER);
+    // What is kept in the browser does not say who it was.
+    expect(JSON.stringify(localStorage)).not.toMatch(/example|0400/);
+  },
+);
+
 it('a page closed while it waits leaves the doubt behind', async () => {
   void send('claim', () => new Promise<Response>(() => {}));
   await load();

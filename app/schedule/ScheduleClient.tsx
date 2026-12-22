@@ -274,6 +274,7 @@ function SchedulePageOriginal() {
         {
           unknown: unconfirmed('booking'),
           refused: NOT_SENT,
+          who: [formData.email, formData.phone],
           from: 'message',
           id: (reply) => (reply.booking as { reference?: unknown } | null | undefined)?.reference,
         },

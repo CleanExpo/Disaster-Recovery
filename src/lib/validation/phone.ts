@@ -3,16 +3,22 @@ import { z } from 'zod';
 const AUSTRALIA = [/^0[23478]\d{8}$/, /^1[38]00\d{6}$/, /^13\d{4}$/];
 const NEW_ZEALAND = [/^0[34679]\d{7}$/, /^02\d{7,9}$/, /^0[58]0[08]\d{6,7}$/];
 
-/**
- * A number someone could ring back: Australian, New Zealand, or any international number written with its +. Spaces,
- * dashes, dots and brackets are how people write numbers, so they never count.
- */
-export function isReachablePhone(typed: string): boolean {
+/** Spaces, dashes, dots and brackets are how people write numbers, so they never count. `local`: as dialled at home. */
+function read(typed: string) {
   const digits = typed.replace(/[\s().-]/g, '');
-  // A country code says whose rule applies. Without one, either country's number is fine.
   const [, code, rest] = digits.match(/^(?:\+|00)?(6[14])0?([1-9]\d{6,9})$/) ?? [];
+  return { digits, code, local: code ? `0${rest}` : digits };
+}
+
+/** One spelling for one number, to compare two of them. */
+export const samePhone = (typed: string): string => read(typed).local;
+
+/** A number someone could ring back: Australian, New Zealand, or any international number written with its +. */
+export function isReachablePhone(typed: string): boolean {
+  // A country code says whose rule applies. Without one, either country's number is fine.
+  const { digits, code, local } = read(typed);
   const rules = { 61: AUSTRALIA, 64: NEW_ZEALAND }[code] ?? [...AUSTRALIA, ...NEW_ZEALAND];
-  if (rules.some((pattern) => pattern.test(code ? `0${rest}` : digits))) return true;
+  if (rules.some((pattern) => pattern.test(local))) return true;
   return /^\+(?!6[14])[1-9]\d{7,14}$/.test(digits);
 }
 
