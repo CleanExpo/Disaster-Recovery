@@ -18,11 +18,6 @@ export interface LocationServicePage {
     localKnowledge: string[];
     commonIssues: string[];
     insurancePartners: string[];
-    testimonial?: {
-      text: string;
-      author: string;
-      suburb: string;
-    };
   };
   faqs: {
     question: string;
@@ -465,8 +460,6 @@ export class LocationServiceGenerator {
         'RACQ',
         'CommInsure',
       ],
-
-      testimonial: this.generateTestimonial(service, location, suburb),
     };
   }
 
@@ -717,34 +710,6 @@ export class LocationServiceGenerator {
     }
 
     return issues;
-  }
-
-  private static generateTestimonial(service: any, location: any, suburb?: string) {
-    const testimonials = [
-      {
-        text: `They arrived within 30 minutes of my call and immediately stopped the water damage from spreading. Professional, efficient, and handled everything with my insurance company.`,
-        author: 'Sarah M.',
-        type: 'water',
-      },
-      {
-        text: `After our kitchen fire, they not only cleaned up the damage but eliminated all smoke odour. You'd never know we had a fire. Incredible service!`,
-        author: 'John D.',
-        type: 'fire',
-      },
-      {
-        text: `The storm damage to our roof was extensive. They tarped it immediately to prevent further damage and completed repairs quickly. Highly recommend!`,
-        author: 'Lisa K.',
-        type: 'storm',
-      },
-    ];
-
-    const relevant = testimonials.find((t) => t.type === service.category) || testimonials[0];
-
-    return {
-      text: relevant.text,
-      author: relevant.author,
-      suburb: suburb || location.suburbs[Math.floor(Math.random() * location.suburbs.length)],
-    };
   }
 
   private static generateFAQs(service: any, location: any, suburb?: string) {

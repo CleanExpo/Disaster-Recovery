@@ -3,7 +3,15 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Phone, Shield, MapPin, CheckCircle, AlertTriangle, ChevronRight, Home } from 'lucide-react';
+import {
+  Phone,
+  Shield,
+  MapPin,
+  CheckCircle,
+  AlertTriangle,
+  ChevronRight,
+  Home,
+} from 'lucide-react';
 import VideoEmbed from '../src/components/seo/VideoEmbed';
 import type { VideoConfig } from '../data/seo/video-config';
 
@@ -20,19 +28,28 @@ function useBreadcrumbs() {
     crumbs.push({ label: 'Locations', href: '/locations' });
 
     if (segments[1]) {
-      const cityLabel = segments[1].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const cityLabel = segments[1]
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
       crumbs.push({ label: cityLabel, href: `/locations/${segments[1]}` });
     }
 
     if (segments.length === 4 && segments[2]) {
       // Suburb-service page: /locations/sydney/haymarket/water-damage-restoration
-      const suburbLabel = segments[2].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const suburbLabel = segments[2]
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
       crumbs.push({ label: suburbLabel, href: `/locations/${segments[1]}/${segments[2]}` });
     }
 
     const serviceSegment = segments[segments.length - 1];
     if (serviceSegment) {
-      const serviceLabel = serviceSegment.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const serviceLabel = serviceSegment
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
       crumbs.push({ label: serviceLabel, href: pathname });
     }
   }
@@ -40,11 +57,17 @@ function useBreadcrumbs() {
   return crumbs;
 }
 
-export default function LocationServicePageComponent({ data, video }: { data: any; video?: VideoConfig | null }) {
+export default function LocationServicePageComponent({
+  data,
+  video,
+}: {
+  data: any;
+  video?: VideoConfig | null;
+}) {
   // Parse the title to extract service type and location
   const title = data.h1 || 'Disaster Recovery Services';
   const description = data.metaDescription || '';
-  
+
   // Extract city name from data
   const location = data.location || {};
   const city = location.city || 'Your Area';
@@ -98,12 +121,8 @@ export default function LocationServicePageComponent({ data, video }: { data: an
             className="text-center"
           >
             <span className="text-6xl mb-6 block">{getServiceIcon()}</span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              {title}
-            </h1>
-            <p className="text-lg md:text-2xl mb-8 text-blue-100">
-              {description}
-            </p>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">{title}</h1>
+            <p className="text-lg md:text-2xl mb-8 text-blue-100">{description}</p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link
                 href="/whos-first"
@@ -179,7 +198,7 @@ export default function LocationServicePageComponent({ data, video }: { data: an
             {data.content?.intro && (
               <p className="text-xl text-gray-600 mb-8">{data.content.intro}</p>
             )}
-            
+
             {/* Key Features */}
             {data.content?.keyFeatures && data.content.keyFeatures.length > 0 && (
               <div className="mb-8">
@@ -194,7 +213,7 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                 </ul>
               </div>
             )}
-            
+
             {/* Emergency Response */}
             {data.content?.emergencyResponse && (
               <div className="bg-blue-50 p-6 rounded-lg mb-8">
@@ -205,7 +224,7 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                 <p>{data.content.emergencyResponse}</p>
               </div>
             )}
-            
+
             {/* Local Knowledge */}
             {data.content?.localKnowledge && data.content.localKnowledge.length > 0 && (
               <div className="mb-8">
@@ -220,7 +239,7 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                 </ul>
               </div>
             )}
-            
+
             {/* Common Issues */}
             {data.content?.commonIssues && data.content.commonIssues.length > 0 && (
               <div className="mb-8">
@@ -235,7 +254,7 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                 </ul>
               </div>
             )}
-            
+
             {/* Insurance Partners */}
             {data.content?.insurancePartners && data.content.insurancePartners.length > 0 && (
               <div className="mb-8">
@@ -243,7 +262,10 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                   <Shield className="w-6 h-6 text-blue-600" />
                   Insurers
                 </h3>
-                <p className="mb-4">Disaster Recovery is not affiliated with these insurers. Your IICRC-certified contractor bills you directly.</p>
+                <p className="mb-4">
+                  Disaster Recovery is not affiliated with these insurers. Your IICRC-certified
+                  contractor bills you directly.
+                </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {data.content.insurancePartners.map((partner: any, idx: number) => (
                     <div key={idx} className="bg-gray-50 p-3 rounded text-center font-medium">
@@ -251,14 +273,6 @@ export default function LocationServicePageComponent({ data, video }: { data: an
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-            
-            {/* Testimonial */}
-            {data.content?.testimonial && (
-              <div className="bg-gray-50 p-6 rounded-lg mb-8 border-l-4 border-blue-600">
-                <p className="italic text-lg mb-3">"{data.content.testimonial.text}"</p>
-                <p className="font-semibold">- {data.content.testimonial.author}, {data.content.testimonial.suburb}</p>
               </div>
             )}
           </div>
