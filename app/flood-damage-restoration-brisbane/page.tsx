@@ -2,30 +2,28 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { NAP } from '@/lib/constants';
 
 /**
  * DR-478: Flood Damage Restoration Brisbane
  *
- * Created: 9 April 2026
- * Context: Separate from water-damage-restoration-brisbane. Flood damage = external
- * water bodies (Brisbane River, Kedron Brook, overland flow). Targets properties that
- * had inundation, not just water ingress. Very high Alfred relevance — Brisbane catchments
- * recorded significant flood levels during Ex-TC Alfred March 2026. PERILS confirmed
- * AU$1.877B final insured losses. Many Brisbane properties still dealing with incomplete
- * remediation or disputed flood vs storm damage classification.
+ * Created: 9 April 2026. Separate from water-damage-restoration-brisbane:
+ * this page is about water from the river, creeks and overland flow.
+ * Rewritten 29 December 2026: insurance advice, unsourced timeframes and a
+ * wrong date for Ex-TC Alfred removed; flood history and safety steps cited.
  */
 
 export const metadata: Metadata = {
-  title: 'Flood Damage Restoration Brisbane | IICRC Category 3 Specialists',
+  title: 'Flood Damage Restoration Brisbane',
   description:
-    'Professional flood damage restoration across Brisbane. IICRC-certified Category 3 specialists for river flooding, overland flow, and Ex-TC Alfred inundation. Lodge your claim 24/7.',
+    'Flood damage restoration in Brisbane: returning safely, what to throw out, how floodwater is cleaned up, and how to reach an IICRC-certified contractor.',
   keywords:
     'flood damage restoration brisbane, flood damage brisbane, brisbane river flooding damage, overland flow brisbane, category 3 water damage brisbane, alfred flood brisbane, flood cleanup brisbane',
   openGraph: {
-    title: 'Flood Damage Restoration Brisbane | IICRC Category 3 Specialists',
+    title: 'Flood Damage Restoration Brisbane',
     description:
-      'Professional flood damage restoration across Brisbane. IICRC-certified Category 3 specialists for river flooding, overland flow, and Ex-TC Alfred inundation. Lodge your claim 24/7.',
+      'Flood damage restoration in Brisbane: returning safely, what to throw out, how floodwater is cleaned up, and how to reach an IICRC-certified contractor.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Flood+Damage+Restoration&city=Brisbane&service=flood-damage-restoration`,
@@ -47,9 +45,8 @@ const localBusinessSchema = {
   name: `${NAP.name} Brisbane`,
   url: `${NAP.url}/flood-damage-restoration-brisbane`,
   description:
-    'IICRC-certified Category 3 flood damage restoration contractors serving all Brisbane suburbs. Brisbane River and overland flow inundation specialists. Full decontamination, structural drying, and insurance documentation.',
+    'Connects Brisbane property owners with independent IICRC-certified contractors for flood clean-up, decontamination and drying.',
   image: NAP.ogImage,
-  priceRange: NAP.priceRange,
   areaServed: {
     '@type': 'City',
     name: 'Brisbane',
@@ -60,12 +57,6 @@ const localBusinessSchema = {
     addressLocality: 'Brisbane',
     addressRegion: 'QLD',
     addressCountry: 'AU',
-  },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '00:00',
-    closes: '23:59',
   },
   parentOrganization: { '@id': `${NAP.url}/#organization` },
 };
@@ -82,55 +73,41 @@ const serviceSchema = {
   areaServed: { '@type': 'City', name: 'Brisbane' },
   serviceType: 'Flood Damage Restoration',
   description:
-    'Professional flood damage restoration across Brisbane. Category 3 inundation specialists: emergency extraction, full decontamination, HEPA containment, structural drying, and post-remediation clearance testing.',
+    'Flood clean-up in Brisbane by independent IICRC-certified contractors: water and silt removal, decontamination, structural drying and repairs.',
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is Category 3 flood damage and why does it need special treatment?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Category 3 is grossly contaminated water from external sources. It contains sewage, chemicals, and pathogens. All porous materials must be removed, not just dried. Standard drying without decontamination leaves contamination in place and allows mould and bacteria to persist.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is Brisbane River flooding covered by standard home insurance?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Flood inundation from the Brisbane River or creek overflows requires a specific flood extension in most standard Australian home insurance policies. Without this extension, flood inundation claims may be declined. Storm water ingress through breached building elements is covered under storm provisions regardless of flood extension. Correct peril classification at lodgement is critical.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'My Alfred claim was lodged as storm damage, but I had river flooding. What do I do?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'If your property had both storm water ingress (covered) and river or overland flooding (may require flood extension), the claim may have been lodged under the wrong peril for part of the damage. NRPG performs an independent scope assessment to identify each component, then provides documentation to support amendment or supplementary lodgement.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long does Category 3 flood restoration take in Brisbane?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Emergency extraction and containment: 24-48 hours. Category 3 decontamination and material removal: 3-7 days. Structural drying after decontamination: 5-14 days. Reconstruction: 4-12 weeks. Total: 6-16 weeks for a moderate Category 3 loss.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I stay in my Brisbane property during flood damage restoration?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "No — Category 3 flood events require mandatory temporary relocation for health and safety during remediation. If your property is flood-inundated, your insurer's ALE (Additional Living Expenses) benefit covers temporary accommodation — typically for 6-12 months for major restoration. Keep all accommodation receipts.",
-      },
-    },
-  ],
-};
+// The page template renders these and builds the FAQ schema from them.
+const faqs = [
+  {
+    question: 'Is floodwater always Category 3?',
+    answer:
+      'Category 3 is the IICRC S500 term for grossly contaminated water. River, creek and overland floodwater often carries sewage and chemicals, so it is commonly treated that way. Rain that gets in through a roof or window is not automatically Category 3. The contractor decides after inspecting the property.',
+  },
+  {
+    question: 'What should I throw away after a flood?',
+    answer:
+      'Queensland Government advice is to throw out absorbent items that cannot be cleaned easily, such as mattresses, carpet and ceiling insulation, if they have been wet for more than two days. Food that touched floodwater should also go. Photograph everything and speak to your insurer first.',
+  },
+  {
+    question: 'Can I stay in my home during flood restoration?',
+    answer:
+      'It depends on how contaminated the water was, whether power and plumbing are safe, and which rooms are affected. Ask the contractor after the inspection. Ask your insurer whether your policy includes temporary accommodation.',
+  },
+  {
+    question: 'How long does flood damage restoration take in Brisbane?',
+    answer:
+      'Clean-up, drying and repairs are separate stages, and each depends on the depth of the water, how long it sat and what the home is built from. After a widespread flood, trades and materials can also be in short supply. Ask for dates in the written scope of works.',
+  },
+  {
+    question: 'Does insurance cover flood damage in Brisbane?',
+    answer:
+      'Cover depends on your policy. Flood and storm can be treated separately, so check your product disclosure statement or ask your insurer. Your IICRC-certified contractor bills you directly.',
+  },
+  {
+    question: 'What happens on the first visit?',
+    answer: CALLOUT_FEE_EXPLAINER,
+  },
+];
 
 export default function FloodDamageRestorationBrisbanePage() {
   return (
@@ -145,170 +122,232 @@ export default function FloodDamageRestorationBrisbanePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <Script
-        id="fdbne-faq"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <AgGuidePageTemplate
         category="Flood Damage"
         title="Flood Damage Restoration Brisbane"
-        subtitle="IICRC-certified Category 3 flood damage restoration across Brisbane. Brisbane River flooding, overland flow, and Ex-TC Alfred inundation specialists. priority response. Lodge your claim 24/7."
+        subtitle="Help after river, creek and overland flooding across Greater Brisbane. Lodge a claim online and an IICRC-certified contractor confirms timing for your area."
         gradient="linear-gradient(135deg, #0F2942 0%, #01579B 100%)"
         icon={<Droplets className="h-10 w-10" />}
-        lastReviewed="2026-04-09"
+        lastReviewed="2026-12-29"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
-          { label: 'Water Damage', href: '/services/water-damage' },
-          { label: 'Brisbane Flood' },
+          { label: 'Flood Damage', href: '/services/flood-damage-restoration' },
+          { label: 'Brisbane' },
         ]}
         sections={[
           {
-            heading: "Brisbane River Flooding — Australia's Most Flood-Experienced Capital",
+            heading: 'What to do first after a flood',
             body: (
               <>
-                <p>
-                  Brisbane is the most flood-experienced capital city in Australia. The Brisbane River catchment
-                  spans from the D&apos;Aguilar Range to Moreton Bay, and major flood events have occurred in 1974,
-                  2011, 2022, and 2026 (Ex-TC Alfred). The 2011 Brisbane floods inundated 20,000 properties and
-                  caused AU$2.38 billion in insured losses.
-                </p>
+                <ol className="list-decimal" style={{ paddingLeft: '1.5rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Wait until it is safe to return.</strong> Check that power and gas are
+                    turned off before you go in.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Cover up.</strong> Wear long sleeves, long pants, gloves and rubber
+                    boots, and keep cuts covered. Floodwater can carry sewage and chemicals.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Photograph every room</strong>, including the height the water reached,
+                    before you move or throw out anything. Then call your insurer.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Start drying as soon as you can.</strong> Open doors and windows if the
+                    weather allows.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Leave air conditioners off</strong> until a technician has checked any
+                    unit that got wet.
+                  </li>
+                </ol>
                 <p style={{ marginTop: '1rem' }}>
-                  Ex-TC Alfred in March 2026 generated unprecedented SEQ rainfall, with Brisbane catchments
-                  recording flood levels in multiple creek corridors. PERILS confirmed a final Alfred insured loss
-                  of AU$1.877 billion. Many Brisbane properties affected by Alfred are still dealing with
-                  incomplete remediation or disputed flood vs storm damage classification.
+                  Sources: Queensland Government,{' '}
+                  <a
+                    href="https://www.qld.gov.au/community/disasters-emergencies/disasters/rebuilding-cleaning/returning-home/return-to-buildings"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Returning to affected buildings
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-health-and-safety/mould-after-a-flood"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mould after a flood
+                  </a>
+                  .
                 </p>
               </>
             ),
           },
           {
-            heading: "Category 3 Flood Water — Why It's Different",
+            heading: 'How flood damage restoration works',
+            body: (
+              <>
+                <ol className="list-decimal" style={{ paddingLeft: '1.5rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Inspection.</strong> The contractor checks how contaminated the water
+                    was, how high it reached and what it soaked into.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Water and silt removal.</strong> Standing water is pumped out and mud is
+                    cleared, including from under the house.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Removal of ruined materials.</strong> Contaminated carpet, insulation
+                    and plasterboard are taken out so the frame can be cleaned.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Cleaning and disinfecting.</strong> Frames, slabs and hard surfaces are
+                    cleaned before drying starts.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Drying.</strong> Air movers and dehumidifiers run while moisture is
+                    measured in floors and walls.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Repairs.</strong> New linings, floors and cabinets are quoted separately
+                    and wait until readings show the structure is dry.
+                  </li>
+                </ol>
+                <p style={{ marginTop: '1rem' }}>
+                  Sealing walls or floors that are still wet can trap moisture and lead to mould.
+                  Ask to see the readings before repairs begin.
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'What Category 3 water means',
             body: (
               <>
                 <p>
-                  Floodwater from rivers and overland flow is Category 3 water — it contains sewage contamination,
-                  chemical runoff, agricultural waste, and biological hazards. Category 3 remediation requires:
+                  Category 3 is the term the IICRC S500 water damage standard uses for grossly
+                  contaminated water. It matters because porous materials soaked by it usually have
+                  to be removed instead of dried.
                 </p>
-                <ul style={{ marginTop: '0.75rem', paddingLeft: '1.5rem' }}>
+                <p style={{ marginTop: '1rem' }}>
+                  Not all storm water is Category 3. The IICRC said in{' '}
+                  <a
+                    href="https://iicrc.org/wp-content/uploads/2026/04/Weather-Related-Position-Statement_2026.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    a 2026 position statement
+                  </a>{' '}
+                  that wind-driven rain and other weather-related water is not automatically in that
+                  category. The contractor should inspect first and explain the reason for the
+                  category they choose.
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'River, creek, overland flow and storm tide flooding',
+            body: (
+              <>
+                <p>
+                  Brisbane City Council lists four types of flooding: river, creek, overland flow
+                  and storm tide. You can search your address on its Flood Awareness Map and
+                  download a FloodWise Property Report. Start at{' '}
+                  <a
+                    href="https://www.brisbane.qld.gov.au/community-support-and-safety/natural-disasters-and-emergencies/flooding-in-brisbane/understanding-flooding-in-brisbane"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Understanding flooding in Brisbane
+                  </a>
+                  .
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  The Bureau of Meteorology records these peaks at the Brisbane City gauge:
+                </p>
+                <ul className="list-disc" style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    Full personal protective equipment for contractor access
+                    <strong>January 1974:</strong> 5.45 metres
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    Removal and disposal of all porous materials in the flood zone (plasterboard, insulation,
-                    carpet, soft furnishings)
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>HEPA containment and air scrubbing</li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Antimicrobial decontamination of all structural surfaces
+                    <strong>January 2011:</strong> 4.46 metres
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    Subfloor and cavity decontamination where contaminated water penetrated
+                    <strong>February 2022:</strong> 3.85 metres
                   </li>
-                  <li style={{ marginBottom: '0.5rem' }}>Post-remediation clearance testing</li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Category 3 events that are improperly remediated (dried only, without decontamination) result in
-                  persistent mould growth and potential ongoing health risk.
+                  Source:{' '}
+                  <a
+                    href="https://www.bom.gov.au/qld/flood/brochures/brisbane_lower/brisbane_lower.shtml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Bureau of Meteorology, flood warning system for the lower Brisbane River
+                  </a>
+                  . Creek and overland flooding can affect homes that the river does not reach.
                 </p>
               </>
             ),
           },
           {
-            heading: 'Flood Damage vs Storm Damage — The Brisbane Insurance Distinction',
+            heading: 'What affects the cost',
             body: (
               <>
                 <p>
-                  The peril classification of your damage determines which insurance provisions apply. Brisbane
-                  River flooding, Kedron Brook overflow, and overland flow inundation = flood damage (requires
-                  specific flood extension in most standard policies). Storm water entering through a breached
-                  roof, window, or wall = storm or water ingress (covered under standard storm provisions).
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Many Alfred claims involve both — properties that sustained storm water ingress from wind-driven
-                  rain AND experienced overland flow inundation. Lodge each component separately. NRPG&apos;s
-                  IICRC-certified scope assessment clearly delineates flood vs storm components for insurer
-                  lodgement.
+                  The main drivers are the depth of the water, how long it sat, how contaminated it
+                  was, the size of the area, and how much has to be removed. The{' '}
+                  <a href="/guides/cost-guides/how-much-flood-damage-restoration-cost">
+                    flood damage restoration cost guide
+                  </a>{' '}
+                  explains each one.
                 </p>
               </>
             ),
           },
           {
-            heading: 'Brisbane Flood-Prone Suburbs — Areas We Cover',
+            heading: 'Lodging a claim from any Brisbane suburb',
             body: (
               <>
-                <p style={{ marginBottom: '0.75rem' }}>
-                  priority emergency response for Category 3 emergency extraction and containment:
+                <p>
+                  The online claim form accepts property addresses from every Brisbane suburb,
+                  including Rocklea, Oxley, Yeronga, Fairfield, Moorooka, Annerley, Graceville,
+                  Milton, Rosalie, Paddington, Toowong, West End, South Brisbane, New Farm, Kedron,
+                  Stafford and Lutwyche.
                 </p>
-                <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Brisbane River floodplain:</strong> Rocklea, Moorooka, Yeronga, Fairfield, Annerley,
-                  Oxley
-                </p>
-                <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Ithaca Creek catchment:</strong> Rosalie, Paddington, Milton, Toowong
-                </p>
-                <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Kedron Brook corridor:</strong> Kedron, Stafford, Lutwyche
-                </p>
-                <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Inner City:</strong> Brisbane CBD, South Brisbane, West End, Fortitude Valley, New Farm
-                </p>
-                <p style={{ marginTop: '0.5rem' }}>
-                  <strong>General coverage:</strong> All Brisbane suburbs — full network available for assessment
-                  and restoration
+                <p style={{ marginTop: '1rem' }}>
+                  For the wider clean-up, read{' '}
+                  <a href="/guides/flood-damage/what-to-do-after-a-flood-australia">
+                    what to do after a flood in Australia
+                  </a>
+                  .
                 </p>
               </>
             ),
           },
         ]}
-        faqs={[
-          {
-            question: 'What is Category 3 flood damage and why does it need special treatment?',
-            answer:
-              'Category 3 is grossly contaminated water from external sources. It contains sewage, chemicals, and pathogens. All porous materials must be removed, not just dried. Standard drying without decontamination leaves contamination in place and allows mould and bacteria to persist.',
-          },
-          {
-            question: 'Is Brisbane River flooding covered by standard home insurance?',
-            answer:
-              'Flood inundation from the Brisbane River or creek overflows requires a specific flood extension in most standard Australian home insurance policies. Without this extension, flood inundation claims may be declined. Storm water ingress through breached building elements is covered under storm provisions regardless of flood extension. Correct peril classification at lodgement is critical.',
-          },
-          {
-            question: 'My Alfred claim was lodged as storm damage, but I had river flooding. What do I do?',
-            answer:
-              'If your property had both storm water ingress (covered) and river or overland flooding (may require flood extension), the claim may have been lodged under the wrong peril for part of the damage. NRPG performs an independent scope assessment to identify each component, then provides documentation to support amendment or supplementary lodgement.',
-          },
-          {
-            question: 'How long does Category 3 flood restoration take in Brisbane?',
-            answer:
-              'Emergency extraction and containment: 24-48 hours. Category 3 decontamination and material removal: 3-7 days. Structural drying after decontamination: 5-14 days. Reconstruction: 4-12 weeks. Total: 6-16 weeks for a moderate Category 3 loss.',
-          },
-          {
-            question: 'Can I stay in my Brisbane property during flood damage restoration?',
-            answer:
-              "No — Category 3 flood events require mandatory temporary relocation for health and safety during remediation. If your property is flood-inundated, your insurer's ALE (Additional Living Expenses) benefit covers temporary accommodation — typically for 6-12 months for major restoration. Keep all accommodation receipts.",
-          },
-        ]}
+        faqs={faqs}
         relatedGuides={[
           {
             title: 'Water Damage Restoration Brisbane',
             href: '/water-damage-restoration-brisbane',
-            description: 'Emergency water damage restoration across all Brisbane suburbs.',
+            description: 'Leaks, burst pipes and storm water: first steps, drying and costs.',
           },
           {
             title: 'Storm Damage Restoration Brisbane',
             href: '/storm-damage-restoration-brisbane',
-            description: 'Storm damage restoration and insurance claim support for Brisbane.',
+            description: 'Roof, window and wind damage after a Brisbane storm.',
           },
           {
             title: 'Ex-TC Alfred Recovery',
             href: '/events/ex-cyclone-alfred-recovery',
-            description: 'If your Alfred claim is stuck or underpaid, NRPG can escalate.',
+            description: 'For property owners still dealing with Ex-TC Alfred damage.',
           },
           {
             title: 'Mould Remediation Brisbane',
             href: '/mould-remediation-brisbane',
-            description: 'Post-flood mould remediation across all Brisbane suburbs.',
+            description: 'What to do about mould after a flood or leak.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
