@@ -2,7 +2,8 @@ import type { ContentSection } from '@/components/antigravity';
 import type { LocationData } from '../../../data/locations/_schema';
 
 // Classifies city into a content archetype based on data
-type CityArchetype = 'cyclone-belt' | 'bushfire-risk' | 'high-rainfall' | 'major-metro' | 'regional';
+type CityArchetype =
+  'cyclone-belt' | 'bushfire-risk' | 'high-rainfall' | 'major-metro' | 'regional';
 
 export function getCityArchetype(data: LocationData): CityArchetype {
   // Priority: cyclone > high-rainfall > bushfire > major-metro > regional
@@ -26,11 +27,12 @@ export function generateIntroSection(data: LocationData): ContentSection {
       introContent = (
         <>
           <p>
-            {city} sits within Australia&apos;s tropical cyclone belt, where the annual cyclone season
-            from {climate.cycloneSeason} brings destructive winds, storm surge, and extreme rainfall.
-            With a population of {popFormatted} residents and annual rainfall averaging {climate.annualRainfallMm}mm,
-            properties across {city} face a unique combination of cyclone, flooding, and humidity-driven
-            damage risks that demand specialist restoration expertise.
+            {city} sits within Australia&apos;s tropical cyclone belt, where the annual cyclone
+            season from {climate.cycloneSeason} brings destructive winds, storm surge, and extreme
+            rainfall. With a population of {popFormatted} residents and annual rainfall averaging{' '}
+            {climate.annualRainfallMm}mm, properties across {city} face a unique combination of
+            cyclone, flooding, and humidity-driven damage risks that demand specialist restoration
+            expertise.
           </p>
           <p>
             Our IICRC-certified contractor network in {city} provides 24/7 emergency response for
@@ -40,8 +42,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
           </p>
           <p>
             If your property has been affected by wind damage, rising floodwaters, or water ingress
-            from a compromised roof, lodge a claim online and the contractor confirms timing for your area.
-            Your IICRC-certified contractor bills you directly.
+            from a compromised roof, lodge a claim online and the contractor confirms timing for
+            your area. Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -54,19 +56,21 @@ export function generateIntroSection(data: LocationData): ContentSection {
             {city} receives an average of {climate.annualRainfallMm}mm of rainfall annually —
             significantly above the national average — making water damage and flooding the dominant
             property risks for the city&apos;s {popFormatted} residents. The subtropical climate
-            produces intense rainfall events during the wet season, with {climate.wetMonths.join(', ')} being
-            the highest-risk months for flooding and storm damage.
+            produces intense rainfall events during the wet season, with{' '}
+            {climate.wetMonths.join(', ')} being the highest-risk months for flooding and storm
+            damage.
           </p>
           <p>
             Our IICRC-certified contractor network across {city} and {stateFullName} specialises in
-            flood recovery, water damage restoration, and the rapid mould remediation that {city}&apos;s
-            humidity levels demand. With average humidity sitting at {climate.avgHumidityPercent}%,
-            any water intrusion event requires immediate professional response to prevent mould
-            colonisation — which can begin within 24-48 hours in {city}&apos;s warm, moist conditions.
+            flood recovery, water damage restoration, and the rapid mould remediation that {city}
+            &apos;s humidity levels demand. With average humidity sitting at{' '}
+            {climate.avgHumidityPercent}%, any water intrusion event requires immediate professional
+            response to prevent mould colonisation — which can begin within 24-48 hours in {city}
+            &apos;s warm, moist conditions.
           </p>
           <p>
-            Lodge a claim online and the contractor confirms timing for your area.
-            Your IICRC-certified contractor bills you directly.
+            Lodge a claim online and the contractor confirms timing for your area. Your
+            IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -76,22 +80,24 @@ export function generateIntroSection(data: LocationData): ContentSection {
       introContent = (
         <>
           <p>
-            {city} faces significant bushfire risk, with areas rated at {data.risks.bushfireAttackLevel}.
-            The city&apos;s {popFormatted} residents live alongside some of Australia&apos;s most
-            dangerous urban-bushfire interfaces, where ember attack, radiant heat, and direct flame
-            contact threaten properties during the fire season. With annual rainfall of just {climate.annualRainfallMm}mm
-            and dry months spanning {climate.dryMonths.join(', ')}, fire conditions can deteriorate rapidly.
+            {city} faces significant bushfire risk, with areas rated at{' '}
+            {data.risks.bushfireAttackLevel}. The city&apos;s {popFormatted} residents live
+            alongside some of Australia&apos;s most dangerous urban-bushfire interfaces, where ember
+            attack, radiant heat, and direct flame contact threaten properties during the fire
+            season. With annual rainfall of just {climate.annualRainfallMm}mm and dry months
+            spanning {climate.dryMonths.join(', ')}, fire conditions can deteriorate rapidly.
           </p>
           <p>
             Our IICRC-certified contractor network in {city} specialises in fire and smoke damage
-            restoration, emergency make-safe services, and the complete rebuild process. {city}&apos;s
-            fire risk profile means our contractors carry specialist equipment for soot removal,
-            smoke damage remediation, and structural assessment of fire-affected properties.
+            restoration, emergency make-safe services, and the complete rebuild process. {city}
+            &apos;s fire risk profile means our contractors carry specialist equipment for soot
+            removal, smoke damage remediation, and structural assessment of fire-affected
+            properties.
           </p>
           <p>
             Beyond bushfire, {city} properties also face {risks.primary[1]?.type} and{' '}
-            {risks.primary[2]?.type || 'storm damage'}, requiring a versatile restoration capability.
-            Your IICRC-certified contractor bills you directly.
+            {risks.primary[2]?.type || 'storm damage'}, requiring a versatile restoration
+            capability. Your IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -104,19 +110,19 @@ export function generateIntroSection(data: LocationData): ContentSection {
             As one of Australia&apos;s largest cities with a population of {popFormatted}, {city}
             demands a disaster recovery network with the scale and response speed to service a
             diverse metropolitan area. Properties across {city} face {risks.primary[0]?.type},{' '}
-            {risks.primary[1]?.type}, and {risks.primary[2]?.type || 'storm damage'} — with the
-            city receiving {climate.annualRainfallMm}mm of rainfall annually and temperatures ranging
+            {risks.primary[1]?.type}, and {risks.primary[2]?.type || 'storm damage'} — with the city
+            receiving {climate.annualRainfallMm}mm of rainfall annually and temperatures ranging
             from {climate.avgMinTempC}°C to {climate.avgMaxTempC}°C.
           </p>
           <p>
             Our IICRC-certified contractor network is strategically positioned across {city}&apos;s
-            metropolitan area, from the inner suburbs to the outer growth corridors. With contractors
-            covering {data.regions.join(', ')}, we deliver rapid emergency response regardless of
-            where in {city} your property is located.
+            metropolitan area, from the inner suburbs to the outer growth corridors. With
+            contractors covering {data.regions.join(', ')}, we deliver rapid emergency response
+            regardless of where in {city} your property is located.
           </p>
           <p>
-            Lodge a claim online and the contractor confirms timing for your area.
-            Your IICRC-certified contractor bills you directly.
+            Lodge a claim online and the contractor confirms timing for your area. Your
+            IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -132,7 +138,8 @@ export function generateIntroSection(data: LocationData): ContentSection {
             {risks.primary[0]?.type} and {risks.primary[1]?.type} as the primary disaster risks.
           </p>
           <p>
-            Lodge a claim online and the contractor confirms timing for your area. Your IICRC-certified contractor bills you directly.
+            Lodge a claim online and the contractor confirms timing for your area. Your
+            IICRC-certified contractor bills you directly.
           </p>
         </>
       );
@@ -161,8 +168,8 @@ export function generateRiskProfileSection(data: LocationData): ContentSection {
         <ul>
           {risks.primary.map((risk, i) => (
             <li key={i}>
-              <strong>{risk.type.charAt(0).toUpperCase() + risk.type.slice(1)}</strong>{' '}
-              (severity: {risk.severity}) — {risk.description}
+              <strong>{risk.type.charAt(0).toUpperCase() + risk.type.slice(1)}</strong> (severity:{' '}
+              {risk.severity}) — {risk.description}
             </li>
           ))}
         </ul>
@@ -180,13 +187,19 @@ export function generateRiskProfileSection(data: LocationData): ContentSection {
           </>
         )}
         {risks.bushfireAttackLevel && (
-          <p><strong>Bushfire Attack Level (BAL):</strong> {risks.bushfireAttackLevel}</p>
+          <p>
+            <strong>Bushfire Attack Level (BAL):</strong> {risks.bushfireAttackLevel}
+          </p>
         )}
         {risks.floodZone && (
-          <p><strong>Flood Zone Classification:</strong> {risks.floodZone}</p>
+          <p>
+            <strong>Flood Zone Classification:</strong> {risks.floodZone}
+          </p>
         )}
         {risks.cycloneCategory && (
-          <p><strong>Cyclone Region:</strong> {risks.cycloneCategory}</p>
+          <p>
+            <strong>Cyclone Region:</strong> {risks.cycloneCategory}
+          </p>
         )}
       </>
     ),
@@ -201,16 +214,20 @@ export function generateHistoricalEventsSection(data: LocationData): ContentSect
     body: (
       <>
         <p>
-          {city} has experienced several significant disaster events that have shaped the region&apos;s
-          emergency preparedness and restoration industry. These events demonstrate why professional
-          disaster recovery services are essential for {city} property owners.
+          {city} has experienced several significant disaster events that have shaped the
+          region&apos;s emergency preparedness and restoration industry. These events demonstrate
+          why professional disaster recovery services are essential for {city} property owners.
         </p>
         {historicalEvents.map((event, i) => (
           <div key={i} style={{ marginBottom: '1rem' }}>
-            <h3>{event.year}: {event.event}</h3>
+            <h3>
+              {event.year}: {event.event}
+            </h3>
             <p>{event.description}</p>
             {event.insuranceCostAud && (
-              <p><strong>Insured losses:</strong> {event.insuranceCostAud}</p>
+              <p>
+                <strong>Insured losses:</strong> {event.insuranceCostAud}
+              </p>
             )}
           </div>
         ))}
@@ -228,8 +245,9 @@ export function generateSeasonalCalendarSection(data: LocationData): ContentSect
     body: (
       <>
         <p>
-          Understanding {city}&apos;s seasonal risk patterns helps property owners prepare and respond
-          to disaster events. The following calendar outlines the primary risks for each month:
+          Understanding {city}&apos;s seasonal risk patterns helps property owners prepare and
+          respond to disaster events. The following calendar outlines the primary risks for each
+          month:
         </p>
         <ul>
           {seasonalRisks.map((month, i) => (
@@ -280,9 +298,9 @@ export function generateProcessSection(data: LocationData): ContentSection {
         </p>
         <ol>
           <li>
-            <strong>Immediate response</strong> — Our nearest {city}-based team is dispatched.
-            We secure the property, stop ongoing damage, and perform an initial assessment.
-            We target response within 60 minutes across the {city} metropolitan area.
+            <strong>Make-safe</strong> — We match you with a contractor who services {city} and they
+            confirm timing for your area. They secure the property, stop ongoing damage, and perform
+            an initial assessment.
           </li>
           <li>
             <strong>Damage assessment and documentation</strong> — We conduct {step2Detail}
@@ -291,10 +309,9 @@ export function generateProcessSection(data: LocationData): ContentSection {
             <strong>Professional restoration</strong> — Using {step3Detail}
           </li>
           <li>
-            <strong>Final inspection and sign-off</strong> — We conduct moisture mapping
-            and air quality testing to confirm the restoration meets Australian Standards
-            before handing back your property. Full documentation is provided for your records
-            and insurance claim.
+            <strong>Final inspection and sign-off</strong> — We conduct moisture mapping and air
+            quality testing to confirm the restoration meets Australian Standards before handing
+            back your property. Full documentation is provided for your records and insurance claim.
           </li>
         </ol>
       </>
@@ -305,7 +322,7 @@ export function generateProcessSection(data: LocationData): ContentSection {
 // --- Service coverage section ---
 export function generateCoverageSection(data: LocationData): ContentSection {
   const { city, suburbs, regions, stateFullName } = data;
-  const suburbsWithRiskNotes = suburbs.filter(s => s.riskNote);
+  const suburbsWithRiskNotes = suburbs.filter((s) => s.riskNote);
 
   return {
     heading: `Service Coverage Across ${city}`,
@@ -318,20 +335,23 @@ export function generateCoverageSection(data: LocationData): ContentSection {
         </p>
         <p>
           <strong>Suburbs we service in {city}:</strong>{' '}
-          {suburbs.map(s => s.name).join(' \u2022 ')}
+          {suburbs.map((s) => s.name).join(' \u2022 ')}
         </p>
         {suburbsWithRiskNotes.length > 0 && (
           <>
             <h3>Suburb-Specific Risk Notes</h3>
             <ul>
               {suburbsWithRiskNotes.map((s, i) => (
-                <li key={i}><strong>{s.name}:</strong> {s.riskNote}</li>
+                <li key={i}>
+                  <strong>{s.name}:</strong> {s.riskNote}
+                </li>
               ))}
             </ul>
           </>
         )}
         <p>
-          Contractors in the network are IICRC-certified. Your IICRC-certified contractor bills you directly.
+          Contractors in the network are IICRC-certified. Your IICRC-certified contractor bills you
+          directly.
         </p>
       </>
     ),
@@ -351,8 +371,14 @@ export function generateLocalResourcesSection(data: LocationData): ContentSectio
           assistance.
         </p>
         <ul>
-          <li><strong>Local council:</strong> {council.name}</li>
-          {council.sesUnit && <li><strong>SES unit:</strong> {council.sesUnit}</li>}
+          <li>
+            <strong>Local council:</strong> {council.name}
+          </li>
+          {council.sesUnit && (
+            <li>
+              <strong>SES unit:</strong> {council.sesUnit}
+            </li>
+          )}
           {council.emergencyUrl && (
             <li>
               <strong>Council emergency info:</strong>{' '}
@@ -380,13 +406,18 @@ export function generateInsuranceSection(data: LocationData): ContentSection {
     body: (
       <>
         <p>
-          {city}&apos;s most common insurance claim type is <strong>{insuranceProfile.topClaimType}</strong>
+          {city}&apos;s most common insurance claim type is{' '}
+          <strong>{insuranceProfile.topClaimType}</strong>
           {insuranceProfile.avgClaimValueAud && (
             <>, with an average claim value of {insuranceProfile.avgClaimValueAud}</>
-          )}.
+          )}
+          .
           {insuranceProfile.icaRegion && (
-            <> The Insurance Council of Australia classifies {city} within the {insuranceProfile.icaRegion} region
-            for catastrophe modelling and claims data.</>
+            <>
+              {' '}
+              The Insurance Council of Australia classifies {city} within the{' '}
+              {insuranceProfile.icaRegion} region for catastrophe modelling and claims data.
+            </>
           )}
         </p>
         <p>
@@ -395,7 +426,10 @@ export function generateInsuranceSection(data: LocationData): ContentSection {
         <p>
           After the initial make-safe, your contractor provides a formal contract with clear terms
           and conditions. Payment plans are available through{' '}
-          <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+          <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">
+            Equipped Commercial Finance
+          </a>
+          .
         </p>
       </>
     ),

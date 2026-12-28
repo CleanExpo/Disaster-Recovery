@@ -474,7 +474,7 @@ export class LocationServiceGenerator {
 
     // If no suburb data, use the standard template
     if (!suburbData || !suburb) {
-      return `When disaster strikes in ${locationText}, you need immediate, professional ${service.type.toLowerCase()} services. Our ${location.city}-based emergency response team is available 24/7, with typical response times of 30-60 minutes throughout Greater ${location.city}.`;
+      return `When disaster strikes in ${locationText}, you need immediate, professional ${service.type.toLowerCase()} services. Lodge your claim online and we match you with an IICRC-certified contractor who services Greater ${location.city}. The contractor confirms timing for your area.`;
     }
 
     // Build a unique intro from suburb data
@@ -510,7 +510,7 @@ export class LocationServiceGenerator {
 
     // Closing — service promise
     parts.push(
-      `Our ${location.city}-based team responds 24/7, typically reaching ${suburb} and nearby suburbs within 30-60 minutes.`,
+      `Lodge your claim online and we match you with an IICRC-certified contractor who services ${suburb} and nearby suburbs. The contractor confirms timing for your area.`,
     );
 
     return parts.join(' ');
@@ -535,12 +535,10 @@ export class LocationServiceGenerator {
   private static generateWhyChooseUs(locationText: string, suburbData?: SuburbData): string[] {
     const base = [
       `Local ${locationText} team with deep knowledge of the area`,
-      'Average 45-minute emergency response time',
+      'Contractor confirms arrival timing for your area',
       'Full claims documentation for all major insurers',
       'IICRC certified technicians',
-      '100% satisfaction guarantee',
       'Direct billing — your IICRC-certified contractor bills you directly',
-      'Payment plans available via Equipped Commercial Finance',
     ];
 
     // Add a suburb-specific bullet if data available
@@ -567,23 +565,23 @@ export class LocationServiceGenerator {
     const locationText = suburb || location.city;
 
     if (!suburbData || !suburb) {
-      return `Our ${locationText} rapid response team is strategically positioned to reach any location within ${location.city} within 60 minutes. We maintain fully equipped vehicles throughout ${location.city} to ensure the fastest possible response to your ${service.type.toLowerCase()} emergency.`;
+      return `Lodge your ${service.type.toLowerCase()} claim online and we match you with an IICRC-certified contractor who services ${locationText}. The contractor confirms timing for your area.`;
     }
 
     // Density-aware response messaging
     if (suburbData.density === 'high') {
-      return `In ${suburb}'s high-density environment, ${service.type.toLowerCase()} emergencies can escalate rapidly through shared walls and common areas. Our ${location.city} team carries specialist equipment for apartment buildings and high-rises, typically arriving within 30-60 minutes. We coordinate with strata managers and body corporates to minimise disruption.`;
+      return `In ${suburb}'s high-density environment, ${service.type.toLowerCase()} emergencies can escalate rapidly through shared walls and common areas. Lodge your claim online and we match you with an IICRC-certified contractor. The contractor confirms timing for your area. Let your strata manager or body corporate know early if the damage may affect other units.`;
     }
 
     if (suburbData.riskFactors.includes('flood')) {
-      return `${suburb} is in a flood-affected zone, so our ${location.city} team maintains dedicated flood recovery equipment ready for rapid deployment. We typically reach ${suburb} and surrounding areas within 30-60 minutes and begin water extraction immediately to prevent secondary damage like mould growth.`;
+      return `${suburb} is in a flood-affected zone, where early water extraction helps limit secondary damage like mould growth. Lodge your claim online and we match you with an IICRC-certified contractor. The contractor confirms timing for your area.`;
     }
 
     if (suburbData.riskFactors.includes('bushfire')) {
-      return `Given ${suburb}'s proximity to bushland, our ${location.city} team is equipped for post-fire and ember attack recovery. We reach ${suburb} within 30-60 minutes and can begin make-safe operations, smoke damage assessment, and structural drying immediately.`;
+      return `${suburb} is close to bushland, so fire and ember attack damage may need make-safe work and a smoke damage assessment. Lodge your claim online and we match you with an IICRC-certified contractor. The contractor confirms timing for your area.`;
     }
 
-    return `Our ${location.city} rapid response team is positioned to reach ${suburb} and surrounding areas within 30-60 minutes. Fully equipped vehicles are deployed across ${location.city} to provide rapid response to your ${service.type.toLowerCase()} emergency.`;
+    return `Lodge your ${service.type.toLowerCase()} claim online and we match you with an IICRC-certified contractor who services ${suburb} and surrounding areas. The contractor confirms timing for your area.`;
   }
 
   private static generateLocalKnowledge(
