@@ -5,9 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Heritage Building Restoration After Storm, Water and Fire Damage',
-  description: 'Heritage-listed buildings require council or heritage authority approval before restoration. Guide to lime mortar, original materials, specialist drying, and insurance challenges for heritage properties in Australia.',
-  keywords: 'heritage building restoration, heritage property water damage, lime mortar heritage, heritage council approval, heritage insurance underinsurance, fire damage heritage building',
-  alternates: { canonical: 'https://disasterrecovery.com.au/guides/property/heritage-building-restoration' },
+  description:
+    'Heritage-listed buildings require council or heritage authority approval before restoration. Guide to lime mortar, original materials, specialist drying, and insurance challenges for heritage properties in Australia.',
+  keywords:
+    'heritage building restoration, heritage property water damage, lime mortar heritage, heritage council approval, heritage insurance underinsurance, fire damage heritage building',
+  alternates: {
+    canonical: 'https://disasterrecovery.com.au/guides/property/heritage-building-restoration',
+  },
 };
 
 export default function HeritageBuildingRestorationPage() {
@@ -20,7 +24,7 @@ export default function HeritageBuildingRestorationPage() {
         name: 'Do I need council approval to restore a heritage property after storm damage?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, in most cases. Heritage-listed buildings require approval from the relevant heritage authority before restoration works begin — even where the damage was caused by a storm, fire, or flood. The approval requirement applies because heritage listing controls not just what you can demolish or add, but the materials and methods used for repairs. Standard modern materials such as cement render, acrylic paint, modern plasterboard, and Portland cement mortar may be prohibited on heritage-listed structures where original materials were lime-based. Approval is required from the relevant authority: local council heritage overlay (most common), the State Heritage Register authority (Heritage NSW, Heritage Victoria, Heritage SA, etc.), or in rare cases the Commonwealth Heritage Register. Emergency make-safe works to prevent ongoing damage are generally permitted without prior approval, but substantive repair and restoration requires heritage consent. Commencing works without approval can result in enforcement notices, stop work orders, and orders to undo non-compliant works at the owner\'s expense.',
+          text: "Yes, in most cases. Heritage-listed buildings require approval from the relevant heritage authority before restoration works begin — even where the damage was caused by a storm, fire, or flood. The approval requirement applies because heritage listing controls not just what you can demolish or add, but the materials and methods used for repairs. Standard modern materials such as cement render, acrylic paint, modern plasterboard, and Portland cement mortar may be prohibited on heritage-listed structures where original materials were lime-based. Approval is required from the relevant authority: local council heritage overlay (most common), the State Heritage Register authority (Heritage NSW, Heritage Victoria, Heritage SA, etc.), or in rare cases the Commonwealth Heritage Register. Emergency make-safe works to prevent ongoing damage are generally permitted without prior approval, but substantive repair and restoration requires heritage consent. Commencing works without approval can result in enforcement notices, stop work orders, and orders to undo non-compliant works at the owner's expense.",
         },
       },
       {
@@ -66,7 +70,7 @@ export default function HeritageBuildingRestorationPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Property', href: '/guides/property' },
+          { label: 'Property' },
           { label: 'Heritage Building Restoration' },
         ]}
         lastReviewed="2026-04-09"
@@ -76,49 +80,56 @@ export default function HeritageBuildingRestorationPage() {
             body: (
               <>
                 <p>
-                  Damage to a heritage-listed property — whether from storm, fire, water, or flood — creates
-                  an immediate tension between the need to act quickly to prevent further damage and the legal
-                  requirement to obtain heritage authority approval before undertaking substantive repairs. Getting
-                  this balance right is critical to avoid enforcement action and to preserve your insurance position.
+                  Damage to a heritage-listed property — whether from storm, fire, water, or flood —
+                  creates an immediate tension between the need to act quickly to prevent further
+                  damage and the legal requirement to obtain heritage authority approval before
+                  undertaking substantive repairs. Getting this balance right is critical to avoid
+                  enforcement action and to preserve your insurance position.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Emergency make-safe — generally permitted immediately:</strong> Temporary works to
-                    prevent ongoing damage are generally permitted without prior heritage consent across all
-                    Australian frameworks. This includes temporary roof covers (tarps, scaffolding), shoring up
-                    unstable walls, boarding broken windows, and emergency water extraction. The key is that
-                    make-safe must be genuinely temporary and must not involve the removal or alteration of
-                    heritage fabric that is not absolutely necessary to stabilise the structure.
+                    <strong>Emergency make-safe — generally permitted immediately:</strong>{' '}
+                    Temporary works to prevent ongoing damage are generally permitted without prior
+                    heritage consent across all Australian frameworks. This includes temporary roof
+                    covers (tarps, scaffolding), shoring up unstable walls, boarding broken windows,
+                    and emergency water extraction. The key is that make-safe must be genuinely
+                    temporary and must not involve the removal or alteration of heritage fabric that
+                    is not absolutely necessary to stabilise the structure.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Approval required for substantive repairs:</strong> Any repair or restoration that
-                    involves replacing, altering, or reinstating heritage fabric — roofing, masonry, render,
-                    joinery, finishes — requires prior consent from the relevant heritage authority. Lodging your
-                    insurance claim and notifying your insurer of the heritage listing should occur simultaneously
-                    with commencing the heritage approval process.
+                    <strong>Approval required for substantive repairs:</strong> Any repair or
+                    restoration that involves replacing, altering, or reinstating heritage fabric —
+                    roofing, masonry, render, joinery, finishes — requires prior consent from the
+                    relevant heritage authority. Lodging your insurance claim and notifying your
+                    insurer of the heritage listing should occur simultaneously with commencing the
+                    heritage approval process.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Three tiers of heritage protection in Australia:</strong> Local council heritage overlays
-                    cover the majority of listed properties and require development consent through the local council
-                    for material changes. State Heritage Registers (managed by Heritage NSW, Heritage Victoria,
-                    Heritage SA, Heritage Queensland, Heritage WA, etc.) impose additional controls and may require
-                    consent from the State Heritage Officer for substantive works. The Commonwealth Heritage Register
-                    covers properties of Commonwealth significance (rare for private owners). A property may be
-                    subject to listing at more than one level simultaneously.
+                    <strong>Three tiers of heritage protection in Australia:</strong> Local council
+                    heritage overlays cover the majority of listed properties and require
+                    development consent through the local council for material changes. State
+                    Heritage Registers (managed by Heritage NSW, Heritage Victoria, Heritage SA,
+                    Heritage Queensland, Heritage WA, etc.) impose additional controls and may
+                    require consent from the State Heritage Officer for substantive works. The
+                    Commonwealth Heritage Register covers properties of Commonwealth significance
+                    (rare for private owners). A property may be subject to listing at more than one
+                    level simultaneously.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Heritage consultant engagement:</strong> For all but the most minor repairs to a listed
-                    building, engaging a heritage architect or heritage consultant before lodging the approval
-                    application is essential. The heritage authority will require a Conservation Management Plan
-                    or Heritage Impact Statement for significant damage events. Your insurer may need to factor
+                    <strong>Heritage consultant engagement:</strong> For all but the most minor
+                    repairs to a listed building, engaging a heritage architect or heritage
+                    consultant before lodging the approval application is essential. The heritage
+                    authority will require a Conservation Management Plan or Heritage Impact
+                    Statement for significant damage events. Your insurer may need to factor
                     heritage consultant fees into the claim scope.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Non-compliant works:</strong> Undertaking repairs without heritage approval — even in
-                    good faith following a damaging event — can result in enforcement notices, stop work orders,
-                    and orders to reinstate the heritage fabric at the owner&apos;s expense. Some state heritage
-                    legislation also carries financial penalties. Insurers may dispute claims where non-compliant
-                    works have been carried out without prior authority consent.
+                    <strong>Non-compliant works:</strong> Undertaking repairs without heritage
+                    approval — even in good faith following a damaging event — can result in
+                    enforcement notices, stop work orders, and orders to reinstate the heritage
+                    fabric at the owner&apos;s expense. Some state heritage legislation also carries
+                    financial penalties. Insurers may dispute claims where non-compliant works have
+                    been carried out without prior authority consent.
                   </li>
                 </ul>
               </>
@@ -130,52 +141,59 @@ export default function HeritageBuildingRestorationPage() {
             body: (
               <>
                 <p>
-                  Heritage restoration requires specialist materials and methods that differ fundamentally from
-                  standard building practice. Understanding these requirements helps owners, insurers, and
-                  contractors scope restoration works correctly and avoid causing further damage to the heritage
-                  fabric through the use of incompatible modern materials.
+                  Heritage restoration requires specialist materials and methods that differ
+                  fundamentally from standard building practice. Understanding these requirements
+                  helps owners, insurers, and contractors scope restoration works correctly and
+                  avoid causing further damage to the heritage fabric through the use of
+                  incompatible modern materials.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Lime mortar and render:</strong> Pre-1900 stone and brick buildings in Australia used
-                    lime-based mortars and renders. Lime is softer, more flexible, and more breathable than Portland
-                    cement — critical properties in solid masonry walls where moisture must be able to move through
-                    the wall and evaporate. Using Portland cement for repointing or patching after water or storm
-                    damage traps moisture and causes spalling (progressive face loss) in the original masonry. All
-                    mortar repairs to heritage masonry must use lime-compatible mixes matched to the original in
-                    strength, colour, and composition.
+                    <strong>Lime mortar and render:</strong> Pre-1900 stone and brick buildings in
+                    Australia used lime-based mortars and renders. Lime is softer, more flexible,
+                    and more breathable than Portland cement — critical properties in solid masonry
+                    walls where moisture must be able to move through the wall and evaporate. Using
+                    Portland cement for repointing or patching after water or storm damage traps
+                    moisture and causes spalling (progressive face loss) in the original masonry.
+                    All mortar repairs to heritage masonry must use lime-compatible mixes matched to
+                    the original in strength, colour, and composition.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Structural drying — slower than modern buildings:</strong> Structural drying of a
-                    heritage stone, brick, or lime plaster building must proceed more slowly than standard IICRC
-                    S500 drying protocols applied to modern frame construction. Rapid forced drying causes thermal
-                    and moisture stress cracking in stone, brick, and lime plaster surfaces. Psychrometric targets
-                    and drying rate targets must be adjusted for heritage building materials. An IICRC-certified
-                    contractor with heritage experience will establish appropriate slow-dry protocols rather than
-                    applying standard dehumidification rates.
+                    <strong>Structural drying — slower than modern buildings:</strong> Structural
+                    drying of a heritage stone, brick, or lime plaster building must proceed more
+                    slowly than standard IICRC S500 drying protocols applied to modern frame
+                    construction. Rapid forced drying causes thermal and moisture stress cracking in
+                    stone, brick, and lime plaster surfaces. Psychrometric targets and drying rate
+                    targets must be adjusted for heritage building materials. An IICRC-certified
+                    contractor with heritage experience will establish appropriate slow-dry
+                    protocols rather than applying standard dehumidification rates.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Fire and smoke damage to porous surfaces:</strong> Sandstone and limestone are highly
-                    porous and readily absorb smoke and combustion products deep into the stone face. Standard
-                    degreaser and alkaline cleaning chemicals used for fire damage restoration on modern surfaces
-                    can stain or dissolve the stone surface. Heritage-appropriate pH-neutral cleaning agents,
-                    gentle techniques, and specialist stone cleaning contractors are required. Test patches should
-                    be undertaken and assessed by a heritage specialist before full-scale cleaning commences.
+                    <strong>Fire and smoke damage to porous surfaces:</strong> Sandstone and
+                    limestone are highly porous and readily absorb smoke and combustion products
+                    deep into the stone face. Standard degreaser and alkaline cleaning chemicals
+                    used for fire damage restoration on modern surfaces can stain or dissolve the
+                    stone surface. Heritage-appropriate pH-neutral cleaning agents, gentle
+                    techniques, and specialist stone cleaning contractors are required. Test patches
+                    should be undertaken and assessed by a heritage specialist before full-scale
+                    cleaning commences.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Heritage roofing materials:</strong> Original heritage roof materials — terracotta
-                    tiles, slate, timber shingles, copper and zincalume — are expensive and sometimes difficult to
-                    source. Reclaimed matching materials may be required to satisfy heritage authority requirements
-                    that the replacement match the original. Like-for-like reinstatement of heritage roofing is
-                    significantly more expensive than replacement with modern roofing materials, which are generally
+                    <strong>Heritage roofing materials:</strong> Original heritage roof materials —
+                    terracotta tiles, slate, timber shingles, copper and zincalume — are expensive
+                    and sometimes difficult to source. Reclaimed matching materials may be required
+                    to satisfy heritage authority requirements that the replacement match the
+                    original. Like-for-like reinstatement of heritage roofing is significantly more
+                    expensive than replacement with modern roofing materials, which are generally
                     prohibited under heritage controls.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Joinery and internal finishes:</strong> Original timber window frames, doors, skirtings,
-                    cornices, and decorative plasterwork are heritage items that must be reinstated to match
-                    original specifications. Standard plasterboard, acrylic cornice, and MDF joinery products do
-                    not meet heritage approval requirements. Custom timber joinery fabrication and wet trade
-                    plasterwork by specialist plasterers are required — both significantly more expensive than
+                    <strong>Joinery and internal finishes:</strong> Original timber window frames,
+                    doors, skirtings, cornices, and decorative plasterwork are heritage items that
+                    must be reinstated to match original specifications. Standard plasterboard,
+                    acrylic cornice, and MDF joinery products do not meet heritage approval
+                    requirements. Custom timber joinery fabrication and wet trade plasterwork by
+                    specialist plasterers are required — both significantly more expensive than
                     standard restoration work.
                   </li>
                 </ul>
@@ -187,50 +205,56 @@ export default function HeritageBuildingRestorationPage() {
             body: (
               <>
                 <p>
-                  Heritage properties present significant insurance challenges that most property owners only
-                  discover after a damaging event. The fundamental issue is the gap between what standard
-                  insurance covers and what heritage reinstatement actually costs.
+                  Heritage properties present significant insurance challenges that most property
+                  owners only discover after a damaging event. The fundamental issue is the gap
+                  between what standard insurance covers and what heritage reinstatement actually
+                  costs.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Underinsurance — the most common problem:</strong> Standard home and building insurance
-                    replacement cost estimates are calculated using modern construction rates. Heritage
-                    reinstatement — using lime mortar, reclaimed slate, specialist joinery, heritage-approved
-                    finishes, and heritage consultant fees — costs substantially more. The gap between the standard
-                    replacement estimate and the true heritage reinstatement cost is frequently 50% or more, and
-                    can be greater for significant heritage structures. When a property is underinsured, the insurer
-                    applies an averaging clause, paying only the proportion of the claim that corresponds to the
-                    insured value relative to the full reinstatement value.
+                    <strong>Underinsurance — the most common problem:</strong> Standard home and
+                    building insurance replacement cost estimates are calculated using modern
+                    construction rates. Heritage reinstatement — using lime mortar, reclaimed slate,
+                    specialist joinery, heritage-approved finishes, and heritage consultant fees —
+                    costs substantially more. The gap between the standard replacement estimate and
+                    the true heritage reinstatement cost is frequently 50% or more, and can be
+                    greater for significant heritage structures. When a property is underinsured,
+                    the insurer applies an averaging clause, paying only the proportion of the claim
+                    that corresponds to the insured value relative to the full reinstatement value.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Heritage reinstatement valuation:</strong> Heritage property owners should commission
-                    a specialist heritage reinstatement valuation — not a standard market value or replacement cost
-                    estimate — from a quantity surveyor or insurance valuer experienced in heritage properties. This
-                    valuation should be updated every 2–3 years to account for increases in heritage trade costs
-                    and material prices, which tend to inflate faster than standard construction.
+                    <strong>Heritage reinstatement valuation:</strong> Heritage property owners
+                    should commission a specialist heritage reinstatement valuation — not a standard
+                    market value or replacement cost estimate — from a quantity surveyor or
+                    insurance valuer experienced in heritage properties. This valuation should be
+                    updated every 2–3 years to account for increases in heritage trade costs and
+                    material prices, which tend to inflate faster than standard construction.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Policy conditions and heritage listing disclosure:</strong> At the time of taking out
-                    insurance, heritage property owners have a duty of disclosure to inform their insurer of the
-                    heritage listing and any heritage approval conditions. Failure to disclose may allow the insurer
-                    to reduce or deny the claim. Specialist heritage property insurance products are available from
-                    some underwriters that specifically address heritage reinstatement costs and heritage approval
-                    delays.
+                    <strong>Policy conditions and heritage listing disclosure:</strong> At the time
+                    of taking out insurance, heritage property owners have a duty of disclosure to
+                    inform their insurer of the heritage listing and any heritage approval
+                    conditions. Failure to disclose may allow the insurer to reduce or deny the
+                    claim. Specialist heritage property insurance products are available from some
+                    underwriters that specifically address heritage reinstatement costs and heritage
+                    approval delays.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Delayed restoration and policy timeframes:</strong> Standard insurance policies often
-                    include a maximum restoration period (commonly 12 months) for additional living expenses or
-                    rent loss benefits. Heritage restoration — involving approval processes, specialist material
-                    sourcing, and heritage trades — regularly takes longer than standard construction. Insurers
-                    should be notified immediately of the heritage listing so that policy timeframes can be
-                    considered against the expected restoration duration.
+                    <strong>Delayed restoration and policy timeframes:</strong> Standard insurance
+                    policies often include a maximum restoration period (commonly 12 months) for
+                    additional living expenses or rent loss benefits. Heritage restoration —
+                    involving approval processes, specialist material sourcing, and heritage trades
+                    — regularly takes longer than standard construction. Insurers should be notified
+                    immediately of the heritage listing so that policy timeframes can be considered
+                    against the expected restoration duration.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Total loss assessment:</strong> In rare cases of catastrophic damage, heritage
-                    authorities may determine that a heritage-listed building must be reconstructed to its original
-                    form regardless of cost — which can make standard &ldquo;total loss&rdquo; scenarios very
-                    expensive if the sum insured is insufficient. Heritage property owners should obtain legal
-                    advice on their obligations and insurance position before accepting any total loss settlement.
+                    <strong>Total loss assessment:</strong> In rare cases of catastrophic damage,
+                    heritage authorities may determine that a heritage-listed building must be
+                    reconstructed to its original form regardless of cost — which can make standard
+                    &ldquo;total loss&rdquo; scenarios very expensive if the sum insured is
+                    insufficient. Heritage property owners should obtain legal advice on their
+                    obligations and insurance position before accepting any total loss settlement.
                   </li>
                 </ul>
               </>
@@ -239,9 +263,10 @@ export default function HeritageBuildingRestorationPage() {
         ]}
         faqs={[
           {
-            question: 'Do I need council approval to restore a heritage property after storm damage?',
+            question:
+              'Do I need council approval to restore a heritage property after storm damage?',
             answer:
-              'Yes, in most cases. Heritage-listed buildings require approval from the relevant heritage authority before restoration works begin — even where the damage was caused by a storm, fire, or flood. Emergency make-safe works to prevent ongoing damage are generally permitted without prior approval, but substantive repair and restoration requires heritage consent. Commencing works without approval can result in enforcement notices, stop work orders, and orders to undo non-compliant works at the owner\'s expense.',
+              "Yes, in most cases. Heritage-listed buildings require approval from the relevant heritage authority before restoration works begin — even where the damage was caused by a storm, fire, or flood. Emergency make-safe works to prevent ongoing damage are generally permitted without prior approval, but substantive repair and restoration requires heritage consent. Commencing works without approval can result in enforcement notices, stop work orders, and orders to undo non-compliant works at the owner's expense.",
           },
           {
             question: 'What is the difference between lime and cement in heritage restoration?',

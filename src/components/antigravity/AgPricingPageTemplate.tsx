@@ -69,14 +69,29 @@ export function AgPricingPageTemplate({
         />
         <div className="ag-container ag-header-content" style={{ maxWidth: '900px' }}>
           <nav className="ag-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <Link href="/pricing">Pricing</Link> / <Link href={`/pricing/${cityName.toLowerCase().replace(/\s+/g, '-')}`}>{cityName}</Link> / <span>{serviceName}</span>
+            <Link href="/">Home</Link> / <Link href="/pricing">Pricing</Link> /{' '}
+            <span>{cityName}</span> / <span>{serviceName}</span>
           </nav>
 
-          <div className="ag-slide-up-1" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.8)', marginBottom: '0.5rem' }}>
-            <span className="ag-icon-inline" style={{ color: 'rgba(255,255,255,0.8)' }}><MapPin size={20} /></span> {cityName}, {stateName}
+          <div
+            className="ag-slide-up-1"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: 'rgba(255,255,255,0.8)',
+              marginBottom: '0.5rem',
+            }}
+          >
+            <span className="ag-icon-inline" style={{ color: 'rgba(255,255,255,0.8)' }}>
+              <MapPin size={20} />
+            </span>{' '}
+            {cityName}, {stateName}
           </div>
 
-          <h1 className="ag-slide-up-2">{serviceName} Cost in {cityName}</h1>
+          <h1 className="ag-slide-up-2">
+            {serviceName} Cost in {cityName}
+          </h1>
 
           <p className="ag-lead-text ag-slide-up-3" style={{ borderLeft: 'none' }}>
             Transparent pricing with no hidden fees. Full claims documentation provided.
@@ -85,9 +100,25 @@ export function AgPricingPageTemplate({
       </header>
 
       {/* Stat Cards */}
-      <section style={{ padding: '3rem 1.5rem', background: 'var(--ag-background-light)', marginTop: '-2rem', position: 'relative', zIndex: 5 }}>
+      <section
+        style={{
+          padding: '3rem 1.5rem',
+          background: 'var(--ag-background-light)',
+          marginTop: '-2rem',
+          position: 'relative',
+          zIndex: 5,
+        }}
+      >
         <div className="ag-container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', maxWidth: '800px', margin: '0 auto' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '1.5rem',
+              maxWidth: '800px',
+              margin: '0 auto',
+            }}
+          >
             <div className="ag-card-stat" style={{ textAlign: 'center' }}>
               <div className="ag-card-feature-icon" style={{ marginBottom: '0.25rem' }}>
                 <DollarSign size={24} style={{ color: 'var(--ag-secondary-blue)' }} />
@@ -111,20 +142,59 @@ export function AgPricingPageTemplate({
       {priceRanges.length > 0 && (
         <section style={{ padding: '4rem 1.5rem' }}>
           <div className="ag-container">
-            <h2 style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--ag-primary-blue)', textAlign: 'center', marginBottom: '2rem' }}>
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: 'var(--ag-primary-blue)',
+                textAlign: 'center',
+                marginBottom: '2rem',
+              }}
+            >
               {serviceName} Price Ranges in {cityName}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '1.5rem',
+              }}
+            >
               {priceRanges.map((range, i) => (
                 <div key={i} className="ag-card-pricing">
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--ag-primary-blue)', marginBottom: '0.5rem' }}>{range.type}</h3>
+                  <h3
+                    style={{
+                      fontSize: '1.1rem',
+                      fontWeight: 700,
+                      color: 'var(--ag-primary-blue)',
+                      marginBottom: '0.5rem',
+                    }}
+                  >
+                    {range.type}
+                  </h3>
                   <span className="ag-price-range">{range.range}</span>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--ag-text-muted)', marginTop: '0.5rem' }}>{range.description}</p>
+                  <p
+                    style={{
+                      fontSize: '0.9rem',
+                      color: 'var(--ag-text-muted)',
+                      marginTop: '0.5rem',
+                    }}
+                  >
+                    {range.description}
+                  </p>
                 </div>
               ))}
             </div>
-            <p style={{ textAlign: 'center', color: 'var(--ag-text-muted)', marginTop: '1.5rem', fontSize: '0.9rem' }}>
-              * Prices are estimates for {cityName} metro area. Final cost determined after assessment.
+            <p
+              style={{
+                textAlign: 'center',
+                color: 'var(--ag-text-muted)',
+                marginTop: '1.5rem',
+                fontSize: '0.9rem',
+              }}
+            >
+              * Prices are estimates for {cityName} metro area. Final cost determined after
+              assessment.
             </p>
           </div>
         </section>
@@ -134,15 +204,55 @@ export function AgPricingPageTemplate({
       {pricingFactors.length > 0 && (
         <section style={{ padding: '4rem 1.5rem', background: 'var(--ag-background-light)' }}>
           <div className="ag-container">
-            <h2 style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--ag-primary-blue)', textAlign: 'center', marginBottom: '2rem' }}>
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: 'var(--ag-primary-blue)',
+                textAlign: 'center',
+                marginBottom: '2rem',
+              }}
+            >
               What Affects {serviceName} Cost in {cityName}?
             </h2>
-            <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div
+              style={{
+                maxWidth: '800px',
+                margin: '0 auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1rem',
+              }}
+            >
               {pricingFactors.map((factor, i) => (
-                <div key={i} style={{ background: 'var(--ag-surface-white)', border: '1px solid var(--ag-border-grey)', borderRadius: '12px', padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
+                <div
+                  key={i}
+                  style={{
+                    background: 'var(--ag-surface-white)',
+                    border: '1px solid var(--ag-border-grey)',
+                    borderRadius: '12px',
+                    padding: '1.5rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    gap: '1rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
                   <div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--ag-primary-blue)', marginBottom: '0.25rem' }}>{factor.factor}</h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--ag-text-muted)' }}>{factor.example}</p>
+                    <h3
+                      style={{
+                        fontSize: '1.1rem',
+                        fontWeight: 700,
+                        color: 'var(--ag-primary-blue)',
+                        marginBottom: '0.25rem',
+                      }}
+                    >
+                      {factor.factor}
+                    </h3>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--ag-text-muted)' }}>
+                      {factor.example}
+                    </p>
                   </div>
                   <span className="ag-status ag-status-pending">{factor.impact} impact</span>
                 </div>
@@ -156,7 +266,15 @@ export function AgPricingPageTemplate({
       {costBreakdown && costBreakdown.length > 0 && (
         <section style={{ padding: '4rem 1.5rem' }}>
           <div className="ag-container">
-            <h2 style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--ag-primary-blue)', textAlign: 'center', marginBottom: '2rem' }}>
+            <h2
+              style={{
+                fontSize: '2rem',
+                fontWeight: 700,
+                color: 'var(--ag-primary-blue)',
+                textAlign: 'center',
+                marginBottom: '2rem',
+              }}
+            >
               Typical {serviceName} Cost Breakdown
             </h2>
             <div className="ag-table-wrapper" style={{ maxWidth: '700px', margin: '0 auto' }}>
@@ -169,9 +287,20 @@ export function AgPricingPageTemplate({
                 </thead>
                 <tbody>
                   {costBreakdown.map((item, i) => (
-                    <tr key={i} className="ag-table-row" style={item.isTotal ? { fontWeight: 700, fontSize: '1.1rem' } : undefined}>
+                    <tr
+                      key={i}
+                      className="ag-table-row"
+                      style={item.isTotal ? { fontWeight: 700, fontSize: '1.1rem' } : undefined}
+                    >
                       <td>{item.label}</td>
-                      <td style={{ textAlign: 'right', color: item.isTotal ? 'var(--ag-secondary-blue)' : undefined }}>{item.amount}</td>
+                      <td
+                        style={{
+                          textAlign: 'right',
+                          color: item.isTotal ? 'var(--ag-secondary-blue)' : undefined,
+                        }}
+                      >
+                        {item.amount}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -184,11 +313,21 @@ export function AgPricingPageTemplate({
       {/* CTA */}
       <section className="ag-network-cta">
         <div className="ag-cta-background" />
-        <div className="ag-container" style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '2rem 1.5rem' }}>
+        <div
+          className="ag-container"
+          style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '2rem 1.5rem' }}
+        >
           <div className="ag-icon-hero" style={{ margin: '0 auto 1rem' }}>
             <DollarSign size={48} style={{ color: 'rgba(255,255,255,0.9)' }} />
           </div>
-          <h2 style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--ag-surface-white)', marginBottom: '1rem' }}>
+          <h2
+            style={{
+              fontSize: '2rem',
+              fontWeight: 700,
+              color: 'var(--ag-surface-white)',
+              marginBottom: '1rem',
+            }}
+          >
             Get Your {serviceName} Estimate for {cityName}
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '2rem', fontSize: '1.125rem' }}>

@@ -74,8 +74,7 @@ const aboutFAQs = [
   },
   {
     question: 'Who bills me for the work?',
-    answer:
-      'Your IICRC-certified contractor bills you directly.',
+    answer: 'Your IICRC-certified contractor bills you directly.',
   },
   {
     question: 'How quickly can a contractor respond?',
@@ -357,8 +356,8 @@ export default function AboutPage() {
                 </p>
                 <ol className="list-decimal pl-6 space-y-3">
                   <li>
-                    <strong>Submit your claim online</strong> — Describe the damage
-                    and provide your location. Our system is available 24/7.
+                    <strong>Submit your claim online</strong> — Describe the damage and provide your
+                    location. Our system is available 24/7.
                   </li>
                   <li>
                     <strong>Instant contractor matching</strong> — Our platform identifies
@@ -434,7 +433,9 @@ export default function AboutPage() {
                     { metric: 'Platform Type', value: '100% Digital' },
                   ].map(({ metric, value }) => (
                     <div key={metric} className="border border-gray-700 rounded-lg p-3">
-                      <div className="text-lg font-bold text-[color:var(--ag-primary-blue)]">{value}</div>
+                      <div className="text-lg font-bold text-[color:var(--ag-primary-blue)]">
+                        {value}
+                      </div>
                       <div className="text-sm text-[color:var(--ag-text-muted)]">{metric}</div>
                     </div>
                   ))}
@@ -449,7 +450,9 @@ export default function AboutPage() {
               <div className="space-y-6">
                 {aboutFAQs.map((faq) => (
                   <div key={faq.question}>
-                    <h3 className="text-lg font-semibold text-[color:var(--ag-primary-blue)] mb-2">{faq.question}</h3>
+                    <h3 className="text-lg font-semibold text-[color:var(--ag-primary-blue)] mb-2">
+                      {faq.question}
+                    </h3>
                     <p className="text-[color:var(--ag-text-muted)]">{faq.answer}</p>
                   </div>
                 ))}
@@ -460,7 +463,7 @@ export default function AboutPage() {
         relatedPages={[
           {
             title: 'For Business',
-            href: '/for',
+            href: '/for-business',
             description:
               'Disaster recovery solutions for property managers, strata managers, and business owners.',
           },

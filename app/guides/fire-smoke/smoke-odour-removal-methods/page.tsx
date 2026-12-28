@@ -131,7 +131,7 @@ export default function SmokeOdourRemovalMethodsPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Fire Smoke', href: '/guides/fire-smoke' },
+          { label: 'Fire Smoke', href: '/guides/fire-damage' },
           { label: 'Smoke Odour Removal Methods' },
         ]}
         cta={{ text: 'Book IICRC-Certified Smoke Remediation', href: '/claim' }}

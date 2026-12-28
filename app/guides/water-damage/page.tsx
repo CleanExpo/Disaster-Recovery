@@ -155,19 +155,19 @@ function WaterDamageGuidePageOriginal() {
       type: 'Residential',
       icon: Home,
       specifics: ['Living areas', 'Bedrooms', 'Basements', 'Personal belongings'],
-      link: '/guides/water-damage/residential',
+      link: '/property/residential',
     },
     {
       type: 'Commercial',
       icon: Building,
       specifics: ['Office spaces', 'Inventory', 'Equipment', 'Documents'],
-      link: '/guides/water-damage/commercial',
+      link: '/property/commercial',
     },
     {
       type: 'Industrial',
       icon: Factory,
       specifics: ['Machinery', 'Production areas', 'Warehouses', 'Raw materials'],
-      link: '/guides/water-damage/industrial',
+      link: '/property/industrial',
     },
   ];
 
@@ -201,7 +201,7 @@ function WaterDamageGuidePageOriginal() {
                 Emergency? Who to Call First
               </Link>
               <Link
-                href="/is-it-covered/water-damage"
+                href="/is-it-covered"
                 className="bg-white text-blue-900 px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-gray-100 transition-all"
               >
                 Check Insurance Coverage
@@ -423,37 +423,37 @@ function WaterDamageGuidePageOriginal() {
             {[
               {
                 source: 'Burst Pipes',
-                link: '/guides/water-damage/burst-pipes',
+                link: '/guides/emergency/burst-pipe-emergency-steps',
                 icon: '🔧',
                 frequency: 'Most Common',
               },
               {
                 source: 'Roof Leaks',
-                link: '/guides/water-damage/roof-leaks',
+                link: '/guides/storm-damage/storm-damage-roof-leak-repair',
                 icon: '🏠',
                 frequency: 'Common',
               },
               {
                 source: 'Appliance Failure',
-                link: '/guides/water-damage/appliance-failure',
+                link: '/guides/emergency-guides/who-to-call-water-damage-emergency',
                 icon: '🔌',
                 frequency: 'Common',
               },
               {
                 source: 'Sewage Backup',
-                link: '/guides/water-damage/sewage-backup',
+                link: '/guides/biohazard/sewage-backup-health-risks',
                 icon: '🚽',
                 frequency: 'Serious',
               },
               {
                 source: 'Storm Flooding',
-                link: '/guides/water-damage/storm-flooding',
+                link: '/guides/emergency-guides/what-to-do-after-flood-damage',
                 icon: '⛈️',
                 frequency: 'Seasonal',
               },
               {
                 source: 'Foundation Leaks',
-                link: '/guides/water-damage/foundation-leaks',
+                link: '/guides/water-damage/subfloor-drying-moisture-management',
                 icon: '🏗️',
                 frequency: 'Hidden',
               },

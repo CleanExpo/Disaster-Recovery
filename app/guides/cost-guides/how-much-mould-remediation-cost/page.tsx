@@ -6,8 +6,10 @@ import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Cost Guide Australia 2026',
-  description: 'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals nationwide. Request help online 24/7.',
-  keywords: 'how much does mould remediation cost in australia, mould remediation, mould removal cost, disaster recovery, restoration services, Australia, IICRC certified',
+  description:
+    'Expert answers and solutions for "how much does mould remediation cost in australia". IICRC certified professionals nationwide. Request help online 24/7.',
+  keywords:
+    'how much does mould remediation cost in australia, mould remediation, mould removal cost, disaster recovery, restoration services, Australia, IICRC certified',
   alternates: { canonical: `${NAP.url}/guides/cost-guides/how-much-mould-remediation-cost` },
 };
 
@@ -69,7 +71,11 @@ const faqSchema = {
 export default function HowMuchMouldRemediationCostPage() {
   return (
     <>
-      <Script id="mrc-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <Script
+        id="mrc-faq"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <AgGuidePageTemplate
         category="Cost Guides"
         title="Mould Remediation Cost Guide Australia 2026"
@@ -79,7 +85,7 @@ export default function HowMuchMouldRemediationCostPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Cost Guides', href: '/guides/cost-guides' },
+          { label: 'Cost Guides', href: '/cost' },
           { label: 'Mould Remediation Cost' },
         ]}
         sections={[
@@ -88,16 +94,18 @@ export default function HowMuchMouldRemediationCostPage() {
             body: (
               <>
                 <p>
-                  Mould remediation costs in Australia are determined by several interconnected factors.
-                  Understanding these helps you assess quotes accurately and avoid being underscoped.
+                  Mould remediation costs in Australia are determined by several interconnected
+                  factors. Understanding these helps you assess quotes accurately and avoid being
+                  underscoped.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Contamination class (IICRC S520):</strong> The IICRC S520 standard defines
-                    three contamination conditions. Condition 1 is normal fungal ecology — no remediation
-                    required. Condition 2 involves settled spores without active growth — typically
-                    cleanable. Condition 3 is actual mould growth — full remediation protocol required.
-                    The condition level directly drives scope and cost.
+                    <strong>Contamination class (IICRC S520):</strong> The IICRC S520 standard
+                    defines three contamination conditions. Condition 1 is normal fungal ecology —
+                    no remediation required. Condition 2 involves settled spores without active
+                    growth — typically cleanable. Condition 3 is actual mould growth — full
+                    remediation protocol required. The condition level directly drives scope and
+                    cost.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Affected area size:</strong> Containment, HEPA filtration equipment, and
@@ -105,23 +113,23 @@ export default function HowMuchMouldRemediationCostPage() {
                     fundamentally different from a multi-room or whole-level scope.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Material type — porous vs non-porous:</strong> Non-porous materials such as
-                    tiles, glass, and painted concrete can often be treated in place. Porous materials —
-                    plasterboard, timber framing, insulation, carpet, and MDF — typically require physical
-                    removal once mould has penetrated the surface. Material removal and disposal is one of
-                    the largest cost drivers.
+                    <strong>Material type — porous vs non-porous:</strong> Non-porous materials such
+                    as tiles, glass, and painted concrete can often be treated in place. Porous
+                    materials — plasterboard, timber framing, insulation, carpet, and MDF —
+                    typically require physical removal once mould has penetrated the surface.
+                    Material removal and disposal is one of the largest cost drivers.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>HVAC involvement:</strong> If the HVAC system has circulated mould spores or
-                    if mould is present in ductwork, the entire system must be inspected, cleaned under
-                    containment, and cleared before it can operate. This adds significant cost and
-                    complexity to any remediation project.
+                    <strong>HVAC involvement:</strong> If the HVAC system has circulated mould
+                    spores or if mould is present in ductwork, the entire system must be inspected,
+                    cleaned under containment, and cleared before it can operate. This adds
+                    significant cost and complexity to any remediation project.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Post-remediation clearance testing:</strong> IICRC S520 requires independent
-                    hygienist clearance testing before the area is reoccupied. This is a separate cost
-                    from the remediation work itself and is non-negotiable in a compliant project. Budget
-                    $300–$600 for clearance inspection and lab fees.
+                    <strong>Post-remediation clearance testing:</strong> IICRC S520 requires
+                    independent hygienist clearance testing before the area is reoccupied. This is a
+                    separate cost from the remediation work itself and is non-negotiable in a
+                    compliant project. Budget $300–$600 for clearance inspection and lab fees.
                   </li>
                 </ul>
               </>
@@ -132,34 +140,40 @@ export default function HowMuchMouldRemediationCostPage() {
             body: (
               <>
                 <p>
-                  The following ranges are indicative for standard Australian residential properties.
-                  Commercial properties, heritage buildings, and properties with specialist materials
-                  will sit at the higher end or above these ranges.
+                  The following ranges are indicative for standard Australian residential
+                  properties. Commercial properties, heritage buildings, and properties with
+                  specialist materials will sit at the higher end or above these ranges.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Bathroom or single small room ($500–$3,000):</strong> Surface mould on tiles,
-                    grout, or non-porous surfaces without penetration into the wall cavity. Containment
-                    is minimal and no structural material removal is required. Treated in 1 day.
+                    <strong>Bathroom or single small room ($500–$3,000):</strong> Surface mould on
+                    tiles, grout, or non-porous surfaces without penetration into the wall cavity.
+                    Containment is minimal and no structural material removal is required. Treated
+                    in 1 day.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Moderate single room with porous material involvement ($3,000–$8,000):</strong>{' '}
+                    <strong>
+                      Moderate single room with porous material involvement ($3,000–$8,000):
+                    </strong>{' '}
                     Mould has penetrated plasterboard or skirting boards, requiring partial material
                     removal, containment barriers, HEPA air filtration, antimicrobial treatment, and
                     clearance testing. Typically 3–5 days.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Multiple rooms or significant structural involvement ($8,000–$20,000):</strong>{' '}
-                    Contamination has spread across multiple rooms or into wall cavities and subfloor
-                    materials. Requires full negative pressure containment, extensive material removal,
-                    and potentially a hygienist-supervised clearance process over 1–2 weeks.
+                    <strong>
+                      Multiple rooms or significant structural involvement ($8,000–$20,000):
+                    </strong>{' '}
+                    Contamination has spread across multiple rooms or into wall cavities and
+                    subfloor materials. Requires full negative pressure containment, extensive
+                    material removal, and potentially a hygienist-supervised clearance process over
+                    1–2 weeks.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Whole-house or HVAC-contaminated ($15,000–$30,000+):</strong> Widespread
                     contamination throughout the property including ceiling cavities, ductwork, and
-                    structural framing. Full IICRC S520 protocol with staged clearance testing. Project
-                    duration 2–4 weeks. This range can extend significantly for larger properties or
-                    where specialist trades are required for reinstatement.
+                    structural framing. Full IICRC S520 protocol with staged clearance testing.
+                    Project duration 2–4 weeks. This range can extend significantly for larger
+                    properties or where specialist trades are required for reinstatement.
                   </li>
                 </ul>
               </>
@@ -175,21 +189,23 @@ export default function HowMuchMouldRemediationCostPage() {
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Covered scenario:</strong> A burst pipe causes water damage. Mould develops
-                    within days due to moisture in wall cavities. The remediation is consequential to
-                    the burst pipe — a covered sudden and accidental event. Insurers will generally
-                    accept this chain of causation.
+                    <strong>Covered scenario:</strong> A burst pipe causes water damage. Mould
+                    develops within days due to moisture in wall cavities. The remediation is
+                    consequential to the burst pipe — a covered sudden and accidental event.
+                    Insurers will generally accept this chain of causation.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Excluded scenario:</strong> Mould has grown gradually over months due to
-                    bathroom condensation, poor ventilation, or a slow undetected leak. Most Australian
-                    home policies exclude gradual damage, seepage, and maintenance-related issues.
+                    bathroom condensation, poor ventilation, or a slow undetected leak. Most
+                    Australian home policies exclude gradual damage, seepage, and
+                    maintenance-related issues.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Lodging strategy:</strong> When lodging your claim, describe the event as
-                    water damage with secondary mould development rather than a standalone mould claim.
-                    Mould-specific exclusions are more commonly triggered when mould is the primary
-                    described event. Document the original water ingress with timestamped photos.
+                    <strong>Lodging strategy:</strong> When lodging your claim, describe the event
+                    as water damage with secondary mould development rather than a standalone mould
+                    claim. Mould-specific exclusions are more commonly triggered when mould is the
+                    primary described event. Document the original water ingress with timestamped
+                    photos.
                   </li>
                 </ul>
               </>
@@ -201,30 +217,34 @@ export default function HowMuchMouldRemediationCostPage() {
               <>
                 <p>
                   Acting quickly and correctly limits how far mould spreads and how much remediation
-                  ultimately costs. Every hour of delay in a humid Australian climate increases spore
-                  counts and material penetration.
+                  ultimately costs. Every hour of delay in a humid Australian climate increases
+                  spore counts and material penetration.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Act within 48 hours of water damage:</strong> Mould can begin to colonise
-                    porous materials within 24–48 hours in warm, humid conditions. A water damage event
-                    that is remediated promptly rarely escalates to a significant mould scope.
+                    <strong>Act within 48 hours of water damage:</strong> Mould can begin to
+                    colonise porous materials within 24–48 hours in warm, humid conditions. A water
+                    damage event that is remediated promptly rarely escalates to a significant mould
+                    scope.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Fix the moisture source first:</strong> Remediation without fixing the
-                    source — a leaking roof, rising damp, or inadequate waterproofing — will result in
-                    mould returning. Identify and rectify the cause before spending money on remediation.
+                    source — a leaking roof, rising damp, or inadequate waterproofing — will result
+                    in mould returning. Identify and rectify the cause before spending money on
+                    remediation.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Improve ventilation in affected areas:</strong> Increasing airflow to damp
-                    areas — bathroom exhaust fans, cross-ventilation, or a dehumidifier — can reduce
-                    relative humidity below the 60% threshold at which mould growth accelerates.
+                    <strong>Improve ventilation in affected areas:</strong> Increasing airflow to
+                    damp areas — bathroom exhaust fans, cross-ventilation, or a dehumidifier — can
+                    reduce relative humidity below the 60% threshold at which mould growth
+                    accelerates.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Do not use bleach on porous surfaces:</strong> Bleach is water-based and
-                    does not penetrate porous materials. It kills surface mould briefly but adds moisture,
-                    which can worsen growth inside the material. On porous surfaces, bleach is
-                    counterproductive. Use an IICRC-approved antimicrobial or consult a professional.
+                    does not penetrate porous materials. It kills surface mould briefly but adds
+                    moisture, which can worsen growth inside the material. On porous surfaces,
+                    bleach is counterproductive. Use an IICRC-approved antimicrobial or consult a
+                    professional.
                   </li>
                 </ul>
               </>
@@ -267,17 +287,20 @@ export default function HowMuchMouldRemediationCostPage() {
           {
             title: 'IICRC S520 Mould Standard',
             href: '/guides/mould/iicrc-s520-mould-remediation-standard',
-            description: 'What the IICRC S520 standard means for mould remediation scope and documentation.',
+            description:
+              'What the IICRC S520 standard means for mould remediation scope and documentation.',
           },
           {
             title: 'Water Damage Restoration Cost',
             href: '/guides/cost-guides/how-much-water-damage-restoration-cost',
-            description: 'Cost guide for water damage restoration from Class 1 minor damage to Class 4 specialty drying.',
+            description:
+              'Cost guide for water damage restoration from Class 1 minor damage to Class 4 specialty drying.',
           },
           {
             title: 'Mould Insurance Coverage',
             href: '/guides/insurance/mould-insurance-coverage',
-            description: 'How to establish the causal chain and lodge a mould remediation insurance claim successfully.',
+            description:
+              'How to establish the causal chain and lodge a mould remediation insurance claim successfully.',
           },
         ]}
         cta={{ text: 'Get a Free Mould Assessment', href: '/claim' }}

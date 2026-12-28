@@ -345,7 +345,7 @@ export default function NewSouthWalesPage() {
           },
           {
             title: 'How Claims Work',
-            href: '/guides/how-insurance-claims-work-australia',
+            href: '/guides/how-to-make-an-insurance-claim-australia',
             description: 'Step-by-step guide to lodging and managing a property insurance claim.',
           },
         ]}

@@ -131,7 +131,7 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Emergency Guides', href: '/guides/emergency-guides' },
+          { label: 'Emergency Guides', href: '/guides/emergency' },
           { label: 'What to Do After Mould Discovery' },
         ]}
         sections={[
@@ -140,33 +140,35 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
             body: (
               <>
                 <p>
-                  Discovering mould in your home is alarming, but the instinct to clean it immediately
-                  can make the situation significantly worse. The first steps are about assessing —
-                  not acting.
+                  Discovering mould in your home is alarming, but the instinct to clean it
+                  immediately can make the situation significantly worse. The first steps are about
+                  assessing — not acting.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Do not disturb the mould before documenting.</strong> Any disturbance —
-                    brushing, wiping, even walking past — releases spores into the air. Photograph the
-                    affected area first. Include a scale reference (a coin, ruler, or your hand) so the
-                    area can be assessed from the photograph.
+                    brushing, wiping, even walking past — releases spores into the air. Photograph
+                    the affected area first. Include a scale reference (a coin, ruler, or your hand)
+                    so the area can be assessed from the photograph.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Photograph with good lighting.</strong> Use a torch or additional lighting if
-                    necessary. Capture the full extent of visible mould, any discolouration on adjacent
-                    materials, and any visible water damage or moisture staining near the affected area.
+                    <strong>Photograph with good lighting.</strong> Use a torch or additional
+                    lighting if necessary. Capture the full extent of visible mould, any
+                    discolouration on adjacent materials, and any visible water damage or moisture
+                    staining near the affected area.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Smell test — musty odour without visible mould.</strong> A persistent musty
-                    or earthy odour in a room, even without visible mould, is a strong indicator that
-                    mould is present inside wall cavities, under flooring, or behind cabinetry. Mould
-                    hidden inside structures is often more extensive than surface mould.
+                    <strong>Smell test — musty odour without visible mould.</strong> A persistent
+                    musty or earthy odour in a room, even without visible mould, is a strong
+                    indicator that mould is present inside wall cavities, under flooring, or behind
+                    cabinetry. Mould hidden inside structures is often more extensive than surface
+                    mould.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Check the moisture source before anything else.</strong> Mould cannot grow
-                    without a moisture source. If you treat the mould without fixing the moisture source,
-                    mould will return. Look for water staining, peeling paint, condensation, or damp
-                    patches near the affected area to identify the cause.
+                    <strong>Check the moisture source before anything else.</strong> Mould cannot
+                    grow without a moisture source. If you treat the mould without fixing the
+                    moisture source, mould will return. Look for water staining, peeling paint,
+                    condensation, or damp patches near the affected area to identify the cause.
                   </li>
                 </ul>
               </>
@@ -182,20 +184,20 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>DIY may be appropriate when all of the following apply:</strong> The surface
-                    is hard and non-porous (tiles, glass, painted metal), the affected area is less than
-                    0.1 square metres, the growth is isolated with no spread to adjacent materials, and
-                    the moisture source has already been identified and fixed. Use a HEPA vacuum followed
-                    by an antimicrobial product rated for mould, and wear an N95 mask, gloves, and eye
-                    protection.
+                    <strong>DIY may be appropriate when all of the following apply:</strong> The
+                    surface is hard and non-porous (tiles, glass, painted metal), the affected area
+                    is less than 0.1 square metres, the growth is isolated with no spread to
+                    adjacent materials, and the moisture source has already been identified and
+                    fixed. Use a HEPA vacuum followed by an antimicrobial product rated for mould,
+                    and wear an N95 mask, gloves, and eye protection.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Call a professional when any of the following apply:</strong> The affected
-                    area is larger than 0.1 square metres, the mould is on porous materials such as
-                    plasterboard, timber, insulation, or carpet, the mould is inside HVAC ducting or air
-                    conditioning systems, the mould followed a flood event or water damage incident,
-                    there is structural mould inside wall or ceiling cavities, or if any occupant is
-                    experiencing health symptoms consistent with mould exposure.
+                    <strong>Call a professional when any of the following apply:</strong> The
+                    affected area is larger than 0.1 square metres, the mould is on porous materials
+                    such as plasterboard, timber, insulation, or carpet, the mould is inside HVAC
+                    ducting or air conditioning systems, the mould followed a flood event or water
+                    damage incident, there is structural mould inside wall or ceiling cavities, or
+                    if any occupant is experiencing health symptoms consistent with mould exposure.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
@@ -220,28 +222,31 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
                     <strong>Common moisture sources in Australian homes:</strong>
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Roof leaks.</strong> The most common cause of mould in ceiling cavities and
-                    upper wall areas. Often seasonal — mould appears after rain events and is mistaken
-                    for condensation.
+                    <strong>Roof leaks.</strong> The most common cause of mould in ceiling cavities
+                    and upper wall areas. Often seasonal — mould appears after rain events and is
+                    mistaken for condensation.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Condensation.</strong> Common in poorly ventilated rooms and in Australian
-                    homes with air conditioning that creates large temperature differentials. Typically
-                    presents on external walls, around windows, and in bathrooms.
+                    <strong>Condensation.</strong> Common in poorly ventilated rooms and in
+                    Australian homes with air conditioning that creates large temperature
+                    differentials. Typically presents on external walls, around windows, and in
+                    bathrooms.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Rising damp.</strong> Moisture wicking up from the ground through masonry
-                    or concrete slab. Presents as mould and staining on lower wall areas, often with a
-                    distinct tide mark. Common in older homes without effective damp courses.
+                    <strong>Rising damp.</strong> Moisture wicking up from the ground through
+                    masonry or concrete slab. Presents as mould and staining on lower wall areas,
+                    often with a distinct tide mark. Common in older homes without effective damp
+                    courses.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Plumbing leaks.</strong> Slow leaks from supply pipes or drain pipes inside
-                    walls are often undetected for months. Look for unexplained increases in water bills,
-                    damp patches on walls, or soft spots on flooring as indicators.
+                    <strong>Plumbing leaks.</strong> Slow leaks from supply pipes or drain pipes
+                    inside walls are often undetected for months. Look for unexplained increases in
+                    water bills, damp patches on walls, or soft spots on flooring as indicators.
                   </li>
                   <li style={{ marginBottom: '0.5rem', marginTop: '0.5rem' }}>
                     A professional leak detection service can identify hidden moisture sources using
-                    thermal imaging and moisture meters before demolition of wall or ceiling linings.
+                    thermal imaging and moisture meters before demolition of wall or ceiling
+                    linings.
                   </li>
                 </ul>
               </>
@@ -252,36 +257,37 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
             body: (
               <>
                 <p>
-                  Mould insurance claims succeed or fail based on how well the causal chain is documented.
-                  Understanding the coverage boundary and the evidence requirements is essential.
+                  Mould insurance claims succeed or fail based on how well the causal chain is
+                  documented. Understanding the coverage boundary and the evidence requirements is
+                  essential.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Covered mould vs non-covered mould.</strong> Mould arising from a covered
-                    event — such as a storm, burst pipe, cyclone, or appliance failure — is generally
-                    covered as a secondary damage item. Mould from gradual moisture buildup over time,
-                    condensation, or lack of maintenance is typically excluded. Your Policy Disclosure
-                    Statement (PDS) will specify the exact exclusions.
+                    <strong>Covered mould vs non-covered mould.</strong> Mould arising from a
+                    covered event — such as a storm, burst pipe, cyclone, or appliance failure — is
+                    generally covered as a secondary damage item. Mould from gradual moisture
+                    buildup over time, condensation, or lack of maintenance is typically excluded.
+                    Your Policy Disclosure Statement (PDS) will specify the exact exclusions.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Causal chain documentation.</strong> You must be able to demonstrate that the
-                    mould grew as a direct result of the covered event. This means documenting the event,
-                    the water ingress pathway, the affected materials, and the timeframe from event to
-                    mould discovery. NRPG contractors prepare this documentation as part of the
-                    remediation scope.
+                    <strong>Causal chain documentation.</strong> You must be able to demonstrate
+                    that the mould grew as a direct result of the covered event. This means
+                    documenting the event, the water ingress pathway, the affected materials, and
+                    the timeframe from event to mould discovery. NRPG contractors prepare this
+                    documentation as part of the remediation scope.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Photograph evidence before any cleaning.</strong> Once cleaning or remediation
-                    begins, the original extent of mould is no longer visible. All mould must be
-                    photographed in its original state — including areas that will be opened up (wall
-                    linings, flooring) — before any work commences.
+                    <strong>Photograph evidence before any cleaning.</strong> Once cleaning or
+                    remediation begins, the original extent of mould is no longer visible. All mould
+                    must be photographed in its original state — including areas that will be opened
+                    up (wall linings, flooring) — before any work commences.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>IICRC S520 scope requirement for insurer sign-off.</strong> Most insurers
-                    require that mould remediation is performed to IICRC S520 standard and that the
-                    contractor provides an S520-compliant scope of works and completion certificate. This
-                    is the standard required for insurer sign-off. Ensure your contractor can provide
-                    this documentation before engaging them.
+                    <strong>IICRC S520 scope requirement for insurer sign-off.</strong> Most
+                    insurers require that mould remediation is performed to IICRC S520 standard and
+                    that the contractor provides an S520-compliant scope of works and completion
+                    certificate. This is the standard required for insurer sign-off. Ensure your
+                    contractor can provide this documentation before engaging them.
                   </li>
                 </ul>
               </>
@@ -324,12 +330,14 @@ export default function WhatToDoAfterMouldDiscoveryPage() {
           {
             title: 'Mould Insurance Coverage',
             href: '/guides/insurance/mould-insurance-coverage',
-            description: 'Understanding which mould situations are covered by Australian home insurance.',
+            description:
+              'Understanding which mould situations are covered by Australian home insurance.',
           },
           {
             title: 'IICRC S520 Mould Standard',
             href: '/guides/mould/iicrc-s520-mould-remediation-standard',
-            description: 'What to expect from a contractor working to IICRC S520 mould remediation standard.',
+            description:
+              'What to expect from a contractor working to IICRC S520 mould remediation standard.',
           },
         ]}
         cta={{ text: 'Get Professional Mould Assessment', href: '/claim' }}

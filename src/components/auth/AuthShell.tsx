@@ -15,7 +15,6 @@ const NAV: Record<AppRole, { href: string; label: string }[]> = {
     { href: '/account', label: 'Overview' },
     { href: '/account/security', label: 'Security' },
     { href: '/claim', label: 'Lodge a claim' },
-    { href: '/track', label: 'Track a claim' },
   ],
   CONTRACTOR: [
     { href: '/contractor/portal', label: 'Portal' },

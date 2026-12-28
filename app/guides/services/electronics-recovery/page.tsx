@@ -5,8 +5,10 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Electronics Recovery After Water or Fire Damage',
-  description: 'The 72-hour window for wet electronics, ultrasonic cleaning, deionised water rinsing, corrosion assessment, and when to engage a specialist data recovery lab.',
-  keywords: 'electronics recovery water damage, wet electronics restoration, ultrasonic cleaning electronics, data recovery flood, fire damaged electronics, circuit board cleaning, hard drive water damage, TV flood damage Australia',
+  description:
+    'The 72-hour window for wet electronics, ultrasonic cleaning, deionised water rinsing, corrosion assessment, and when to engage a specialist data recovery lab.',
+  keywords:
+    'electronics recovery water damage, wet electronics restoration, ultrasonic cleaning electronics, data recovery flood, fire damaged electronics, circuit board cleaning, hard drive water damage, TV flood damage Australia',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/services/electronics-recovery' },
 };
 
@@ -60,7 +62,7 @@ export default function ElectronicsRecoveryPage() {
         name: 'Does insurance cover electronics recovery costs?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Electronics are covered under the contents section of most home and contents insurance policies, subject to the policy\'s defined events (flood, fire, storm, escape of liquid). Recovery costs — including ultrasonic cleaning and specialist assessment — are claimable where the insurer approves restoration rather than replacement. Insurers often prefer restoration because it is more cost-effective than replacement for high-value items. Obtain a written assessment from the restoration contractor stating: the recovery method, estimated recovery rate, cost, and recommendation to restore vs. replace. This becomes the basis of the insurance claim for each item.',
+          text: "Electronics are covered under the contents section of most home and contents insurance policies, subject to the policy's defined events (flood, fire, storm, escape of liquid). Recovery costs — including ultrasonic cleaning and specialist assessment — are claimable where the insurer approves restoration rather than replacement. Insurers often prefer restoration because it is more cost-effective than replacement for high-value items. Obtain a written assessment from the restoration contractor stating: the recovery method, estimated recovery rate, cost, and recommendation to restore vs. replace. This becomes the basis of the insurance claim for each item.",
         },
       },
     ],
@@ -81,7 +83,7 @@ export default function ElectronicsRecoveryPage() {
         icon={<Cpu className="w-8 h-8 text-white" />}
         breadcrumbs={[
           { label: 'Guides', href: '/guides' },
-          { label: 'Services', href: '/guides/services' },
+          { label: 'Services', href: '/services' },
           { label: 'Electronics Recovery' },
         ]}
         cta={{
@@ -177,40 +179,48 @@ Data recovery from damaged storage media can be claimed as a separate item from 
         faqs={[
           {
             question: 'Can electronics be recovered after water damage?',
-            answer: 'Many electronics can be recovered if power is not applied to the wet device and professional cleaning is initiated within 72 hours. Devices that were unpowered when wet, and that are cleaned before corrosion progresses, have high recovery rates. The critical rule is: do not attempt to power on any wet electronic device.',
+            answer:
+              'Many electronics can be recovered if power is not applied to the wet device and professional cleaning is initiated within 72 hours. Devices that were unpowered when wet, and that are cleaned before corrosion progresses, have high recovery rates. The critical rule is: do not attempt to power on any wet electronic device.',
           },
           {
             question: 'What is ultrasonic cleaning for electronics?',
-            answer: 'Ultrasonic cleaning uses high-frequency sound waves (37–80 kHz) through a liquid medium to dislodge contamination from circuit boards. Microscopic cavitation bubbles reach spaces inaccessible to brushes or sprays. After ultrasonic cleaning, boards are rinsed in deionised water and dried in a controlled environment.',
+            answer:
+              'Ultrasonic cleaning uses high-frequency sound waves (37–80 kHz) through a liquid medium to dislodge contamination from circuit boards. Microscopic cavitation bubbles reach spaces inaccessible to brushes or sprays. After ultrasonic cleaning, boards are rinsed in deionised water and dried in a controlled environment.',
           },
           {
             question: 'How long do wet electronics have before they cannot be recovered?',
-            answer: 'The practical recovery window for most consumer electronics is 72 hours from initial wetting — provided the device was not powered on. Saltwater exposure reduces this to 12–24 hours due to the aggressive nature of chloride corrosion. After 7 days without treatment, most complex circuit boards have suffered irreversible damage.',
+            answer:
+              'The practical recovery window for most consumer electronics is 72 hours from initial wetting — provided the device was not powered on. Saltwater exposure reduces this to 12–24 hours due to the aggressive nature of chloride corrosion. After 7 days without treatment, most complex circuit boards have suffered irreversible damage.',
           },
           {
             question: 'Can data be recovered from a flood-damaged hard drive?',
-            answer: 'HDDs submerged in clean water with no power applied can often have data recovered in a specialist clean room. Do not power on a wet hard drive — the read heads will score the platters and destroy data permanently. A specialist lab replaces the control board and images the platters. Recovery rates from clean water, no-power-on HDDs are typically 70–90%.',
+            answer:
+              'HDDs submerged in clean water with no power applied can often have data recovered in a specialist clean room. Do not power on a wet hard drive — the read heads will score the platters and destroy data permanently. A specialist lab replaces the control board and images the platters. Recovery rates from clean water, no-power-on HDDs are typically 70–90%.',
           },
           {
             question: 'Does insurance cover electronics recovery costs?',
-            answer: 'Electronics are covered under the contents section of most policies for defined events. Insurers often prefer restoration over replacement for high-value items because it is more cost-effective. Obtain a written restoration assessment and submit it with your claim.',
+            answer:
+              'Electronics are covered under the contents section of most policies for defined events. Insurers often prefer restoration over replacement for high-value items because it is more cost-effective. Obtain a written restoration assessment and submit it with your claim.',
           },
         ]}
         relatedGuides={[
           {
             title: 'Document Recovery After Water or Fire Damage',
             href: '/guides/services/document-recovery',
-            description: 'Freeze-drying, vacuum thermal drying, and the Munters process for wet and smoke-damaged documents.',
+            description:
+              'Freeze-drying, vacuum thermal drying, and the Munters process for wet and smoke-damaged documents.',
           },
           {
             title: 'Contents Pack-Out and Storage',
             href: '/guides/services/contents-pack-out-storage',
-            description: 'Full process from inventory to return, including specialist cleaning during storage.',
+            description:
+              'Full process from inventory to return, including specialist cleaning during storage.',
           },
           {
             title: 'Art and Antique Restoration After Disaster',
             href: '/guides/services/art-antique-restoration',
-            description: 'Specialist conservation approaches for fine art, furniture, ceramics, and collectibles.',
+            description:
+              'Specialist conservation approaches for fine art, furniture, ceramics, and collectibles.',
           },
         ]}
       />

@@ -91,7 +91,7 @@ export default function S5202025MouldRemediationPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'IICRC Certification', href: '/guides/iicrc' },
+          { label: 'IICRC Certification' },
           { label: 'Mould Remediation' },
         ]}
         sections={[

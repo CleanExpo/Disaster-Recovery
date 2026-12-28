@@ -59,7 +59,7 @@ const faqSchema = {
       name: 'What should Port Douglas property owners do immediately after TC Maila?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Wait for Queensland Police or SES to issue the all-clear before leaving shelter or entering your property. Do not re-enter during the eye — violent conditions return as TC Maila\'s eye passes. Photograph all damage with timestamps before any cleanup. Notify your insurer within 24–48 hours to activate Additional Living Expenses. Lodge at disasterrecovery.com.au/claim — NRPG is deployed across Port Douglas (4877) and Daintree (4895) for priority post-clearance response.',
+        text: "Wait for Queensland Police or SES to issue the all-clear before leaving shelter or entering your property. Do not re-enter during the eye — violent conditions return as TC Maila's eye passes. Photograph all damage with timestamps before any cleanup. Notify your insurer within 24–48 hours to activate Additional Living Expenses. Lodge at disasterrecovery.com.au/claim — NRPG is deployed across Port Douglas (4877) and Daintree (4895) for priority post-clearance response.",
       },
     },
     {
@@ -75,7 +75,7 @@ const faqSchema = {
       name: 'Is mould covered for Port Douglas TC Maila claims?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — mould directly caused by TC Maila water ingress is covered as a secondary consequence of the cyclone event. In Port Douglas\' tropical conditions, mould can establish on wet surfaces within 24 hours. Document the water entry point and moisture spread path with photographs and moisture readings. Lodge mould as a separate line item within the cyclone claim, not as a standalone mould claim.',
+        text: "Yes — mould directly caused by TC Maila water ingress is covered as a secondary consequence of the cyclone event. In Port Douglas' tropical conditions, mould can establish on wet surfaces within 24 hours. Document the water entry point and moisture spread path with photographs and moisture readings. Lodge mould as a separate line item within the cyclone claim, not as a standalone mould claim.",
       },
     },
     {
@@ -117,8 +117,8 @@ export default function PortDouglasTCMailaRecoveryPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Locations', href: '/guides/locations' },
-          { label: 'Port Douglas', href: '/guides/locations/port-douglas' },
+          { label: 'Locations', href: '/locations' },
+          { label: 'Port Douglas' },
           { label: 'TC Maila Recovery' },
         ]}
         cta={{ text: 'Lodge TC Maila Claim — Port Douglas', href: '/claim' }}
@@ -128,19 +128,43 @@ export default function PortDouglasTCMailaRecoveryPage() {
             body: (
               <div className="space-y-4">
                 <p>
-                  Tropical Cyclone Maila made landfall across the Far North Queensland coast on 11&ndash;12 April 2026 as a Category 5 system with sustained winds of 215 km/h. Port Douglas (4877) and Daintree (4895), situated approximately 65 km north of Cairns, were within the direct TC Maila landfall corridor. The Douglas Shire and Daintree Coast experienced the full force of TC Maila&rsquo;s impact.
+                  Tropical Cyclone Maila made landfall across the Far North Queensland coast on
+                  11&ndash;12 April 2026 as a Category 5 system with sustained winds of 215 km/h.
+                  Port Douglas (4877) and Daintree (4895), situated approximately 65 km north of
+                  Cairns, were within the direct TC Maila landfall corridor. The Douglas Shire and
+                  Daintree Coast experienced the full force of TC Maila&rsquo;s impact.
                 </p>
                 <p>
-                  <strong>Four Mile Beach and Port Douglas Marina</strong> were exposed to TC Maila&rsquo;s storm surge along the Coral Sea coastline. Beachfront and marina properties in Port Douglas experienced storm surge inundation combined with extreme wind loads, with the Coral Sea providing no natural wind break against the cyclone&rsquo;s approach from the east. Properties along Macrossan Street, The Esplanade, and Murphy Street sustained combined wind and water damage.
+                  <strong>Four Mile Beach and Port Douglas Marina</strong> were exposed to TC
+                  Maila&rsquo;s storm surge along the Coral Sea coastline. Beachfront and marina
+                  properties in Port Douglas experienced storm surge inundation combined with
+                  extreme wind loads, with the Coral Sea providing no natural wind break against the
+                  cyclone&rsquo;s approach from the east. Properties along Macrossan Street, The
+                  Esplanade, and Murphy Street sustained combined wind and water damage.
                 </p>
                 <p>
-                  <strong>Daintree Rainforest catchment rainfall</strong> caused the Daintree River to rise significantly, affecting low-lying properties in Daintree Village and Cow Bay. The Daintree region is already flood-prone; TC Maila&rsquo;s extreme rainfall event compounded existing flood risk with cyclone water ingress and structural wind damage. Properties in the Daintree area may have both cyclone and flood damage components requiring separate claim analysis.
+                  <strong>Daintree Rainforest catchment rainfall</strong> caused the Daintree River
+                  to rise significantly, affecting low-lying properties in Daintree Village and Cow
+                  Bay. The Daintree region is already flood-prone; TC Maila&rsquo;s extreme rainfall
+                  event compounded existing flood risk with cyclone water ingress and structural
+                  wind damage. Properties in the Daintree area may have both cyclone and flood
+                  damage components requiring separate claim analysis.
                 </p>
                 <p>
-                  <strong>Mossman Gorge corridor</strong> — the Mossman River catchment experienced rapid rise during TC Maila, affecting Mossman (4873) and Newell Beach. Properties in the Mossman River floodplain require the same cyclone vs flood peril distinction as those in the Daintree. Lodge cyclone water ingress separately from river flood inundation.
+                  <strong>Mossman Gorge corridor</strong> — the Mossman River catchment experienced
+                  rapid rise during TC Maila, affecting Mossman (4873) and Newell Beach. Properties
+                  in the Mossman River floodplain require the same cyclone vs flood peril
+                  distinction as those in the Daintree. Lodge cyclone water ingress separately from
+                  river flood inundation.
                 </p>
                 <p>
-                  <strong>NRPG contractors are deployed</strong> across Port Douglas (4877), Daintree (4895), and Mossman (4873/4874). Lodge at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> for priority post-clearance response once Queensland SES confirms your area is clear.
+                  <strong>NRPG contractors are deployed</strong> across Port Douglas (4877),
+                  Daintree (4895), and Mossman (4873/4874). Lodge at{' '}
+                  <a href="/claim" className="text-blue-400 hover:underline">
+                    disasterrecovery.com.au/claim
+                  </a>{' '}
+                  for priority post-clearance response once Queensland SES confirms your area is
+                  clear.
                 </p>
               </div>
             ),
@@ -151,22 +175,49 @@ export default function PortDouglasTCMailaRecoveryPage() {
             body: (
               <div className="space-y-4">
                 <p>
-                  Port Douglas and Daintree properties are likely to have multiple damage types from TC Maila. Identifying each peril correctly at the point of claim lodgement is critical to maximum recovery.
+                  Port Douglas and Daintree properties are likely to have multiple damage types from
+                  TC Maila. Identifying each peril correctly at the point of claim lodgement is
+                  critical to maximum recovery.
                 </p>
                 <p>
-                  <strong>Wind structural damage:</strong> TC Maila&rsquo;s 215 km/h sustained winds caused widespread structural damage across Port Douglas. Older timber and fibrous cement construction in the Douglas Shire are particularly susceptible to Category 5 wind loads. Emergency make-safe — roof tarping, structural securing, boarding of compromised openings — is the immediate priority once the all-clear is issued.
+                  <strong>Wind structural damage:</strong> TC Maila&rsquo;s 215 km/h sustained winds
+                  caused widespread structural damage across Port Douglas. Older timber and fibrous
+                  cement construction in the Douglas Shire are particularly susceptible to Category
+                  5 wind loads. Emergency make-safe — roof tarping, structural securing, boarding of
+                  compromised openings — is the immediate priority once the all-clear is issued.
                 </p>
                 <p>
-                  <strong>Cyclone water ingress:</strong> Water entering through cyclone-damaged roofs, walls, or windows is cyclone water ingress — covered under the ARPC Cyclone Pool. Lodge this separately from any flood inundation. Commercial-grade extraction and structural drying must commence within 24 hours in Port Douglas&rsquo; tropical climate.
+                  <strong>Cyclone water ingress:</strong> Water entering through cyclone-damaged
+                  roofs, walls, or windows is cyclone water ingress — covered under the ARPC Cyclone
+                  Pool. Lodge this separately from any flood inundation. Commercial-grade extraction
+                  and structural drying must commence within 24 hours in Port Douglas&rsquo;
+                  tropical climate.
                 </p>
                 <p>
-                  <strong>Flood damage (Daintree and Mossman):</strong> If your property was inundated by the Daintree River, Mossman River, or overland flow rather than cyclone water ingress, flood cover under your standard home insurance policy applies — not the ARPC pool. NRPG documents which water damage is attributable to cyclone ingress and which to flood, ensuring the correct policy section is applied to each component.
+                  <strong>Flood damage (Daintree and Mossman):</strong> If your property was
+                  inundated by the Daintree River, Mossman River, or overland flow rather than
+                  cyclone water ingress, flood cover under your standard home insurance policy
+                  applies — not the ARPC pool. NRPG documents which water damage is attributable to
+                  cyclone ingress and which to flood, ensuring the correct policy section is applied
+                  to each component.
                 </p>
                 <p>
-                  <strong>Mould:</strong> Port Douglas averages 32&ndash;35&deg;C post-cyclone with high humidity. Without immediate extraction and drying, mould establishes on wet plasterboard and timber framing within 24&ndash;36 hours. Mould from TC Maila water ingress is covered under the cyclone claim as a secondary consequence. Begin containment before mould spreads to structural cavities.
+                  <strong>Mould:</strong> Port Douglas averages 32&ndash;35&deg;C post-cyclone with
+                  high humidity. Without immediate extraction and drying, mould establishes on wet
+                  plasterboard and timber framing within 24&ndash;36 hours. Mould from TC Maila
+                  water ingress is covered under the cyclone claim as a secondary consequence. Begin
+                  containment before mould spreads to structural cavities.
                 </p>
                 <p>
-                  <strong>Remote access considerations:</strong> Properties north of Port Douglas on the Daintree Coast and Cape Tribulation may face access delays due to road damage from TC Maila. NRPG will deploy to these areas as access is confirmed — contact us at <a href="/claim" className="text-blue-400 hover:underline">disasterrecovery.com.au/claim</a> to register your property and we will prioritise dispatch when access is available.
+                  <strong>Remote access considerations:</strong> Properties north of Port Douglas on
+                  the Daintree Coast and Cape Tribulation may face access delays due to road damage
+                  from TC Maila. NRPG will deploy to these areas as access is confirmed — contact us
+                  at{' '}
+                  <a href="/claim" className="text-blue-400 hover:underline">
+                    disasterrecovery.com.au/claim
+                  </a>{' '}
+                  to register your property and we will prioritise dispatch when access is
+                  available.
                 </p>
               </div>
             ),
@@ -176,19 +227,38 @@ export default function PortDouglasTCMailaRecoveryPage() {
             body: (
               <div className="space-y-4">
                 <p>
-                  The ARPC Cyclone Reinsurance Pool covers all residential and eligible commercial properties in cyclone-prone regions of Australia. Port Douglas (16.5&deg;S) is fully within the coverage zone. Understanding how the pool works and how to structure your claim determines the outcome.
+                  The ARPC Cyclone Reinsurance Pool covers all residential and eligible commercial
+                  properties in cyclone-prone regions of Australia. Port Douglas (16.5&deg;S) is
+                  fully within the coverage zone. Understanding how the pool works and how to
+                  structure your claim determines the outcome.
                 </p>
                 <p>
-                  <strong>ARPC claim lodgement:</strong> Lodge with your own insurer as normal — the ARPC pool operates in the background. TC Maila is a declared cyclone event. Contact your insurer within 24&ndash;48 hours to notify of loss and activate your Additional Living Expenses (ALE) benefit if the property is uninhabitable.
+                  <strong>ARPC claim lodgement:</strong> Lodge with your own insurer as normal — the
+                  ARPC pool operates in the background. TC Maila is a declared cyclone event.
+                  Contact your insurer within 24&ndash;48 hours to notify of loss and activate your
+                  Additional Living Expenses (ALE) benefit if the property is uninhabitable.
                 </p>
                 <p>
-                  <strong>Lodgement structure — four separate line items:</strong> (1) cyclone wind structural damage; (2) cyclone water ingress — interior water damage from cyclone entry points; (3) mould — secondary growth from cyclone water; (4) flood inundation — separately, if applicable (Daintree River, Mossman River, or overland flow). Each line item may be assessed by a different specialist and settled at a different rate.
+                  <strong>Lodgement structure — four separate line items:</strong> (1) cyclone wind
+                  structural damage; (2) cyclone water ingress — interior water damage from cyclone
+                  entry points; (3) mould — secondary growth from cyclone water; (4) flood
+                  inundation — separately, if applicable (Daintree River, Mossman River, or overland
+                  flow). Each line item may be assessed by a different specialist and settled at a
+                  different rate.
                 </p>
                 <p>
-                  <strong>Insurer access obligations:</strong> Port Douglas&rsquo; relative remoteness does not reduce your insurer&rsquo;s obligations. Your insurer must progress your claim and appoint an assessor within the ICA timeframes regardless of location. If your insurer is unable to provide a contractor within a timeframe that prevents further damage, engage NRPG directly and document the insurer&rsquo;s failure to respond.
+                  <strong>Insurer access obligations:</strong> Port Douglas&rsquo; relative
+                  remoteness does not reduce your insurer&rsquo;s obligations. Your insurer must
+                  progress your claim and appoint an assessor within the ICA timeframes regardless
+                  of location. If your insurer is unable to provide a contractor within a timeframe
+                  that prevents further damage, engage NRPG directly and document the
+                  insurer&rsquo;s failure to respond.
                 </p>
                 <p>
-                  <strong>AFCA escalation:</strong> If your insurer is unresponsive, underpays, or disputes a cyclone-related item, escalate to AFCA at no cost. NRPG provides the full documentation package — psychrometric drying logs, scope of works, moisture readings, photographic records — that supports AFCA lodgements.
+                  <strong>AFCA escalation:</strong> If your insurer is unresponsive, underpays, or
+                  disputes a cyclone-related item, escalate to AFCA at no cost. NRPG provides the
+                  full documentation package — psychrometric drying logs, scope of works, moisture
+                  readings, photographic records — that supports AFCA lodgements.
                 </p>
               </div>
             ),
@@ -199,23 +269,40 @@ export default function PortDouglasTCMailaRecoveryPage() {
             body: (
               <div className="space-y-4">
                 <p>
-                  Port Douglas TC Maila recovery follows the same structured phases as other FNQ locations, with additional lead time for access confirmation to the more remote Daintree and Mossman Gorge areas.
+                  Port Douglas TC Maila recovery follows the same structured phases as other FNQ
+                  locations, with additional lead time for access confirmation to the more remote
+                  Daintree and Mossman Gorge areas.
                 </p>
                 <ol className="list-decimal pl-6 space-y-3">
                   <li>
-                    <strong>All-clear and emergency make-safe.</strong> Once Queensland SES confirms access, NRPG deploys as soon as a certified contractor is confirmed for your area to Port Douglas and within a confirmed timeframe to Daintree and Mossman Gorge depending on road access. Roof tarping, structural securing, boarding of openings. All make-safe documented for the claim.
+                    <strong>All-clear and emergency make-safe.</strong> Once Queensland SES confirms
+                    access, NRPG deploys as soon as a certified contractor is confirmed for your
+                    area to Port Douglas and within a confirmed timeframe to Daintree and Mossman
+                    Gorge depending on road access. Roof tarping, structural securing, boarding of
+                    openings. All make-safe documented for the claim.
                   </li>
                   <li>
-                    <strong>Days 1&ndash;3: Water extraction and drying deployment.</strong> Industrial extraction from all affected areas. Deployment of drying and dehumidification equipment. Initial moisture mapping of walls, ceilings, floors, and subfloors. Mould prevention treatment applied immediately.
+                    <strong>Days 1&ndash;3: Water extraction and drying deployment.</strong>{' '}
+                    Industrial extraction from all affected areas. Deployment of drying and
+                    dehumidification equipment. Initial moisture mapping of walls, ceilings, floors,
+                    and subfloors. Mould prevention treatment applied immediately.
                   </li>
                   <li>
-                    <strong>Weeks 1&ndash;3: Structural drying.</strong> Daily psychrometric readings track drying progress. In Port Douglas&rsquo; tropical conditions, structural drying typically takes 14&ndash;21 days for moderate ingress events. Drying logs maintained for the insurance claim.
+                    <strong>Weeks 1&ndash;3: Structural drying.</strong> Daily psychrometric
+                    readings track drying progress. In Port Douglas&rsquo; tropical conditions,
+                    structural drying typically takes 14&ndash;21 days for moderate ingress events.
+                    Drying logs maintained for the insurance claim.
                   </li>
                   <li>
-                    <strong>Weeks 2&ndash;6: Scope approval and mould remediation.</strong> Full restoration scope submitted to the insurer. IICRC S520 mould remediation underway under containment. Insurer assessment during this period.
+                    <strong>Weeks 2&ndash;6: Scope approval and mould remediation.</strong> Full
+                    restoration scope submitted to the insurer. IICRC S520 mould remediation
+                    underway under containment. Insurer assessment during this period.
                   </li>
                   <li>
-                    <strong>Weeks 4&ndash;20: Structural repairs and rebuilds.</strong> Roof replacement, wall linings, ceilings, flooring, windows, and doors repaired or replaced once insurer approval is received. More severe structural losses extend the program timeline.
+                    <strong>Weeks 4&ndash;20: Structural repairs and rebuilds.</strong> Roof
+                    replacement, wall linings, ceilings, flooring, windows, and doors repaired or
+                    replaced once insurer approval is received. More severe structural losses extend
+                    the program timeline.
                   </li>
                 </ol>
               </div>
@@ -239,9 +326,10 @@ export default function PortDouglasTCMailaRecoveryPage() {
               'Yes — mould directly caused by TC Maila water ingress is covered as a secondary consequence of the cyclone event. Document the moisture chain from cyclone entry point to mould growth. IICRC S520 documentation is required for insurer sign-off. Lodge mould as a separate line item within the cyclone claim.',
           },
           {
-            question: 'My insurer says Port Douglas is outside their response area — what can I do?',
+            question:
+              'My insurer says Port Douglas is outside their response area — what can I do?',
             answer:
-              'Your insurer must progress your claim regardless of remoteness. If they cannot appoint a contractor within a timeframe that prevents further damage, engage NRPG directly and document the insurer\'s failure to respond. Escalate to AFCA if the insurer disputes reimbursement.',
+              "Your insurer must progress your claim regardless of remoteness. If they cannot appoint a contractor within a timeframe that prevents further damage, engage NRPG directly and document the insurer's failure to respond. Escalate to AFCA if the insurer disputes reimbursement.",
           },
         ]}
         relatedGuides={[

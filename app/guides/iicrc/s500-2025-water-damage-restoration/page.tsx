@@ -92,7 +92,7 @@ export default function S5002025WaterDamageRestorationPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'IICRC Certification', href: '/guides/iicrc' },
+          { label: 'IICRC Certification' },
           { label: 'Water Damage Restoration' },
         ]}
         sections={[

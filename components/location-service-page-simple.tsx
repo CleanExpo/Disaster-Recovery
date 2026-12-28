@@ -13,6 +13,7 @@ import {
   Home,
 } from 'lucide-react';
 import VideoEmbed from '../src/components/seo/VideoEmbed';
+import { hasOwnPage } from '../src/lib/section-paths.mjs';
 import type { VideoConfig } from '../data/seo/video-config';
 
 // Build breadcrumb items from the current pathname
@@ -98,6 +99,8 @@ export default function LocationServicePageComponent({
                   {i === 0 && <Home className="w-3.5 h-3.5 mr-0.5" />}
                   {i === breadcrumbs.length - 1 ? (
                     <span className="text-gray-200 font-medium">{crumb.label}</span>
+                  ) : !hasOwnPage(crumb.href) ? (
+                    <span>{crumb.label}</span>
                   ) : (
                     <Link href={crumb.href} className="hover:text-white transition-colors">
                       {crumb.label}

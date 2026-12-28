@@ -113,7 +113,7 @@ export default function FloorCoveringInspectionWhatToExpectPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Floor Coverings', href: '/guides/floor-coverings' },
+          { label: 'Floor Coverings' },
           { label: 'Floor Covering Inspection — What to Expect' },
         ]}
         cta={{ text: 'Find a Certified Contractor', href: '/claim' }}

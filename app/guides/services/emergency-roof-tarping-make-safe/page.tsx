@@ -6,8 +6,10 @@ import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Emergency Roof Tarping and Make-Safe After Storm Damage',
-  description: 'What emergency roof tarping involves, why it is the most time-critical make-safe action after storm damage, your insurance duty to mitigate, and what happens after tarping is complete.',
-  keywords: 'emergency roof tarping, make-safe storm damage, roof tarp insurance, storm damage make-safe, emergency roof repair, roof tarping cost Australia',
+  description:
+    'What emergency roof tarping involves, why it is the most time-critical make-safe action after storm damage, your insurance duty to mitigate, and what happens after tarping is complete.',
+  keywords:
+    'emergency roof tarping, make-safe storm damage, roof tarp insurance, storm damage make-safe, emergency roof repair, roof tarping cost Australia',
   alternates: {
     canonical: `${NAP.url}/guides/services/emergency-roof-tarping-make-safe`,
   },
@@ -83,7 +85,7 @@ export default function EmergencyRoofTarpingMakeSafePage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Services', href: '/guides/services' },
+          { label: 'Services', href: '/services' },
           { label: 'Emergency Roof Tarping and Make-Safe After Storm Damage' },
         ]}
         sections={[
@@ -92,53 +94,52 @@ export default function EmergencyRoofTarpingMakeSafePage() {
             body: (
               <>
                 <p>
-                  Emergency roof tarping is the most time-critical make-safe action you can
-                  take after storm damage exposes your roof. When tiles are displaced, sarking
-                  is torn, or a section of roofing is damaged or missing, every hour of
-                  exposure allows rain to penetrate the building structure — saturating insulation,
-                  wetting ceiling plasterboard, and driving moisture into wall framing. What
-                  starts as a roof repair quickly becomes a full internal restoration job.
+                  Emergency roof tarping is the most time-critical make-safe action you can take
+                  after storm damage exposes your roof. When tiles are displaced, sarking is torn,
+                  or a section of roofing is damaged or missing, every hour of exposure allows rain
+                  to penetrate the building structure — saturating insulation, wetting ceiling
+                  plasterboard, and driving moisture into wall framing. What starts as a roof repair
+                  quickly becomes a full internal restoration job.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  Roof tarping involves securing heavy-duty poly tarps — minimum 150 gsm — over
-                  the damaged roof sections using timber battens, screws, or weighted edge
-                  anchors. The tarp is tensioned to shed water and resist wind uplift until a
-                  licensed roofer can make permanent repairs. In cases of significant structural
-                  damage or tree-fall, temporary timber framing may be installed beneath the tarp
-                  to support it against wind loads.
+                  Roof tarping involves securing heavy-duty poly tarps — minimum 150 gsm — over the
+                  damaged roof sections using timber battens, screws, or weighted edge anchors. The
+                  tarp is tensioned to shed water and resist wind uplift until a licensed roofer can
+                  make permanent repairs. In cases of significant structural damage or tree-fall,
+                  temporary timber framing may be installed beneath the tarp to support it against
+                  wind loads.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Minimum tarp specification:</strong> 150 gsm heavy-duty poly tarp.
                     Lighter tarps used in non-emergency applications blow off in post-storm wind
-                    conditions, defeating the purpose. IICRC-certified contractors carry the
-                    correct equipment.
+                    conditions, defeating the purpose. IICRC-certified contractors carry the correct
+                    equipment.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Batten and anchor securing:</strong> Tarps are fixed with timber
-                    battens screwed through the tarp into the roofing substrate, or with weighted
-                    sandbag anchors at the perimeter. Loose or improperly secured tarps are a
-                    significant additional damage risk — they can catch wind, peel back roofing
-                    materials, and damage neighbouring properties.
+                    <strong>Batten and anchor securing:</strong> Tarps are fixed with timber battens
+                    screwed through the tarp into the roofing substrate, or with weighted sandbag
+                    anchors at the perimeter. Loose or improperly secured tarps are a significant
+                    additional damage risk — they can catch wind, peel back roofing materials, and
+                    damage neighbouring properties.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Safety first:</strong> No one should access a roof during or
-                    immediately after a storm. Wait for emergency services to give the all-clear.
-                    Where tree-fall is involved, a structural assessment must precede roof access —
-                    the tree may be load-bearing damaged structural elements that make the roof
-                    unsafe to access until the situation is assessed.
+                    <strong>Safety first:</strong> No one should access a roof during or immediately
+                    after a storm. Wait for emergency services to give the all-clear. Where
+                    tree-fall is involved, a structural assessment must precede roof access — the
+                    tree may be load-bearing damaged structural elements that make the roof unsafe
+                    to access until the situation is assessed.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Timing:</strong> The contractor confirms timing for your area.
-                    Lodge your claim through the Disaster Recovery platform as early as
-                    possible.
+                    <strong>Timing:</strong> The contractor confirms timing for your area. Lodge
+                    your claim through the Disaster Recovery platform as early as possible.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Non-certified emergency responders frequently cause additional damage —
-                  wrong tarp gauge, insufficient anchoring, and unsafe roof access are the
-                  most common issues. IICRC-certified contractors carry the right equipment and
-                  follow a make-safe protocol that protects both the property and the claim.
+                  Non-certified emergency responders frequently cause additional damage — wrong tarp
+                  gauge, insufficient anchoring, and unsafe roof access are the most common issues.
+                  IICRC-certified contractors carry the right equipment and follow a make-safe
+                  protocol that protects both the property and the claim.
                 </p>
               </>
             ),
@@ -149,50 +150,48 @@ export default function EmergencyRoofTarpingMakeSafePage() {
               <>
                 <p>
                   Under most Australian home insurance policies, policyholders have a duty to
-                  mitigate further damage after an insured event. This is not optional — it is
-                  a policy obligation, and failure to fulfil it can reduce your claim entitlement
-                  for damage that could reasonably have been prevented.
+                  mitigate further damage after an insured event. This is not optional — it is a
+                  policy obligation, and failure to fulfil it can reduce your claim entitlement for
+                  damage that could reasonably have been prevented.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   The practical application of this duty in storm damage situations is
-                  straightforward: if your roof is damaged and you do not arrange emergency
-                  tarping, and subsequent rain then saturates your ceiling, insulation, walls,
-                  and flooring — your insurer may accept the original storm damage but reduce or
-                  deny the secondary water damage on the basis that you failed to mitigate.
+                  straightforward: if your roof is damaged and you do not arrange emergency tarping,
+                  and subsequent rain then saturates your ceiling, insulation, walls, and flooring —
+                  your insurer may accept the original storm damage but reduce or deny the secondary
+                  water damage on the basis that you failed to mitigate.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Act as soon as it is safe to do so:</strong> The duty to mitigate
-                    applies once it is reasonably practicable to act — not during the storm
-                    itself. You cannot be expected to tarp during a severe thunderstorm.
-                    Once emergency services give the all-clear, the clock starts.
+                    applies once it is reasonably practicable to act — not during the storm itself.
+                    You cannot be expected to tarp during a severe thunderstorm. Once emergency
+                    services give the all-clear, the clock starts.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Check whether you need approval:</strong> Check your policy or ask your
-                    insurer whether you need approval before make-safe work, including roof
-                    tarping. Your IICRC-certified contractor bills you directly, not your
-                    insurer.
+                    insurer whether you need approval before make-safe work, including roof tarping.
+                    Your IICRC-certified contractor bills you directly, not your insurer.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Documentation is critical:</strong> Your contractor photographs all
-                    damage before tarping begins — this pre-work documentation establishes the
-                    storm damage baseline for your claim. Once the tarp is in place, the
-                    original damage is concealed. Without pre-tarp photos, your insurer is
-                    relying entirely on your word and any photos you took before the contractor
-                    arrived.
+                    damage before tarping begins — this pre-work documentation establishes the storm
+                    damage baseline for your claim. Once the tarp is in place, the original damage
+                    is concealed. Without pre-tarp photos, your insurer is relying entirely on your
+                    word and any photos you took before the contractor arrived.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Emergency make-safe cost is covered:</strong> Roof tarping costs
-                    ($500–$2,500 depending on area and access difficulty) are covered under
-                    most home insurance policies as emergency make-safe. Your contractor
-                    provides a transparent scope of works and cost breakdown.
+                    ($500–$2,500 depending on area and access difficulty) are covered under most
+                    home insurance policies as emergency make-safe. Your contractor provides a
+                    transparent scope of works and cost breakdown.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If you receive any pushback from your insurer about emergency make-safe
-                  costs, refer them to the duty to mitigate provisions in your Product
-                  Disclosure Statement and the General Insurance Code of Practice. If the
-                  dispute is not resolved internally, escalate to AFCA.
+                  If you receive any pushback from your insurer about emergency make-safe costs,
+                  refer them to the duty to mitigate provisions in your Product Disclosure Statement
+                  and the General Insurance Code of Practice. If the dispute is not resolved
+                  internally, escalate to AFCA.
                 </p>
               </>
             ),
@@ -202,44 +201,42 @@ export default function EmergencyRoofTarpingMakeSafePage() {
             body: (
               <>
                 <p>
-                  Emergency roof tarping is the first step in a structured recovery process,
-                  not the end point. Once the property is made safe, the focus shifts to scope
-                  assessment, claim lodgement, and permanent repair.
+                  Emergency roof tarping is the first step in a structured recovery process, not the
+                  end point. Once the property is made safe, the focus shifts to scope assessment,
+                  claim lodgement, and permanent repair.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Full scope assessment:</strong> Once the property is secured,
-                    your NRPG contractor conducts a comprehensive assessment of all storm
-                    damage — roof, internal water ingress, structural elements, and contents.
-                    This produces the scope of works document your insurer needs to process
-                    your claim.
+                    <strong>Full scope assessment:</strong> Once the property is secured, your NRPG
+                    contractor conducts a comprehensive assessment of all storm damage — roof,
+                    internal water ingress, structural elements, and contents. This produces the
+                    scope of works document your insurer needs to process your claim.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Internal damage assessment:</strong> If water has entered through
-                    the damaged roof, moisture mapping and thermal imaging are used to identify
-                    the full extent of water penetration — including within wall cavities and
-                    ceiling spaces that are not visible to the eye. This prevents hidden moisture
-                    damage from developing into mould.
+                    <strong>Internal damage assessment:</strong> If water has entered through the
+                    damaged roof, moisture mapping and thermal imaging are used to identify the full
+                    extent of water penetration — including within wall cavities and ceiling spaces
+                    that are not visible to the eye. This prevents hidden moisture damage from
+                    developing into mould.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Claim lodgement support:</strong> Your contractor provides a
-                    documentation package — pre-work photos, scope of works, contractor
-                    assessment, and make-safe completion report — that covers everything your
-                    insurer needs. Lodge your claim promptly, ideally within 72 hours of the
-                    storm event, with this documentation attached.
+                    documentation package — pre-work photos, scope of works, contractor assessment,
+                    and make-safe completion report — that covers everything your insurer needs.
+                    Lodge your claim promptly, ideally within 72 hours of the storm event, with this
+                    documentation attached.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Permanent repair scheduling:</strong> Roof tarping is temporary
-                    protection. Once your claim is progressing, permanent roof repair is
-                    scheduled with a licensed roofer. The tarp remains in place until permanent
-                    repair is completed.
+                    protection. Once your claim is progressing, permanent roof repair is scheduled
+                    with a licensed roofer. The tarp remains in place until permanent repair is
+                    completed.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Drying and restoration (if water ingress occurred):</strong> Where
-                    rain has entered the building through storm damage, professional drying
-                    equipment — dehumidifiers, air movers, desiccant systems — is deployed to
-                    dry the structure. This may run for 3–7 days depending on the extent of
-                    penetration.
+                    <strong>Drying and restoration (if water ingress occurred):</strong> Where rain
+                    has entered the building through storm damage, professional drying equipment —
+                    dehumidifiers, air movers, desiccant systems — is deployed to dry the structure.
+                    This may run for 3–7 days depending on the extent of penetration.
                   </li>
                 </ul>
               </>
@@ -282,7 +279,8 @@ export default function EmergencyRoofTarpingMakeSafePage() {
           {
             title: 'Insurance Claim Denial Rights',
             href: '/guides/insurance/insurance-claim-denial-rights',
-            description: 'Your rights when an insurer denies or reduces a claim — and how to respond.',
+            description:
+              'Your rights when an insurer denies or reduces a claim — and how to respond.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
