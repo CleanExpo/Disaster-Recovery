@@ -14,7 +14,7 @@ export function generateLocationFAQs(data: LocationData): FAQEntry[] {
   // 1. Response time (always)
   faqs.push({
     question: `How quickly can you respond to emergencies in ${city}?`,
-    answer: `Our IICRC-certified contractor network in ${city}, ${stateFullName} provides 24/7 emergency response across all metropolitan regions including ${data.regions.slice(0, 3).join(', ')}. Submit your claim online and receive contractor quotes within 30-60 minutes. We target on-site arrival within 60 minutes for ${city} emergencies.`,
+    answer: `The contractor confirms timing for your area. Lodge your claim online and we match you with an IICRC-certified contractor in ${city}, ${stateFullName}, including ${data.regions.slice(0, 3).join(', ')}.`,
   });
 
   // 2. Primary risk (always)
@@ -40,7 +40,7 @@ export function generateLocationFAQs(data: LocationData): FAQEntry[] {
   });
 
   // 5. Suburb coverage (always)
-  const suburbNames = suburbs.slice(0, 8).map(s => s.name);
+  const suburbNames = suburbs.slice(0, 8).map((s) => s.name);
   faqs.push({
     question: `Which ${city} suburbs do you service?`,
     answer: `We service all suburbs across the ${city} metropolitan area including ${suburbNames.join(', ')}, and more. Our contractor network covers the entire ${stateFullName} region with strategically positioned teams for rapid emergency response.`,

@@ -17,7 +17,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
   'water-damage-restoration': (city, suburb) => [
     {
       question: `How quickly can you respond to water damage in ${locationText(city, suburb)}?`,
-      answer: `Our IICRC-certified contractor network provides 60-minute emergency response across ${areaText(city, suburb)}. Submit your claim online at disasterrecovery.com.au and receive confirmed contractor quotes within minutes. On-site water extraction and drying begins immediately on arrival.`,
+      answer: `The contractor confirms timing for your area. Lodge your claim online at disasterrecovery.com.au and we match you with an IICRC-certified contractor who services ${areaText(city, suburb)}. Water extraction and drying are usually the first work on site.`,
     },
     {
       question: `How long does structural drying take after water damage in ${locationText(city, suburb)}?`,
@@ -44,7 +44,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
   'fire-damage-restoration': (city, suburb) => [
     {
       question: `How quickly can you respond to fire damage in ${locationText(city, suburb)}?`,
-      answer: `Our emergency response network provides 60-minute arrival for fire damage make-safe across ${areaText(city, suburb)}. Initial services include board-up, tarping, and securing the property against further damage. Full fire restoration begins once the fire service clears the property for entry.`,
+      answer: `The contractor confirms timing for your area. Lodge your claim online and we match you with an IICRC-certified contractor who services ${areaText(city, suburb)}. Initial services include board-up, tarping, and securing the property against further damage. Full fire restoration begins once the fire service clears the property for entry.`,
     },
     {
       question: `Can a fire-damaged house in ${locationText(city, suburb)} be fully restored?`,
@@ -98,7 +98,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
   'flood-recovery': (city, suburb) => [
     {
       question: `How quickly can you respond to flooding in ${locationText(city, suburb)}?`,
-      answer: `Our emergency flood response network provides 60-minute arrival across ${areaText(city, suburb)}. Initial services include water extraction using truck-mounted pumps, content salvage, and industrial drying equipment deployment. We operate 24/7 including during active flood events when safe to do so.`,
+      answer: `The contractor confirms timing for your area. Lodge your claim online and we match you with an IICRC-certified contractor who services ${areaText(city, suburb)}. Initial services include water extraction using truck-mounted pumps, content salvage, and industrial drying equipment deployment. Work starts once the property is safe to enter.`,
     },
     {
       question: `What is the flood recovery process in ${locationText(city, suburb)}?`,
@@ -125,7 +125,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
   'storm-damage-repairs': (city, suburb) => [
     {
       question: `How quickly can you respond to storm damage in ${locationText(city, suburb)}?`,
-      answer: `Our emergency storm response provides 60-minute arrival for make-safe across ${areaText(city, suburb)}. Initial services include emergency tarping, board-up, tree removal from structures, and water extraction from storm-related flooding. During major storm events we pre-position crews for rapid deployment.`,
+      answer: `The contractor confirms timing for your area. Lodge your claim online and we match you with an IICRC-certified contractor who services ${areaText(city, suburb)}. Initial services include emergency tarping, board-up, tree removal from structures, and water extraction from storm-related flooding. Wait times can be longer after a major storm.`,
     },
     {
       question: `What storm damage repairs do you handle in ${locationText(city, suburb)}?`,
@@ -137,11 +137,11 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
     },
     {
       question: `What should I do immediately after storm damage to my ${locationText(city, suburb)} property?`,
-      answer: `Ensure personal safety first — stay away from fallen power lines and structurally damaged areas. Photograph all damage before any cleanup. Cover exposed areas with tarps if safe to do so. Move valuables away from water ingress points. Lodge your claim at disasterrecovery.com.au for 60-minute emergency make-safe response.`,
+      answer: `Ensure personal safety first — stay away from fallen power lines and structurally damaged areas. Photograph all damage before any cleanup. Cover exposed areas with tarps if safe to do so. Move valuables away from water ingress points. Lodge your claim at disasterrecovery.com.au to be matched with a contractor for make-safe work.`,
     },
     {
       question: `Can you do emergency roof tarping in ${locationText(city, suburb)}?`,
-      answer: `Yes, emergency roof tarping is one of our most common storm damage services. Our contractors carry heavy-duty UV-stabilised tarps rated for Australian conditions and can secure damaged roofs within hours of arrival. Tarping prevents further water damage while permanent repairs are planned and insurance claims are processed.`,
+      answer: `Yes, emergency roof tarping is one of our most common storm damage services. Our contractors carry heavy-duty UV-stabilised tarps rated for Australian conditions to secure damaged roofs. Tarping prevents further water damage while permanent repairs are planned and insurance claims are processed.`,
     },
     {
       question: `Are your ${locationText(city, suburb)} storm damage contractors certified?`,
@@ -154,7 +154,7 @@ export const serviceFAQs: Record<string, ServiceFAQGenerator> = {
 export const defaultServiceFAQs: ServiceFAQGenerator = (city, suburb) => [
   {
     question: `How quickly can you respond to emergencies in ${locationText(city, suburb)}?`,
-    answer: `Our IICRC-certified contractor network provides 60-minute emergency response across ${areaText(city, suburb)}. Submit your claim online at disasterrecovery.com.au and receive confirmed contractor quotes within minutes. We operate 24 hours a day, 7 days a week, including public holidays.`,
+    answer: `The contractor confirms timing for your area. Lodge your claim online at disasterrecovery.com.au and we match you with an IICRC-certified contractor who services ${areaText(city, suburb)}.`,
   },
   {
     question: `What types of disaster damage do you handle in ${locationText(city, suburb)}?`,
@@ -166,14 +166,14 @@ export const defaultServiceFAQs: ServiceFAQGenerator = (city, suburb) => [
   },
   {
     question: `Are your ${locationText(city, suburb)} contractors certified and insured?`,
-    answer: `Every contractor in our network holds current IICRC certification, carries minimum $20 million public liability insurance, and maintains relevant state trade licences. All work follows IICRC standards and produces documentation your insurer will accept.`,
+    answer: `Every contractor in our network holds current IICRC certification, carries minimum $20 million public liability insurance, and maintains relevant state trade licences. All work follows IICRC standards. Your insurer decides what it accepts, so check its documentation requirements.`,
   },
   {
     question: `What areas do you service around ${locationText(city, suburb)}?`,
-    answer: `We service all suburbs across the ${city} metropolitan area and surrounding regions. Our contractor network is strategically positioned for rapid emergency response across the entire region. Lodge your claim online to be matched with the nearest available contractor.`,
+    answer: `We service all suburbs across the ${city} metropolitan area and surrounding regions. Lodge your claim online to be matched with the nearest available contractor.`,
   },
   {
     question: `Is emergency restoration available 24/7 in ${locationText(city, suburb)}?`,
-    answer: `Yes, our emergency response operates 24 hours a day, 7 days a week, including public holidays and during active disaster events. Disasters do not wait for business hours, and neither do our contractors. Submit your claim at any time for immediate contractor matching.`,
+    answer: `You can lodge a claim online at any time, including public holidays. The contractor confirms when they can attend your property.`,
   },
 ];
