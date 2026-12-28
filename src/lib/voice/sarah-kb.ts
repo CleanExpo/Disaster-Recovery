@@ -63,7 +63,7 @@ export const SARAH_KB: SarahKnowledgeEntry[] = [
     title: 'Fire and smoke damage restoration',
     content:
       'Fire damage work includes soot removal, odour neutralisation, content cleaning, and structural restoration after a house, kitchen, or electrical fire. Smoke residues are acidic and can continue to corrode surfaces if left untreated, so early assessment matters. All attending contractors are IICRC-certified in Fire and Smoke Restoration (FSRT). If the fire service is still on-site or the property is not yet safe to enter, the caller should wait for clearance from emergency services before we send a contractor.',
-    source_url: 'https://disasterrecovery.com.au/services/fire-damage-restoration',
+    source_url: 'https://disasterrecovery.com.au/services/fire-damage',
     data_class: 'PUBLIC',
   },
   {

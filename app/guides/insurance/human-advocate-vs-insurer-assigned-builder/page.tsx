@@ -465,7 +465,7 @@ export default function HumanAdvocateVsInsurerBuilderPage() {
             title: 'Why Hire an IICRC-Certified Professional',
             href: '/guides/certifications/why-hire-iicrc-certified',
           },
-          { title: 'Fire Damage Restoration Services', href: '/services/fire-damage-restoration' },
+          { title: 'Fire Damage Restoration Services', href: '/services/fire-damage' },
         ]}
       />
     </>

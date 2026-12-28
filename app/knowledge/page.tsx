@@ -134,10 +134,7 @@ export default function KnowledgeHubPage() {
       }}
       cta={{ text: 'Get Emergency Help', href: '/emergency' }}
       secondaryCta={{ text: 'Start a Claim', href: '/claim' }}
-      breadcrumbs={[
-        { label: 'Home', href: '/' },
-        { label: 'Knowledge Base' },
-      ]}
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Knowledge Base' }]}
       stats={[
         { label: 'Expert Articles', value: '10+' },
         { label: 'IICRC Standards Covered', value: '8' },
@@ -149,11 +146,18 @@ export default function KnowledgeHubPage() {
           heading: 'Disaster Recovery Knowledge Hub',
           body: (
             <div>
-              <p style={{ fontSize: '1.125rem', lineHeight: 1.8, marginBottom: '2rem', maxWidth: '75ch' }}>
-                Our knowledge base provides authoritative, expert-verified information on every aspect of
-                disaster recovery in Australia. Each article references IICRC standards, Australian legislation,
-                and peer-reviewed science — giving you the information you need to make confident decisions
-                about your property.
+              <p
+                style={{
+                  fontSize: '1.125rem',
+                  lineHeight: 1.8,
+                  marginBottom: '2rem',
+                  maxWidth: '75ch',
+                }}
+              >
+                Our knowledge base provides authoritative, expert-verified information on every
+                aspect of disaster recovery in Australia. Each article references IICRC standards,
+                Australian legislation, and peer-reviewed science — giving you the information you
+                need to make confident decisions about your property.
               </p>
               <div
                 style={{
@@ -217,27 +221,73 @@ export default function KnowledgeHubPage() {
               <p style={{ fontSize: '1.05rem', lineHeight: 1.8, marginBottom: '1.5rem' }}>
                 Every article in our knowledge base is built on three pillars of authority:
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-                <div style={{ padding: '1.25rem', borderRadius: '0.5rem', backgroundColor: '#fff', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h4 style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--ag-primary-blue, #0F2942)' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: '1.5rem',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '1.25rem',
+                    borderRadius: '0.5rem',
+                    backgroundColor: '#fff',
+                    border: '1px solid rgba(0,0,0,0.06)',
+                  }}
+                >
+                  <h4
+                    style={{
+                      fontWeight: 700,
+                      marginBottom: '0.5rem',
+                      color: 'var(--ag-primary-blue, #0F2942)',
+                    }}
+                  >
                     IICRC Standards
                   </h4>
                   <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#6B7280' }}>
-                    All technical content references IICRC S500:2025, S520:2025, S540, and other internationally
-                    recognised restoration standards used by insurers and regulators.
+                    All technical content references IICRC S500:2025, S520:2025, S540, and other
+                    internationally recognised restoration standards used by insurers and
+                    regulators.
                   </p>
                 </div>
-                <div style={{ padding: '1.25rem', borderRadius: '0.5rem', backgroundColor: '#fff', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h4 style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--ag-primary-blue, #0F2942)' }}>
+                <div
+                  style={{
+                    padding: '1.25rem',
+                    borderRadius: '0.5rem',
+                    backgroundColor: '#fff',
+                    border: '1px solid rgba(0,0,0,0.06)',
+                  }}
+                >
+                  <h4
+                    style={{
+                      fontWeight: 700,
+                      marginBottom: '0.5rem',
+                      color: 'var(--ag-primary-blue, #0F2942)',
+                    }}
+                  >
                     Australian Law
                   </h4>
                   <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#6B7280' }}>
-                    Legal content references the Insurance Contracts Act 1984, Australian Consumer Law,
-                    WHS legislation, and state-specific regulations.
+                    Legal content references the Insurance Contracts Act 1984, Australian Consumer
+                    Law, WHS legislation, and state-specific regulations.
                   </p>
                 </div>
-                <div style={{ padding: '1.25rem', borderRadius: '0.5rem', backgroundColor: '#fff', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h4 style={{ fontWeight: 700, marginBottom: '0.5rem', color: 'var(--ag-primary-blue, #0F2942)' }}>
+                <div
+                  style={{
+                    padding: '1.25rem',
+                    borderRadius: '0.5rem',
+                    backgroundColor: '#fff',
+                    border: '1px solid rgba(0,0,0,0.06)',
+                  }}
+                >
+                  <h4
+                    style={{
+                      fontWeight: 700,
+                      marginBottom: '0.5rem',
+                      color: 'var(--ag-primary-blue, #0F2942)',
+                    }}
+                  >
                     Peer-Reviewed Science
                   </h4>
                   <p style={{ fontSize: '0.9rem', lineHeight: 1.6, color: '#6B7280' }}>
@@ -251,12 +301,36 @@ export default function KnowledgeHubPage() {
         },
       ]}
       relatedPages={[
-        { title: 'Emergency Services', href: '/services/emergency-response', description: '24/7 emergency disaster response across Australia.' },
-        { title: 'Water Damage Restoration', href: '/services/water-damage-restoration', description: 'Professional water extraction and structural drying.' },
-        { title: 'Fire Damage Restoration', href: '/services/fire-damage-restoration', description: 'Comprehensive fire and smoke damage restoration.' },
-        { title: 'Mould Remediation', href: '/services/mould-remediation', description: 'IICRC S520:2025 certified mould removal and prevention.' },
-        { title: 'Insurance Claims Guide', href: '/guides/insurance', description: 'Navigate your disaster insurance claim.' },
-        { title: 'Start a Claim', href: '/claim', description: 'Begin your disaster recovery claim with NRPG.' },
+        {
+          title: 'Emergency Services',
+          href: '/services/emergency-response',
+          description: '24/7 emergency disaster response across Australia.',
+        },
+        {
+          title: 'Water Damage Restoration',
+          href: '/services/water-damage-restoration',
+          description: 'Professional water extraction and structural drying.',
+        },
+        {
+          title: 'Fire Damage Restoration',
+          href: '/services/fire-damage',
+          description: 'Comprehensive fire and smoke damage restoration.',
+        },
+        {
+          title: 'Mould Remediation',
+          href: '/services/mould-remediation',
+          description: 'IICRC S520:2025 certified mould removal and prevention.',
+        },
+        {
+          title: 'Insurance Claims Guide',
+          href: '/guides/insurance',
+          description: 'Navigate your disaster insurance claim.',
+        },
+        {
+          title: 'Start a Claim',
+          href: '/claim',
+          description: 'Begin your disaster recovery claim with NRPG.',
+        },
       ]}
     />
   );

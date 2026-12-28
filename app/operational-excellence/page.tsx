@@ -75,10 +75,7 @@ export default function OperationalExcellenceIndexPage() {
       }}
       cta={{ text: 'Get Emergency Help', href: '/emergency' }}
       secondaryCta={{ text: 'Start a Claim', href: '/claim' }}
-      breadcrumbs={[
-        { label: 'Home', href: '/' },
-        { label: 'Operational Excellence' },
-      ]}
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Operational Excellence' }]}
       stats={[
         { label: 'Field Devices', value: '3 Platforms' },
         { label: 'Safety Record', value: 'Zero Incidents' },
@@ -90,11 +87,18 @@ export default function OperationalExcellenceIndexPage() {
           heading: 'Every Detail Matters',
           body: (
             <div>
-              <p style={{ fontSize: '1.125rem', lineHeight: 1.8, marginBottom: '2rem', maxWidth: '75ch' }}>
+              <p
+                style={{
+                  fontSize: '1.125rem',
+                  lineHeight: 1.8,
+                  marginBottom: '2rem',
+                  maxWidth: '75ch',
+                }}
+              >
                 From the technology our technicians carry to the safety gear they wear, from the
-                chemicals they deploy to the industry bodies that certify our work — every detail
-                of a Disaster Recovery project is designed for excellence. Explore the five pillars
-                of our operational standard.
+                chemicals they deploy to the industry bodies that certify our work — every detail of
+                a Disaster Recovery project is designed for excellence. Explore the five pillars of
+                our operational standard.
               </p>
               <div
                 style={{
@@ -152,12 +156,36 @@ export default function OperationalExcellenceIndexPage() {
         },
       ]}
       relatedPages={[
-        { title: 'Emergency Services', href: '/services/emergency-response', description: '24/7 emergency disaster response across Australia.' },
-        { title: 'Water Damage Restoration', href: '/services/water-damage-restoration', description: 'Professional water extraction and structural drying.' },
-        { title: 'Fire Damage Restoration', href: '/services/fire-damage-restoration', description: 'Comprehensive fire and smoke damage restoration.' },
-        { title: 'Mould Remediation', href: '/services/mould-remediation', description: 'IICRC S520:2025 certified mould removal and prevention.' },
-        { title: 'Knowledge Base', href: '/knowledge', description: 'Expert-verified restoration science and standards.' },
-        { title: 'Start a Claim', href: '/claim', description: 'Begin your disaster recovery claim with NRP Group.' },
+        {
+          title: 'Emergency Services',
+          href: '/services/emergency-response',
+          description: '24/7 emergency disaster response across Australia.',
+        },
+        {
+          title: 'Water Damage Restoration',
+          href: '/services/water-damage-restoration',
+          description: 'Professional water extraction and structural drying.',
+        },
+        {
+          title: 'Fire Damage Restoration',
+          href: '/services/fire-damage',
+          description: 'Comprehensive fire and smoke damage restoration.',
+        },
+        {
+          title: 'Mould Remediation',
+          href: '/services/mould-remediation',
+          description: 'IICRC S520:2025 certified mould removal and prevention.',
+        },
+        {
+          title: 'Knowledge Base',
+          href: '/knowledge',
+          description: 'Expert-verified restoration science and standards.',
+        },
+        {
+          title: 'Start a Claim',
+          href: '/claim',
+          description: 'Begin your disaster recovery claim with NRP Group.',
+        },
       ]}
     />
   );

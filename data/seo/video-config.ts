@@ -63,7 +63,7 @@ export const videoConfig: VideoConfig[] = [
     description: 'A complete walkthrough of professional fire damage restoration: make-safe, soot removal, smoke odour treatment, structural repair, and insurance documentation.',
     duration: 'PT3M30S',
     uploadDate: '2026-01-01T00:00:00+10:00',
-    pages: ['/services/fire-damage-restoration', '/services/fire-damage'],
+    pages: ['/services/fire-damage'],
     category: 'fire-damage-restoration',
     status: 'planned',
   },

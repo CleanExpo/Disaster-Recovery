@@ -28,7 +28,7 @@ const services: ServiceCardProps[] = [
     description:
       'Complete fire damage restoration including smoke odour removal, soot cleaning, and structural repairs.',
     image: '/images/optimised/damage/3D image of a house fire.png',
-    href: '/services/fire-damage-restoration',
+    href: '/services/fire-damage',
     category: 'fire',
     responseTime: '90 min',
     features: [

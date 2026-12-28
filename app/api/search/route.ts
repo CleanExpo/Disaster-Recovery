@@ -90,7 +90,7 @@ const searchDatabase: SearchResult[] = [
       'content cleaning',
       'IICRC certified',
     ],
-    url: '/services/fire-damage-restoration',
+    url: '/services/fire-damage',
     priority: 'urgent',
     metadata: {
       certifications: ['IICRC', 'FSRT'],

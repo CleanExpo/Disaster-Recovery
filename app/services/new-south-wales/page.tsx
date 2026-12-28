@@ -117,14 +117,15 @@ export default function NewSouthWalesServicesPage() {
         cta={{ text: 'Start Your Claim', href: '/claim' }}
         sections={[
           {
-            heading: "New South Wales Disaster Profile",
+            heading: 'New South Wales Disaster Profile',
             body: (
               <>
                 <p>
-                  New South Wales experiences a diverse range of natural disasters, with the east coast particularly
-                  prone to severe flooding, intense east-coast lows and tropical weather systems. The Northern Rivers
-                  and Hawkesbury-Nepean Valley are among Australia&apos;s most flood-affected regions, while coastal
-                  communities from Sydney to Wollongong regularly contend with storm surge, wind damage and heavy
+                  New South Wales experiences a diverse range of natural disasters, with the east
+                  coast particularly prone to severe flooding, intense east-coast lows and tropical
+                  weather systems. The Northern Rivers and Hawkesbury-Nepean Valley are among
+                  Australia&apos;s most flood-affected regions, while coastal communities from
+                  Sydney to Wollongong regularly contend with storm surge, wind damage and heavy
                   rainfall events.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
@@ -136,8 +137,9 @@ export default function NewSouthWalesServicesPage() {
                   >
                     Disaster Welfare Assistance
                   </a>{' '}
-                  scheme for eligible residents in declared disaster areas. Our certified contractor network is
-                  deployed across all NSW declared natural disaster local government areas.
+                  scheme for eligible residents in declared disaster areas. Our certified contractor
+                  network is deployed across all NSW declared natural disaster local government
+                  areas.
                 </p>
               </>
             ),
@@ -171,7 +173,7 @@ export default function NewSouthWalesServicesPage() {
                   },
                   {
                     title: 'Fire Damage Restoration',
-                    href: '/services/fire-damage-restoration',
+                    href: '/services/fire-damage',
                     desc: 'Complete fire, smoke and soot damage restoration including structural repairs and contents cleaning.',
                   },
                   {
@@ -240,27 +242,31 @@ export default function NewSouthWalesServicesPage() {
                 <p>Our certified contractor network operates across all New South Wales regions:</p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem', lineHeight: 2 }}>
                   <li>
-                    <strong>Sydney Metropolitan</strong> — All LGAs from Penrith and the Blue Mountains to the Eastern
-                    Suburbs and Northern Beaches
+                    <strong>Sydney Metropolitan</strong> — All LGAs from Penrith and the Blue
+                    Mountains to the Eastern Suburbs and Northern Beaches
                   </li>
                   <li>
-                    <strong>Hunter & Central Coast</strong> — Newcastle, Lake Macquarie, Maitland, Cessnock, Gosford,
-                    Wyong
+                    <strong>Hunter & Central Coast</strong> — Newcastle, Lake Macquarie, Maitland,
+                    Cessnock, Gosford, Wyong
                   </li>
                   <li>
-                    <strong>Northern Rivers</strong> — Lismore, Ballina, Byron Bay, Tweed, Richmond Valley, Kyogle
+                    <strong>Northern Rivers</strong> — Lismore, Ballina, Byron Bay, Tweed, Richmond
+                    Valley, Kyogle
                   </li>
                   <li>
-                    <strong>Illawarra & South Coast</strong> — Wollongong, Shellharbour, Kiama, Shoalhaven, Bega Valley
+                    <strong>Illawarra & South Coast</strong> — Wollongong, Shellharbour, Kiama,
+                    Shoalhaven, Bega Valley
                   </li>
                   <li>
-                    <strong>Hawkesbury-Nepean Valley</strong> — Windsor, Richmond, Penrith floodplain
+                    <strong>Hawkesbury-Nepean Valley</strong> — Windsor, Richmond, Penrith
+                    floodplain
                   </li>
                   <li>
                     <strong>New England & North West</strong> — Tamworth, Armidale, Moree, Narrabri
                   </li>
                   <li>
-                    <strong>Riverina & Murray</strong> — Wagga Wagga, Albury, Griffith, Mildura border region
+                    <strong>Riverina & Murray</strong> — Wagga Wagga, Albury, Griffith, Mildura
+                    border region
                   </li>
                 </ul>
               </>
@@ -272,14 +278,15 @@ export default function NewSouthWalesServicesPage() {
             body: (
               <>
                 <p>
-                  Our contractors work with all major Australian insurers handling NSW property claims. We provide
-                  detailed moisture mapping, scope of works and IICRC-standard documentation to support your claim
-                  from lodgement through to settlement.
+                  Our contractors work with all major Australian insurers handling NSW property
+                  claims. We provide detailed moisture mapping, scope of works and IICRC-standard
+                  documentation to support your claim from lodgement through to settlement.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  Disaster Recovery is an independent restoration network — we represent property owners, not insurers.
-                  Our certified professionals restore your property to its pre-loss condition using verified methods
-                  that meet insurer documentation requirements.
+                  Disaster Recovery is an independent restoration network — we represent property
+                  owners, not insurers. Our certified professionals restore your property to its
+                  pre-loss condition using verified methods that meet insurer documentation
+                  requirements.
                 </p>
                 <div style={{ marginTop: '1.5rem' }}>
                   <Link
