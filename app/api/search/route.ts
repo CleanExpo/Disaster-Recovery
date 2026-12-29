@@ -211,7 +211,7 @@ const searchDatabase: SearchResult[] = [
       'structural damage',
       'insurance claims',
     ],
-    url: '/services/storm-damage-repair',
+    url: '/services/storm-damage-restoration',
     priority: 'urgent',
     metadata: {
       certifications: ['IICRC', 'WRT'],
