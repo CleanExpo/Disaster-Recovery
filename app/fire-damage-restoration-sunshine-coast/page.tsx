@@ -7,13 +7,13 @@ import { NAP } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Fire Damage Restoration Sunshine Coast | 24/7 Emergency Response',
   description:
-    'Emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractors for hinterland bushfire damage, kitchen fires in beach strip units, and post-Alfred electrical fire scenarios. 24/7 response.',
+    'Emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractors for hinterland bushfire damage and kitchen fires in beach strip units. 24/7 response.',
   keywords:
     'fire damage restoration sunshine coast, fire damage sunshine coast, smoke damage sunshine coast, bushfire damage sunshine coast, hinterland fire restoration, noosa fire damage, mooloolaba fire damage',
   openGraph: {
     title: 'Fire Damage Restoration Sunshine Coast | 24/7 Emergency Response',
     description:
-      'Emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractors for hinterland bushfire damage, kitchen fires in beach strip units, and post-Alfred electrical fire scenarios. 24/7 response.',
+      'Emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractors for hinterland bushfire damage and kitchen fires in beach strip units. 24/7 response.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Fire+Damage+Restoration&city=Sunshine+Coast&service=fire-damage-restoration`,
@@ -35,7 +35,7 @@ const localBusinessSchema = {
   name: `${NAP.name} Sunshine Coast`,
   url: `${NAP.url}/fire-damage-restoration-sunshine-coast`,
   description:
-    '24/7 emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractor network for hinterland bushfire damage, unit and kitchen fires in coastal high-density areas, and post-Alfred electrical fire restoration.',
+    '24/7 emergency fire damage restoration across the Sunshine Coast. IICRC-certified contractor network for hinterland bushfire damage, unit and kitchen fires in coastal high-density areas, and electrical fires after storms and floods.',
   image: NAP.ogImage,
   priceRange: NAP.priceRange,
   areaServed: {
@@ -70,7 +70,7 @@ const serviceSchema = {
   areaServed: { '@type': 'City', name: 'Sunshine Coast' },
   serviceType: 'Fire Damage Restoration',
   description:
-    'Professional fire and smoke damage restoration on the Sunshine Coast. Services include emergency board-up, soot and smoke removal, odour elimination, contents restoration, hinterland bushfire structural rebuild, and post-Alfred electrical fire remediation.',
+    'Professional fire and smoke damage restoration on the Sunshine Coast. Services include emergency board-up, soot and smoke removal, odour elimination, contents restoration, hinterland bushfire structural rebuild, and remediation after electrical fires.',
 };
 
 const faqSchema = {
@@ -95,10 +95,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Can a fire during post-Alfred recovery works be claimed on my home insurance?',
+      name: 'Is a fire during storm or flood recovery covered by my home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Fires caused by electrical faults during Alfred recovery works — generator fires, compromised wiring, or faulty temporary connections — are generally claimable under standard home insurance as an electrical fire event. The key is documenting the fire's origin separately from any existing Alfred flood damage claim. We photograph and report the fire damage scope independently so your insurer and contractor can assess each event correctly. Note that ARPC does not apply to fires — your standard home policy is the relevant coverage.",
+        text: 'Cover depends on your policy, so ask your insurer. Tell it about the fire separately from any storm or flood damage. An IICRC-certified contractor can record the fire and smoke damage on its own.',
       },
     },
     {
@@ -177,17 +177,16 @@ export default function FireDamageRestorationSunshineCoastPage() {
             ),
           },
           {
-            heading: 'Post-Alfred Electrical Fire Risk',
+            heading: 'Electrical Fire Risk After a Storm or Flood',
             body: (
               <>
                 <p>
-                  Ex-Tropical Cyclone Alfred (March 2026) left significant water and structural damage
-                  across the Sunshine Coast. During recovery works, properties face a secondary fire
-                  hazard: electrical faults arising from flood-compromised wiring, generator
+                  After a major storm or flood, properties can face a second hazard during recovery
+                  works: electrical faults arising from flood-compromised wiring, generator
                   misuse, and temporary connections installed without full inspection.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  Common post-Alfred fire triggers include:
+                  Common triggers include:
                 </p>
                 <ul style={{ marginTop: '0.75rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
@@ -196,9 +195,8 @@ export default function FireDamageRestorationSunshineCoastPage() {
                     run in poorly ventilated areas.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Flood-damaged wiring:</strong> Wiring that was submerged during Alfred
-                    flooding may have degraded insulation. When power is restored to inadequately
-                    inspected circuits, arcing and smouldering within wall cavities can occur before
+                    <strong>Flood-damaged wiring:</strong> Wiring that was submerged may
+                    have degraded insulation. When power is restored to inadequately inspected circuits, arcing and smouldering within wall cavities can occur before
                     visible flames appear.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
@@ -208,9 +206,8 @@ export default function FireDamageRestorationSunshineCoastPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Post-Alfred fire damage is claimable under standard home insurance as a separate
-                  electrical fire event. We document fire and smoke damage independently from any
-                  existing flood claim so that both can proceed concurrently.
+                  Have a licensed electrician check any wiring that got wet before the power goes back
+                  on. Cover depends on your policy, so ask your insurer.
                 </p>
               </>
             ),
@@ -255,9 +252,9 @@ export default function FireDamageRestorationSunshineCoastPage() {
               "For strata units, check both the lot owner's policy and the strata policy with the insurers. Your IICRC-certified contractor bills you directly.",
           },
           {
-            question: 'Can a fire during post-Alfred recovery works be claimed on my home insurance?',
+            question: 'Is a fire during storm or flood recovery covered by my home insurance?',
             answer:
-              "Fires caused by electrical faults during Alfred recovery works — generator fires, compromised wiring, or faulty temporary connections — are generally claimable under standard home insurance as an electrical fire event. The key is documenting the fire's origin separately from any existing Alfred flood damage claim. We photograph and report the fire damage scope independently so your insurer and contractor can assess each event correctly. Note that ARPC does not apply to fires — your standard home policy is the relevant coverage.",
+              'Cover depends on your policy, so ask your insurer. Tell it about the fire separately from any storm or flood damage. An IICRC-certified contractor can record the fire and smoke damage on its own.',
           },
           {
             question: 'How much does fire damage restoration cost on the Sunshine Coast?',

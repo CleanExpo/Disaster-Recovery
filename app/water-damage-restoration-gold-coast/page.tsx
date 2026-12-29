@@ -3,14 +3,16 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 export const metadata: Metadata = {
   title: 'Water Damage Restoration Gold Coast | IICRC Certified',
-  description: 'Professional water damage restoration across the Gold Coast. IICRC S500:2025 certified contractors respond as quickly as possible. Burst pipes, storm flooding, Ex-TC Alfred recovery. Lodge 24/7.',
+  description: 'Professional water damage restoration across the Gold Coast. IICRC S500:2025 certified contractors respond as quickly as possible. Burst pipes and storm flooding. Lodge 24/7.',
   keywords: 'water damage restoration gold coast, water damage gold coast, flood damage gold coast, burst pipe gold coast, water damage repair gold coast, IICRC gold coast, alfred water damage gold coast, structural drying gold coast',
   openGraph: {
     title: 'Water Damage Restoration Gold Coast | Request Help Online 24/7',
-    description: 'Emergency water damage restoration across the Gold Coast. IICRC S500:2025 certified. priority response. Ex-TC Alfred recovery support.',
+    description: 'Emergency water damage restoration across the Gold Coast. IICRC S500:2025 certified. priority response.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Gold Coast')}&service=water-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },
@@ -58,10 +60,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Is my Ex-TC Alfred damage on the Gold Coast still claimable in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 most insurers accept late lodgements where damage can be demonstrated as originating from the Alfred event. Suburbs including Burleigh, Miami, Mermaid Beach, and Southport recorded significant rainfall. Secondary mould from incomplete drying is now appearing and is claimable as consequential loss. NRPG provides full documentation for late and supplementary lodgements.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -92,7 +94,7 @@ export default function WaterDamageRestorationGoldCoastPage() {
       <AgGuidePageTemplate
         category="Water Damage"
         title="Water Damage Restoration Gold Coast"
-        subtitle="Emergency water damage restoration across the Gold Coast. IICRC S500:2025 certified technicians. priority response, 24 hours a day. Ex-TC Alfred recovery support available."
+        subtitle="Emergency water damage restoration across the Gold Coast. IICRC S500:2025 certified technicians. priority response, 24 hours a day."
         gradient="linear-gradient(135deg, #0F2942 0%, #1565C0 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -118,42 +120,14 @@ export default function WaterDamageRestorationGoldCoastPage() {
                   The Gold Coast&apos;s large stock of high-rise and resort-style properties introduces complex
                   water damage scenarios not found in low-density markets: inter-tenancy water migration, body
                   corporate insurance disputes, and multi-trade remediation requirements across stacked
-                  residential floors. Ex-Tropical Cyclone Alfred in March 2026 impacted northern Gold Coast
-                  suburbs with significant rainfall, generating a wave of claims across Southport, Surfers
-                  Paradise, and the Broadwater corridor.
+                  residential floors.
                 </p>
               </>
             ),
           },
           {
-            heading: 'Ex-TC Alfred — Gold Coast Recovery',
-            body: (
-              <>
-                <p>
-                  Burleigh, Miami, Mermaid Beach, Broadbeach, and Southport recorded significant rainfall
-                  during the Alfred event in March 2026. Many properties that appeared dry immediately after
-                  the event are now presenting secondary mould issues — a consequence of incomplete initial
-                  drying or moisture trapped in wall cavities and subfloor.
-                </p>
-                <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Late claims:</strong> NRPG supports lodgement of claims where damage can be
-                    attributed to Alfred, regardless of delay. Full IICRC-compliant scope documentation
-                    is provided.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Supplementary claims:</strong> If your original claim did not capture mould,
-                    subfloor damage, or contents loss, NRPG prepares supplementary scope assessments for
-                    insurer resubmission or AFCA escalation.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Mould appearing post-drying:</strong> A sign of incomplete remediation. NRPG
-                    performs thermal imaging and moisture mapping to identify residual moisture before
-                    re-remediation.
-                  </li>
-                </ul>
-              </>
-            ),
+            heading: 'Ex-TC Alfred — Gold Coast',
+            body: <AlfredSummary area="gold-coast" />,
           },
           {
             heading: 'Water Damage Cost Estimates — Gold Coast 2026',
@@ -212,8 +186,8 @@ export default function WaterDamageRestorationGoldCoastPage() {
             answer: "Within 24–48 hours. The Gold Coast's subtropical humidity means mould can begin establishing within 24 hours in water-affected wall cavities and subfloor. The longer moisture remains trapped, the greater the structural and contents loss. Lodge at disasterrecovery.com.au/claim for priority emergency dispatch.",
           },
           {
-            question: 'Is my Ex-TC Alfred damage on the Gold Coast still claimable in 2026?',
-            answer: "Yes — most insurers accept late lodgements where damage can be demonstrated as originating from the Alfred event. Suburbs including Burleigh, Miami, Mermaid Beach, and Southport recorded significant rainfall. Secondary mould from incomplete drying is now appearing and is claimable as consequential loss. NRPG provides full documentation for late and supplementary lodgements.",
+            question: ALFRED_CLAIM_QUESTION,
+            answer: ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'What is different about water damage restoration in Gold Coast high-rise units?',

@@ -51,7 +51,7 @@ test.describe('Tier 1: Liveness', () => {
 
   test('Event pages render (Alfred + Narelle + QLD Floods)', async ({ request }) => {
     const events = [
-      '/events/cyclone-alfred-fnq-2026',
+      '/events/cyclone-alfred-queensland-2025',
       '/events/cyclone-narelle-western-australia-2026',
       '/events/queensland-floods-2026',
     ];

@@ -3,30 +3,27 @@ import Script from 'next/script';
 import { Shield } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 /**
  * DR-477: Mould Remediation Sunshine Coast
  *
  * Created: 9 April 2026
- * Context: Post-Alfred mould surge — Sunshine Coast LGA was one of the highest
- * claim density areas in the 132,000+ ICA claims across SEQ following
- * Ex-TC Alfred (March 2026). Noosa River, Maroochy River, and Mooloolah River
- * flooding caused widespread water damage. Subtropical climate (avg humidity
- * 65–70%, summer temps 28–32°C) creates ideal mould propagation conditions.
- * Hinterland properties receive 1,500–2,000mm annual rainfall — highest in SEQ.
- * Secondary mould damage now appearing 4–6 weeks post-event.
+ * Context: mould after storm and flood damage on the Sunshine Coast. Ex-TC
+ * Alfred was in March 2025; its facts come from src/lib/events/cyclone-alfred.ts.
  */
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Sunshine Coast | IICRC-Certified Contractors',
   description:
-    'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-Alfred, post-flood, and post-water damage mould. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
+    'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-storm, post-flood, and post-water damage mould. HEPA remediation, 48-hour response. Lodge your claim 24/7.',
   keywords:
     'mould remediation sunshine coast, mould removal sunshine coast, black mould sunshine coast, mould after flooding sunshine coast, alfred mould sunshine coast, mould inspection noosa, mould remediation maroochydore, mould remediation caloundra',
   openGraph: {
     title: 'Mould Remediation Sunshine Coast | IICRC-Certified Contractors',
     description:
-      'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-Alfred, post-flood, and post-water damage mould. HEPA remediation, 48-hour response.',
+      'Professional mould remediation across the Sunshine Coast. IICRC-certified contractors for post-storm, post-flood, and post-water damage mould. HEPA remediation, 48-hour response.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Mould+Remediation&city=Sunshine+Coast&service=mould-remediation`,
@@ -48,7 +45,7 @@ const localBusinessSchema = {
   name: `${NAP.name} Sunshine Coast`,
   url: `${NAP.url}/mould-remediation-sunshine-coast`,
   description:
-    'IICRC-certified mould remediation contractors serving the Sunshine Coast. Post-Alfred mould specialists covering Noosa, Maroochydore, Caloundra, and hinterland. HEPA air scrubbing, structural drying verification, and full insurance documentation.',
+    'IICRC-certified mould remediation contractors serving the Sunshine Coast, including Noosa, Maroochydore, Caloundra and the hinterland. HEPA air scrubbing, structural drying verification, and full insurance documentation.',
   image: NAP.ogImage,
   priceRange: NAP.priceRange,
   areaServed: {
@@ -83,7 +80,7 @@ const serviceSchema = {
   areaServed: { '@type': 'City', name: 'Sunshine Coast' },
   serviceType: 'Mould Remediation',
   description:
-    'Professional mould remediation across the Sunshine Coast. Post-Alfred mould specialists covering Noosa, Maroochydore, Caloundra, and hinterland. HEPA air scrubbing, thermal imaging, antimicrobial treatment, containment barriers, and post-remediation clearance testing to IICRC S520.',
+    'Professional mould remediation across the Sunshine Coast, including Noosa, Maroochydore, Caloundra and the hinterland. HEPA air scrubbing, thermal imaging, antimicrobial treatment, containment barriers, and post-remediation clearance testing to IICRC S520.',
 };
 
 const faqSchema = {
@@ -95,15 +92,15 @@ const faqSchema = {
       name: 'How quickly does mould grow after flooding on the Sunshine Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "In the Sunshine Coast's subtropical climate — average humidity 65–70% and summer temperatures of 28–32°C — mould can establish within 24–48 hours on damp materials. The IICRC S520 standard identifies a 48-hour window before mould colonisation becomes likely. Properties affected by Ex-TC Alfred that did not receive complete structural drying are at high risk now, 4–6 weeks post-event.",
+        text: "In the Sunshine Coast's subtropical climate — average humidity 65–70% and summer temperatures of 28–32°C — mould can establish within 24–48 hours on damp materials. The IICRC S520 standard identifies a 48-hour window before mould colonisation becomes likely.",
       },
     },
     {
       '@type': 'Question',
-      name: 'Is mould from Ex-TC Alfred still covered by my insurance?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Mould directly caused by a covered storm or flood event is generally covered under home insurance. The key is demonstrating causation — late reporting and incomplete drying documentation can lead to insurer disputes. Lodge using IICRC S520-compliant scope that clearly links the mould growth to the Alfred event. NRPG documents to this standard for insurer submission.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -146,7 +143,7 @@ export default function MouldRemediationSunshineCoastPage() {
       <AgGuidePageTemplate
         category="Mould Remediation"
         title="Mould Remediation Sunshine Coast"
-        subtitle="IICRC-certified mould remediation across the Sunshine Coast. Post-Alfred mould specialists covering Noosa, Maroochydore, Caloundra, and hinterland. HEPA air scrubbing, structural drying verification, and full insurance documentation. 48-hour response."
+        subtitle="IICRC-certified mould remediation across the Sunshine Coast, including Noosa, Maroochydore, Caloundra and the hinterland. HEPA air scrubbing, structural drying verification, and full insurance documentation. 48-hour response."
         gradient="linear-gradient(135deg, #1B2A1B 0%, #2E7D32 100%)"
         icon={<Shield className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -158,50 +155,22 @@ export default function MouldRemediationSunshineCoastPage() {
         ]}
         sections={[
           {
-            heading: 'Mould After Ex-TC Alfred — Sunshine Coast Recovery',
-            body: (
-              <>
-                <p>
-                  Ex-TC Alfred made landfall in March 2026 and caused widespread flooding and water damage
-                  across the Sunshine Coast. Noosa River, Maroochy River, and Mooloolah River all
-                  experienced significant flooding. The Sunshine Coast LGA recorded one of the highest claim
-                  density areas among the 132,000+ ICA claims lodged across SEQ following the event.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  The secondary mould surge is now underway. Properties that received incomplete structural
-                  drying — whether from rushed restoration, inadequate equipment deployment, or non-certified
-                  contractors — now carry residual moisture in wall cavities, subfloor spaces, and insulation
-                  that was never properly addressed. In the Sunshine Coast&apos;s subtropical climate,
-                  average humidity of 65–70% and summer temperatures of 28–32°C create ideal mould
-                  propagation conditions. Mould can establish within 24–48 hours in damp materials. If
-                  Alfred affected your property and it has not received certified moisture verification, mould
-                  growth should be treated as likely, not possible.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Properties that appeared dry in the weeks after Alfred may now be showing musty odour,
-                  discolouration at wall-floor junctions, soft or bubbling plasterboard, or visible mould
-                  behind furniture and in corners. These are indicators of active mould colonisation — not
-                  surface staining that cleaning will resolve.
-                </p>
-              </>
-            ),
+            heading: 'Mould After Ex-TC Alfred — Sunshine Coast',
+            body: <AlfredSummary area="sunshine-coast" />,
           },
           {
             heading: 'Hinterland and Canal Estate Mould Risk',
             body: (
               <>
                 <p>
-                  Two distinct Sunshine Coast property types carry elevated persistent mould risk beyond the
-                  immediate Alfred impact.
+                  Two distinct Sunshine Coast property types carry elevated persistent mould risk after a storm or flood.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>Hinterland properties</strong> — Maleny, Montville, Mapleton, Eumundi, Cooroy,
                   Pomona, and Kin Kin — receive 1,500–2,000mm of annual rainfall, the highest in SEQ.
                   Persistent high moisture, shade, and older timber construction creates ongoing mould risk
                   independent of storm events. The Noosa River catchment extends deep into the hinterland;
-                  Cooroy, Pomona, and Kin Kin all sit within the catchment and experienced significant
-                  runoff during Alfred. Properties in these areas may have pre-existing mould conditions
-                  that Alfred has significantly accelerated.
+                  Cooroy, Pomona, and Kin Kin all sit within the catchment.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>Canal estate properties</strong> — Kawana Waters, Bokarina, Wurtulla, and Birtinya
@@ -234,17 +203,12 @@ export default function MouldRemediationSunshineCoastPage() {
                     <strong>Hinterland properties with persistent moisture:</strong> Structural drying
                     verification required prior to remediation — costs vary
                   </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Post-Alfred supplementary mould claim:</strong> Varies — NRPG documents to IICRC
-                    S520 standard for insurer submission
-                  </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
                   These estimates reflect current contractor rates on the Sunshine Coast. Final scope and
                   cost depend on extent of mould colonisation, number of affected rooms, whether wall cavities
                   or subfloor require opening, and the category of contamination. NRPG provides a full scope
-                  and estimate prior to commencement. Where Alfred is the cause, NRPG prepares insurer-ready
-                  documentation to IICRC S520 standard.
+                  and estimate prior to commencement.
                 </p>
               </>
             ),
@@ -284,12 +248,12 @@ export default function MouldRemediationSunshineCoastPage() {
           {
             question: 'How quickly does mould grow after flooding on the Sunshine Coast?',
             answer:
-              "In the Sunshine Coast's subtropical climate — average humidity 65–70% and summer temperatures of 28–32°C — mould can establish within 24–48 hours on damp materials. The IICRC S520 standard identifies a 48-hour window before mould colonisation becomes likely. Properties affected by Ex-TC Alfred that did not receive complete structural drying are at high risk now, 4–6 weeks post-event.",
+              "In the Sunshine Coast's subtropical climate — average humidity 65–70% and summer temperatures of 28–32°C — mould can establish within 24–48 hours on damp materials. The IICRC S520 standard identifies a 48-hour window before mould colonisation becomes likely.",
           },
           {
-            question: 'Is mould from Ex-TC Alfred still covered by my insurance?',
+            question: ALFRED_CLAIM_QUESTION,
             answer:
-              'Mould directly caused by a covered storm or flood event is generally covered under home insurance. The key is demonstrating causation — late reporting and incomplete drying documentation can lead to insurer disputes. Lodge using IICRC S520-compliant scope that clearly links the mould growth to the Alfred event. NRPG documents to this standard for insurer submission.',
+              ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'What does IICRC S520 mould remediation mean for my property?',
@@ -316,12 +280,12 @@ export default function MouldRemediationSunshineCoastPage() {
           {
             title: 'Mould Remediation Brisbane',
             href: '/mould-remediation-brisbane',
-            description: 'Post-Alfred mould remediation specialists across all Brisbane suburbs.',
+            description: 'Mould remediation across all Brisbane suburbs.',
           },
           {
-            title: 'Ex-TC Alfred Recovery Hub',
+            title: 'Ex-TC Alfred, March 2025',
             href: '/events/cyclone-alfred-queensland-2025',
-            description: 'If your Alfred claim is stuck or underpaid, NRPG can escalate.',
+            description: 'Dates, recorded damage, closed payments and what to do about damage found later.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}

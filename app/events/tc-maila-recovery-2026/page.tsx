@@ -314,11 +314,6 @@ export default function TCMailaRecovery2026Page() {
             href: '/guides/insurance/arpc-cyclone-reinsurance-pool',
             description: 'How the ARPC Cyclone Pool affects your TC Maila claim.',
           },
-          {
-            title: 'Ex-TC Alfred Recovery',
-            href: '/events/ex-cyclone-alfred-recovery',
-            description: 'If you have both Alfred and TC Maila damage, document each event separately.',
-          },
         ]}
         cta={{ text: 'Lodge Your TC Maila Claim Now', href: '/claim' }}
       />

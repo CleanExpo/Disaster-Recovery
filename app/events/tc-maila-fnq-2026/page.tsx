@@ -9,7 +9,6 @@ import { App3CollectionNotice } from '@/components/privacy/App3CollectionNotice'
  * DR-474: TC Maila FNQ Emergency Page — updated 9 April 2026
  *
  * Event: Tropical Cyclone Maila — FNQ impact recovery page (evergreen pivot — DR-534)
- * Alfred final PERILS estimate: AU$1.877 billion.
  *
  * DR-534 evergreen pivot: removed frozen category/speed/landfall copy.
  * All BOM data cited via live source links (IDQ65002/IDQ20018/IDQ20023/IDQ20008).
@@ -338,30 +337,6 @@ export default function TCMailaFNQ2026Page() {
               </>
             ),
           },
-          {
-            heading: 'Alfred Comparison — PERILS AU$1.877 Billion',
-            body: (
-              <>
-                <p>
-                  For context on the scale of FNQ cyclone events: Ex-Tropical Cyclone Alfred (March
-                  2026) was confirmed at a final insured loss of AU$1.877 billion (Source: PERILS AG
-                  final estimate, March 2026) — the largest insured cyclone loss on a current-value
-                  basis since Cyclone Debbie in 2017. The Alfred loss involved over 132,000 claims
-                  across Queensland and northern New South Wales, with personal lines accounting for
-                  70% of the total, commercial property 26%, and motor 4% (Source: Insurance Council
-                  of Australia, April 2026).
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  FNQ properties in the TC Maila corridor that also sustained damage during Ex-TC
-                  Alfred must document each event separately. NRPG manages dual-event properties
-                  with clearly delineated documentation packs for each claim — ensuring both events
-                  are lodged independently and accurately assessed by your insurer. Lodge at{' '}
-                  <a href="/claim">disasterrecovery.com.au/claim</a> and note if your property has
-                  prior Alfred damage.
-                </p>
-              </>
-            ),
-          },
         ]}
         faqs={[
           {
@@ -380,23 +355,12 @@ export default function TCMailaFNQ2026Page() {
               "The Australian Reinsurance Pool Corporation (ARPC) Cyclone Pool is a government reinsurance backstop for FNQ cyclone losses. Your insurer manages your claim on the pool's behalf — this does not change your rights as a policyholder. If your claim is underpaid or disputed, escalation to AFCA (Australian Financial Complaints Authority) remains available at no cost to you.",
           },
           {
-            question: 'Can I claim for both Alfred and TC Maila damage?',
-            answer:
-              'Yes. If your property sustained damage during Ex-TC Alfred (March 2026) and now sustains additional TC Maila damage, you must document and lodge each event separately. NRPG manages both claims with clearly delineated documentation packs. Lodge at disasterrecovery.com.au/claim and note prior Alfred damage in your submission.',
-          },
-          {
             question: 'How quickly will NRPG respond after TC Maila?',
             answer:
               'NRPG contractors are coordinating availability across FNQ and will deploy as soon as post-clearance conditions safely permit. Response times are subject to location, demand, and access conditions following the all-clear — contractors are queued and dispatched as areas become accessible. Lodge your claim now at disasterrecovery.com.au/claim to be prioritised in the dispatch queue.',
           },
         ]}
         relatedGuides={[
-          {
-            title: 'April 13 Convergence — TC Maila & Alfred Final Loss',
-            href: '/events/april-13-convergence-2026',
-            description:
-              'TC Maila landfall and PERILS Alfred final release — two events, one window.',
-          },
           {
             title: 'Cyclone Damage Restoration Cairns',
             href: '/cyclone-damage-restoration-cairns',
@@ -411,11 +375,6 @@ export default function TCMailaFNQ2026Page() {
             title: 'Storm Damage Restoration Port Douglas',
             href: '/storm-damage-restoration-port-douglas',
             description: 'Port Douglas and Daintree Coast cyclone restoration.',
-          },
-          {
-            title: 'Ex-TC Alfred Recovery',
-            href: '/events/ex-cyclone-alfred-recovery',
-            description: 'Alfred recovery support — AU$1.877 billion event.',
           },
         ]}
         cta={{ text: 'Lodge Your TC Maila Claim Now', href: '/claim' }}

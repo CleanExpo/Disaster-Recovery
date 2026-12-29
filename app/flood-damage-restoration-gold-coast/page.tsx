@@ -3,6 +3,8 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 /**
  * DR-479: Flood Damage Restoration Gold Coast
@@ -10,23 +12,20 @@ import { NAP } from '@/lib/constants';
  * Created: 9 April 2026
  * Context: Separate from water-damage-restoration-gold-coast. Gold Coast has a unique
  * 260km canal network that passes through or adjacent to thousands of residential
- * properties — canal-rise flooding is a distinct and highly localised risk. Ex-TC Alfred
- * (March 2026) brought 200–300mm in 24h, inundating canal estates and Nerang/Coomera
- * corridors. PERILS confirmed AU$1.877B final insured losses across SEQ. Many Gold Coast
- * properties face Category 3 contamination risk from canal overflow mixing with stormwater
- * and sewage. Targeting active Alfred remediation and incomplete claims.
+ * properties — canal-rise flooding is a distinct and highly localised risk. Ex-TC
+ * Alfred was in March 2025; its facts come from src/lib/events/cyclone-alfred.ts.
  */
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Gold Coast | IICRC Category 3 Canal & River Specialists',
   description:
-    'Professional flood damage restoration across the Gold Coast. IICRC-certified Category 3 specialists for canal flooding, Nerang River inundation, and Ex-TC Alfred recovery. Lodge your claim 24/7.',
+    'Professional flood damage restoration across the Gold Coast. IICRC-certified Category 3 specialists for canal flooding and Nerang River inundation. Lodge your claim 24/7.',
   keywords:
     'flood damage restoration gold coast, gold coast canal flooding, nerang river flood damage, category 3 water damage gold coast, alfred flood gold coast, canal estate flooding gold coast, flood cleanup gold coast',
   openGraph: {
     title: 'Flood Damage Restoration Gold Coast | IICRC Category 3 Canal & River Specialists',
     description:
-      'Professional flood damage restoration across the Gold Coast. IICRC-certified Category 3 specialists for canal flooding, Nerang River inundation, and Ex-TC Alfred recovery. Lodge your claim 24/7.',
+      'Professional flood damage restoration across the Gold Coast. IICRC-certified Category 3 specialists for canal flooding and Nerang River inundation. Lodge your claim 24/7.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Flood+Damage+Restoration&city=Gold+Coast&service=flood-damage-restoration`,
@@ -100,10 +99,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Is Ex-TC Alfred flood damage still claimable in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — Ex-TC Alfred struck in March 2026 and many Gold Coast properties have open or disputed claims as of April 2026. Insurers are managing high claim volumes across SEQ. If your Alfred claim has stalled, been partially paid, or if remediation work started but was not completed to a proper standard, you can lodge a supplementary claim or request a reassessment. NRPG provides independent scope assessments and documentation to support claim progression.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -146,7 +145,7 @@ export default function FloodDamageRestorationGoldCoastPage() {
       <AgGuidePageTemplate
         category="Flood Damage"
         title="Flood Damage Restoration Gold Coast"
-        subtitle="IICRC-certified Category 3 flood damage restoration across the Gold Coast. Canal estate flooding, Nerang River inundation, and Ex-TC Alfred recovery specialists. priority response. Lodge your claim 24/7."
+        subtitle="IICRC-certified Category 3 flood damage restoration across the Gold Coast. Canal estate flooding and Nerang River inundation. priority response. Lodge your claim 24/7."
         gradient="linear-gradient(135deg, #0F2942 0%, #01579B 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -175,51 +174,12 @@ export default function FloodDamageRestorationGoldCoastPage() {
                   classified as Category 3 (grossly contaminated) water, requiring full decontamination protocols,
                   not just drying.
                 </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Ex-TC Alfred in March 2026 brought 200–300mm of rainfall to the Gold Coast in 24 hours. Canals
-                  rose rapidly across Hope Island, Sanctuary Cove, Broadbeach Waters, Clear Island Waters, Mermaid
-                  Waters, and Isle of Capri. The Nerang River and Coomera River corridors experienced significant
-                  flooding simultaneously. PERILS confirmed a final SEQ insured loss of AU$1.877 billion from
-                  Alfred, with 132,000+ ICA claims lodged across the region.
-                </p>
               </>
             ),
           },
           {
-            heading: 'Ex-TC Alfred Flood Damage — Gold Coast Recovery Support',
-            body: (
-              <>
-                <p>
-                  Many Gold Coast properties affected by Ex-TC Alfred in March 2026 are still mid-remediation or
-                  have unresolved insurance matters as of April 2026. Common post-Alfred issues include:
-                </p>
-                <ul style={{ marginTop: '0.75rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Incomplete drying — equipment removed before moisture readings reached drying targets
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Inadequate Category 3 decontamination — canal or overland flow inundation dried without
-                    proper decontamination or porous material removal
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Stalled claims — insurer-appointed scopes that do not reflect the full extent of loss
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Emerging mould — secondary mould growth following inadequate first-response remediation
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    Disputed peril classification — canal flooding lodged as storm damage rather than flood
-                    inundation
-                  </li>
-                </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  NRPG&apos;s IICRC-certified contractors can step in at any stage. We perform independent scope
-                  assessments, produce insurer-ready documentation, and carry out remediation to IICRC S500:2025
-                  Category 3 standard. If your Alfred claim is stalled or the original work was inadequate, contact
-                  us for an assessment.
-                </p>
-              </>
-            ),
+            heading: 'Ex-TC Alfred Flood Damage — Gold Coast',
+            body: <AlfredSummary area="gold-coast" />,
           },
           {
             heading: 'Flood Damage Restoration Cost Estimates — Gold Coast 2026',
@@ -292,9 +252,9 @@ export default function FloodDamageRestorationGoldCoastPage() {
               "Canal flooding occurs when the Gold Coast's 260km engineered canal network rises and overtops into adjoining properties — typically during intense rainfall events. Canal water mixes with stormwater, lawn chemicals, and in many areas sewage, making it Category 3 contaminated water. River flooding from the Nerang River, Coomera River, or creek corridors involves larger volumes and longer inundation duration, but the contamination classification is the same. Canal flooding affects a much larger number of residential properties because of how closely canal estates are built to the water's edge.",
           },
           {
-            question: 'Is Ex-TC Alfred flood damage still claimable in 2026?',
+            question: ALFRED_CLAIM_QUESTION,
             answer:
-              'Yes — Ex-TC Alfred struck in March 2026 and many Gold Coast properties have open or disputed claims as of April 2026. Insurers are managing high claim volumes across SEQ. If your Alfred claim has stalled, been partially paid, or if remediation work started but was not completed to a proper standard, you can lodge a supplementary claim or request a reassessment. NRPG provides independent scope assessments and documentation to support claim progression.',
+              ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'How do I know if my Gold Coast property has Category 3 contamination?',

@@ -94,9 +94,9 @@ const QLD_CITIES = [
 
 const QLD_EVENTS = [
   {
-    label: 'TC Alfred — FNQ 2026',
-    href: '/events/cyclone-alfred-fnq-2026',
-    desc: 'Active recovery support for cyclone-affected Far North Queensland properties.',
+    label: 'Ex-TC Alfred — March 2025',
+    href: '/events/cyclone-alfred-queensland-2025',
+    desc: 'South East Queensland: dates, recorded damage and what to do about damage found later.',
   },
   {
     label: 'TC Maila — FNQ 2026',
@@ -221,12 +221,12 @@ const sections = [
     ),
   },
   {
-    heading: 'Active Disaster Events in Queensland',
+    heading: 'Disaster Events in Queensland',
     body: (
       <div>
         <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-          The following declared events have active recovery operations. If your property was
-          affected, lodge a claim through the event page for priority dispatch.
+          These pages cover recent and past events. If your property was affected, open the event
+          page for more information.
         </p>
         <div
           style={{

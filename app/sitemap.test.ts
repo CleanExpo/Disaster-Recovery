@@ -6,7 +6,9 @@ describe('app sitemap', () => {
 
   it('excludes redirected legacy event URLs', () => {
     expect(urls).not.toContain('https://disasterrecovery.com.au/cyclone-alfred-queensland-2026');
-    expect(urls).toContain('https://disasterrecovery.com.au/events/cyclone-alfred-fnq-2026');
+    expect(urls).not.toContain('https://disasterrecovery.com.au/events/cyclone-alfred-fnq-2026');
+    expect(urls).not.toContain('https://disasterrecovery.com.au/events/ex-cyclone-alfred-recovery');
+    expect(urls).toContain('https://disasterrecovery.com.au/events/cyclone-alfred-queensland-2025');
   });
 
   it('publishes the canonical business hub route instead of its redirect alias', () => {

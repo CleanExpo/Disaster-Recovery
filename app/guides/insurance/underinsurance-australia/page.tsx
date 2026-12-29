@@ -139,10 +139,8 @@ export default function UnderinsuranceAustraliaPage() {
                   dollars without the owner ever having changed their policy.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  The 2025 cyclone season — including TC Alfred and TC Maila — exposed the scale of
-                  this problem in Queensland and Northern Australia. Many homeowners in affected
-                  areas discovered, at the worst possible time, that their sum insured was
-                  insufficient to rebuild.
+                  A major disaster is the worst time to find out that a sum insured is too low to
+                  rebuild. Check yours before the next storm season.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>

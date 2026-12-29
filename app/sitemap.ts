@@ -67,9 +67,6 @@ const EXCLUDED_PREFIXES = [
   '/events/cyclone-maila-cape-york-fnq-2026',
   '/events/cyclone-maila-queensland-2026',
   '/events/tc-maila-recovery-2026',
-  '/events/ex-cyclone-alfred-recovery',
-  '/events/cyclone-alfred-queensland-2025',
-  '/events/april-13-convergence-2026',
 ];
 
 const EXCLUDED_EXACT_ROUTES = new Set([
@@ -83,7 +80,6 @@ const EXCLUDED_EXACT_ROUTES = new Set([
   '/offline',
   '/restoreassist/delete-account',
   '/reviews/submit',
-  '/cyclone-alfred-queensland-2026',
   '/contractor/onboarding/payment-success',
   '/request-submitted',
   '/search',
@@ -170,7 +166,6 @@ const PRIORITY_MAP: Record<string, number> = {
   '/events/cyclone-maila-queensland-2026': 0.9,
   '/events/tc-maila-fnq-2026': 1,
   '/events/tc-maila-recovery-2026': 1,
-  '/events/april-13-convergence-2026': 1,
   '/events/cyclone-narelle-western-australia-2026': 0.9,
   '/cyclone-damage-restoration-cairns': 1,
   '/cyclone-damage-restoration-townsville': 0.95,
@@ -348,7 +343,6 @@ const FREQUENCY_MAP: Record<string, MetadataRoute.Sitemap[0]['changeFrequency']>
   '/services/emergency': 'daily',
   '/events/tc-maila-fnq-2026': 'daily',
   '/events/tc-maila-recovery-2026': 'daily',
-  '/events/april-13-convergence-2026': 'daily',
   '/cyclone-damage-restoration-cairns': 'daily',
   '/cyclone-damage-restoration-townsville': 'weekly',
   '/cyclone-damage-restoration-innisfail': 'weekly',

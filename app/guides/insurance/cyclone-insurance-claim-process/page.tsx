@@ -96,15 +96,6 @@ export default function CycloneInsuranceClaimProcessPage() {
                     as normal.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>TC Maila and Ex-TC Alfred — FNQ claims surge (2026):</strong>{' '}
-                    TC Maila (April 2026) and Ex-TC Alfred (March 2026) have created a significant
-                    claims surge across Far North Queensland. Loss assessors are stretched — response
-                    times of 2–4 weeks are common. Lodge your claim now to secure your queue
-                    position. Insurers are obligated to prioritise displaced homeowners and
-                    properties with safety risks — request urgent prioritisation at lodgement if
-                    applicable.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Which properties are covered:</strong> The ARPC pool applies to home
                     and strata insurance policies for properties in designated cyclone-prone regions.
                     Check your insurer&apos;s confirmation of cover letter or PDS to verify your

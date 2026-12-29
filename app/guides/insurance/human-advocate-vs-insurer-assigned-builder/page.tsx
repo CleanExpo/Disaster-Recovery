@@ -285,12 +285,6 @@ export default function HumanAdvocateVsInsurerBuilderPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  In the IAG case published by AFCA, the insurer was required to pay an additional
-                  $89,000 after the original scope was found to have significantly undervalued the
-                  structural damage. An independent assessment produced by the policyholder was
-                  central to the AFCA ruling.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
                   You do not need to accept your insurer&apos;s scope as final. An independent
                   IICRC-certified assessment gives you documented grounds to request a review — or,
                   if the insurer fails to resolve it, to escalate to AFCA at no cost.
@@ -456,10 +450,6 @@ export default function HumanAdvocateVsInsurerBuilderPage() {
           {
             title: 'IICRC S700:2025 Fire & Smoke Restoration Standard',
             href: '/guides/fire-smoke/iicrc-s700-fire-smoke-restoration-standard',
-          },
-          {
-            title: 'Ex-Cyclone Alfred: Disputed Claims & Recovery Guide',
-            href: '/events/ex-cyclone-alfred-recovery',
           },
           {
             title: 'Why Hire an IICRC-Certified Professional',

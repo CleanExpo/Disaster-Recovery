@@ -1,7 +1,7 @@
 /**
  * DR-399 / DR-552 (Lane B): Queensland Floods 2026 Landing Page
  *
- * Flood events: Ex-TC Alfred, Tropical Low 29U (March 2026), and related rainfall events.
+ * Flood events: Tropical Low 29U (March 2026), and related rainfall events.
  * Primary impact areas: Bundaberg, Burnett River catchment, North Burnett.
  *
  * CRITICAL: General ESHA closed 7 April 2026 — DO NOT render general ESHA.

@@ -10,8 +10,7 @@ export type ProgramKey =
   | 'qld-floods-2026-extended-esha'
   | 'qld-floods-2026-personal-hardship'
   | 'qld-floods-2026-structural-assistance'
-  | 'narelle-wa-emergency-hardship'
-  | 'alfred-fnq-qld-assistance';
+  | 'narelle-wa-emergency-hardship';
 
 export type DeadlineState = 'active' | 'closing-soon' | 'closed' | 'extended';
 
@@ -71,17 +70,6 @@ export const PROGRAM_DEADLINES: Record<ProgramKey, ProgramDeadline> = {
     sourceUrl: 'https://www.communities.wa.gov.au/disaster-relief',
     lastVerifiedAt: '2026-04-25',
     closedCopy: 'WA Emergency Hardship Assistance has closed. Contact us for alternative pathways.',
-  },
-  'alfred-fnq-qld-assistance': {
-    key: 'alfred-fnq-qld-assistance',
-    name: 'QLD Government Assistance — Ex-TC Alfred FNQ',
-    openDate: '2026-03-01',
-    closeDate: '2026-04-27',
-    lgaList: ['Cairns', 'Tablelands', 'Mareeba', 'Cook', 'Douglas'],
-    sourceUrl: 'https://www.qld.gov.au/community/disasters-emergencies/financial-assistance',
-    lastVerifiedAt: '2026-04-25',
-    closedCopy:
-      'QLD government assistance programs for Alfred-affected LGAs have closed. Insurance claims have no deadline — contact us for claim support.',
   },
 };
 

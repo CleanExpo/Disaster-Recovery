@@ -3,26 +3,28 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 /**
  * Water Damage Restoration Ipswich
  *
  * Created: 10 April 2026
  * Context: Ipswich is one of Australia's most flood-prone cities. Bremer River and Brisbane
- * River confluence, 2011 and 2022 major floods, ongoing Ex-TC Alfred recovery.
+ * River confluence, 2011 and 2022 major floods, Ex-TC Alfred (March 2025).
  * ACL s18 compliant.
  */
 
 export const metadata: Metadata = {
   title: 'Water Damage Restoration Ipswich | IICRC Certified',
   description:
-    'Professional water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Ex-TC Alfred and Bremer River flood recovery. Lodge 24/7.',
+    'Professional water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Bremer River flood recovery. Lodge 24/7.',
   keywords:
     'water damage restoration ipswich, water damage ipswich, flood damage ipswich, bremer river flood, burst pipe ipswich, IICRC ipswich, alfred water damage ipswich, springfield water damage',
   openGraph: {
     title: 'Water Damage Restoration Ipswich | Request Help Online 24/7',
     description:
-      'Emergency water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Alfred and Bremer River flood recovery.',
+      'Emergency water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified. priority response. Bremer River flood recovery.',
     images: [
       {
         url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Ipswich')}&service=water-damage-restoration`,
@@ -92,10 +94,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Is my Ex-TC Alfred flood damage still claimable in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes \u2014 if your property was affected by Bremer River or overland flooding during the March 2026 Alfred event, your claim can still be lodged or supplemented. Most insurers do not impose strict time limits when damage can be demonstrated to have occurred during a declared catastrophe. Secondary mould and incomplete drying are common post-Alfred issues in Ipswich and are separately claimable. NRPG provides full documentation for late and supplementary lodgements.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -138,7 +140,7 @@ export default function WaterDamageRestorationIpswichPage() {
       <AgGuidePageTemplate
         category="Water Damage"
         title="Water Damage Restoration Ipswich"
-        subtitle="Emergency water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified technicians. priority response, 24 hours a day. Ex-TC Alfred and Bremer River flood recovery support."
+        subtitle="Emergency water damage restoration across Ipswich and the Brisbane Valley. IICRC S500:2025 certified technicians. priority response, 24 hours a day. Bremer River flood recovery support."
         gradient="linear-gradient(135deg, #0F2942 0%, #1565C0 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -180,36 +182,8 @@ export default function WaterDamageRestorationIpswichPage() {
             ),
           },
           {
-            heading: 'Ex-TC Alfred \u2014 Ipswich Recovery',
-            body: (
-              <>
-                <p>
-                  Ex-Tropical Cyclone Alfred in March 2026 produced significant Bremer River rises
-                  across Ipswich, with multiple suburbs experiencing inundation for the third time
-                  since 2011. Many Ipswich properties are still in active recovery from Alfred, with
-                  secondary issues presenting weeks after the initial event:
-                </p>
-                <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Secondary mould growth:</strong> Properties that were not fully dried
-                    within 48 hours of flooding are now presenting mould in wall cavities, subfloor,
-                    and ceiling spaces. NRPG performs IICRC-compliant mould remediation with full
-                    insurer documentation.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Incomplete drying and residual moisture:</strong> Some properties were
-                    partially dried by non-certified operators. NRPG performs post-drying moisture
-                    mapping to identify and re-remediate areas that were missed.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Supplementary and late claims:</strong> If your Alfred claim is stalled,
-                    underpaid, or you have identified additional damage since lodgement, NRPG
-                    supports supplementary claims and escalation to AFCA where insurer response is
-                    inadequate.
-                  </li>
-                </ul>
-              </>
-            ),
+            heading: 'Ex-TC Alfred \u2014 Ipswich',
+            body: <AlfredSummary area="ipswich" />,
           },
           {
             heading: 'Water Damage Cost Estimates \u2014 Ipswich 2026',
@@ -272,9 +246,8 @@ export default function WaterDamageRestorationIpswichPage() {
               'Within 24\u201348 hours. Ipswich\u2019s subtropical climate and proximity to the Bremer River means that water-affected properties can develop mould rapidly. Properties that have experienced repeated flooding are particularly vulnerable as residual moisture in wall framing and subfloor accelerates colonisation. Lodge at disasterrecovery.com.au/claim for priority emergency dispatch.',
           },
           {
-            question: 'Is my Ex-TC Alfred flood damage still claimable in 2026?',
-            answer:
-              'Yes \u2014 if your property was affected by Bremer River or overland flooding during the March 2026 Alfred event, your claim can still be lodged or supplemented. Most insurers do not impose strict time limits when damage can be demonstrated to have occurred during a declared catastrophe. Secondary mould and incomplete drying are common post-Alfred issues in Ipswich and are separately claimable. NRPG provides full documentation for late and supplementary lodgements.',
+            question: ALFRED_CLAIM_QUESTION,
+            answer: ALFRED_CLAIM_ANSWER,
           },
           {
             question:

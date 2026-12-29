@@ -272,9 +272,10 @@ export default function WaterDamageRestorationBrisbanePage() {
             description: 'River, creek and overland flooding: safety, clean-up and drying.',
           },
           {
-            title: 'Ex-TC Alfred Recovery Guide',
-            href: '/events/ex-cyclone-alfred-recovery',
-            description: 'For property owners still dealing with Ex-TC Alfred damage.',
+            title: 'Ex-TC Alfred, March 2025',
+            href: '/events/cyclone-alfred-queensland-2025',
+            description:
+              'Dates, recorded damage, closed payments and what to do about damage found later.',
           },
           {
             title: 'Water Damage Restoration Melbourne',
