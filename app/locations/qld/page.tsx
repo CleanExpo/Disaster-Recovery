@@ -400,7 +400,7 @@ export default function QueenslandPage() {
           },
           {
             title: 'Storm Damage Repair',
-            href: '/services/storm-damage-repair',
+            href: '/services/storm-damage-restoration',
             description: 'Emergency tarping, debris removal, and full reinstatement.',
           },
           {
