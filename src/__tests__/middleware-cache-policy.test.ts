@@ -17,6 +17,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { NextRequest } from 'next/server';
+import { middleware } from '../middleware';
 
 const MIDDLEWARE_PATH = resolve(__dirname, '..', 'middleware.ts');
 const MIDDLEWARE = readFileSync(MIDDLEWARE_PATH, 'utf8');
@@ -54,6 +56,31 @@ describe('middleware.ts — cache-control regression guards', () => {
       // someone "cleans up" the comment, this test fails LOUD.
       expect(MIDDLEWARE).toMatch(/\/api\/auth/);
       expect(MIDDLEWARE).toMatch(/CLIENT_FETCH_ERROR|25-hour|25 hour/);
+    });
+  });
+
+  describe('pages must be re-checked by the browser on every visit', () => {
+    /**
+     * Pages used to be sent with `max-age=3600, stale-while-revalidate=86400`,
+     * so a browser could reuse a page saved before a release for up to 25 hours.
+     * Its script files no longer existed, and /claim showed "Application error"
+     * to a returning visitor (2026-12-29).
+     */
+    it.each([
+      '/',
+      '/claim',
+      '/contact',
+      '/get-help',
+      '/locations/qld',
+      '/services/fire-damage',
+      '/flood-damage-restoration-brisbane',
+    ])('%s may not be reused without checking', async (path) => {
+      const response = await middleware(new NextRequest(`https://disasterrecovery.com.au${path}`));
+      const value = response.headers.get('Cache-Control') ?? '';
+
+      expect(value).toMatch(/(^|[\s,])max-age=0(,|$)/);
+      expect(value).toContain('must-revalidate');
+      expect(value).not.toMatch(/s-maxage|stale-while-revalidate|stale-if-error|immutable/);
     });
   });
 
