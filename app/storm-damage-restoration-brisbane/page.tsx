@@ -3,14 +3,16 @@ import Script from 'next/script';
 import { Wind } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 export const metadata: Metadata = {
   title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage',
-  description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Ex-TC Alfred recovery support. Lodge your claim 24/7.',
+  description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Lodge your claim 24/7.',
   keywords: 'storm damage restoration brisbane, storm damage brisbane, hail damage brisbane, roof damage brisbane, wind damage brisbane, alfred storm damage brisbane, storm damage repair brisbane',
   openGraph: {
     title: 'Storm Damage Restoration Brisbane | Hail, Wind & Roof Damage',
-    description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Ex-TC Alfred recovery support. Lodge your claim 24/7.',
+    description: 'Emergency storm damage restoration across Brisbane. IICRC-certified contractors for wind damage, hail, roof repairs, and structural make-safe. Lodge your claim 24/7.',
     images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Storm Damage Restoration')}&city=${encodeURIComponent('Brisbane')}&service=storm-damage-restoration`, width: 1200, height: 630 }],
     type: 'website',
   },
@@ -25,7 +27,7 @@ const localBusinessSchema = {
   '@id': `${NAP.url}/storm-damage-restoration-brisbane/#localbusiness`,
   name: `${NAP.name} Brisbane`,
   url: `${NAP.url}/storm-damage-restoration-brisbane`,
-  description: '24/7 emergency storm damage restoration across Brisbane. IICRC-certified contractor network for hail damage, wind damage, roof repairs, and structural make-safe. Ex-TC Alfred recovery support available.',
+  description: '24/7 emergency storm damage restoration across Brisbane. IICRC-certified contractor network for hail damage, wind damage, roof repairs, and structural make-safe.',
   image: NAP.ogImage,
   priceRange: NAP.priceRange,
   areaServed: { '@type': 'City', name: 'Brisbane', containedInPlace: { '@type': 'State', name: 'Queensland' } },
@@ -41,7 +43,7 @@ const serviceSchema = {
   provider: { '@type': 'Organization', name: NAP.name, '@id': `${NAP.url}/#organization` },
   areaServed: { '@type': 'City', name: 'Brisbane' },
   serviceType: 'Storm Damage Restoration',
-  description: 'Professional storm damage restoration across Brisbane including emergency make-safe, roof tarping, hail damage repair, structural restoration, and full insurance documentation. Ex-TC Alfred recovery support.',
+  description: 'Professional storm damage restoration across Brisbane including emergency make-safe, roof tarping, hail damage repair, structural restoration, and full insurance documentation.',
 };
 
 const faqSchema = {
@@ -50,8 +52,8 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is my Alfred storm damage claim still active?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes \u2014 storm damage claims from Alfred can still be lodged or supplemented if you have undiscovered damage or an underpaid settlement. The PERILS final loss confirmation of AU$1.877 billion does not close individual claim windows. NRPG provides IICRC-certified scope documentation for supplementary lodgement and AFCA escalation.' },
+      name: ALFRED_CLAIM_QUESTION,
+      acceptedAnswer: { '@type': 'Answer', text: ALFRED_CLAIM_ANSWER },
     },
     {
       '@type': 'Question',
@@ -81,7 +83,7 @@ export default function StormDamageRestorationBrisbanePage() {
       <AgGuidePageTemplate
         category="Storm Damage"
         title="Storm Damage Restoration Brisbane"
-        subtitle="Emergency storm damage restoration across all Brisbane suburbs. Wind damage, hail, roof failure, and structural make-safe. IICRC-certified contractors, priority response. Ex-TC Alfred recovery support available."
+        subtitle="Emergency storm damage restoration across all Brisbane suburbs. Wind damage, hail, roof failure, and structural make-safe. IICRC-certified contractors, priority response."
         gradient="linear-gradient(135deg, #0C2340 0%, #1565C0 100%)"
         icon={<Wind className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -103,7 +105,7 @@ export default function StormDamageRestorationBrisbanePage() {
                   consistently identifies Brisbane as one of the top three cities for hail-related insurance claims.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  In addition to hail, sub-tropical low and ex-tropical cyclone systems (such as Ex-TC Alfred in March 2026)
+                  In addition to hail, sub-tropical low and ex-tropical cyclone systems (such as Ex-TC Alfred in March 2025)
                   generate destructive wind events that cause roof sheeting loss, fence collapse, structural breaches, and
                   fallen trees.
                 </p>
@@ -111,29 +113,8 @@ export default function StormDamageRestorationBrisbanePage() {
             ),
           },
           {
-            heading: 'Ex-TC Alfred Storm Damage — Brisbane Recovery',
-            body: (
-              <>
-                <p>
-                  Ex-Tropical Cyclone Alfred made landfall near the Gold Coast&ndash;Tweed corridor in March 2026, generating
-                  sustained gale-force winds across Southeast Queensland. Brisbane recorded wind gusts exceeding 100 km/h in
-                  exposed suburbs, causing widespread roof damage, fence losses, and tree falls. The ICA declared Alfred a
-                  catastrophe event, with over 132,000 claims across Queensland and northern NSW. PERILS confirmed a final
-                  insured loss of AU$1.877 billion.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Many Brisbane properties still have outstanding storm damage including:
-                </p>
-                <ul style={{ marginTop: '0.5rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>Partial roof repairs (storm strips replacing full sheeting)</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Unresolved structural engineer sign-offs</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Insurer delays on disputed make-safe scopes</li>
-                </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  NRPG can step in at any stage of an Alfred storm damage claim.
-                </p>
-              </>
-            ),
+            heading: 'Ex-TC Alfred Storm Damage — Brisbane',
+            body: <AlfredSummary area="brisbane" />,
           },
           {
             heading: 'Storm Damage Restoration vs Water Damage — What\u2019s Covered',
@@ -197,8 +178,8 @@ export default function StormDamageRestorationBrisbanePage() {
         ]}
         faqs={[
           {
-            question: 'Is my Alfred storm damage claim still active?',
-            answer: 'Yes — storm damage claims from Alfred can still be lodged or supplemented if you have undiscovered damage or an underpaid settlement. The PERILS final loss confirmation of AU$1.877 billion does not close individual claim windows. NRPG provides IICRC-certified scope documentation for supplementary lodgement and AFCA escalation.',
+            question: ALFRED_CLAIM_QUESTION,
+            answer: ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'Does Brisbane home insurance cover hail damage?',
@@ -215,7 +196,7 @@ export default function StormDamageRestorationBrisbanePage() {
         ]}
         relatedGuides={[
           { title: 'Water Damage Restoration Brisbane', href: '/water-damage-restoration-brisbane', description: 'IICRC-certified water damage restoration across all Brisbane suburbs.' },
-          { title: 'Ex-TC Alfred Recovery — Disputed Claims', href: '/events/ex-cyclone-alfred-recovery', description: 'Alfred claim still open? NRPG can escalate at any stage.' },
+          { title: 'Ex-TC Alfred, March 2025', href: '/events/cyclone-alfred-queensland-2025', description: 'Dates, recorded damage, closed payments and what to do about damage found later.' },
           { title: 'Storm Damage Restoration Gold Coast', href: '/storm-damage-restoration-gold-coast', description: 'Emergency storm damage restoration across the Gold Coast.' },
           { title: 'Mould After Storm Damage', href: '/services/mould-remediation', description: 'Act within 48 hours to prevent mould after storm water ingress.' },
         ]}

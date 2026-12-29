@@ -23,17 +23,6 @@ const events = [
     badgeColour: 'bg-red-700',
   },
   {
-    slug: 'april-13-convergence-2026',
-    title: 'April 13 — TC Maila & Alfred Insurance',
-    type: 'Cyclone',
-    phase: 'Recovery',
-    state: 'QLD',
-    lgas: 'FNQ + SE QLD / NSW',
-    description:
-      'TC Maila has made landfall. PERILS confirms Ex-TC Alfred final loss at AU$1.877 billion. Lodge a new TC Maila claim or escalate an unresolved Alfred dispute — NRPG deployed 24/7.',
-    badgeColour: 'bg-purple-700',
-  },
-  {
     slug: 'tc-maila-fnq-2026',
     title: 'TC Maila FNQ — Impact Corridor',
     type: 'Cyclone',
@@ -56,14 +45,13 @@ const events = [
     badgeColour: 'bg-red-600',
   },
   {
-    slug: 'ex-cyclone-alfred-recovery',
-    title: 'Ex-TC Alfred — Disputed & Late Claims',
+    slug: 'cyclone-alfred-queensland-2025',
+    title: 'Ex-TC Alfred — March 2025',
     type: 'Cyclone',
-    phase: 'Recovery',
+    phase: 'Past event',
     state: 'QLD / NSW',
-    lgas: '16 declared LGAs',
-    description:
-      'PERILS confirmed AU$1.877 billion final insured loss. 132,000+ claims lodged. Underpaid or stalled Alfred claims — NRPG provides IICRC documentation for AFCA escalation.',
+    lgas: 'South East Queensland, northern NSW',
+    description: 'Dates, recorded damage, closed payments and what to do about damage found later.',
     badgeColour: 'bg-blue-700',
   },
   {

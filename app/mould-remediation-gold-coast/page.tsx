@@ -3,27 +3,27 @@ import Script from 'next/script';
 import { Shield } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 /**
  * DR-477: Mould Remediation Gold Coast
  *
  * Created: 9 April 2026
- * Context: Post-Alfred canal estate mould surge — Gold Coast LGA was one of the
- * highest-density Alfred claim areas. Canal inundation (Category 3) combined with
- * subtropical humidity creates rapid mould propagation. 260km canal network means
- * subfloor and cavity mould is endemic to post-Alfred Gold Coast properties.
+ * Context: mould after canal, storm and flood damage on the Gold Coast. Ex-TC
+ * Alfred was in March 2025; its facts come from src/lib/events/cyclone-alfred.ts.
  */
 
 export const metadata: Metadata = {
   title: 'Mould Remediation Gold Coast | IICRC S520 Certified Emergency',
   description:
-    'Professional mould remediation across the Gold Coast. IICRC S520-certified contractors for post-Alfred, post-storm, and canal estate mould. HEPA remediation, insurance documentation. Lodge your claim 24/7.',
+    'Professional mould remediation across the Gold Coast. IICRC S520-certified contractors for post-flood, post-storm, and canal estate mould. HEPA remediation, insurance documentation. Lodge your claim 24/7.',
   keywords:
     'mould remediation gold coast, mould removal gold coast, black mould gold coast, mould after flooding gold coast, alfred mould gold coast QLD, mould inspection gold coast',
   openGraph: {
     title: 'Mould Remediation Gold Coast | IICRC S520 Certified Emergency',
     description:
-      'Professional mould remediation across the Gold Coast. IICRC S520-certified contractors for post-Alfred, post-storm, and canal estate mould. HEPA remediation, insurance documentation.',
+      'Professional mould remediation across the Gold Coast. IICRC S520-certified contractors for post-flood, post-storm, and canal estate mould. HEPA remediation, insurance documentation.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Mould+Remediation&city=Gold+Coast&service=mould-remediation`,
@@ -45,7 +45,7 @@ const localBusinessSchema = {
   name: `${NAP.name} Gold Coast`,
   url: `${NAP.url}/mould-remediation-gold-coast`,
   description:
-    'IICRC S520-certified mould remediation contractors serving all Gold Coast suburbs. Post-Alfred canal estate mould specialists. HEPA air scrubbing, thermal imaging, and full insurance documentation.',
+    'IICRC S520-certified mould remediation contractors serving all Gold Coast suburbs. Canal estates, homes and units. HEPA air scrubbing, thermal imaging, and full insurance documentation.',
   image: NAP.ogImage,
   priceRange: NAP.priceRange,
   areaServed: {
@@ -80,7 +80,7 @@ const serviceSchema = {
   areaServed: { '@type': 'City', name: 'Gold Coast' },
   serviceType: 'Mould Remediation',
   description:
-    'Professional mould remediation across the Gold Coast. Post-Alfred canal estate specialists. HEPA air scrubbing, thermal imaging, antimicrobial treatment, containment barriers, and post-remediation clearance testing to IICRC S520.',
+    'Professional mould remediation across the Gold Coast. Canal estates, homes and units. HEPA air scrubbing, thermal imaging, antimicrobial treatment, containment barriers, and post-remediation clearance testing to IICRC S520.',
 };
 
 const faqSchema = {
@@ -89,10 +89,10 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is Alfred mould covered by Gold Coast home insurance?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — mould directly caused by Alfred storm or water inundation is covered as part of the storm or water event claim. Document causation: photograph the mould, demonstrate it appeared after the Alfred event, provide IICRC-certified scope showing causal link.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -105,10 +105,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Can NRPG fix incomplete Alfred remediation?',
+      name: 'What if mould appears after another contractor dried my property?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — if a previous contractor dried your property and mould has appeared, NRPG performs thermal imaging moisture assessment to identify residual wet areas. We provide IICRC S520 re-remediation with documentation for supplementary insurer lodgement or AFCA escalation.',
+        text: 'An IICRC-certified contractor can use thermal imaging and moisture meters to look for areas that are still wet, then recommend further drying or mould remediation and record what they find.',
       },
     },
     {
@@ -116,7 +116,7 @@ const faqSchema = {
       name: 'How quickly does mould grow in the Gold Coast climate?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'In subtropical Gold Coast conditions (30°C+, 65-80% humidity), mould can establish within 24-48 hours on damp materials. Post-Alfred properties left incompletely dried will typically show visible mould within 3-6 weeks. Lodge immediately — each week of delay makes remediation more extensive and expensive.',
+        text: 'In subtropical Gold Coast conditions (30°C+, 65-80% humidity), mould can establish within 24-48 hours on damp materials. Start drying as soon as it is safe, because mould is harder to remove once it has spread.',
       },
     },
   ],
@@ -143,7 +143,7 @@ export default function MouldRemediationGoldCoastPage() {
       <AgGuidePageTemplate
         category="Mould Remediation"
         title="Mould Remediation Gold Coast"
-        subtitle="IICRC S520-certified mould remediation across all Gold Coast suburbs. Post-Alfred specialists. Canal estate mould, tropical humidity remediation, and full insurance documentation. 48-hour response."
+        subtitle="IICRC S520-certified mould remediation across all Gold Coast suburbs. Canal estate mould, tropical humidity remediation, and full insurance documentation. 48-hour response."
         gradient="linear-gradient(135deg, #1B2A1B 0%, #2E7D32 100%)"
         icon={<Shield className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -155,30 +155,31 @@ export default function MouldRemediationGoldCoastPage() {
         ]}
         sections={[
           {
-            heading: 'Gold Coast Mould — Canal Estates, Subtropical Heat, and Alfred',
+            heading: 'Gold Coast Mould — Canal Estates and Subtropical Heat',
             body: (
               <>
                 <p>
                   The Gold Coast&apos;s 260-kilometre canal network creates a unique mould risk profile for canal
-                  estate properties. During Ex-TC Alfred (March 2026), canal levels rose and inundated ground
-                  floors across Broadbeach Waters, Clear Island Waters, Mermaid Waters, and Isle of Capri. Canal
-                  inundation is Category 3 water — highly contaminated — and incomplete remediation of Category 3
-                  events invariably results in mould growth within 2–6 weeks.
+                  estate properties. Floodwater from canals can be contaminated, and materials that stay
+                  damp after a flood can grow mould.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   The Gold Coast&apos;s subtropical humidity (65–80% year-round) means mould propagates faster here
-                  than in temperate cities. PERILS confirmed AU$1.877 billion in final Alfred losses — Gold Coast
-                  LGA accounted for a significant share.
+                  than in temperate cities.
                 </p>
               </>
             ),
+          },
+          {
+            heading: 'Mould After Ex-TC Alfred',
+            body: <AlfredSummary area="gold-coast" />,
           },
           {
             heading: 'Canal Estate Mould — Special Considerations',
             body: (
               <>
                 <p>
-                  Canal estate properties that sustained Alfred inundation face specific mould risks: subfloor
+                  Canal estate properties that have flooded face specific mould risks: subfloor
                   spaces (typically elevated due to flood-prone location) that were partially inundated and not
                   fully dried; cavity walls at ground floor level where Category 3 water penetrated but was not
                   fully extracted; and hardwood or composite flooring that retained moisture at the substrate level
@@ -198,7 +199,7 @@ export default function MouldRemediationGoldCoastPage() {
               <>
                 <ul style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Post-Alfred canal inundation (Category 3):</strong> $15,000–$60,000+ (including
+                    <strong>Canal inundation (Category 3):</strong> $15,000–$60,000+ (including
                     subfloor, wall cavities, decontamination)
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
@@ -247,9 +248,9 @@ export default function MouldRemediationGoldCoastPage() {
         ]}
         faqs={[
           {
-            question: 'Is Alfred mould covered by Gold Coast home insurance?',
+            question: ALFRED_CLAIM_QUESTION,
             answer:
-              'Yes — mould directly caused by Alfred storm or water inundation is covered as part of the storm or water event claim. Document causation: photograph the mould, demonstrate it appeared after the Alfred event, provide IICRC-certified scope showing causal link.',
+              ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'Why do canal estate properties have more mould after flooding?',
@@ -257,14 +258,14 @@ export default function MouldRemediationGoldCoastPage() {
               'Canal inundation is Category 3 water — contaminated with organic matter from canal sediment. Category 3 mould growth is accelerated compared to clean water events. Subfloor and wall cavity spaces in canal estates are often partially inundated and not fully accessed during remediation, leaving ongoing mould sources.',
           },
           {
-            question: 'Can NRPG fix incomplete Alfred remediation?',
+            question: 'What if mould appears after another contractor dried my property?',
             answer:
-              'Yes — if a previous contractor dried your property and mould has appeared, NRPG performs thermal imaging moisture assessment to identify residual wet areas. We provide IICRC S520 re-remediation with documentation for supplementary insurer lodgement or AFCA escalation.',
+              'An IICRC-certified contractor can use thermal imaging and moisture meters to look for areas that are still wet, then recommend further drying or mould remediation and record what they find.',
           },
           {
             question: 'How quickly does mould grow in the Gold Coast climate?',
             answer:
-              'In subtropical Gold Coast conditions (30°C+, 65-80% humidity), mould can establish within 24-48 hours on damp materials. Post-Alfred properties left incompletely dried will typically show visible mould within 3-6 weeks. Lodge immediately — each week of delay makes remediation more extensive and expensive.',
+              'In subtropical Gold Coast conditions (30°C+, 65-80% humidity), mould can establish within 24-48 hours on damp materials. Start drying as soon as it is safe, because mould is harder to remove once it has spread.',
           },
         ]}
         relatedGuides={[
@@ -274,9 +275,9 @@ export default function MouldRemediationGoldCoastPage() {
             description: 'Emergency water damage restoration across all Gold Coast suburbs.',
           },
           {
-            title: 'Ex-TC Alfred Recovery',
-            href: '/events/ex-cyclone-alfred-recovery',
-            description: 'If your Alfred claim is stuck or underpaid, NRPG can escalate.',
+            title: 'Ex-TC Alfred, March 2025',
+            href: '/events/cyclone-alfred-queensland-2025',
+            description: 'Dates, recorded damage, closed payments and what to do about damage found later.',
           },
           {
             title: 'Storm Damage Restoration Gold Coast',

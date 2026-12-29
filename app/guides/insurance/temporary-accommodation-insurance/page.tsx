@@ -80,7 +80,7 @@ const faqSchema = {
       name: 'Can temporary accommodation benefits be extended after cyclone or flood disasters?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. After major declared catastrophes including TC Alfred and TC Maila, the Insurance Code and ICA catastrophe protocols require expedited claims handling. AFCA has discretion to require extended temporary accommodation in cases where insurer-managed repairs are progressing slowly. Policyholders displaced by major disasters should document all accommodation costs, maintain all receipts, and not assume the standard policy limits are the final word if their insurer&apos;s own delays are extending the displacement period.',
+        text: 'It depends on your policy and your insurer. Ask your insurer before the benefit runs out, keep every receipt, and write down any repair delays. If you have a complaint, you can take it to the Australian Financial Complaints Authority.',
       },
     },
   ],
@@ -248,33 +248,17 @@ export default function TemporaryAccommodationInsurancePage() {
             ),
           },
           {
-            heading: 'TC Alfred and TC Maila — Temporary Accommodation Rights',
+            heading: 'Temporary Accommodation After a Declared Catastrophe',
             body: (
               <>
                 <p>
-                  The 2025 cyclone season — including TC Alfred (February–March 2025) and
-                  TC Maila (March 2025) — resulted in widespread property displacement across
-                  Queensland and northern Australia. If your displacement arose from these events,
-                  specific protections and extended entitlements may apply.
+                  The Insurance Council of Australia can declare a catastrophe after a major event.
+                  Ex-Tropical Cyclone Alfred, in March 2025, was one example.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>ICA catastrophe designation:</strong> Both TC Alfred and TC Maila were
-                    declared ICA catastrophe events. Under the Insurance Code, catastrophe
-                    designation triggers expedited claims handling obligations, including priority
-                    processing of temporary accommodation requests.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Extended accommodation for major disasters:</strong> For ICA catastrophe
-                    events, some insurers extended temporary accommodation beyond standard policy
-                    limits as part of disaster response commitments. Check with your insurer
-                    whether any catastrophe-specific extensions apply to your policy.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>AFCA expedited process for displacement claims:</strong> AFCA operates
-                    an expedited process for claims arising from ICA catastrophe events, with
-                    faster resolution timeframes. Policyholders displaced by TC Alfred or TC Maila
-                    should reference the catastrophe designation when lodging AFCA complaints.
+                    <strong>Extended accommodation for major disasters:</strong> Ask your
+                    insurer whether any extension applies to your policy.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Government emergency accommodation vs insurance stacking:</strong>
@@ -285,9 +269,8 @@ export default function TemporaryAccommodationInsurancePage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If you remain displaced from a TC Alfred or TC Maila event and your insurer
-                  is disputing accommodation costs or restoration timelines, NRPG can provide
-                  independent assessment support and referrals to AFCA complaint specialists.
+                  If you are still out of your home and have a complaint about your insurer, you can
+                  take it to the Australian Financial Complaints Authority.
                 </p>
               </>
             ),
@@ -317,7 +300,7 @@ export default function TemporaryAccommodationInsurancePage() {
           {
             question: 'Can temporary accommodation benefits be extended after cyclone or flood disasters?',
             answer:
-              'Yes. After major declared catastrophes including TC Alfred and TC Maila, the Insurance Code and ICA catastrophe protocols require expedited claims handling. AFCA has discretion to require extended temporary accommodation in cases where insurer-managed repairs are progressing slowly. Policyholders displaced by major disasters should document all accommodation costs, maintain all receipts, and not assume the standard policy limits are the final word if their insurer\'s own delays are extending the displacement period.',
+              'It depends on your policy and your insurer. Ask your insurer before the benefit runs out, keep every receipt, and write down any repair delays. If you have a complaint, you can take it to the Australian Financial Complaints Authority.',
           },
         ]}
         relatedGuides={[

@@ -7,11 +7,11 @@ import { NAP } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Storm Damage Restoration Gold Coast | 24/7 Emergency Response',
   description:
-    'Emergency storm damage restoration across the Gold Coast. Roof tarping, structural make-safe, water extraction. IICRC-certified. Ex-TC Alfred recovery support. Lodge 24/7.',
+    'Emergency storm damage restoration across the Gold Coast. Roof tarping, structural make-safe, water extraction. IICRC-certified. Lodge 24/7.',
   keywords: 'storm damage restoration gold coast, storm damage gold coast, hail damage gold coast, wind damage gold coast, emergency storm repair gold coast, TC Alfred gold coast, storm damage repair gold coast',
   openGraph: {
     title: 'Storm Damage Restoration Gold Coast | 24/7 Emergency Response',
-    description: 'Emergency storm damage restoration across the Gold Coast. IICRC-certified. Ex-TC Alfred recovery support. Lodge 24/7.',
+    description: 'Emergency storm damage restoration across the Gold Coast. IICRC-certified. Lodge 24/7.',
     type: 'website',
   },
   alternates: {

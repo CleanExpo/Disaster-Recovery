@@ -3,27 +3,28 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 /**
  * DR-476: Water Damage Restoration Sunshine Coast
  *
  * Created: 9 April 2026
- * Context: Sunshine Coast LGA was one of the highest-density Ex-TC Alfred claim
- * areas in SEQ. Hinterland rainfall, canal estates, and post-Alfred secondary
- * damage (mould, incomplete drying) drive strong ongoing demand.
+ * Context: canal estate, hinterland and storm water damage. Ex-TC Alfred was in
+ * March 2025; its facts come from src/lib/events/cyclone-alfred.ts.
  * ACL s18 compliant.
  */
 
 export const metadata: Metadata = {
   title: 'Water Damage Restoration Sunshine Coast | IICRC Certified',
   description:
-    'Professional water damage restoration across the Sunshine Coast. IICRC S500:2025 certified contractors. Ex-TC Alfred recovery support, hinterland seepage, canal estate flooding. Lodge your claim 24/7.',
+    'Professional water damage restoration across the Sunshine Coast. IICRC S500:2025 certified contractors. Burst pipes, hinterland seepage and canal estate flooding. Lodge your claim 24/7.',
   keywords:
     'water damage restoration sunshine coast, water damage sunshine coast, flood damage sunshine coast, noosa water damage, maroochydore water damage, caloundra water damage, alfred water damage sunshine coast, IICRC sunshine coast, structural drying sunshine coast',
   openGraph: {
     title: 'Water Damage Restoration Sunshine Coast | Request Help Online 24/7',
     description:
-      'Emergency water damage restoration across the Sunshine Coast. IICRC S500:2025 certified. Alfred and storm flood claim support. Noosa, Maroochydore, Caloundra, Kawana.',
+      'Emergency water damage restoration across the Sunshine Coast. IICRC S500:2025 certified. Burst pipes, storm water and flood water. Noosa, Maroochydore, Caloundra, Kawana.',
     images: [
       {
         url: `${NAP.url}/api/og?title=${encodeURIComponent('Water Damage Restoration')}&city=${encodeURIComponent('Sunshine Coast')}&service=water-damage-restoration`,
@@ -97,10 +98,10 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is Ex-TC Alfred water damage still claimable on the Sunshine Coast?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Most insurers do not impose strict time bars where damage can be attributed to the Alfred event. The Sunshine Coast LGA was among the highest-density claim areas in SEQ, and supplementary or late lodgements remain open where secondary damage — mould, incomplete drying, or structural movement — is documented. NRPG provides IICRC-compliant reporting to support claim lodgement or AFCA escalation.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -124,7 +125,7 @@ const faqSchema = {
       name: 'How do I know if my Sunshine Coast property still has hidden moisture?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Warning signs include musty odour, soft or discoloured plasterboard, mould appearing weeks after drying, condensation on internal surfaces, and warping timber floors. Many Sunshine Coast properties damaged by Alfred are now — four to six weeks later — presenting these secondary symptoms as inadequate drying reaches equilibrium. NRPG technicians use thermal imaging cameras and calibrated moisture meters to identify hidden saturation in wall cavities and subfloor.',
+        text: 'Warning signs include musty odour, soft or discoloured plasterboard, mould appearing weeks after drying, condensation on internal surfaces, and warping timber floors. NRPG technicians use thermal imaging cameras and calibrated moisture meters to identify hidden saturation in wall cavities and subfloor.',
       },
     },
     {
@@ -159,7 +160,7 @@ export default function WaterDamageRestorationSunshineCoastPage() {
       <AgGuidePageTemplate
         category="Water Damage"
         title="Water Damage Restoration Sunshine Coast"
-        subtitle="Emergency water damage restoration across the Sunshine Coast. IICRC S500:2025 certified technicians. priority response, 24 hours a day. Ex-TC Alfred recovery and secondary damage support available."
+        subtitle="Emergency water damage restoration across the Sunshine Coast. IICRC S500:2025 certified technicians. priority response, 24 hours a day."
         gradient="linear-gradient(135deg, #0F2942 0%, #1565C0 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -172,37 +173,8 @@ export default function WaterDamageRestorationSunshineCoastPage() {
         sections={[
           {
             heading:
-              'Water Damage on the Sunshine Coast — Ex-TC Alfred Recovery',
-            body: (
-              <>
-                <p>
-                  Ex-Tropical Cyclone Alfred made landfall across South East
-                  Queensland in March 2026, generating over 132,000 ICA claims
-                  across SEQ. The Sunshine Coast LGA was one of the
-                  highest-density claim areas in the region, with Noosa River
-                  and Maroochy River corridors experiencing major inundation.
-                  PERILS confirmed a final insured loss of AU$1.877 billion —
-                  the largest insured cyclone event since Debbie (2017).
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Four to six weeks after the event, many Sunshine Coast
-                  properties are now presenting secondary damage. Inadequately
-                  dried wall cavities, subfloor saturation, and mould colonies
-                  hidden beneath surface finishes are emerging across properties
-                  that appeared restored. This is a known failure pattern when
-                  restoration is performed without IICRC S500:2025 psychrometric
-                  drying documentation — drying is signed off visually rather
-                  than to verified moisture targets.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  If your Sunshine Coast property shows signs of ongoing
-                  moisture, mould, or structural issues after Alfred, NRPG can
-                  provide an independent IICRC-certified moisture assessment and
-                  produce the documentation required to lodge a supplementary
-                  claim or escalate through AFCA.
-                </p>
-              </>
-            ),
+              'Ex-TC Alfred — Sunshine Coast',
+            body: <AlfredSummary area="sunshine-coast" />,
           },
           {
             heading:
@@ -231,9 +203,7 @@ export default function WaterDamageRestorationSunshineCoastPage() {
                   Wurtulla, and Birtinya — sit at or near water level. During
                   storm events and sustained rainfall, canal levels rise and
                   inundation risk extends to ground-floor living areas, garages,
-                  and subfloor cavities. Properties in these estates that
-                  experienced Alfred flooding are at elevated risk of secondary
-                  damage given the extended subfloor drying cycles required.
+                  and subfloor cavities.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   In both environments, standard visual drying assessment is
@@ -275,11 +245,11 @@ export default function WaterDamageRestorationSunshineCoastPage() {
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>
-                      Post-Alfred secondary damage (hidden moisture / mould):
+                      Secondary damage (hidden moisture / mould):
                     </strong>{' '}
                     Scope varies by extent. Re-remediation of inadequately dried
-                    structures typically costs $8,000–$30,000 and is
-                    claimable as secondary loss where primary damage was insured.
+                    structures typically costs $8,000–$30,000. Cover depends on
+                    your policy.
                   </li>
                 </ul>
               </>
@@ -320,9 +290,9 @@ export default function WaterDamageRestorationSunshineCoastPage() {
         faqs={[
           {
             question:
-              'Is Ex-TC Alfred water damage still claimable on the Sunshine Coast?',
+              ALFRED_CLAIM_QUESTION,
             answer:
-              'Yes. Most insurers do not impose strict time bars where damage can be attributed to the Alfred event. The Sunshine Coast LGA was among the highest-density claim areas in SEQ, and supplementary or late lodgements remain open where secondary damage — mould, incomplete drying, or structural movement — is documented. NRPG provides IICRC-compliant reporting to support claim lodgement or AFCA escalation.',
+              ALFRED_CLAIM_ANSWER,
           },
           {
             question:
@@ -340,7 +310,7 @@ export default function WaterDamageRestorationSunshineCoastPage() {
             question:
               'How do I know if my Sunshine Coast property still has hidden moisture?',
             answer:
-              'Warning signs include musty odour, soft or discoloured plasterboard, mould appearing weeks after drying, condensation on internal surfaces, and warping timber floors. Many Sunshine Coast properties damaged by Alfred are now — four to six weeks later — presenting these secondary symptoms. NRPG technicians use thermal imaging cameras and calibrated moisture meters to identify hidden saturation in wall cavities and subfloor.',
+              'Warning signs include musty odour, soft or discoloured plasterboard, mould appearing weeks after drying, condensation on internal surfaces, and warping timber floors. NRPG technicians use thermal imaging cameras and calibrated moisture meters to identify hidden saturation in wall cavities and subfloor.',
           },
           {
             question:
@@ -366,13 +336,13 @@ export default function WaterDamageRestorationSunshineCoastPage() {
             title: 'Water Damage Restoration Brisbane',
             href: '/water-damage-restoration-brisbane',
             description:
-              'Our Brisbane water damage restoration service — Alfred and storm claims.',
+              'Our Brisbane water damage restoration service.',
           },
           {
-            title: 'Ex-TC Alfred Recovery',
+            title: 'Ex-TC Alfred, March 2025',
             href: '/events/cyclone-alfred-queensland-2025',
             description:
-              'Full recovery and claim support guide for Ex-TC Alfred across SEQ.',
+              'Dates, recorded damage, closed payments and what to do about damage found later.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
