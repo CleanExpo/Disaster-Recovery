@@ -312,7 +312,7 @@ export default function AboutPage() {
                     },
                     {
                       service: 'Fire & Smoke Damage Restoration',
-                      href: '/services/fire-damage-restoration',
+                      href: '/services/fire-damage',
                     },
                     { service: 'Mould Remediation', href: '/services/mould-remediation' },
                     {

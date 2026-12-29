@@ -44,7 +44,7 @@ const servicePillars = [
     description: 'Fire damage restoration, smoke odour removal, and structural cleaning.',
     imageSrc: '/images/generated/disaster-recovery/service-fire-restoration.webp',
     certBadge: 'IICRC FSRT',
-    href: '/services/fire-damage-restoration',
+    href: '/services/fire-damage',
   },
   {
     title: 'Mould & Air Quality',

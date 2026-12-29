@@ -26,6 +26,8 @@ const nextConfig = {
       // Biohazard hub canonicalisation: one canonical URL, /services/biohazard-cleaning
       { source: '/services/biohazard', destination: '/services/biohazard-cleaning', permanent: true },
       { source: '/services/biohazard-cleanup', destination: '/services/biohazard-cleaning', permanent: true },
+      // Fire hub canonicalisation: one canonical URL, /services/fire-damage
+      { source: '/services/fire-damage-restoration', destination: '/services/fire-damage', permanent: true },
       { source: '/contractors/join', destination: '/contractors/apply', permanent: true },
       { source: '/help-center', destination: '/contact', permanent: true },
       { source: '/help', destination: '/contact', permanent: true },

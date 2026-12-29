@@ -1,7 +1,12 @@
-import { Metadata } from 'next'
-import { StructuredData } from '@/components/seo/StructuredData'
-import { generateSEO, generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '@/lib/seo'
-import { AgContentPageTemplate } from '@/components/antigravity'
+import { Metadata } from 'next';
+import { StructuredData } from '@/components/seo/StructuredData';
+import {
+  generateSEO,
+  generateServiceSchema,
+  generateFAQSchema,
+  generateBreadcrumbSchema,
+} from '@/lib/seo';
+import { AgContentPageTemplate } from '@/components/antigravity';
 import {
   Flame,
   Shield,
@@ -15,7 +20,7 @@ import {
   AlertCircle,
   MapPin,
   HardHat,
-} from 'lucide-react'
+} from 'lucide-react';
 
 // ---------------------------------------------------------------------------
 // SEO Metadata with AI optimisation
@@ -53,7 +58,7 @@ export const metadata: Metadata = generateSEO({
     ],
     type: 'website',
   },
-})
+});
 
 // ---------------------------------------------------------------------------
 // FAQ data for schema + on-page rendering
@@ -109,7 +114,7 @@ const bushfireFAQs = [
     answer:
       'Most Australian home and commercial insurance policies include bushfire and grassfire as covered perils. Cover typically extends to the dwelling, outbuildings, contents, temporary accommodation and debris removal. However, policy terms, sum insured limits and excess amounts vary between providers. We recommend reviewing your Product Disclosure Statement (PDS) and contacting your insurer promptly. Our platform helps you prepare a thorough, well-documented claim to support a smooth approval process.',
   },
-]
+];
 
 // ---------------------------------------------------------------------------
 // Service schema (JSON-LD)
@@ -131,7 +136,7 @@ const bushfireServiceSchema = generateServiceSchema({
     'Gold Coast',
     'Newcastle',
   ],
-})
+});
 
 // ---------------------------------------------------------------------------
 // Breadcrumb schema (JSON-LD)
@@ -143,7 +148,7 @@ const breadcrumbSchema = generateBreadcrumbSchema([
     name: 'Bushfire Damage Restoration',
     url: 'https://disasterrecovery.com.au/services/bushfire-damage-restoration',
   },
-])
+]);
 
 // ---------------------------------------------------------------------------
 // Page Component
@@ -187,29 +192,49 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  After a bushfire passes through, the danger is far from over. Smouldering debris, compromised
-                  structures, toxic ash and hidden hot spots can reignite at any time. Disaster Recovery connects
-                  you with IICRC-certified contractors who deliver emergency make-safe and assessment services
-                  across Australia — responding as soon as authorities grant property access.
+                  After a bushfire passes through, the danger is far from over. Smouldering debris,
+                  compromised structures, toxic ash and hidden hot spots can reignite at any time.
+                  Disaster Recovery connects you with IICRC-certified contractors who deliver
+                  emergency make-safe and assessment services across Australia — responding as soon
+                  as authorities grant property access.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>Immediate steps after bushfire damage:</strong>
                 </p>
-                <ul style={{ listStyle: 'disc', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.75rem' }}>
-                  <li>Do not return to the property until authorities confirm it is safe — bushfire areas may contain live embers, unstable structures and downed power lines</li>
-                  <li>If safe to approach, photograph all visible damage from a safe distance before any cleanup begins</li>
-                  <li>Do not disturb ash or debris — it may contain asbestos fibres or other hazardous materials</li>
+                <ul
+                  style={{
+                    listStyle: 'disc',
+                    paddingLeft: '1.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.5rem',
+                    marginTop: '0.75rem',
+                  }}
+                >
+                  <li>
+                    Do not return to the property until authorities confirm it is safe — bushfire
+                    areas may contain live embers, unstable structures and downed power lines
+                  </li>
+                  <li>
+                    If safe to approach, photograph all visible damage from a safe distance before
+                    any cleanup begins
+                  </li>
+                  <li>
+                    Do not disturb ash or debris — it may contain asbestos fibres or other hazardous
+                    materials
+                  </li>
                   <li>Contact your insurer to lodge a claim as early as possible</li>
                   <li>
-                    <strong>Start your claim online</strong> — our platform lodges your details and dispatches the
-                    nearest available contractor for emergency assessment and make-safe work
+                    <strong>Start your claim online</strong> — our platform lodges your details and
+                    dispatches the nearest available contractor for emergency assessment and
+                    make-safe work
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Emergency make-safe work — including structural shoring, hazard fencing, temporary weatherproofing
-                  and securing the site against further damage — is typically covered under your insurance policy.
-                  Acting quickly prevents secondary damage from weather exposure, vandalism and continued smoke
-                  infiltration.
+                  Emergency make-safe work — including structural shoring, hazard fencing, temporary
+                  weatherproofing and securing the site against further damage — is typically
+                  covered under your insurance policy. Acting quickly prevents secondary damage from
+                  weather exposure, vandalism and continued smoke infiltration.
                 </p>
               </>
             ),
@@ -224,9 +249,10 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  Bushfires cause damage through multiple mechanisms — often simultaneously. Understanding the type
-                  of damage is critical for accurate insurance documentation and selecting the correct restoration
-                  approach. Our contractor network is certified to assess and restore all categories of bushfire damage.
+                  Bushfires cause damage through multiple mechanisms — often simultaneously.
+                  Understanding the type of damage is critical for accurate insurance documentation
+                  and selecting the correct restoration approach. Our contractor network is
+                  certified to assess and restore all categories of bushfire damage.
                 </p>
                 <div
                   style={{
@@ -240,24 +266,30 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Flame style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Direct Flame Contact</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Direct Flame Contact
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Complete or partial destruction of building elements through direct fire contact —
-                        collapsed roofing, burnt framing, destroyed cladding and melted fixtures. Often requires
-                        demolition and full rebuild.
+                        Complete or partial destruction of building elements through direct fire
+                        contact — collapsed roofing, burnt framing, destroyed cladding and melted
+                        fixtures. Often requires demolition and full rebuild.
                       </p>
                     </div>
                   </div>
 
                   {/* Radiant Heat Damage */}
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <Thermometer style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <Thermometer
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Radiant Heat Damage</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Radiant Heat Damage
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Intense radiant heat from a nearby fire front can crack and shatter windows, warp metal
-                        roofing, melt PVC plumbing, degrade timber and ignite combustible materials inside the
-                        property — even without direct flame contact.
+                        Intense radiant heat from a nearby fire front can crack and shatter windows,
+                        warp metal roofing, melt PVC plumbing, degrade timber and ignite combustible
+                        materials inside the property — even without direct flame contact.
                       </p>
                     </div>
                   </div>
@@ -268,22 +300,25 @@ export default function BushfireDamageRestorationPage() {
                     <div>
                       <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Ember Attack</p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Burning embers can travel kilometres ahead of the fire front, lodging in roof cavities,
-                        gutters, decking gaps and subfloor spaces. Ember attack is the most common cause of
-                        property loss in Australian bushfires.
+                        Burning embers can travel kilometres ahead of the fire front, lodging in
+                        roof cavities, gutters, decking gaps and subfloor spaces. Ember attack is
+                        the most common cause of property loss in Australian bushfires.
                       </p>
                     </div>
                   </div>
 
                   {/* Smoke Infiltration */}
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <AlertCircle style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <AlertCircle
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
                       <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Smoke Infiltration</p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Smoke penetrates wall cavities, ceiling spaces, HVAC ductwork, soft furnishings and
-                        porous materials. Acidic soot residues corrode metals, discolour surfaces, damage
-                        electronics and create persistent, harmful odour throughout the property.
+                        Smoke penetrates wall cavities, ceiling spaces, HVAC ductwork, soft
+                        furnishings and porous materials. Acidic soot residues corrode metals,
+                        discolour surfaces, damage electronics and create persistent, harmful odour
+                        throughout the property.
                       </p>
                     </div>
                   </div>
@@ -292,24 +327,32 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Home style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Water Damage from Firefighting</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Water Damage from Firefighting
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Properties that survive the fire often sustain significant water damage from firefighting
-                        efforts. Thousands of litres of water and fire-retardant chemicals can saturate walls,
-                        flooring, insulation and electrical systems — requiring professional drying and restoration.
+                        Properties that survive the fire often sustain significant water damage from
+                        firefighting efforts. Thousands of litres of water and fire-retardant
+                        chemicals can saturate walls, flooring, insulation and electrical systems —
+                        requiring professional drying and restoration.
                       </p>
                     </div>
                   </div>
 
                   {/* Contaminated Land */}
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <AlertTriangle style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <AlertTriangle
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Contaminated Soil & Ash</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Contaminated Soil & Ash
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Bushfire ash can contain heavy metals, asbestos fibres, household chemicals and other
-                        toxins. Contaminated soil and ash must be professionally assessed and removed before
-                        rebuilding or reoccupation to protect occupant health and meet EPA requirements.
+                        Bushfire ash can contain heavy metals, asbestos fibres, household chemicals
+                        and other toxins. Contaminated soil and ash must be professionally assessed
+                        and removed before rebuilding or reoccupation to protect occupant health and
+                        meet EPA requirements.
                       </p>
                     </div>
                   </div>
@@ -326,9 +369,9 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  From emergency make-safe through to final handover, our structured restoration process ensures
-                  your property is safely assessed, thoroughly documented and professionally restored — with
-                  insurance supported at every stage.
+                  From emergency make-safe through to final handover, our structured restoration
+                  process ensures your property is safely assessed, thoroughly documented and
+                  professionally restored — with insurance supported at every stage.
                 </p>
                 <div
                   style={{
@@ -339,54 +382,111 @@ export default function BushfireDamageRestorationPage() {
                   }}
                 >
                   {/* Step 1 */}
-                  <div style={{ padding: '1.25rem', background: 'rgba(220,38,38,0.05)', borderRadius: '0.75rem', border: '1px solid rgba(220,38,38,0.1)' }}>
-                    <p style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.5rem', color: '#991B1B' }}>
+                  <div
+                    style={{
+                      padding: '1.25rem',
+                      background: 'rgba(220,38,38,0.05)',
+                      borderRadius: '0.75rem',
+                      border: '1px solid rgba(220,38,38,0.1)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '1.1rem',
+                        marginBottom: '0.5rem',
+                        color: '#991B1B',
+                      }}
+                    >
                       1. Safety Assessment
                     </p>
                     <p style={{ fontSize: '0.9rem' }}>
-                      A certified contractor inspects the property for structural stability, hazardous materials
-                      (including asbestos), electrical safety and remaining fire risks. The site is secured with
-                      hazard fencing and temporary shoring where required. Comprehensive photographic documentation
-                      begins immediately.
+                      A certified contractor inspects the property for structural stability,
+                      hazardous materials (including asbestos), electrical safety and remaining fire
+                      risks. The site is secured with hazard fencing and temporary shoring where
+                      required. Comprehensive photographic documentation begins immediately.
                     </p>
                   </div>
 
                   {/* Step 2 */}
-                  <div style={{ padding: '1.25rem', background: 'rgba(220,38,38,0.05)', borderRadius: '0.75rem', border: '1px solid rgba(220,38,38,0.1)' }}>
-                    <p style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.5rem', color: '#991B1B' }}>
+                  <div
+                    style={{
+                      padding: '1.25rem',
+                      background: 'rgba(220,38,38,0.05)',
+                      borderRadius: '0.75rem',
+                      border: '1px solid rgba(220,38,38,0.1)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '1.1rem',
+                        marginBottom: '0.5rem',
+                        color: '#991B1B',
+                      }}
+                    >
                       2. Debris & Hazard Removal
                     </p>
                     <p style={{ fontSize: '0.9rem' }}>
-                      Fire-damaged debris, contaminated ash, hazardous materials and destroyed contents are
-                      safely removed and disposed of in accordance with EPA regulations. Licensed asbestos
-                      removalists are engaged where ACMs are identified. The site is cleared and prepared for
-                      restoration works.
+                      Fire-damaged debris, contaminated ash, hazardous materials and destroyed
+                      contents are safely removed and disposed of in accordance with EPA
+                      regulations. Licensed asbestos removalists are engaged where ACMs are
+                      identified. The site is cleared and prepared for restoration works.
                     </p>
                   </div>
 
                   {/* Step 3 */}
-                  <div style={{ padding: '1.25rem', background: 'rgba(220,38,38,0.05)', borderRadius: '0.75rem', border: '1px solid rgba(220,38,38,0.1)' }}>
-                    <p style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.5rem', color: '#991B1B' }}>
+                  <div
+                    style={{
+                      padding: '1.25rem',
+                      background: 'rgba(220,38,38,0.05)',
+                      borderRadius: '0.75rem',
+                      border: '1px solid rgba(220,38,38,0.1)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '1.1rem',
+                        marginBottom: '0.5rem',
+                        color: '#991B1B',
+                      }}
+                    >
                       3. Smoke & Soot Cleanup
                     </p>
                     <p style={{ fontSize: '0.9rem' }}>
-                      Professional smoke and soot removal using HEPA-filtered vacuums, chemical sponges and
-                      specialist cleaning agents. Air scrubbers and ozone generators are deployed to eliminate
-                      smoke odour from wall cavities, ceiling spaces and ductwork. Thermal deodorisation
-                      techniques neutralise embedded smoke particles.
+                      Professional smoke and soot removal using HEPA-filtered vacuums, chemical
+                      sponges and specialist cleaning agents. Air scrubbers and ozone generators are
+                      deployed to eliminate smoke odour from wall cavities, ceiling spaces and
+                      ductwork. Thermal deodorisation techniques neutralise embedded smoke
+                      particles.
                     </p>
                   </div>
 
                   {/* Step 4 */}
-                  <div style={{ padding: '1.25rem', background: 'rgba(220,38,38,0.05)', borderRadius: '0.75rem', border: '1px solid rgba(220,38,38,0.1)' }}>
-                    <p style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.5rem', color: '#991B1B' }}>
+                  <div
+                    style={{
+                      padding: '1.25rem',
+                      background: 'rgba(220,38,38,0.05)',
+                      borderRadius: '0.75rem',
+                      border: '1px solid rgba(220,38,38,0.1)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '1.1rem',
+                        marginBottom: '0.5rem',
+                        color: '#991B1B',
+                      }}
+                    >
                       4. Structural Restoration
                     </p>
                     <p style={{ fontSize: '0.9rem' }}>
-                      Once the claim is approved, permanent repairs and rebuilding are completed — structural
-                      framing, roofing, cladding, internal plastering, electrical rewiring, plumbing, painting
-                      and any other works required to return the property to its pre-bushfire condition or to
-                      meet current building standards.
+                      Once the claim is approved, permanent repairs and rebuilding are completed —
+                      structural framing, roofing, cladding, internal plastering, electrical
+                      rewiring, plumbing, painting and any other works required to return the
+                      property to its pre-bushfire condition or to meet current building standards.
                     </p>
                   </div>
                 </div>
@@ -403,46 +503,62 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  Navigating an insurance claim after a bushfire is complex — particularly when dealing with total
-                  loss, hazardous materials, temporary accommodation and the emotional weight of losing a home
-                  or business. Disaster Recovery simplifies the process by connecting you with experienced,
-                  IICRC-certified contractors who understand exactly what insurers require.
+                  Navigating an insurance claim after a bushfire is complex — particularly when
+                  dealing with total loss, hazardous materials, temporary accommodation and the
+                  emotional weight of losing a home or business. Disaster Recovery simplifies the
+                  process by connecting you with experienced, IICRC-certified contractors who
+                  understand exactly what insurers require.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>How we support your bushfire insurance claim:</strong>
                 </p>
-                <ul style={{ listStyle: 'disc', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.75rem' }}>
+                <ul
+                  style={{
+                    listStyle: 'disc',
+                    paddingLeft: '1.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.5rem',
+                    marginTop: '0.75rem',
+                  }}
+                >
                   <li>
-                    <strong>Comprehensive damage documentation</strong> — every aspect of fire, smoke, heat and
-                    water damage is photographed, measured and recorded using professional-grade equipment
-                    including thermal imaging cameras and moisture meters
+                    <strong>Comprehensive damage documentation</strong> — every aspect of fire,
+                    smoke, heat and water damage is photographed, measured and recorded using
+                    professional-grade equipment including thermal imaging cameras and moisture
+                    meters
                   </li>
                   <li>
-                    <strong>Detailed scope of works</strong> — a line-by-line breakdown of all required
-                    restoration, demolition and rebuilding works is prepared in the format your insurer expects
+                    <strong>Detailed scope of works</strong> — a line-by-line breakdown of all
+                    required restoration, demolition and rebuilding works is prepared in the format
+                    your insurer expects
                   </li>
                   <li>
-                    <strong>Hazardous materials reporting</strong> — asbestos assessments, contaminated soil
-                    reports and EPA compliance documentation are included where applicable
+                    <strong>Hazardous materials reporting</strong> — asbestos assessments,
+                    contaminated soil reports and EPA compliance documentation are included where
+                    applicable
                   </li>
                   <li>
-                    <strong>Emergency make-safe invoicing</strong> — immediate stabilisation costs are documented
-                    separately to support prompt reimbursement under your policy
+                    <strong>Emergency make-safe invoicing</strong> — immediate stabilisation costs
+                    are documented separately to support prompt reimbursement under your policy
                   </li>
                   <li>
-                    <strong>Comprehensive claims documentation</strong> — IICRC-certified contractors in our network
-                    prepare detailed documentation, photos, and reports to support your insurance reimbursement claim
+                    <strong>Comprehensive claims documentation</strong> — IICRC-certified
+                    contractors in our network prepare detailed documentation, photos, and reports
+                    to support your insurance reimbursement claim
                   </li>
                   <li>
-                    <strong>Progress reporting</strong> — regular updates with photographic evidence are provided
-                    throughout the restoration to satisfy insurer milestones and maintain claim momentum
+                    <strong>Progress reporting</strong> — regular updates with photographic evidence
+                    are provided throughout the restoration to satisfy insurer milestones and
+                    maintain claim momentum
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Most Australian home and commercial insurance policies cover bushfire and grassfire as standard
-                  perils. Cover typically extends to the dwelling, outbuildings, contents, temporary accommodation,
-                  debris removal and professional fees. Review your Product Disclosure Statement (PDS) for specific
-                  terms, sum insured limits and excess amounts.
+                  Most Australian home and commercial insurance policies cover bushfire and
+                  grassfire as standard perils. Cover typically extends to the dwelling,
+                  outbuildings, contents, temporary accommodation, debris removal and professional
+                  fees. Review your Product Disclosure Statement (PDS) for specific terms, sum
+                  insured limits and excess amounts.
                 </p>
               </>
             ),
@@ -456,9 +572,9 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  Bushfire aftermath presents serious health and safety hazards that are not always immediately
-                  obvious. Professional assessment and remediation are essential before a property can be safely
-                  reoccupied or rebuilt.
+                  Bushfire aftermath presents serious health and safety hazards that are not always
+                  immediately obvious. Professional assessment and remediation are essential before
+                  a property can be safely reoccupied or rebuilt.
                 </p>
                 <div
                   style={{
@@ -469,27 +585,35 @@ export default function BushfireDamageRestorationPage() {
                   }}
                 >
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <AlertTriangle style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <AlertTriangle
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Smoke Inhalation & Air Quality</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Smoke Inhalation & Air Quality
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Residual smoke particles, soot and volatile organic compounds persist inside fire-affected
-                        properties long after the fire is extinguished. Fine particulate matter (PM2.5) poses
-                        respiratory risks to all occupants, particularly children, the elderly and those with
-                        asthma or cardiovascular conditions. Professional air scrubbing is essential.
+                        Residual smoke particles, soot and volatile organic compounds persist inside
+                        fire-affected properties long after the fire is extinguished. Fine
+                        particulate matter (PM2.5) poses respiratory risks to all occupants,
+                        particularly children, the elderly and those with asthma or cardiovascular
+                        conditions. Professional air scrubbing is essential.
                       </p>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <AlertCircle style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <AlertCircle
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
                       <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Asbestos Exposure</p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Properties built before 1990 may contain asbestos in roofing, eaves, cladding, fencing,
-                        insulation and flooring. When damaged or destroyed by fire, asbestos fibres are released
-                        into the air and soil. A licensed asbestos assessor must inspect the site before any
-                        cleanup, demolition or rebuilding commences.
+                        Properties built before 1990 may contain asbestos in roofing, eaves,
+                        cladding, fencing, insulation and flooring. When damaged or destroyed by
+                        fire, asbestos fibres are released into the air and soil. A licensed
+                        asbestos assessor must inspect the site before any cleanup, demolition or
+                        rebuilding commences.
                       </p>
                     </div>
                   </div>
@@ -499,10 +623,10 @@ export default function BushfireDamageRestorationPage() {
                     <div>
                       <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Contaminated Soil</p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Ash and debris from burnt structures can contaminate surrounding soil with heavy metals,
-                        household chemicals and asbestos. Soil testing may be required by your local EPA or
-                        council before the site can be cleared for rebuilding. Children and pets must be kept
-                        away from contaminated areas.
+                        Ash and debris from burnt structures can contaminate surrounding soil with
+                        heavy metals, household chemicals and asbestos. Soil testing may be required
+                        by your local EPA or council before the site can be cleared for rebuilding.
+                        Children and pets must be kept away from contaminated areas.
                       </p>
                     </div>
                   </div>
@@ -510,12 +634,14 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Home style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Structural Instability</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Structural Instability
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Fire-weakened structures can collapse without warning. Load-bearing walls, roof trusses,
-                        retaining walls and concrete elements may have lost structural integrity due to extreme
-                        heat exposure. A qualified structural engineer or building inspector must assess the
-                        property before re-entry is permitted.
+                        Fire-weakened structures can collapse without warning. Load-bearing walls,
+                        roof trusses, retaining walls and concrete elements may have lost structural
+                        integrity due to extreme heat exposure. A qualified structural engineer or
+                        building inspector must assess the property before re-entry is permitted.
                       </p>
                     </div>
                   </div>
@@ -523,12 +649,14 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Clock style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Water Supply Contamination</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Water Supply Contamination
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
                         Bushfires can contaminate rainwater tanks, bore water and local water supply
-                        infrastructure. Water should not be consumed, used for cooking or used for bathing until
-                        it has been tested and cleared by the relevant authority. Contaminated water systems
-                        require professional flushing and treatment.
+                        infrastructure. Water should not be consumed, used for cooking or used for
+                        bathing until it has been tested and cleared by the relevant authority.
+                        Contaminated water systems require professional flushing and treatment.
                       </p>
                     </div>
                   </div>
@@ -546,9 +674,9 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  IICRC-certified contractors in the Disaster Recovery network use specialist equipment designed
-                  for bushfire restoration — from smoke deodorisation and air purification through to structural
-                  drying and hazardous materials management.
+                  IICRC-certified contractors in the Disaster Recovery network use specialist
+                  equipment designed for bushfire restoration — from smoke deodorisation and air
+                  purification through to structural drying and hazardous materials management.
                 </p>
                 <div
                   style={{
@@ -561,35 +689,48 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Wind style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Air Scrubbers & HEPA Filtration</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Air Scrubbers & HEPA Filtration
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Industrial air scrubbers with HEPA filters capture fine particulate matter, soot particles
-                        and airborne contaminants down to 0.3 microns. Deployed throughout the property to restore
-                        safe indoor air quality during and after smoke damage cleanup.
+                        Industrial air scrubbers with HEPA filters capture fine particulate matter,
+                        soot particles and airborne contaminants down to 0.3 microns. Deployed
+                        throughout the property to restore safe indoor air quality during and after
+                        smoke damage cleanup.
                       </p>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <Thermometer style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <Thermometer
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Ozone Generators & Thermal Deodorisation</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Ozone Generators & Thermal Deodorisation
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Ozone generators oxidise smoke odour molecules at the molecular level, while thermal
-                        deodorisation (thermal fogging) penetrates wall cavities, ceiling spaces and porous
-                        materials to neutralise embedded smoke particles that conventional cleaning cannot reach.
+                        Ozone generators oxidise smoke odour molecules at the molecular level, while
+                        thermal deodorisation (thermal fogging) penetrates wall cavities, ceiling
+                        spaces and porous materials to neutralise embedded smoke particles that
+                        conventional cleaning cannot reach.
                       </p>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                    <CheckCircle style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
+                    <CheckCircle
+                      style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }}
+                    />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Structural Drying Equipment</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Structural Drying Equipment
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Commercial-grade dehumidifiers, air movers and axial fans for rapid structural drying
-                        of properties affected by firefighting water. Prevents secondary mould growth and timber
-                        deterioration in fire-surviving structures.
+                        Commercial-grade dehumidifiers, air movers and axial fans for rapid
+                        structural drying of properties affected by firefighting water. Prevents
+                        secondary mould growth and timber deterioration in fire-surviving
+                        structures.
                       </p>
                     </div>
                   </div>
@@ -597,11 +738,14 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <HardHat style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Hazardous Materials PPE & Containment</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Hazardous Materials PPE & Containment
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Full respiratory protection, Tyvek suits, negative air pressure containment and
-                        decontamination units for safe handling of asbestos, contaminated ash and other hazardous
-                        materials commonly encountered on bushfire-damaged properties.
+                        Full respiratory protection, Tyvek suits, negative air pressure containment
+                        and decontamination units for safe handling of asbestos, contaminated ash
+                        and other hazardous materials commonly encountered on bushfire-damaged
+                        properties.
                       </p>
                     </div>
                   </div>
@@ -609,11 +753,13 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <FileCheck style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>Digital Documentation Systems</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        Digital Documentation Systems
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        Cloud-based reporting with geotagged photographs, timestamped readings, thermal imaging
-                        results and standardised scope-of-works templates that meet all major insurer requirements
-                        for bushfire damage claims.
+                        Cloud-based reporting with geotagged photographs, timestamped readings,
+                        thermal imaging results and standardised scope-of-works templates that meet
+                        all major insurer requirements for bushfire damage claims.
                       </p>
                     </div>
                   </div>
@@ -621,11 +767,13 @@ export default function BushfireDamageRestorationPage() {
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <Shield style={{ flexShrink: 0, width: 24, height: 24, color: '#DC2626' }} />
                     <div>
-                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>IICRC-Certified Practices</p>
+                      <p style={{ fontWeight: 600, marginBottom: '0.25rem' }}>
+                        IICRC-Certified Practices
+                      </p>
                       <p style={{ fontSize: '0.9rem' }}>
-                        All restoration work follows IICRC S500:2025 (water damage), IICRC S520:2025 (mould) and IICRC
-                        S540 (fire and smoke) standards, ensuring best-practice outcomes and insurer confidence
-                        in the completed works.
+                        All restoration work follows IICRC S500:2025 (water damage), IICRC S520:2025
+                        (mould) and IICRC S540 (fire and smoke) standards, ensuring best-practice
+                        outcomes and insurer confidence in the completed works.
                       </p>
                     </div>
                   </div>
@@ -642,10 +790,10 @@ export default function BushfireDamageRestorationPage() {
             body: (
               <>
                 <p>
-                  Disaster Recovery operates a nationwide contractor network with particular strength in
-                  bushfire-prone regions across Australia. Whether your property is in a metropolitan fringe,
-                  a regional township or a remote rural community, we coordinate the closest available
-                  IICRC-certified contractor to your location.
+                  Disaster Recovery operates a nationwide contractor network with particular
+                  strength in bushfire-prone regions across Australia. Whether your property is in a
+                  metropolitan fringe, a regional township or a remote rural community, we
+                  coordinate the closest available IICRC-certified contractor to your location.
                 </p>
                 <div
                   style={{
@@ -656,17 +804,43 @@ export default function BushfireDamageRestorationPage() {
                   }}
                 >
                   {[
-                    { region: 'New South Wales', cities: 'Sydney, Newcastle, Wollongong, Blue Mountains, Central Coast' },
-                    { region: 'Victoria', cities: 'Melbourne, Geelong, Ballarat, Bendigo, Gippsland' },
-                    { region: 'Queensland', cities: 'Brisbane, Gold Coast, Sunshine Coast, Toowoomba, Townsville' },
-                    { region: 'Western Australia', cities: 'Perth, Bunbury, Margaret River, Albany, Geraldton' },
-                    { region: 'South Australia', cities: 'Adelaide, Adelaide Hills, Mount Gambier, Port Augusta' },
+                    {
+                      region: 'New South Wales',
+                      cities: 'Sydney, Newcastle, Wollongong, Blue Mountains, Central Coast',
+                    },
+                    {
+                      region: 'Victoria',
+                      cities: 'Melbourne, Geelong, Ballarat, Bendigo, Gippsland',
+                    },
+                    {
+                      region: 'Queensland',
+                      cities: 'Brisbane, Gold Coast, Sunshine Coast, Toowoomba, Townsville',
+                    },
+                    {
+                      region: 'Western Australia',
+                      cities: 'Perth, Bunbury, Margaret River, Albany, Geraldton',
+                    },
+                    {
+                      region: 'South Australia',
+                      cities: 'Adelaide, Adelaide Hills, Mount Gambier, Port Augusta',
+                    },
                     { region: 'Tasmania', cities: 'Hobart, Launceston, Devonport, Huon Valley' },
                     { region: 'Northern Territory', cities: 'Darwin, Alice Springs, Katherine' },
                     { region: 'ACT', cities: 'Canberra and surrounding region' },
                   ].map((area) => (
-                    <div key={area.region} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
-                      <MapPin style={{ flexShrink: 0, width: 18, height: 18, color: '#DC2626', marginTop: 2 }} />
+                    <div
+                      key={area.region}
+                      style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}
+                    >
+                      <MapPin
+                        style={{
+                          flexShrink: 0,
+                          width: 18,
+                          height: 18,
+                          color: '#DC2626',
+                          marginTop: 2,
+                        }}
+                      />
                       <div>
                         <p style={{ fontWeight: 600, marginBottom: '0.15rem' }}>{area.region}</p>
                         <p style={{ fontSize: '0.85rem', color: '#64748b' }}>{area.cities}</p>
@@ -675,10 +849,11 @@ export default function BushfireDamageRestorationPage() {
                   ))}
                 </div>
                 <p style={{ marginTop: '1.5rem' }}>
-                  Bushfire-prone regions — including the Blue Mountains, Adelaide Hills, Gippsland, Margaret
-                  River and the ACT surrounds — are priority coverage areas within our network. We also support
-                  deployments to mining sites, remote pastoral properties and international operations including
-                  Papua New Guinea. No location is too remote.
+                  Bushfire-prone regions — including the Blue Mountains, Adelaide Hills, Gippsland,
+                  Margaret River and the ACT surrounds — are priority coverage areas within our
+                  network. We also support deployments to mining sites, remote pastoral properties
+                  and international operations including Papua New Guinea. No location is too
+                  remote.
                 </p>
               </>
             ),
@@ -721,7 +896,7 @@ export default function BushfireDamageRestorationPage() {
         relatedPages={[
           {
             title: 'Fire Damage Restoration',
-            href: '/services/fire-damage-restoration',
+            href: '/services/fire-damage',
             description:
               'Professional fire damage restoration for structural fires, kitchen fires and electrical fires — smoke cleanup, soot removal and full rebuild services.',
           },
@@ -732,8 +907,8 @@ export default function BushfireDamageRestorationPage() {
               'Emergency storm damage response for cyclone, hail, wind and roof damage — 24/7 availability, IICRC-certified contractors.',
           },
           {
-            title: 'Smoke Damage Restoration',
-            href: '/services/fire-damage-restoration',
+            title: 'Smoke Damage Cleaning Guide',
+            href: '/guides/fire-damage/smoke-damage-cleaning-guide',
             description:
               'Specialist smoke and soot damage cleanup — air scrubbing, thermal deodorisation, HEPA filtration and content restoration.',
           },
@@ -752,5 +927,5 @@ export default function BushfireDamageRestorationPage() {
         ]}
       />
     </>
-  )
+  );
 }

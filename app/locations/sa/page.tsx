@@ -315,7 +315,7 @@ export default function SouthAustraliaPage() {
         relatedPages={[
           {
             title: 'Bushfire Restoration',
-            href: '/services/fire-damage-restoration',
+            href: '/services/fire-damage',
             description: 'Smoke, soot, and structural fire damage assessment and restoration.',
           },
           {

@@ -24,7 +24,7 @@ const navigation: NavItem[] = [
       },
       {
         label: 'Fire & Smoke Damage',
-        href: '/services/fire-damage-restoration',
+        href: '/services/fire-damage',
         description: 'Complete fire damage recovery',
       },
       {

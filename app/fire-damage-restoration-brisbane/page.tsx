@@ -2,16 +2,26 @@ import { Metadata } from 'next';
 import Script from 'next/script';
 import { Flame } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
+import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 import { NAP } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Fire Damage Restoration Brisbane | 24/7',
-  description: 'Emergency fire damage restoration in Brisbane. IICRC-certified contractors for smoke damage, soot removal, structural restoration. Available 24/7 with priority response.',
-  keywords: 'fire damage restoration brisbane, fire damage brisbane, smoke damage brisbane, soot removal brisbane, fire restoration brisbane, house fire brisbane',
+  title: 'Fire Damage Restoration Brisbane',
+  description:
+    'Fire damage restoration in Brisbane: what to do first, smoke and soot removal, asbestos in older homes, costs, and how to reach an IICRC-certified contractor.',
+  keywords:
+    'fire damage restoration brisbane, fire damage brisbane, smoke damage brisbane, soot removal brisbane, fire restoration brisbane, house fire brisbane',
   openGraph: {
-    title: 'Fire Damage Restoration Brisbane | 24/7 Emergency Response',
-    description: 'Emergency fire damage restoration in Brisbane. IICRC-certified contractors for smoke damage, soot removal, and structural restoration. Available 24/7.',
-    images: [{ url: `${NAP.url}/api/og?title=${encodeURIComponent('Fire Damage Restoration')}&city=${encodeURIComponent('Brisbane')}&service=fire-damage-restoration`, width: 1200, height: 630 }],
+    title: 'Fire Damage Restoration Brisbane',
+    description:
+      'What to do first after a Brisbane house fire, how smoke and soot are removed, and how to reach an IICRC-certified contractor.',
+    images: [
+      {
+        url: `${NAP.url}/api/og?title=${encodeURIComponent('Fire Damage Restoration')}&city=${encodeURIComponent('Brisbane')}&service=fire-damage-restoration`,
+        width: 1200,
+        height: 630,
+      },
+    ],
     type: 'website',
   },
   alternates: {
@@ -25,76 +35,93 @@ const localBusinessSchema = {
   '@id': `${NAP.url}/fire-damage-restoration-brisbane/#localbusiness`,
   name: `${NAP.name} Brisbane`,
   url: `${NAP.url}/fire-damage-restoration-brisbane`,
-  description: '24/7 emergency fire damage restoration in Brisbane. IICRC-certified contractor network for smoke damage, soot removal, structural restoration, and contents cleaning across all Brisbane metro suburbs.',
+  description:
+    'Fire damage restoration in Brisbane through a network of independent IICRC-certified contractors: smoke damage, soot removal, contents cleaning and structural repairs.',
   image: NAP.ogImage,
-  priceRange: NAP.priceRange,
-  areaServed: { '@type': 'City', name: 'Brisbane', containedInPlace: { '@type': 'State', name: 'Queensland' } },
-  address: { '@type': 'PostalAddress', addressLocality: 'Brisbane', addressRegion: 'QLD', addressCountry: 'AU' },
-  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
+  areaServed: {
+    '@type': 'City',
+    name: 'Brisbane',
+    containedInPlace: { '@type': 'State', name: 'Queensland' },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Brisbane',
+    addressRegion: 'QLD',
+    addressCountry: 'AU',
+  },
   parentOrganization: { '@id': `${NAP.url}/#organization` },
 };
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Emergency Fire Damage Restoration Brisbane',
+  name: 'Fire Damage Restoration Brisbane',
   provider: { '@type': 'Organization', name: NAP.name, '@id': `${NAP.url}/#organization` },
   areaServed: { '@type': 'City', name: 'Brisbane' },
   serviceType: 'Fire Damage Restoration',
-  description: 'Professional fire and smoke damage restoration in Brisbane including emergency board-up, soot removal, odour elimination, contents restoration, and structural rebuild.',
+  description:
+    'Professional fire and smoke damage restoration in Brisbane including emergency board-up, soot removal, odour elimination, contents restoration, and structural rebuild.',
 };
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How much does fire damage restoration cost in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Fire damage restoration in Brisbane ranges from $5,000 for a contained kitchen fire to $150,000 or more for whole-of-house damage requiring full structural rebuild. Smoke-only damage typically costs $3,000–$10,000. The Disaster Recovery platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long does fire damage restoration take in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: "Timeline depends on severity. A contained kitchen fire restoration takes 1–2 weeks. Single-room structural fire takes 3–6 weeks. Major fire damage requiring full rebuild can take 3–6 months. Brisbane's subtropical humidity can affect drying and odour treatment timelines. Your contractor provides a detailed timeline after the structural assessment." },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can smoke damage be fully removed from a Brisbane home?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Professional smoke damage restoration using IICRC S700:2025 protocols can fully remove smoke residue and odour from most building materials. The process involves HEPA vacuuming, chemical sponge cleaning, wet cleaning, thermal fogging, and ozone or hydroxyl treatment. Some porous materials (soft furnishings, unfinished timber) may need replacement if deeply penetrated.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does insurance cover fire damage restoration in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'What about asbestos after a fire in a Brisbane home?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Pre-1990 Brisbane homes may contain asbestos in eaves, cladding, or roofing. Fire damage can release asbestos fibres, creating an airborne hazard. Licensed asbestos assessors test for contamination before restoration begins. If asbestos is confirmed, licensed removalists handle the material under Queensland workplace health and safety regulations before restoration contractors proceed.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'How quickly can you respond to a house fire in Brisbane?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Work can start only after emergency services give the all-clear.' },
-    },
-  ],
-};
+// The page template renders these and builds the FAQ schema from them.
+const faqs = [
+  {
+    question: 'How much does fire damage restoration cost in Brisbane?',
+    answer:
+      'It depends on how many rooms the smoke reached, whether the structure or wiring was damaged, how much water was used to fight the fire, and whether asbestos is present. Your contractor inspects the damage and quotes the work before it starts.',
+  },
+  {
+    question: 'Who do I pay?',
+    answer: CALLOUT_FEE_EXPLAINER,
+  },
+  {
+    question: 'How long does fire damage restoration take in Brisbane?',
+    answer:
+      'Cleaning one smoke-affected room is a much shorter job than replacing walls, wiring and floors. Firefighting water dries more slowly in humid summer weather, and asbestos removal or building approval adds time. Ask your contractor for dates in the written scope of works.',
+  },
+  {
+    question: 'Can smoke damage be fully removed from a Brisbane home?',
+    answer:
+      'It depends on what burned and what the smoke settled on. Hard, sealed surfaces usually clean well. Carpet, bedding, insulation and unsealed timber, including the raw boards found under and inside many Queenslanders, may need sealing or replacement.',
+  },
+  {
+    question: 'Does insurance cover fire damage restoration in Brisbane?',
+    answer:
+      'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
+  },
+  {
+    question: 'What about asbestos after a fire in a Brisbane home?',
+    answer:
+      'Queensland Health advises that it is reasonable to assume building materials from before 1990 contain asbestos. Do not disturb burnt sheeting, eaves, roofing or ash. If asbestos materials were burnt, or you are not sure, a licensed asbestos removalist should do the clean-up before restoration starts.',
+  },
+  {
+    question: 'How quickly can a contractor attend a house fire in Brisbane?',
+    answer:
+      'Lodge your claim online and the contractor confirms timing for your area. Work can start only after the fire officer in charge gives the all-clear.',
+  },
+];
 
 export default function FireDamageRestorationBrisbanePage() {
   return (
     <>
       {/* All schema data below is trusted static content — safe to inject */}
-      <Script id="fdrb-localbusiness" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <Script id="fdrb-service" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <Script id="fdrbne-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <Script
+        id="fdrb-localbusiness"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+      />
+      <Script
+        id="fdrb-service"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       <AgGuidePageTemplate
         category="Fire Damage"
         title="Fire Damage Restoration Brisbane"
-        subtitle="Emergency fire and smoke damage restoration across all Brisbane metro suburbs. IICRC-certified contractors respond as quickly as possible, 24 hours a day, 7 days a week."
+        subtitle="Fire and smoke damage restoration across Greater Brisbane. Lodge a claim online and an IICRC-certified contractor confirms timing for your area."
         gradient="linear-gradient(135deg, #7F1D1D 0%, #DC2626 100%)"
         icon={<Flame className="h-10 w-10" />}
-        lastReviewed="2026-04-09"
+        lastReviewed="2026-12-29"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
@@ -103,60 +130,110 @@ export default function FireDamageRestorationBrisbanePage() {
         ]}
         sections={[
           {
-            heading: 'Why Brisbane Properties Face Elevated Fire Risk',
+            heading: 'What to do first after a fire in Brisbane',
             body: (
               <>
-                <p>
-                  Brisbane&apos;s subtropical climate creates a dual fire risk profile. During the dry season
-                  (August to November), South East Queensland experiences extreme bushfire conditions — the
-                  2019–2020 bushfire season saw blazes reach suburban Brisbane in areas including Mount Coot-tha,
-                  The Gap, and Chapel Hill. Kitchen fires remain the number one cause of residential fire damage
-                  year-round, with Queensland Fire and Emergency Services attending over 4,000 structure fires
-                  statewide annually.
-                </p>
+                <ol className="list-decimal" style={{ paddingLeft: '1.5rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Wait for the all-clear.</strong> Check with the fire officer in charge
+                    before you go in. Hidden material can reignite, and ceilings, floors and stairs
+                    can fail without warning.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Leave power, gas and water off</strong> until a licensed tradesperson
+                    has checked them.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Do not disturb burnt sheeting, eaves or ash</strong> in a home from
+                    before 1990. It is reasonable to assume it contains asbestos.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Photograph and list the damage</strong>, and keep damaged items until
+                    you have spoken to your insurer.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>If you rent</strong>, tell your agent or landlord. They are responsible
+                    for securing the property.
+                  </li>
+                </ol>
                 <p style={{ marginTop: '1rem' }}>
-                  Brisbane&apos;s housing stock adds complexity. Queenslander-style timber homes on stumps — common
-                  in Paddington, Red Hill, Ashgrove, and West End — are highly combustible due to their timber
-                  framing, weatherboard cladding, and subfloor ventilation cavities that allow fire to travel
-                  rapidly. Post-war fibro homes across Inala, Zillmere, and Bracken Ridge may contain asbestos
-                  materials that require specialist handling after fire damage.
+                  Sources:{' '}
+                  <a
+                    href="https://fire.qld.gov.au/safety-education/recovery/after-a-fire"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Queensland Fire Department, After a fire
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://www.qld.gov.au/health/staying-healthy/environmental/after-a-disaster/bushfires/asbestos-hazards"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Queensland Government, Asbestos hazards after a fire
+                  </a>
+                  .
                 </p>
               </>
             ),
           },
           {
-            heading: 'Brisbane Fire Damage Restoration Cost Estimates',
+            heading: 'What makes Brisbane homes different after a fire',
             body: (
               <>
                 <p>
-                  Fire damage restoration costs in Brisbane depend on fire severity, smoke penetration, and whether
-                  asbestos or other hazardous materials are present. Below are 2026 residential estimates.
+                  <strong>Queenslanders and other timber homes.</strong> Raised floors, open
+                  subfloors, tongue-and-groove walls and high ceilings give smoke many paths. Soot
+                  can settle under the house, behind wall boards and in the roof space, so the
+                  inspection should cover those areas as well as the burnt room.
                 </p>
-                <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
+                <p style={{ marginTop: '1rem' }}>
+                  <strong>Post-war fibro homes.</strong> Wall sheeting, eaves and wet-area linings
+                  from before 1990 may contain asbestos. That work belongs to a licensed removalist
+                  and comes before cleaning.
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  <strong>Units and townhouses.</strong> Smoke can travel through shared roof
+                  spaces, risers and ducts. Tell the body corporate early, because common property
+                  may need its own inspection.
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  <strong>Humidity.</strong> Firefighting water left in walls and floors can lead to
+                  mould, so drying runs alongside the smoke clean-up.
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'What affects the cost in Brisbane',
+            body: (
+              <>
+                <ul className="list-disc" style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Kitchen fire (contained):</strong> $5,000–$15,000. Smoke and soot damage to one room
-                    with thermal fogging for odour elimination and cleaning of adjacent areas.
+                    How many rooms the smoke reached, not only the room that burned.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Single-room structural fire:</strong> $15,000–$40,000. Includes board-up, debris
-                    removal, soot cleaning, odour treatment, and partial rebuild of affected room.
+                    Whether framing, roofing or wiring was damaged by heat.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Multi-room or whole-of-house fire:</strong> $40,000–$150,000+. Full contents pack-out,
-                    structural assessment, hazardous material testing, demolition of compromised elements, and
-                    complete rebuild.
+                    How much water was used, and how far it soaked in.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Smoke damage only (no structural fire):</strong> $3,000–$10,000. Common when a
-                    neighbouring property fire produces smoke that penetrates through shared walls or roof spaces.
+                    Whether asbestos has to be removed first.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    How many contents are cleaned, stored or replaced.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Our platform charges a $550 platform fee plus $2,200 contractor credit ($2,750 total) to begin
-                  emergency make-safe. Your contractor then provides a formal contract with transparent pricing for
-                  the full restoration scope. Payment plans are available through{' '}
-                  <a href="https://equippedcf.com.au" target="_blank" rel="noopener noreferrer">Equipped Commercial Finance</a>.
+                  The{' '}
+                  <a href="/guides/cost-guides/how-much-fire-damage-restoration-cost">
+                    fire damage restoration cost guide
+                  </a>{' '}
+                  explains each of these.
                 </p>
+                <p style={{ marginTop: '1rem' }}>{CALLOUT_FEE_EXPLAINER}</p>
               </>
             ),
           },
@@ -165,66 +242,69 @@ export default function FireDamageRestorationBrisbanePage() {
             body: (
               <>
                 <p>
-                  Professional fire damage restoration follows the IICRC S700:2025 Standard for cleaning and deodorisation
-                  after fire damage. The process is methodical and typically proceeds in these stages:
+                  The reference for assessing and cleaning fire and smoke damage is the ANSI/IICRC
+                  S700 standard, first published in 2025. A typical job moves through these stages:
                 </p>
-                <ol style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
+                <ol className="list-decimal" style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Emergency board-up and make-safe:</strong> Securing the property against weather,
-                    trespassers, and further damage. Tarping damaged roofing, boarding broken windows, and
-                    isolating electrical and gas services.
+                    <strong>Emergency board-up and make-safe:</strong> Securing the property against
+                    weather, trespassers, and further damage. Tarping damaged roofing, boarding
+                    broken windows, and isolating electrical and gas services.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Structural assessment:</strong> Qualified engineer inspection to determine which
-                    structural elements are compromised and which can be retained.
+                    <strong>Structural assessment:</strong> Where heat reached the frame or roof, an
+                    engineer or builder checks what can stay and what has to be replaced.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Contents pack-out:</strong> Salvageable contents are catalogued, packed, and transported
-                    to a specialist cleaning facility. Non-salvageable items are documented for insurance purposes.
+                    <strong>Contents pack-out:</strong> Salvageable contents are catalogued, packed,
+                    and transported to a specialist cleaning facility. Non-salvageable items are
+                    documented for insurance purposes.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Soot and smoke removal:</strong> HEPA vacuuming of all surfaces, chemical sponge
-                    cleaning, wet cleaning, and specialist treatment for different soot types (wet vs dry soot).
+                    <strong>Soot and smoke removal:</strong> HEPA vacuuming of all surfaces,
+                    chemical sponge cleaning, wet cleaning, and specialist treatment for different
+                    soot types (wet vs dry soot).
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Odour elimination:</strong> Thermal fogging, ozone treatment, and hydroxyl generators
-                    to neutralise smoke odour embedded in building materials.
+                    <strong>Odour elimination:</strong> Once the residue is gone, remaining smells
+                    may be treated with air filtration, thermal fogging or hydroxyl generators, or
+                    by sealing surfaces.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Rebuild and restoration:</strong> Replacing damaged structural elements, replastering,
-                    painting, and returning the property to pre-loss condition.
+                    <strong>Rebuild and restoration:</strong> Damaged framing, plasterboard, wiring
+                    and finishes are repaired or replaced under a separate quote.
                   </li>
                 </ol>
               </>
             ),
           },
           {
-            heading: 'Brisbane Suburbs We Cover',
+            heading: 'Lodging a claim from any Brisbane suburb',
             body: (
               <>
                 <p>
-                  Our contractor network services suburbs across Greater Brisbane, from the CBD to the outer
-                  growth corridors.
+                  The online claim form accepts property addresses from every Brisbane suburb and
+                  the surrounding areas, including:
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  <strong>Inner Brisbane:</strong> Brisbane CBD, Fortitude Valley, South Brisbane, West End,
-                  Paddington, Red Hill, New Farm, Kangaroo Point, Spring Hill
+                  <strong>Inner Brisbane:</strong> Brisbane CBD, Fortitude Valley, South Brisbane,
+                  West End, Paddington, Red Hill, New Farm, Kangaroo Point, Spring Hill
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Northern Suburbs:</strong> Chermside, Nundah, Aspley, Albany Creek, Strathpine,
-                  Brendale, Kallangur, North Lakes, Caboolture
+                  <strong>Northern Suburbs:</strong> Chermside, Nundah, Aspley, Albany Creek,
+                  Strathpine, Brendale, Kallangur, North Lakes, Caboolture
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Southern Suburbs:</strong> Mount Gravatt, Sunnybank, Eight Mile Plains, Springwood,
-                  Logan, Browns Plains, Beenleigh
+                  <strong>Southern Suburbs:</strong> Mount Gravatt, Sunnybank, Eight Mile Plains,
+                  Springwood, Logan, Browns Plains, Beenleigh
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Western Suburbs:</strong> Toowong, Indooroopilly, Kenmore, Chapel Hill, The Gap,
-                  Ipswich, Springfield, Forest Lake
+                  <strong>Western Suburbs:</strong> Toowong, Indooroopilly, Kenmore, Chapel Hill,
+                  The Gap, Ipswich, Springfield, Forest Lake
                 </p>
                 <p style={{ marginTop: '0.5rem' }}>
-                  <strong>Eastern Suburbs:</strong> Wynnum, Manly, Carindale, Coorparoo, Morningside,
-                  Bulimba, Hawthorne, Cannon Hill
+                  <strong>Eastern Suburbs:</strong> Wynnum, Manly, Carindale, Coorparoo,
+                  Morningside, Bulimba, Hawthorne, Cannon Hill
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   View suburb-specific pages:{' '}
@@ -236,65 +316,59 @@ export default function FireDamageRestorationBrisbanePage() {
             ),
           },
           {
-            heading: 'Common Brisbane Fire Damage Scenarios',
+            heading: 'Common causes of fire damage in Brisbane homes',
             body: (
               <>
-                <ul style={{ paddingLeft: '1.5rem' }}>
+                <ul className="list-disc" style={{ paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Kitchen fires:</strong> The leading cause of residential fire in Brisbane. Cooking oil
-                    fires, unattended stovetops, and faulty appliances. Damage is often contained to the kitchen
-                    but smoke residue spreads throughout the property via HVAC systems and natural convection.
+                    <strong>Kitchen fires.</strong> The{' '}
+                    <a
+                      href="https://www.fire.qld.gov.au/safety-education/using-fire-indoors/appliance"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Queensland Fire Department
+                    </a>{' '}
+                    says almost half of all fires start in the kitchen. The burnt area may be small
+                    while greasy residue spreads through the rest of the home. See{' '}
+                    <a href="/services/fire-damage/kitchen-fire-damage">kitchen fire damage</a>.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Electrical fires in older homes:</strong> Brisbane&apos;s pre-1980 homes often have
-                    original wiring that deteriorates over time. Overloaded circuits, degraded insulation, and
-                    loose connections cause fires in wall cavities that can smoulder undetected before igniting.
+                    <strong>Electrical fires.</strong> These can start inside a wall or ceiling, so
+                    damage may extend past what you can see. See{' '}
+                    <a href="/services/fire-damage/electrical-fire-damage">
+                      electrical fire damage
+                    </a>
+                    .
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Bushfire ember attack:</strong> Western Brisbane suburbs (The Gap, Chapel Hill,
-                    Brookfield) border bushland reserves. During extreme fire weather, embers can travel
-                    kilometres ahead of the fire front, lodging in gutters, subfloor cavities, and under eaves.
-                  </li>
-                  <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Asbestos-containing materials:</strong> Pre-1990 Brisbane homes may contain asbestos
-                    in eaves, wall cladding, or roofing. Fire damage to these materials creates an airborne
-                    hazard requiring licensed asbestos removal before restoration can proceed.
+                    <strong>Bushfire smoke and embers.</strong> Homes near bushland can have ash and
+                    smoke inside without being burnt. See{' '}
+                    <a href="/services/fire-damage/bushfire-smoke-damage">bushfire smoke damage</a>.
                   </li>
                 </ul>
               </>
             ),
           },
         ]}
-        faqs={[
-          {
-            question: 'How much does fire damage restoration cost in Brisbane?',
-            answer: 'Fire damage restoration in Brisbane ranges from $5,000 for a contained kitchen fire to $150,000 or more for whole-of-house damage requiring full structural rebuild. Smoke-only damage typically costs $3,000–$10,000. The Disaster Recovery platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe.',
-          },
-          {
-            question: 'How long does fire damage restoration take in Brisbane?',
-            answer: 'Timeline depends on severity. A contained kitchen fire restoration takes 1–2 weeks. Single-room structural fire takes 3–6 weeks. Major fire damage requiring full rebuild can take 3–6 months. Brisbane\'s subtropical humidity can affect drying and odour treatment timelines. Your contractor provides a detailed timeline after the structural assessment.',
-          },
-          {
-            question: 'Can smoke damage be fully removed from a Brisbane home?',
-            answer: 'Yes. Professional smoke damage restoration using IICRC S700:2025 protocols can fully remove smoke residue and odour from most building materials. The process involves HEPA vacuuming, chemical sponge cleaning, wet cleaning, thermal fogging, and ozone or hydroxyl treatment. Some porous materials (soft furnishings, unfinished timber) may need replacement if deeply penetrated.',
-          },
-          {
-            question: 'Does insurance cover fire damage restoration in Brisbane?',
-            answer: 'Cover depends on your policy, so check it with your insurer. Your IICRC-certified contractor bills you directly.',
-          },
-          {
-            question: 'What about asbestos after a fire in a Brisbane home?',
-            answer: 'Pre-1990 Brisbane homes may contain asbestos in eaves, cladding, or roofing. Fire damage can release asbestos fibres, creating an airborne hazard. Licensed asbestos assessors test for contamination before restoration begins. If asbestos is confirmed, licensed removalists handle the material under Queensland workplace health and safety regulations before restoration contractors proceed.',
-          },
-          {
-            question: 'How quickly can you respond to a house fire in Brisbane?',
-            answer: 'Lodge your claim at disasterrecovery.com.au/claim, and the contractor confirms timing for your area. Work can start only after emergency services give the all-clear.',
-          },
-        ]}
+        faqs={faqs}
         relatedGuides={[
-          { title: 'Fire Damage Restoration Guide', href: '/guides/fire-damage', description: 'Complete guide to the fire damage restoration process from make-safe to rebuild.' },
-          { title: 'Smoke Damage Cleaning Guide', href: '/guides/fire-damage/smoke-damage-cleaning-guide', description: 'Detailed guide to professional smoke and soot removal techniques.' },
-          { title: 'Brisbane Commercial Water Damage', href: '/guides/locations/brisbane/brisbane-commercial-water-damage', description: 'Brisbane-specific guide for commercial property restoration.' },
+          {
+            title: 'Fire Damage Restoration in Australia',
+            href: '/services/fire-damage',
+            description:
+              'The national overview: smoke residue types, process, costs and other cities.',
+          },
+          {
+            title: 'Smoke Damage Cleaning Guide',
+            href: '/guides/fire-damage/smoke-damage-cleaning-guide',
+            description: 'Detailed guide to professional smoke and soot removal techniques.',
+          },
+          {
+            title: 'Water Damage Restoration Brisbane',
+            href: '/water-damage-restoration-brisbane',
+            description: 'Help with the water left behind by firefighting, leaks and storms.',
+          },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />

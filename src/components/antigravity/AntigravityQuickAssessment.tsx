@@ -36,7 +36,7 @@ const cards: AssessmentCard[] = [
     description: 'Soot removal, thermal fogging, and odour neutralisation.',
     icon: '/images/antigravity/logo_3d_fire.webp',
     iconAlt: 'Fire Emergency',
-    href: '/services/fire-damage-restoration',
+    href: '/services/fire-damage',
   },
   {
     id: 'mould',
@@ -65,7 +65,8 @@ const cards: AssessmentCard[] = [
   {
     id: 'sewage',
     title: 'Sewage Sanitisation',
-    description: 'Category 3 contamination response, extraction, sanitisation, and compliant remediation protocols.',
+    description:
+      'Category 3 contamination response, extraction, sanitisation, and compliant remediation protocols.',
     icon: '/images/antigravity/logo_3d_sewage.webp',
     iconAlt: 'Sewage Emergency',
     href: '/services/sewage-cleanup',
@@ -82,8 +83,13 @@ export function AntigravityQuickAssessment() {
     const el = sectionRef.current;
     if (!el) return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setBgLoaded(true); observer.disconnect(); } },
-      { rootMargin: '200px' }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBgLoaded(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -102,9 +108,10 @@ export function AntigravityQuickAssessment() {
       <div className="ag-assessment-header">
         <div className="ag-badge-pulse">Live Network Connection</div>
         <h2>Emergency Rapid Assessment</h2>
-        <p style={{ color: 'var(--ag-text-muted)', fontSize: '1.125rem', maxWidth: 600, margin: 0 }}>
-          Select your emergency type to connect with
-          certified specialists across ANZ.
+        <p
+          style={{ color: 'var(--ag-text-muted)', fontSize: '1.125rem', maxWidth: 600, margin: 0 }}
+        >
+          Select your emergency type to connect with certified specialists across ANZ.
         </p>
       </div>
 
@@ -113,7 +120,9 @@ export function AntigravityQuickAssessment() {
           <Link
             key={card.id}
             href={card.href}
-            ref={(el) => { if (el) cardRefs.current.set(card.id, el); }}
+            ref={(el) => {
+              if (el) cardRefs.current.set(card.id, el);
+            }}
             className={`ag-bento-card ag-bento-${card.id} ${card.wide ? 'ag-bento-wide' : ''}`}
             onMouseMove={(e) => handleMouseMove(e, card.id)}
           >

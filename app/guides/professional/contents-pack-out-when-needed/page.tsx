@@ -352,7 +352,7 @@ export default function ContentsPackOutWhenNeededPage() {
           },
           {
             title: 'Fire Damage Restoration Process',
-            href: '/services/fire-damage-restoration',
+            href: '/services/fire-damage',
             description: 'Full fire and smoke damage restoration overview.',
           },
         ]}

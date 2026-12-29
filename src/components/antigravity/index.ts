@@ -38,11 +38,21 @@ export type {
 
 // Phase 3 Templates
 export { AgGuidePageTemplate } from './AgGuidePageTemplate';
-export type { GuideSection, GuideBreadcrumb, RelatedGuide, AgGuidePageTemplateProps } from './AgGuidePageTemplate';
+export type {
+  GuideSection,
+  GuideBreadcrumb,
+  RelatedGuide,
+  AgGuidePageTemplateProps,
+} from './AgGuidePageTemplate';
 
 // Phase 2 Templates
 export { AgPricingPageTemplate } from './AgPricingPageTemplate';
-export type { PriceRange, PricingFactor, CostBreakdownItem, AgPricingPageTemplateProps } from './AgPricingPageTemplate';
+export type {
+  PriceRange,
+  PricingFactor,
+  CostBreakdownItem,
+  AgPricingPageTemplateProps,
+} from './AgPricingPageTemplate';
 export { AgFAQPageTemplate } from './AgFAQPageTemplate';
 export type { FAQRelatedCategory, AgFAQPageTemplateProps } from './AgFAQPageTemplate';
 export { AgLegalPageTemplate } from './AgLegalPageTemplate';
@@ -84,7 +94,6 @@ export type {
 
 // Service Data
 export { waterDamageData } from './service-data/water-damage-data';
-export { fireSmokeData } from './service-data/fire-smoke-data';
 export { mouldRemediationData } from './service-data/mould-remediation-data';
 export { laserCleaningData } from './service-data/laser-cleaning-data';
 export { methLabDecontaminationData } from './service-data/meth-lab-decontamination-data';
