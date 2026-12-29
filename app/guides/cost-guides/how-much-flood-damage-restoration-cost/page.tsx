@@ -3,12 +3,18 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import {
+  ALFRED_CLAIM_ANSWER,
+  ALFRED_CLAIM_QUESTION,
+  ALFRED_PAGE,
+  ALFRED_SOURCES,
+} from '@/lib/events/cyclone-alfred';
 import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Cost Guide Australia 2026',
   description:
-    'Expert answers on flood damage restoration costs in Australia — Category 1/2/3 water, inundation depth, Ex-TC Alfred claims, and IICRC S500:2025 requirements.',
+    'Expert answers on flood damage restoration costs in Australia — Category 1/2/3 water, inundation depth and IICRC S500:2025 requirements.',
   keywords:
     'flood damage restoration cost australia, flood restoration cost, category 3 flood damage, ex-tc alfred insurance claim, flood damage cost guide, IICRC S500 flood',
   alternates: { canonical: `${NAP.url}/guides/cost-guides/how-much-flood-damage-restoration-cost` },
@@ -31,7 +37,7 @@ const faqSchema = {
       name: 'Does home insurance cover flood damage restoration costs?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'This depends on your policy and how the damage is categorised. In Australia, there is a critical legal distinction between "flood" (inundation from an external water body such as a river, creek, or storm surge) and "water damage" (internal water events such as burst pipes or storm water entering through a breach in the building). Most standard home insurance policies cover water damage but exclude flood unless you have purchased a separate flood extension. Many South East Queensland (SEQ) property owners discovered this distinction during Ex-TC Alfred in early 2026 — their standard policies did not include the flood extension, leaving inundation damage uncovered. Check your Product Disclosure Statement carefully for the definition of "flood" used in your policy, and confirm whether your property address is listed as a flood-affected location under your insurer\'s flood mapping.',
+        text: 'This depends on your policy and how the damage is categorised. In Australia, there is a critical legal distinction between "flood" (inundation from an external water body such as a river, creek, or storm surge) and "water damage" (internal water events such as burst pipes or storm water entering through a breach in the building). Most standard home insurance policies cover water damage but exclude flood unless you have purchased a separate flood extension. Check your Product Disclosure Statement carefully for the definition of "flood" used in your policy, and confirm whether your property address is listed as a flood-affected location under your insurer\'s flood mapping.',
       },
     },
     {
@@ -47,7 +53,7 @@ const faqSchema = {
       name: 'How long does flood damage restoration take for a house?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'For a residential property, water extraction typically takes 1 day. Structural drying under IICRC S500:2025 psychrometric protocols takes 5–14 days depending on material types, ambient conditions, and the depth of saturation — timber subfloors and dense concrete slabs take significantly longer than carpet and hard flooring. Building repairs and reinstatement (new linings, flooring, painting, joinery) typically take 2–8 weeks after drying is certified complete. Category 3 properties require decontamination validation before drying commences, adding 1–3 days at the front end. In a declared catastrophe event such as Ex-TC Alfred 2026, contractor availability across the affected region can extend total project timelines significantly.',
+        text: 'For a residential property, water extraction typically takes 1 day. Structural drying under IICRC S500:2025 psychrometric protocols takes 5–14 days depending on material types, ambient conditions, and the depth of saturation — timber subfloors and dense concrete slabs take significantly longer than carpet and hard flooring. Building repairs and reinstatement (new linings, flooring, painting, joinery) typically take 2–8 weeks after drying is certified complete. Category 3 properties require decontamination validation before drying commences, adding 1–3 days at the front end. After a widespread disaster, contractor availability across the affected region can extend total project timelines significantly.',
       },
     },
     {
@@ -60,10 +66,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Can I still claim Ex-TC Alfred flood damage in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Ex-Tropical Cyclone Alfred (February–March 2026) was declared a catastrophe by the Insurance Council of Australia (ICA), meaning insurers are required to prioritise and fast-track claims from affected areas. PERILS AG has estimated total insured losses from Ex-TC Alfred at AU$1.877 billion. Supplementary and late claims are still being accepted for properties across South East Queensland and Northern NSW. If you have not yet lodged, or need to submit supplementary damage documentation, contact your insurer immediately. Note that how the damage is categorised — flood inundation, storm surge, or water damage from storm — affects which policy coverage applies. Properties that suffered inundation from the Brisbane River, Bremer River, or coastal storm surge may face different coverage outcomes than those with roof damage or internal water ingress from wind-driven rain.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
   ],
@@ -202,60 +208,34 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                     <strong>Commercial properties — $100,000+:</strong> Commercial fit-outs,
                     warehouse floors, retail premises, and strata buildings all carry significantly
                     higher reinstatement costs due to specialist flooring, data infrastructure,
-                    compliance requirements, and business interruption scope. Commercial flood
-                    events in SEQ during Ex-TC Alfred regularly exceeded AU$500,000 per premises.
+                    compliance requirements, and business interruption scope.
                   </li>
                 </ul>
               </>
             ),
           },
           {
-            heading: 'Ex-TC Alfred — Brisbane and SEQ Flood Claims',
+            heading: 'Ex-TC Alfred, March 2025',
             body: (
               <>
                 <p>
-                  Ex-Tropical Cyclone Alfred made landfall on the South East Queensland coast in
-                  late February 2026, producing significant rainfall, storm surge, and riverine
-                  flooding across Greater Brisbane, the Gold Coast, the Sunshine Coast, and coastal
-                  Northern NSW. The Insurance Council of Australia (ICA) declared a catastrophe,
-                  activating expedited claims handling obligations for member insurers.
+                  Ex-Tropical Cyclone Alfred reached the mainland north of Brisbane on 8 March 2025.
+                  The{' '}
+                  <a
+                    href={ALFRED_SOURCES.insuranceCouncil}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Insurance Council of Australia
+                  </a>{' '}
+                  counted 132,000 claims and more than $1.5 billion in claims costs as at December
+                  2025. Those totals cover wind, rain and flood damage together, so they do not show
+                  what a flood clean-up costs for one home.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  PERILS AG has estimated total insured losses from the event at{' '}
-                  <strong>AU$1.877 billion</strong> — making Ex-TC Alfred one of the most
-                  significant insured loss events in Australian history. As at April 2026,
-                  supplementary and late claims continue to be accepted across the affected region.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  A critical issue for many SEQ property owners has been the categorisation of
-                  damage for insurance purposes:
-                </p>
-                <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Flood inundation</strong> (from the Brisbane River, Bremer River, or
-                    other water bodies overflowing their banks) is covered only if your policy
-                    includes a flood extension. Many standard policies in QLD explicitly exclude
-                    flood without this extension.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Storm surge</strong> (coastal inundation driven by the cyclone&apos;s
-                    low pressure system pushing seawater inland) is typically treated as flood under
-                    standard policy definitions, and is similarly excluded without a flood
-                    extension.
-                  </li>
-                  <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Water damage</strong> (rainwater entering through storm-breached roof,
-                    windows, or damaged building fabric) is covered under most standard policies as
-                    a storm damage event, regardless of whether a flood extension is present.
-                  </li>
-                </ul>
-                <p style={{ marginTop: '1rem' }}>
-                  If your insurer has declined or reduced your Ex-TC Alfred claim on flood exclusion
-                  grounds, review your Product Disclosure Statement definitions carefully. If the
-                  water entered through a breach in the building envelope caused by the storm rather
-                  than ground inundation, the correct categorisation may be storm water damage
-                  rather than flood. AFCA has jurisdiction over disputes of this nature and can
-                  issue binding determinations.
+                  Policies can treat flood, storm surge and storm water differently. Ask your
+                  insurer which one applies to your damage. For dates, closed payments and next
+                  steps, read the <a href={ALFRED_PAGE}>Ex-Tropical Cyclone Alfred page</a>.
                 </p>
               </>
             ),
@@ -318,7 +298,7 @@ export default function HowMuchFloodDamageRestorationCostPage() {
           {
             question: 'Does home insurance cover flood damage restoration costs?',
             answer:
-              'This depends on your policy and how the damage is categorised. In Australia, "flood" (inundation from an external water body) is legally distinct from "water damage" (internal events such as burst pipes or storm water entering through a building breach). Most standard home insurance policies cover water damage but exclude flood unless you have purchased a separate flood extension. Many SEQ property owners discovered this distinction during Ex-TC Alfred in 2026. Check your Product Disclosure Statement for the definition of "flood" used in your policy.',
+              'This depends on your policy and how the damage is categorised. In Australia, "flood" (inundation from an external water body) is legally distinct from "water damage" (internal events such as burst pipes or storm water entering through a building breach). Most standard home insurance policies cover water damage but exclude flood unless you have purchased a separate flood extension. Check your Product Disclosure Statement for the definition of "flood" used in your policy.',
           },
           {
             question: 'Why is Category 3 floodwater so much more expensive to restore?',
@@ -328,16 +308,15 @@ export default function HowMuchFloodDamageRestorationCostPage() {
           {
             question: 'How long does flood damage restoration take for a house?',
             answer:
-              'Water extraction typically takes 1 day. Structural drying under IICRC S500:2025 psychrometric protocols takes 5–14 days depending on material types and depth of saturation. Building repairs and reinstatement take 2–8 weeks after drying is certified complete. Category 3 properties require decontamination validation before drying commences, adding 1–3 days at the front end. In a declared catastrophe event such as Ex-TC Alfred 2026, contractor availability across the affected region can extend total project timelines significantly.',
+              'Water extraction typically takes 1 day. Structural drying under IICRC S500:2025 psychrometric protocols takes 5–14 days depending on material types and depth of saturation. Building repairs and reinstatement take 2–8 weeks after drying is certified complete. Category 3 properties require decontamination validation before drying commences, adding 1–3 days at the front end. After a widespread disaster, contractor availability across the affected region can extend total project timelines significantly.',
           },
           {
             question: 'Is there a call-out fee?',
             answer: CALLOUT_FEE_EXPLAINER,
           },
           {
-            question: 'Can I still claim Ex-TC Alfred flood damage in 2026?',
-            answer:
-              'Yes. Ex-Tropical Cyclone Alfred was declared a catastrophe by the Insurance Council of Australia (ICA), and supplementary claims are still being accepted across South East Queensland and Northern NSW. PERILS AG has estimated total insured losses at AU$1.877 billion. If you have not yet lodged, or need to submit supplementary damage documentation, contact your insurer immediately. Note that how the damage is categorised — flood inundation, storm surge, or water damage from storm — affects which policy coverage applies.',
+            question: ALFRED_CLAIM_QUESTION,
+            answer: ALFRED_CLAIM_ANSWER,
           },
         ]}
         relatedGuides={[

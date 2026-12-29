@@ -3,17 +3,19 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Sunshine Coast | IICRC Category 3 Specialists',
   description:
-    'Professional flood damage restoration across the Sunshine Coast. IICRC-certified Category 3 specialists for Noosa River, Maroochy River, and Mooloolah River flooding from Ex-TC Alfred. Canal estate specialists. Lodge your claim 24/7.',
+    'Professional flood damage restoration across the Sunshine Coast. IICRC-certified Category 3 specialists for Noosa River, Maroochy River, and Mooloolah River flooding. Canal estate specialists. Lodge your claim 24/7.',
   keywords:
     'flood damage restoration sunshine coast, flood damage sunshine coast, noosa river flooding, maroochy river flooding, mooloolah river flooding, alfred flood sunshine coast, canal estate flooding sunshine coast, category 3 flood sunshine coast',
   openGraph: {
     title: 'Flood Damage Restoration Sunshine Coast | IICRC Category 3 Specialists',
     description:
-      'Professional flood damage restoration across the Sunshine Coast. IICRC-certified Category 3 specialists for Noosa River, Maroochy River, and Mooloolah River flooding from Ex-TC Alfred. Canal estate specialists. Lodge your claim 24/7.',
+      'Professional flood damage restoration across the Sunshine Coast. IICRC-certified Category 3 specialists for Noosa River, Maroochy River, and Mooloolah River flooding. Canal estate specialists. Lodge your claim 24/7.',
     images: [
       {
         url: `${NAP.url}/api/og?title=Flood+Damage+Restoration&city=Sunshine+Coast&service=flood-damage-restoration`,
@@ -35,7 +37,7 @@ const localBusinessSchema = {
   name: `${NAP.name} Sunshine Coast`,
   url: `${NAP.url}/flood-damage-restoration-sunshine-coast`,
   description:
-    'IICRC-certified Category 3 flood damage restoration contractors serving all Sunshine Coast and Noosa Shire suburbs. Noosa River, Maroochy River, and Mooloolah River inundation specialists. Ex-TC Alfred recovery. Full decontamination, structural drying, and insurance documentation.',
+    'IICRC-certified Category 3 flood damage restoration contractors serving all Sunshine Coast and Noosa Shire suburbs. Noosa River, Maroochy River, and Mooloolah River inundation specialists. Full decontamination, structural drying, and insurance documentation.',
   image: NAP.ogImage,
   priceRange: NAP.priceRange,
   areaServed: {
@@ -70,7 +72,7 @@ const serviceSchema = {
   areaServed: { '@type': 'City', name: 'Sunshine Coast' },
   serviceType: 'Flood Damage Restoration',
   description:
-    'Professional flood damage restoration on the Sunshine Coast. Services include Category 3 decontamination, structural drying, contents pack-out, mould prevention, canal estate drainage assessment, and insurance claims documentation for Ex-TC Alfred inundation.',
+    'Professional flood damage restoration on the Sunshine Coast. Services include Category 3 decontamination, structural drying, contents pack-out, mould prevention, canal estate drainage assessment, and insurance claims documentation.',
 };
 
 const faqSchema = {
@@ -79,18 +81,18 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Can I still claim for Alfred flood damage on the Sunshine Coast in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Ex-TC Alfred (March 2026) flood damage claims remain open across the Sunshine Coast LGA and Noosa Shire. There is no fixed deadline to complete restoration works, though insurers require claims to be lodged within the policy notification period — typically 30 days from discovery of damage. If your property experienced Noosa River, Maroochy River, or Mooloolah River inundation during Alfred and restoration is incomplete, you can still engage contractors and submit supplementary invoicing to your existing claim. Note: ARPC does not apply to flood damage — this is covered under your standard home and contents policy. Alfred is classified as a storm and flood event, not a cyclone for insurance purposes.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
       '@type': 'Question',
-      name: 'Is canal estate flooding in Kawana Waters or Bokarina covered by home insurance?',
+      name: 'Is canal estate flooding covered by home insurance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Canal estate flooding — where canal water levels rise and inundate properties adjacent to the canal system — is generally covered by standard home insurance as storm-induced flooding. Kawana Waters, Bokarina, Wurtulla, and Birtinya canal estates experienced significant canal-rise flooding during Alfred. The key coverage question is whether the policy includes 'flood' as a defined peril (most policies post-2012 ICA reforms do). We provide flood-specific damage documentation — not just 'water damage' — to ensure your insurer classifies the claim correctly.",
+        text: 'Cover depends on your policy. Flood, storm and storm surge can be treated separately, so check your product disclosure statement or ask your insurer how it treats rising canal water.',
       },
     },
     {
@@ -98,7 +100,7 @@ const faqSchema = {
       name: 'What is Category 3 contamination and why does it matter for Sunshine Coast flood damage?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'IICRC S500:2025 classifies floodwater that has mixed with sewage overflow, overland stormwater, or other contaminated sources as Category 3 — the highest contamination category. During Ex-TC Alfred, older sewer infrastructure in parts of Maroochydore, Mooloolaba, and low-lying hinterland areas was overwhelmed, meaning floodwaters carried bacteriological contamination. Category 3 flood restoration requires full PPE for all workers, structural opening of affected cavities, antimicrobial treatment of all wet materials, and rigorous air quality testing before reinstatement. Standard water damage contractors are not equipped for Category 3 work — our network uses IICRC-certified restorers specifically trained for contaminated flood scenarios.',
+        text: 'IICRC S500:2025 classifies floodwater that has mixed with sewage overflow, overland stormwater, or other contaminated sources as Category 3 — the highest contamination category. Category 3 flood restoration requires full PPE for all workers, structural opening of affected cavities, antimicrobial treatment of all wet materials, and rigorous air quality testing before reinstatement. Standard water damage contractors are not equipped for Category 3 work — our network uses IICRC-certified restorers specifically trained for contaminated flood scenarios.',
       },
     },
     {
@@ -106,7 +108,7 @@ const faqSchema = {
       name: 'How much does flood damage restoration cost on the Sunshine Coast?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Flood damage restoration on the Sunshine Coast ranges from $5,000–$20,000 for minor ground-floor flooding (carpet removal, structural drying, antimicrobial treatment) to $15,000–$60,000 for Category 2–3 inundation of a full ground floor requiring wall cavity opening and full reinstatement. Properties with multi-trade Alfred recovery scopes — structural, electrical, plumbing, flooring, and painting — can reach $40,000–$150,000 or more. Our platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe and drying.',
+        text: 'Flood damage restoration on the Sunshine Coast ranges from $5,000–$20,000 for minor ground-floor flooding (carpet removal, structural drying, antimicrobial treatment) to $15,000–$60,000 for Category 2–3 inundation of a full ground floor requiring wall cavity opening and full reinstatement. Properties with multi-trade recovery scopes — structural, electrical, plumbing, flooring, and painting — can reach $40,000–$150,000 or more. Our platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe and drying.',
       },
     },
   ],
@@ -134,7 +136,7 @@ export default function FloodDamageRestorationSunshineCoastPage() {
       <AgGuidePageTemplate
         category="Flood Damage"
         title="Flood Damage Restoration Sunshine Coast"
-        subtitle="IICRC-certified Category 3 flood damage restoration across the Sunshine Coast and Noosa Shire. Noosa River, Maroochy River, and canal estate specialists. Ex-TC Alfred recovery ongoing."
+        subtitle="IICRC-certified Category 3 flood damage restoration across the Sunshine Coast and Noosa Shire. Noosa River, Maroochy River, and canal estate specialists."
         gradient="linear-gradient(135deg, #0F2942 0%, #01579B 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -146,35 +148,8 @@ export default function FloodDamageRestorationSunshineCoastPage() {
         ]}
         sections={[
           {
-            heading: 'Sunshine Coast Alfred Flooding — Noosa, Maroochy, and Mooloolah Rivers',
-            body: (
-              <>
-                <p>
-                  Ex-Tropical Cyclone Alfred (March 2026) produced some of the worst flooding in
-                  Sunshine Coast LGA history. The Noosa River rose to levels not seen in decades,
-                  inundating low-lying properties in Tewantin, Noosaville, and Noosa Heads.
-                  The Maroochy River corridor — encompassing Maroochydore, Buderim approaches,
-                  and Yandina — flooded across its flat floodplain as 200mm-plus rainfall in 24 hours
-                  overwhelmed drainage capacity. The Mooloolah River overflowed its banks in
-                  Mooloolaba and Alexandra Headland, affecting both residential and commercial
-                  properties in low-lying streets.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Across South East Queensland, Alfred generated more than 132,000 ICA claims.
-                  The Sunshine Coast LGA and Noosa Shire accounted for a significant portion of
-                  that total. Many properties remain in various stages of incomplete restoration
-                  more than a month after the event — structural drying is complete in some, but
-                  reinstatement works (plastering, flooring, painting) are still outstanding as
-                  contractors work through the backlog.
-                </p>
-                <p style={{ marginTop: '1rem' }}>
-                  Our network carries contractors with dedicated Sunshine Coast presence who can
-                  pick up mid-restoration scopes, provide supplementary assessments for
-                  underquoted repair work, and document additional damage discovered during
-                  wall cavity opening.
-                </p>
-              </>
-            ),
+            heading: 'Ex-TC Alfred Flooding — Sunshine Coast',
+            body: <AlfredSummary area="sunshine-coast" />,
           },
           {
             heading: 'Canal Estate Flooding and Category 3 Contamination Risk',
@@ -189,11 +164,8 @@ export default function FloodDamageRestorationSunshineCoastPage() {
                   remains elevated.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  Critically, during Alfred, parts of the Sunshine Coast&apos;s older sewer
-                  infrastructure were overwhelmed by the volume and speed of rainfall. Stormwater
-                  and sewer overflow mixed with the floodwater entering properties in some areas
-                  of Maroochydore, Mooloolaba, and lower-lying residential streets. This creates
-                  Category 3 contamination under IICRC S500:2025 — the most serious classification,
+                  If stormwater or sewer overflow mixes with the floodwater entering a property, it can
+                  be Category 3 contamination under IICRC S500:2025 — the most serious classification,
                   requiring full decontamination protocols rather than standard drying procedures.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
@@ -266,24 +238,24 @@ export default function FloodDamageRestorationSunshineCoastPage() {
         ]}
         faqs={[
           {
-            question: 'Can I still claim for Alfred flood damage on the Sunshine Coast in 2026?',
+            question: ALFRED_CLAIM_QUESTION,
             answer:
-              'Yes. Ex-TC Alfred (March 2026) flood damage claims remain open across the Sunshine Coast LGA and Noosa Shire. There is no fixed deadline to complete restoration works, though insurers require claims to be lodged within the policy notification period — typically 30 days from discovery of damage. If your property experienced Noosa River, Maroochy River, or Mooloolah River inundation during Alfred and restoration is incomplete, you can still engage contractors and submit supplementary invoicing to your existing claim. Note: ARPC does not apply to flood damage — this is covered under your standard home and contents policy. Alfred is classified as a storm and flood event, not a cyclone for insurance purposes.',
+              ALFRED_CLAIM_ANSWER,
           },
           {
-            question: 'Is canal estate flooding in Kawana Waters or Bokarina covered by home insurance?',
+            question: 'Is canal estate flooding covered by home insurance?',
             answer:
-              "Canal estate flooding — where canal water levels rise and inundate properties adjacent to the canal system — is generally covered by standard home insurance as storm-induced flooding. Kawana Waters, Bokarina, Wurtulla, and Birtinya canal estates experienced significant canal-rise flooding during Alfred. The key coverage question is whether the policy includes 'flood' as a defined peril (most policies post-2012 ICA reforms do). We provide flood-specific damage documentation — not just 'water damage' — to ensure your insurer classifies the claim correctly.",
+              'Cover depends on your policy. Flood, storm and storm surge can be treated separately, so check your product disclosure statement or ask your insurer how it treats rising canal water.',
           },
           {
             question: 'What is Category 3 contamination and why does it matter for Sunshine Coast flood damage?',
             answer:
-              'IICRC S500:2025 classifies floodwater that has mixed with sewage overflow, overland stormwater, or other contaminated sources as Category 3 — the highest contamination category. During Ex-TC Alfred, older sewer infrastructure in parts of Maroochydore, Mooloolaba, and low-lying hinterland areas was overwhelmed, meaning floodwaters carried bacteriological contamination. Category 3 flood restoration requires full PPE for all workers, structural opening of affected cavities, antimicrobial treatment of all wet materials, and rigorous air quality testing before reinstatement. Standard water damage contractors are not equipped for Category 3 work — our network uses IICRC-certified restorers specifically trained for contaminated flood scenarios.',
+              'IICRC S500:2025 classifies floodwater that has mixed with sewage overflow, overland stormwater, or other contaminated sources as Category 3 — the highest contamination category. Category 3 flood restoration requires full PPE for all workers, structural opening of affected cavities, antimicrobial treatment of all wet materials, and rigorous air quality testing before reinstatement. Standard water damage contractors are not equipped for Category 3 work — our network uses IICRC-certified restorers specifically trained for contaminated flood scenarios.',
           },
           {
             question: 'How much does flood damage restoration cost on the Sunshine Coast?',
             answer:
-              'Flood damage restoration on the Sunshine Coast ranges from $5,000–$20,000 for minor ground-floor flooding (carpet removal, structural drying, antimicrobial treatment) to $15,000–$60,000 for Category 2–3 inundation of a full ground floor requiring wall cavity opening and full reinstatement. Properties with multi-trade Alfred recovery scopes — structural, electrical, plumbing, flooring, and painting — can reach $40,000–$150,000 or more. Our platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe and drying.',
+              'Flood damage restoration on the Sunshine Coast ranges from $5,000–$20,000 for minor ground-floor flooding (carpet removal, structural drying, antimicrobial treatment) to $15,000–$60,000 for Category 2–3 inundation of a full ground floor requiring wall cavity opening and full reinstatement. Properties with multi-trade recovery scopes — structural, electrical, plumbing, flooring, and painting — can reach $40,000–$150,000 or more. Our platform requires a $2,750 initial commitment ($550 platform fee plus $2,200 contractor credit) to begin emergency make-safe and drying.',
           },
         ]}
         relatedGuides={[
@@ -305,7 +277,7 @@ export default function FloodDamageRestorationSunshineCoastPage() {
           {
             title: 'Flood Damage Brisbane',
             href: '/flood-damage-restoration-brisbane',
-            description: 'Flood damage restoration across Brisbane including Alfred recovery works.',
+            description: 'Flood damage restoration across Greater Brisbane.',
           },
         ]}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}

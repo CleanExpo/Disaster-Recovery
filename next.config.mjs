@@ -43,7 +43,9 @@ const nextConfig = {
       // Canonical redirect — old DR-398 page had advocacy framing violations
       { source: '/events/cyclone-narelle-wa', destination: '/events/cyclone-narelle-western-australia-2026', permanent: true },
       // DR-745: Bare-slug 404s — short-form event slugs that appear in external links / social media
-      { source: '/events/cyclone-alfred', destination: '/events/cyclone-alfred-fnq-2026', permanent: true },
+      { source: '/events/cyclone-alfred', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
+      // This page joined Alfred to a Cyclone Maila forecast and gave a wrong date for Alfred
+      { source: '/events/april-13-convergence-2026', destination: '/events/tc-maila-fnq-2026', permanent: true },
       { source: '/events/cyclone-maila', destination: '/events/tc-maila-fnq-2026', permanent: true },
       { source: '/events/nsw-storms', destination: '/events/nsw-storms-april-2026', permanent: true },
       // DR-533: NSW/QLD storms April 2026 — long-tail canonical redirect
@@ -54,10 +56,13 @@ const nextConfig = {
       { source: '/events/november-storms-2025', destination: '/events/qld-nsw-storms-november-2025', permanent: true },
       { source: '/events/qld-storms-november-2025', destination: '/events/qld-nsw-storms-november-2025', permanent: true },
       { source: '/events/nsw-storms-november-2025', destination: '/events/qld-nsw-storms-november-2025', permanent: true },
-      // DR-528: Cyclone Alfred Queensland 2026 canonical redirects
-      { source: '/cyclone-alfred-queensland-2026', destination: '/events/cyclone-alfred-fnq-2026', permanent: true },
-      { source: '/cyclone-alfred-2026', destination: '/events/cyclone-alfred-fnq-2026', permanent: true },
-      { source: '/ex-tc-alfred-insurance-claim', destination: '/events/cyclone-alfred-fnq-2026', permanent: true },
+      // Cyclone Alfred was in South East Queensland in March 2025. Addresses with the
+      // wrong year or place go straight to the one page about it.
+      { source: '/events/cyclone-alfred-fnq-2026', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
+      { source: '/events/ex-cyclone-alfred-recovery', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
+      { source: '/cyclone-alfred-queensland-2026', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
+      { source: '/cyclone-alfred-2026', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
+      { source: '/ex-tc-alfred-insurance-claim', destination: '/events/cyclone-alfred-queensland-2025', permanent: true },
       // DR-464/DR-469: Legacy WordPress URLs with old "Disaster Recovery QLD" branding → 301 to new pages
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/about-us-disaster-recovery-qld-our-story', destination: '/about', permanent: true },

@@ -72,7 +72,7 @@ const faqSchema = {
       name: 'Do I need to prove my contents before a disaster claim?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — you are required to provide reasonable evidence of ownership and value for claimed items. The most effective evidence is photographs of your home interior (including open cupboards and storage areas), purchase receipts, bank or credit card statements, and serial numbers for electronics. For major disaster events including TC Alfred and TC Maila, insurers implemented expedited processes — but still required reasonable evidence of contents. A home inventory photographed room by room and stored in cloud storage is the best preparation.',
+        text: 'Yes — you are required to provide reasonable evidence of ownership and value for claimed items. The most effective evidence is photographs of your home interior (including open cupboards and storage areas), purchase receipts, bank or credit card statements, and serial numbers for electronics. A home inventory photographed room by room and stored in cloud storage is the best preparation.',
       },
     },
     {
@@ -288,7 +288,7 @@ export default function ContentsInsuranceDisasterClaimsPage() {
           {
             question: 'Do I need to prove my contents before a disaster claim?',
             answer:
-              'Yes — you are required to provide reasonable evidence of ownership and value for claimed items. The most effective evidence is photographs of your home interior (including open cupboards and storage areas), purchase receipts, bank or credit card statements, and serial numbers for electronics. For major disaster events including TC Alfred and TC Maila, insurers implemented expedited processes — but still required reasonable evidence of contents. A home inventory photographed room by room and stored in cloud storage is the best preparation.',
+              'Yes — you are required to provide reasonable evidence of ownership and value for claimed items. The most effective evidence is photographs of your home interior (including open cupboards and storage areas), purchase receipts, bank or credit card statements, and serial numbers for electronics. A home inventory photographed room by room and stored in cloud storage is the best preparation.',
           },
           {
             question: 'What is \'new for old\' contents replacement?',

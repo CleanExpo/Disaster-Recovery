@@ -347,9 +347,9 @@ export default function QLDHubPage() {
             description: 'Bundaberg flood damage claims hub — IICRC-certified contractors.',
           },
           {
-            title: 'Ex-TC Alfred FNQ Recovery',
-            href: '/events/cyclone-alfred-fnq-2026',
-            description: 'Ex-TC Alfred final PERILS AU$1.877 billion — supplementary and disputed claim support.',
+            title: 'Ex-TC Alfred, March 2025',
+            href: '/events/cyclone-alfred-queensland-2025',
+            description: 'Dates, recorded damage, closed payments and what to do about damage found later.',
           },
           {
             title: 'IICRC S500 Water Damage Standard',

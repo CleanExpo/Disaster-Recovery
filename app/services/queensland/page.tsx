@@ -277,12 +277,12 @@ export default function QueenslandServicesPage() {
             ),
           },
           {
-            heading: 'Active Disaster Events in Queensland',
+            heading: 'Disaster Events in Queensland',
             background: 'light',
             body: (
               <>
                 <p>
-                  If your property was affected by a recent declared disaster event in Queensland, visit the
+                  If your property was affected by a declared disaster event in Queensland, visit the
                   event-specific pages below for insurance claim guidance, DRFA financial assistance details, and
                   contractor support information.
                 </p>
@@ -298,7 +298,7 @@ export default function QueenslandServicesPage() {
                     {
                       title: 'Ex-Cyclone Alfred QLD 2025',
                       href: '/events/cyclone-alfred-queensland-2025',
-                      desc: 'ICA Insurance Catastrophe declared. 16 DRFA-declared LGAs across SE Queensland.',
+                      desc: 'March 2025, South East Queensland. Dates, recorded damage and closed payments.',
                     },
                     {
                       title: 'Cyclone Maila QLD 2026',

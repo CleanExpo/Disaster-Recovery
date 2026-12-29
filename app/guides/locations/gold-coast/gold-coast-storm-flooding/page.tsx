@@ -3,11 +3,13 @@ import Script from 'next/script';
 import { Droplets } from 'lucide-react';
 import { AgGuidePageTemplate } from '@/components/antigravity';
 import { NAP } from '@/lib/constants';
+import { AlfredSummary } from '@/components/events/AlfredSummary';
+import { ALFRED_CLAIM_ANSWER, ALFRED_CLAIM_QUESTION } from '@/lib/events/cyclone-alfred';
 
 export const metadata: Metadata = {
   title: 'Gold Coast Storm and Canal Flooding — Emergency Response Guide',
   description:
-    'Gold Coast storm flooding: canal estates, hinterland flash floods, ex-TC Alfred recovery. IICRC-certified restoration for the Gold Coast and Tweed Valley.',
+    'Gold Coast storm flooding: canal estates and hinterland flash floods. IICRC-certified restoration for the Gold Coast and Tweed Valley.',
   keywords:
     'gold coast storm flooding, canal estate flooding gold coast, ex-TC Alfred gold coast, gold coast flood damage restoration, hinterland flash flood gold coast',
   alternates: {
@@ -46,7 +48,7 @@ const serviceSchema = {
   areaServed: { '@type': 'Place', name: 'Gold Coast' },
   serviceType: 'Flood Damage Restoration',
   description:
-    'IICRC-certified storm and flood damage restoration for Gold Coast canal estates, hinterland properties, and Tweed Valley. Emergency water extraction, structural drying, mould remediation, and insurance claim documentation for ex-TC Alfred and ongoing storm flood events.',
+    'IICRC-certified storm and flood damage restoration for Gold Coast canal estates, hinterland properties, and Tweed Valley. Emergency water extraction, structural drying, mould remediation, and insurance claim documentation.',
 };
 
 const faqSchema = {
@@ -63,10 +65,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Is ex-TC Alfred flood damage on the Gold Coast still claimable in 2026?',
+      name: ALFRED_CLAIM_QUESTION,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — most insurers do not impose strict claim time limits for ex-TC Alfred, and supplementary claims for secondary mould damage and incomplete initial drying are still accepted. PERILS confirmed a final industry loss of AU$1.877 billion for the Alfred event. If your original Alfred claim was underpaid, or if secondary mould damage has emerged since the original claim, lodge a supplementary claim or escalate through AFCA.',
+        text: ALFRED_CLAIM_ANSWER,
       },
     },
     {
@@ -74,7 +76,7 @@ const faqSchema = {
       name: 'Does Gold Coast home insurance cover canal flooding?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Storm surge and coastal inundation through canal systems may require a flood extension on your home and contents policy. Check your Product Disclosure Statement (PDS) for the definition of 'flood' — ICA's standard flood definition covers inundation from external water bodies, which includes canal systems. Many Gold Coast canal estate policies were challenged after ex-TC Alfred due to ambiguous flood vs storm surge categorisation. NRPG helps document which coverage category your damage falls into.",
+        text: "Storm surge and coastal inundation through canal systems may require a flood extension on your home and contents policy. Check your Product Disclosure Statement (PDS) for the definition of 'flood' — ICA's standard flood definition covers inundation from external water bodies, which includes canal systems. Ask your insurer how your policy treats each one.",
       },
     },
     {
@@ -109,7 +111,7 @@ export default function GoldCoastStormFloodingPage() {
       <AgGuidePageTemplate
         category="Gold Coast Location Guide"
         title="Gold Coast Storm and Canal Flooding — Emergency Response Guide"
-        subtitle="Canal estate storm surge, hinterland flash floods, and ex-TC Alfred recovery — what Gold Coast property owners need to know about flood damage and insurance claims"
+        subtitle="Canal estate storm surge and hinterland flash floods — what Gold Coast property owners need to know about flood damage and insurance claims"
         gradient="linear-gradient(135deg, #0F2942 0%, #1565C0 100%)"
         icon={<Droplets className="h-10 w-10" />}
         lastReviewed="2026-04-09"
@@ -161,69 +163,13 @@ export default function GoldCoastStormFloodingPage() {
                   rainfall events. Low-lying hinterland properties in narrow valley floors are
                   particularly vulnerable to flash flooding with limited warning time.
                 </p>
-                <p>
-                  <strong>Ex-TC Alfred March 2026:</strong> Tropical Cyclone Alfred made an unusual
-                  southward track in March 2026, bringing extreme rainfall and coastal impacts to
-                  the Gold Coast corridor. The event generated both canal estate storm surge
-                  flooding and hinterland flash flooding simultaneously across the Gold Coast and
-                  Tweed Valley. Alfred was the most significant weather event to directly affect the
-                  Gold Coast in a generation, with PERILS confirming an industry-wide insured loss
-                  of AU$1.877 billion.
-                </p>
               </div>
             ),
           },
           {
-            heading: 'Ex-TC Alfred Gold Coast Recovery',
+            heading: 'Ex-TC Alfred — Gold Coast',
             background: 'light' as const,
-            body: (
-              <div className="space-y-4">
-                <p>
-                  Ex-TC Alfred&rsquo;s March 2026 impact on the Gold Coast corridor was the largest
-                  weather insurance loss event in recent Queensland coastal history. Many Gold Coast
-                  property owners have outstanding claim issues — incomplete drying, secondary
-                  mould, disputed coverage categorisations, and underpaid settlements.
-                </p>
-                <p>
-                  <strong>Alfred&rsquo;s impact on the Gold Coast corridor:</strong> Alfred
-                  generated storm surge of 0.8&ndash;1.2 metres above normal tide levels along the
-                  Gold Coast coastline, coinciding with a spring high tide cycle. Canal estates
-                  across Hope Island, Sanctuary Cove, Coomera, Helensvale, and surrounds experienced
-                  compound flooding from multiple directions simultaneously. Hinterland areas
-                  including Currumbin Valley and Tallebudgera Valley recorded extreme rainfall
-                  totals that produced rapid catchment flooding.
-                </p>
-                <p>
-                  <strong>Outstanding Alfred claims:</strong> If your original Alfred claim was
-                  accepted but the payment does not cover the full scope of damage — incomplete
-                  structural drying, ongoing damp, secondary mould growth since the original claim,
-                  or missed contents items — a supplementary claim is available. Most home and
-                  building policies do not impose strict time limits for supplementary claims
-                  arising from the same event. Contact your insurer directly or escalate to AFCA if
-                  the insurer refuses a supplementary lodgement.
-                </p>
-                <p>
-                  <strong>Supplementary mould claims:</strong> Mould that developed after incomplete
-                  initial drying from Alfred is a recoverable secondary consequence of the original
-                  flood event. If your property was not fully dried in the weeks following Alfred
-                  and mould has since appeared, lodge this as a supplementary Alfred claim. IICRC
-                  S520 documentation — moisture readings, mould scope of works, and clearance
-                  testing — is required for insurer sign-off. NRPG provides this documentation as
-                  part of the mould remediation scope.
-                </p>
-                <p>
-                  <strong>NRPG documentation support for AFCA escalations:</strong> If your Alfred
-                  claim was underpaid or disputed, AFCA is the appropriate escalation pathway. NRPG
-                  provides a complete documentation package — drying logs, scope of works,
-                  photographic records, moisture reading timelines, and remediation records — that
-                  supports AFCA lodgements. Lodge your claim at{' '}
-                  <a href="/claim" className="text-blue-400 hover:underline">
-                    disasterrecovery.com.au/claim
-                  </a>{' '}
-                  to engage NRPG for documentation support.
-                </p>
-              </div>
-            ),
+            body: <AlfredSummary area="gold-coast" />,
           },
           {
             heading: 'Gold Coast Areas We Cover',
@@ -286,8 +232,7 @@ export default function GoldCoastStormFloodingPage() {
                   policies exclude storm surge as a separate peril or define it as falling under the
                   &lsquo;flood&rsquo; extension rather than the standard &lsquo;storm&rsquo; cover.
                   If your policy does not include a flood extension, storm surge damage may not be
-                  covered. After ex-TC Alfred, many Gold Coast canal estate owners discovered this
-                  gap. Check your PDS for the precise definitions of &lsquo;storm&rsquo;,
+                  covered. Check your PDS for the precise definitions of &lsquo;storm&rsquo;,
                   &lsquo;storm surge&rsquo;, and &lsquo;flood&rsquo; as separate defined terms.
                 </p>
                 <p>
@@ -322,14 +267,13 @@ export default function GoldCoastStormFloodingPage() {
               'Canal estates have direct water frontage on navigable canals connected to the Broadwater. Storm surge can push water up through canal systems and stormwater drains even without direct rainfall. Compound flooding events — storm surge coinciding with extreme high tide — create simultaneous inundation from below and above that is more extensive than typical rain-only flooding.',
           },
           {
-            question: 'Is ex-TC Alfred flood damage on the Gold Coast still claimable in 2026?',
-            answer:
-              'Yes — most insurers do not impose strict claim time limits for Alfred. Supplementary claims for secondary mould and incomplete drying are still accepted. PERILS confirmed AU$1.877B final loss. Lodge a supplementary claim or escalate through AFCA for underpaid Alfred claims.',
+            question: ALFRED_CLAIM_QUESTION,
+            answer: ALFRED_CLAIM_ANSWER,
           },
           {
             question: 'Does Gold Coast home insurance cover canal flooding?',
             answer:
-              "Storm surge and canal inundation may require a flood extension. Check your PDS for the definition of 'flood' — ICA's standard flood definition covers inundation from external water bodies including canal systems. Many GC canal estate policies were challenged after Alfred. NRPG helps determine and document your coverage category.",
+              "Storm surge and canal inundation may require a flood extension. Check your PDS for the definition of 'flood' — ICA's standard flood definition covers inundation from external water bodies including canal systems. Ask your insurer how your policy treats each one.",
           },
           {
             question: 'What Gold Coast hinterland areas are at flash flood risk?',
