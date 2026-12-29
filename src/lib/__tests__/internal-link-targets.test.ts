@@ -11,7 +11,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import nextConfig from '../../../next.config.mjs';
 import { SECTION_PATHS, hasOwnPage } from '../section-paths.mjs';
-import { suburbsByCity, validServices } from '../suburb-utils';
+import { getSuburb, suburbsByCity, validCities, validServices } from '../suburb-utils';
 
 const ROOT = path.resolve(__dirname, '../../..');
 
@@ -56,6 +56,20 @@ const dynamicRoutes = routes
       new RegExp(`^${route.replace(/\[\.\.\.[^\]]+\]/g, '.+').replace(/\[[^\]]+\]/g, '[^/]+')}$`),
   );
 
+/** /locations/[city]/[...slug] matches anything, but the page returns 404 for unknown values. */
+function isLocationPage(link: string): boolean {
+  const [, city, ...slug] = link.split('/').filter(Boolean);
+  const service = slug.at(-1) ?? '';
+  if (!(validServices as readonly string[]).includes(service)) return false;
+  if (slug.length === 1) return validCities.includes(city);
+  return slug.length === 2 && Boolean(getSuburb(city, slug[0]));
+}
+
+function matchesDynamicRoute(link: string): boolean {
+  if (/^\/locations\/[^/]+\/./.test(link)) return isLocationPage(link);
+  return dynamicRoutes.some((pattern) => pattern.test(link));
+}
+
 async function redirectSources(): Promise<RegExp[]> {
   const redirects = (await nextConfig.redirects?.()) ?? [];
   return redirects.map(
@@ -83,11 +97,18 @@ describe('internal link targets', () => {
         ({ link }) =>
           !staticRoutes.has(link) &&
           !publicFiles.has(link) &&
-          ![...dynamicRoutes, ...redirects].some((pattern) => pattern.test(link)),
+          !matchesDynamicRoute(link) &&
+          !redirects.some((pattern) => pattern.test(link)),
       )
       .map(({ file, link }) => `${link} in ${file}`);
 
     expect(missing).toEqual([]);
+  });
+
+  it('rejects location addresses that return 404', () => {
+    expect(matchesDynamicRoute('/locations/sydney/water-damage-restoration')).toBe(true);
+    expect(matchesDynamicRoute('/locations/sydney/not-a-service')).toBe(false);
+    expect(matchesDynamicRoute('/locations/sydney/not-a-suburb/flood-recovery')).toBe(false);
   });
 
   it('does not link to a section address that only redirects', () => {
@@ -124,6 +145,11 @@ describe('section paths', () => {
       expect(staticRoutes.has(source), `${source} now has a page`).toBe(false);
       expect(staticRoutes.has(destination as string), `${destination} is missing`).toBe(true);
     }
+  });
+
+  it('treats every fixed location page as a real page', () => {
+    const fixed = [...staticRoutes].filter((r) => r.startsWith('/locations') && !r.includes('['));
+    expect(fixed.filter((route) => !hasOwnPage(route))).toEqual([]);
   });
 
   it('knows which location addresses have pages', () => {

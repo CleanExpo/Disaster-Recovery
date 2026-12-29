@@ -71,6 +71,25 @@ export function getSuburbSlugs(citySlug: string): string[] {
 // Supported cities for suburb expansion
 export const suburbCities = ['sydney', 'melbourne', 'brisbane', 'perth', 'adelaide', 'darwin', 'cairns'] as const;
 
+// Cities with /locations/<city>/<service> pages
+export const validCities: string[] = [
+  'sydney',
+  'melbourne',
+  'brisbane',
+  'perth',
+  'adelaide',
+  'darwin',
+  'hobart',
+  'canberra',
+  'newcastle',
+  'wollongong',
+  'gold-coast',
+  'sunshine-coast',
+  'geelong',
+  'townsville',
+  'cairns',
+];
+
 // All valid services (shared with city-service page)
 export const validServices = [
   'water-damage-restoration',

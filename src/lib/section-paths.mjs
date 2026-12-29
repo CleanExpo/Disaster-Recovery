@@ -85,6 +85,9 @@ const LOCATION_SERVICES = [
   'emergency-restoration',
 ];
 
+/** State folders: every page under /locations/<state>/ is a real page. */
+const STATES = ['act', 'nsw', 'nt', 'qld', 'sa', 'tas', 'vic', 'wa'];
+
 /**
  * True when the address has a page of its own, so a breadcrumb may link to it.
  *
@@ -95,7 +98,7 @@ export function hasOwnPage(path) {
   if (Object.hasOwn(SECTION_PATHS, path)) return false;
   // Suburbs have service pages only: /locations/<city>/<suburb>/<service>.
   const segments = path.split('/').filter(Boolean);
-  if (segments[0] === 'locations' && segments.length === 3) {
+  if (segments[0] === 'locations' && segments.length === 3 && !STATES.includes(segments[1])) {
     return LOCATION_SERVICES.includes(segments[2]);
   }
   return true;
