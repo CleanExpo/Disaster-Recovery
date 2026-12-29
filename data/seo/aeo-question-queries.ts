@@ -208,7 +208,7 @@ export const aeoQuestionQueries: AEOQuery[] = [
     intent: 'informational',
     serpFeature: 'ai-overview',
     serviceCategory: 'fire-damage-restoration',
-    targetPage: '/services/fire-damage-restoration',
+    targetPage: '/services/fire-damage',
     action: 'add-faq',
     priority: 2,
   },

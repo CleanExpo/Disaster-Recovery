@@ -121,10 +121,11 @@ export default function VictoriaServicesPage() {
             body: (
               <>
                 <p>
-                  Victoria faces a dual natural hazard profile that is unique among Australian states. High-risk
-                  bushfire corridors run through East Gippsland, the Alpine region, the Dandenong Ranges and parts of
-                  Western Victoria, while flood risk is concentrated along the Murray–Darling system, the Latrobe
-                  Valley and coastal waterways in South Gippsland and the Surf Coast.
+                  Victoria faces a dual natural hazard profile that is unique among Australian
+                  states. High-risk bushfire corridors run through East Gippsland, the Alpine
+                  region, the Dandenong Ranges and parts of Western Victoria, while flood risk is
+                  concentrated along the Murray–Darling system, the Latrobe Valley and coastal
+                  waterways in South Gippsland and the Surf Coast.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   The Victorian Government activates financial assistance through the{' '}
@@ -135,8 +136,9 @@ export default function VictoriaServicesPage() {
                   >
                     Emergency Recovery Victoria
                   </a>{' '}
-                  scheme for eligible property owners in declared disaster zones. Our contractor network covers all
-                  Victoria Emergency Management Commissioner (VEMC) declared areas.
+                  scheme for eligible property owners in declared disaster zones. Our contractor
+                  network covers all Victoria Emergency Management Commissioner (VEMC) declared
+                  areas.
                 </p>
               </>
             ),
@@ -165,7 +167,7 @@ export default function VictoriaServicesPage() {
                   },
                   {
                     title: 'Fire Damage Restoration',
-                    href: '/services/fire-damage-restoration',
+                    href: '/services/fire-damage',
                     desc: 'Complete fire, smoke and soot restoration for residential and commercial properties across Victoria.',
                   },
                   {
@@ -239,27 +241,31 @@ export default function VictoriaServicesPage() {
                 <p>Our certified contractor network operates across all Victorian regions:</p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem', lineHeight: 2 }}>
                   <li>
-                    <strong>Melbourne Metropolitan</strong> — All inner, middle and outer metropolitan LGAs
+                    <strong>Melbourne Metropolitan</strong> — All inner, middle and outer
+                    metropolitan LGAs
                   </li>
                   <li>
-                    <strong>East Gippsland & Alpine</strong> — Bairnsdale, Lakes Entrance, Alpine Shire, Wodonga,
-                    Indigo, Towong — high bushfire risk zones
+                    <strong>East Gippsland & Alpine</strong> — Bairnsdale, Lakes Entrance, Alpine
+                    Shire, Wodonga, Indigo, Towong — high bushfire risk zones
                   </li>
                   <li>
-                    <strong>Gippsland & Latrobe Valley</strong> — Traralgon, Morwell, Sale, South Gippsland,
-                    Wellington
+                    <strong>Gippsland & Latrobe Valley</strong> — Traralgon, Morwell, Sale, South
+                    Gippsland, Wellington
                   </li>
                   <li>
-                    <strong>Mornington Peninsula & Bass Coast</strong> — Coastal storm and flood risk
+                    <strong>Mornington Peninsula & Bass Coast</strong> — Coastal storm and flood
+                    risk
                   </li>
                   <li>
                     <strong>Macedon Ranges & Dandenong Ranges</strong> — Bushfire interface zones
                   </li>
                   <li>
-                    <strong>Murray-Darling & Mallee</strong> — Mildura, Swan Hill, Echuca, Shepparton — flood plains
+                    <strong>Murray-Darling & Mallee</strong> — Mildura, Swan Hill, Echuca,
+                    Shepparton — flood plains
                   </li>
                   <li>
-                    <strong>Western Victoria</strong> — Ballarat, Geelong, Warrnambool, Hamilton, Horsham
+                    <strong>Western Victoria</strong> — Ballarat, Geelong, Warrnambool, Hamilton,
+                    Horsham
                   </li>
                 </ul>
               </>
@@ -271,9 +277,9 @@ export default function VictoriaServicesPage() {
             body: (
               <>
                 <p>
-                  If your property was affected by a recent declared disaster event in Victoria, visit the
-                  event-specific pages below for insurance claim guidance, government financial assistance details and
-                  contractor support information.
+                  If your property was affected by a recent declared disaster event in Victoria,
+                  visit the event-specific pages below for insurance claim guidance, government
+                  financial assistance details and contractor support information.
                 </p>
                 <div
                   style={{
@@ -339,14 +345,15 @@ export default function VictoriaServicesPage() {
             body: (
               <>
                 <p>
-                  Our contractors work with all major Australian insurers handling Victorian property claims, including
-                  bushfire and flood-specific policies. We provide detailed scope of works, photographic evidence,
-                  moisture mapping, air quality testing and IICRC-standard documentation.
+                  Our contractors work with all major Australian insurers handling Victorian
+                  property claims, including bushfire and flood-specific policies. We provide
+                  detailed scope of works, photographic evidence, moisture mapping, air quality
+                  testing and IICRC-standard documentation.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  Disaster Recovery is an independent restoration network — we represent property owners, not insurers.
-                  Our role is to restore your property to its pre-loss condition using certified methods that meet
-                  insurer requirements.
+                  Disaster Recovery is an independent restoration network — we represent property
+                  owners, not insurers. Our role is to restore your property to its pre-loss
+                  condition using certified methods that meet insurer requirements.
                 </p>
                 <div style={{ marginTop: '1.5rem' }}>
                   <Link
@@ -394,7 +401,10 @@ export default function VictoriaServicesPage() {
         relatedGuides={[
           { title: 'Bushfire Damage Restoration', href: '/services/bushfire-damage-restoration' },
           { title: 'Flood Damage Restoration', href: '/services/flood-damage-restoration' },
-          { title: 'Water Damage Restoration Melbourne', href: '/water-damage-restoration-melbourne' },
+          {
+            title: 'Water Damage Restoration Melbourne',
+            href: '/water-damage-restoration-melbourne',
+          },
           { title: 'All Services', href: '/services' },
         ]}
       />

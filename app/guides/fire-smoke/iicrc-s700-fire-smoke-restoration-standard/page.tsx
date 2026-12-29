@@ -320,7 +320,7 @@ export default function FireSmokeRestorationWhatToExpectPage() {
           },
         ]}
         relatedGuides={[
-          { title: 'Fire Damage Restoration Services', href: '/services/fire-damage-restoration' },
+          { title: 'Fire Damage Restoration Services', href: '/services/fire-damage' },
           {
             title: 'Victoria Bushfires 2025 — Event Page',
             href: '/events/victoria-bushfires-2025',
