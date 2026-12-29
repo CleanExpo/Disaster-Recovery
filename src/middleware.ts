@@ -343,10 +343,12 @@ export async function middleware(request: NextRequest) {
     // "cleans up" this comment, the middleware-cache-policy regression guard
     // fails LOUD — that is intentional.
   } else {
-    response.headers.set(
-      'Cache-Control',
-      'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
-    );
+    // Pages: a browser may keep a copy, but must check it with us before using it.
+    // After a release the site stops serving the previous release's script files.
+    // A page reused from an earlier release asks for files that are gone, and /claim then shows
+    // "Application error" (seen live on 2026-12-29). Unchanged pages still get a
+    // small 304 reply. Do not add max-age, s-maxage or stale-while-revalidate here.
+    response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   }
 
   return response;
