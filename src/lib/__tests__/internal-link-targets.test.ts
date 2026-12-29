@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import nextConfig from '../../../next.config.mjs';
+import { getCategoryBySlug } from '../../data/gmb-categories';
 import { SECTION_PATHS, hasOwnPage } from '../section-paths.mjs';
 import { getSuburb, suburbsByCity, validCities, validServices } from '../suburb-utils';
 
@@ -67,6 +68,8 @@ function isLocationPage(link: string): boolean {
 
 function matchesDynamicRoute(link: string): boolean {
   if (/^\/locations\/[^/]+\/./.test(link)) return isLocationPage(link);
+  // The dynamic service routes also return 404 for unknown addresses.
+  if (link.startsWith('/services/')) return Boolean(getCategoryBySlug(link.slice(10)));
   return dynamicRoutes.some((pattern) => pattern.test(link));
 }
 
@@ -109,6 +112,11 @@ describe('internal link targets', () => {
     expect(matchesDynamicRoute('/locations/sydney/water-damage-restoration')).toBe(true);
     expect(matchesDynamicRoute('/locations/sydney/not-a-service')).toBe(false);
     expect(matchesDynamicRoute('/locations/sydney/not-a-suburb/flood-recovery')).toBe(false);
+  });
+
+  it('rejects service addresses that return 404', () => {
+    expect(matchesDynamicRoute('/services/storm-damage-repair')).toBe(false);
+    expect(matchesDynamicRoute('/services/water-damage/flood')).toBe(false);
   });
 
   it('does not link to a section address that only redirects', () => {
