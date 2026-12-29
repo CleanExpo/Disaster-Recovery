@@ -8,6 +8,7 @@ import {
   suburbCities,
   validServices,
   cityStateMap,
+  validCities,
 } from '@/lib/suburb-utils';
 import { NAP } from '@/lib/constants';
 import { getVideoForService } from '../../../../data/seo/video-config';
@@ -72,24 +73,6 @@ function buildLocalBusinessSchema(
     },
   };
 }
-
-const validCities = [
-  'sydney',
-  'melbourne',
-  'brisbane',
-  'perth',
-  'adelaide',
-  'darwin',
-  'hobart',
-  'canberra',
-  'newcastle',
-  'wollongong',
-  'gold-coast',
-  'sunshine-coast',
-  'geelong',
-  'townsville',
-  'cairns',
-];
 
 // ISR config — long-tail suburb pages build on first request, then cache as static.
 // Pre-built pages refresh every 24h.

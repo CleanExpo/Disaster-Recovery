@@ -239,7 +239,7 @@ export default function WaterDamageRestorationSydneyPage() {
                   <a href="/locations/sydney/haymarket/water-damage-restoration">Haymarket</a>,{' '}
                   <a href="/locations/sydney/parramatta/water-damage-restoration">Parramatta</a>,{' '}
                   <a href="/locations/sydney/chatswood/water-damage-restoration">Chatswood</a>,{' '}
-                  <a href="/locations/sydney/bondi/water-damage-restoration">Bondi</a>,{' '}
+                  <a href="/locations/sydney/bondi-junction/water-damage-restoration">Bondi Junction</a>,{' '}
                   <a href="/locations/sydney/penrith/water-damage-restoration">Penrith</a>.
                 </p>
               </>

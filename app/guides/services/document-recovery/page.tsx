@@ -5,8 +5,10 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Document Recovery After Water or Fire Damage',
-  description: 'How certified contractors recover wet, smoke-damaged, or charred documents using freeze-drying, vacuum thermal drying, and the Munters process. Priority triage, insurance coverage, and what cannot be saved.',
-  keywords: 'document recovery water damage, wet document restoration, freeze drying documents, vacuum thermal drying, Munters process, fire damaged documents, book drying, photo recovery flood, paper document restoration Australia',
+  description:
+    'How certified contractors recover wet, smoke-damaged, or charred documents using freeze-drying, vacuum thermal drying, and the Munters process. Priority triage, insurance coverage, and what cannot be saved.',
+  keywords:
+    'document recovery water damage, wet document restoration, freeze drying documents, vacuum thermal drying, Munters process, fire damaged documents, book drying, photo recovery flood, paper document restoration Australia',
   alternates: { canonical: 'https://disasterrecovery.com.au/guides/services/document-recovery' },
 };
 
@@ -89,7 +91,7 @@ export default function DocumentRecoveryPage() {
         icon={<FileText className="w-8 h-8 text-white" />}
         breadcrumbs={[
           { label: 'Guides', href: '/guides' },
-          { label: 'Services', href: '/guides/services' },
+          { label: 'Services', href: '/services' },
           { label: 'Document Recovery' },
         ]}
         cta={{
@@ -171,40 +173,48 @@ Identity documents (passports, driver licences, Medicare cards) have government 
         faqs={[
           {
             question: 'Can wet documents be saved after a flood or burst pipe?',
-            answer: 'Many wet documents can be recovered if treatment begins within 24–48 hours. The critical window is before mould colonisation, which typically occurs within 48–72 hours at room temperature. Freeze-drying (lyophilisation) is the most effective method for saturated documents. Lightly dampened documents can sometimes be air-dried by a conservator. The faster a specialist is engaged, the higher the recovery rate.',
+            answer:
+              'Many wet documents can be recovered if treatment begins within 24–48 hours. The critical window is before mould colonisation, which typically occurs within 48–72 hours at room temperature. Freeze-drying (lyophilisation) is the most effective method for saturated documents. Lightly dampened documents can sometimes be air-dried by a conservator. The faster a specialist is engaged, the higher the recovery rate.',
           },
           {
             question: 'What is freeze-drying and how does it work for documents?',
-            answer: 'Freeze-drying involves freezing saturated documents to below −18°C and then placing them in a vacuum chamber. The low pressure causes ice to sublimate — converting directly from solid to vapour — without passing through a liquid phase. This prevents paper fibres and inks from being disturbed by liquid water movement, which causes cockling, bleeding, and adhesion between sheets.',
+            answer:
+              'Freeze-drying involves freezing saturated documents to below −18°C and then placing them in a vacuum chamber. The low pressure causes ice to sublimate — converting directly from solid to vapour — without passing through a liquid phase. This prevents paper fibres and inks from being disturbed by liquid water movement, which causes cockling, bleeding, and adhesion between sheets.',
           },
           {
             question: 'Which documents should be prioritised first?',
-            answer: 'Priority order: (1) Irreplaceable originals — birth certificates, wills, deeds, passports, photographs with no digital backup; (2) Active legal and financial records needed for the insurance claim; (3) Medical records; (4) Replaceable documents — bank statements, tax returns — that can be reissued by the originating authority.',
+            answer:
+              'Priority order: (1) Irreplaceable originals — birth certificates, wills, deeds, passports, photographs with no digital backup; (2) Active legal and financial records needed for the insurance claim; (3) Medical records; (4) Replaceable documents — bank statements, tax returns — that can be reissued by the originating authority.',
           },
           {
             question: 'Does insurance cover document recovery costs?',
-            answer: 'Document recovery costs are generally claimable under home and contents insurance where the damage was caused by an insured event. Coverage is typically within contents restoration provisions. Document all items sent for recovery on a signed itemised inventory and submit this with your claim.',
+            answer:
+              'Document recovery costs are generally claimable under home and contents insurance where the damage was caused by an insured event. Coverage is typically within contents restoration provisions. Document all items sent for recovery on a signed itemised inventory and submit this with your claim.',
           },
           {
             question: 'Can fire-damaged and smoke-damaged documents be restored?',
-            answer: 'Lightly smoke-damaged documents can be cleaned using dry chemical sponges and HEPA vacuuming, with smoke odour treated in an ozone chamber. Charred documents require specialist conservator assessment before any handling — the carbonised edges are extremely brittle. Documents more than 50–60% charred are typically beyond practical recovery as readable text.',
+            answer:
+              'Lightly smoke-damaged documents can be cleaned using dry chemical sponges and HEPA vacuuming, with smoke odour treated in an ozone chamber. Charred documents require specialist conservator assessment before any handling — the carbonised edges are extremely brittle. Documents more than 50–60% charred are typically beyond practical recovery as readable text.',
           },
         ]}
         relatedGuides={[
           {
             title: 'Electronics Recovery After Water or Fire Damage',
             href: '/guides/services/electronics-recovery',
-            description: 'The 72-hour window, ultrasonic cleaning, data recovery, and what cannot be saved.',
+            description:
+              'The 72-hour window, ultrasonic cleaning, data recovery, and what cannot be saved.',
           },
           {
             title: 'Contents Pack-Out and Storage',
             href: '/guides/services/contents-pack-out-storage',
-            description: 'Full process from inventory to return, including specialist cleaning during storage.',
+            description:
+              'Full process from inventory to return, including specialist cleaning during storage.',
           },
           {
             title: 'Art and Antique Restoration After Disaster',
             href: '/guides/services/art-antique-restoration',
-            description: 'Specialist conservation approaches for fine art, furniture, ceramics, and collectibles.',
+            description:
+              'Specialist conservation approaches for fine art, furniture, ceramics, and collectibles.',
           },
         ]}
       />

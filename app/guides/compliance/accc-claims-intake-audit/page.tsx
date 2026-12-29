@@ -71,7 +71,7 @@ export default function ACCCClaimsIntakeAuditPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Compliance', href: '/guides/compliance' },
+          { label: 'Compliance' },
           { label: 'ACCC Dark Patterns in Claims' },
         ]}
         sections={[

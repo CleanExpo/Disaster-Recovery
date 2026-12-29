@@ -1,5 +1,6 @@
 // DR-722: bundle-analyzer — run with ANALYZE=true npm run build
 import bundleAnalyzer from '@next/bundle-analyzer';
+import { SECTION_PATHS } from './src/lib/section-paths.mjs';
 const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'true' });
 
 /** @type {import('next').NextConfig} */
@@ -15,6 +16,12 @@ const nextConfig = {
       { source: '/guides/pricing/real-emergency-response-costs', destination: '/guides/cost-guides/how-much-water-damage-restoration-cost', permanent: true },
       { source: '/guides/services/what-disaster-recovery-includes', destination: '/how-it-works', permanent: true },
       { source: '/guides/emergency/weekend-public-holiday-emergency', destination: '/guides/emergency/find-24-hour-emergency-restoration', permanent: true },
+      // Section addresses with no page of their own. Temporary, because a real page may be built there.
+      ...Object.entries(SECTION_PATHS).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: false,
+      })),
       { source: '/for/:path*', destination: '/for-business/:path*', permanent: true },
       // Biohazard hub canonicalisation: one canonical URL, /services/biohazard-cleaning
       { source: '/services/biohazard', destination: '/services/biohazard-cleaning', permanent: true },

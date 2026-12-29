@@ -7,8 +7,10 @@ import { CALLOUT_FEE_EXPLAINER } from '@/lib/claims/callout-fee-notice';
 
 export const metadata: Metadata = {
   title: 'Flood Damage Restoration Cost Guide Australia 2026',
-  description: 'Expert answers on flood damage restoration costs in Australia — Category 1/2/3 water, inundation depth, Ex-TC Alfred claims, and IICRC S500:2025 requirements.',
-  keywords: 'flood damage restoration cost australia, flood restoration cost, category 3 flood damage, ex-tc alfred insurance claim, flood damage cost guide, IICRC S500 flood',
+  description:
+    'Expert answers on flood damage restoration costs in Australia — Category 1/2/3 water, inundation depth, Ex-TC Alfred claims, and IICRC S500:2025 requirements.',
+  keywords:
+    'flood damage restoration cost australia, flood restoration cost, category 3 flood damage, ex-tc alfred insurance claim, flood damage cost guide, IICRC S500 flood',
   alternates: { canonical: `${NAP.url}/guides/cost-guides/how-much-flood-damage-restoration-cost` },
 };
 
@@ -98,7 +100,7 @@ export default function HowMuchFloodDamageRestorationCostPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Cost Guides', href: '/guides/cost-guides' },
+          { label: 'Cost Guides', href: '/cost' },
           { label: 'Flood Damage Restoration Cost' },
         ]}
         sections={[
@@ -113,51 +115,51 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Water category (Cat 1/2/3):</strong> This is the single biggest
-                    cost driver. Category 1 (clean water — rainfall-fed inundation with no sewage
-                    or chemical contamination) is the least expensive to remediate. Category 2
-                    (grey water — some contamination present) requires decontamination.
-                    Category 3 (black water — floodwater that has contacted sewage infrastructure,
-                    soil, or chemical contamination) demands full biohazard protocol under IICRC
-                    S500:2025, including mandatory material removal and disposal, and can cost
-                    three to five times a Category 1 event of the same scale.
+                    <strong>Water category (Cat 1/2/3):</strong> This is the single biggest cost
+                    driver. Category 1 (clean water — rainfall-fed inundation with no sewage or
+                    chemical contamination) is the least expensive to remediate. Category 2 (grey
+                    water — some contamination present) requires decontamination. Category 3 (black
+                    water — floodwater that has contacted sewage infrastructure, soil, or chemical
+                    contamination) demands full biohazard protocol under IICRC S500:2025, including
+                    mandatory material removal and disposal, and can cost three to five times a
+                    Category 1 event of the same scale.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Depth of inundation:</strong> Shallow subfloor flooding requires
-                    extraction and drying of the void space only. Ground-floor inundation of
-                    150–300 mm affects flooring, lower wall linings, cabinetry, and appliances.
-                    Inundation above 600 mm begins affecting electrical systems, insulation,
-                    and structural elements. Each 300 mm increase in inundation depth typically
-                    adds a full scope tier to the restoration.
+                    extraction and drying of the void space only. Ground-floor inundation of 150–300
+                    mm affects flooring, lower wall linings, cabinetry, and appliances. Inundation
+                    above 600 mm begins affecting electrical systems, insulation, and structural
+                    elements. Each 300 mm increase in inundation depth typically adds a full scope
+                    tier to the restoration.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Affected area and floor plan:</strong> Open-plan homes with large
-                    floor areas require more extraction runs and more drying equipment than
+                    <strong>Affected area and floor plan:</strong> Open-plan homes with large floor
+                    areas require more extraction runs and more drying equipment than
                     compartmentalised layouts. Multi-storey properties where upper floors were
                     affected by floodwater wicking or roof storm damage compound the scope.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Materials — concrete vs timber subfloor:</strong> Concrete slabs
-                    absorb and retain moisture deeply, requiring extended drying cycles (often
-                    10–21 days) and specialist concrete drying equipment. Timber subfloors dry
-                    faster in some conditions but are more susceptible to swelling, warping, and
-                    permanent structural damage. Hardwood flooring over a saturated timber
-                    subfloor is one of the most expensive material combinations to restore.
+                    <strong>Materials — concrete vs timber subfloor:</strong> Concrete slabs absorb
+                    and retain moisture deeply, requiring extended drying cycles (often 10–21 days)
+                    and specialist concrete drying equipment. Timber subfloors dry faster in some
+                    conditions but are more susceptible to swelling, warping, and permanent
+                    structural damage. Hardwood flooring over a saturated timber subfloor is one of
+                    the most expensive material combinations to restore.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Duration of saturation before treatment:</strong> Every 24 hours of
-                    delay after inundation recedes increases the depth of moisture migration and
-                    the risk of Category degradation (e.g., Category 1 water becomes Category 3
-                    after significant contact with contaminated surfaces or prolonged standing).
-                    In major flood events, contractor availability constraints can extend this
-                    period, increasing both cost and complexity.
+                    delay after inundation recedes increases the depth of moisture migration and the
+                    risk of Category degradation (e.g., Category 1 water becomes Category 3 after
+                    significant contact with contaminated surfaces or prolonged standing). In major
+                    flood events, contractor availability constraints can extend this period,
+                    increasing both cost and complexity.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Contents vs structure:</strong> Structure-only restoration (drying
-                    and reinstatement of building fabric) is quoted separately from contents
-                    restoration or replacement. Large contents losses — furniture, appliances,
-                    personal items — are typically handled under the contents component of your
-                    policy rather than your building cover.
+                    <strong>Contents vs structure:</strong> Structure-only restoration (drying and
+                    reinstatement of building fabric) is quoted separately from contents restoration
+                    or replacement. Large contents losses — furniture, appliances, personal items —
+                    are typically handled under the contents component of your policy rather than
+                    your building cover.
                   </li>
                 </ul>
               </>
@@ -168,17 +170,17 @@ export default function HowMuchFloodDamageRestorationCostPage() {
             body: (
               <>
                 <p>
-                  These indicative ranges are based on residential properties in metropolitan
-                  South East Queensland and coastal NSW. Commercial properties, heritage buildings,
-                  and properties with specialty materials will sit above these ranges.
+                  These indicative ranges are based on residential properties in metropolitan South
+                  East Queensland and coastal NSW. Commercial properties, heritage buildings, and
+                  properties with specialty materials will sit above these ranges.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Subfloor flooding only — $5,000–$15,000:</strong> Category 1 or 2
-                    water entering a subfloor void without penetrating the ground floor slab or
-                    flooring. Scope includes extraction from the subfloor void, antimicrobial
-                    treatment, and drying verification. Timber bearers and joists may require
-                    additional treatment or replacement if saturation was prolonged.
+                    <strong>Subfloor flooding only — $5,000–$15,000:</strong> Category 1 or 2 water
+                    entering a subfloor void without penetrating the ground floor slab or flooring.
+                    Scope includes extraction from the subfloor void, antimicrobial treatment, and
+                    drying verification. Timber bearers and joists may require additional treatment
+                    or replacement if saturation was prolonged.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Ground floor inundation (Category 1/2) — $15,000–$40,000:</strong>{' '}
@@ -188,23 +190,20 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                     treatment, and building reinstatement (new flooring, linings, painting).
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>
-                      Two-storey Category 3 sewage inundation — $40,000–$100,000+:
-                    </strong>{' '}
-                    Full IICRC S500:2025 Cat 3 biohazard protocol. Mandatory removal of all
-                    porous materials (carpet, underlay, insulation, lower sections of plasterboard
-                    to 400–600 mm above the inundation line), decontamination of structural
-                    elements, psychrometric drying with daily log maintenance, and independent
-                    hygienist sign-off before reinstatement. This scope regularly exceeds
-                    $100,000 for a standard 4-bedroom home.
+                    <strong>Two-storey Category 3 sewage inundation — $40,000–$100,000+:</strong>{' '}
+                    Full IICRC S500:2025 Cat 3 biohazard protocol. Mandatory removal of all porous
+                    materials (carpet, underlay, insulation, lower sections of plasterboard to
+                    400–600 mm above the inundation line), decontamination of structural elements,
+                    psychrometric drying with daily log maintenance, and independent hygienist
+                    sign-off before reinstatement. This scope regularly exceeds $100,000 for a
+                    standard 4-bedroom home.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Commercial properties — $100,000+:</strong> Commercial fit-outs,
-                    warehouse floors, retail premises, and strata buildings all carry
-                    significantly higher reinstatement costs due to specialist flooring, data
-                    infrastructure, compliance requirements, and business interruption scope.
-                    Commercial flood events in SEQ during Ex-TC Alfred regularly exceeded
-                    AU$500,000 per premises.
+                    warehouse floors, retail premises, and strata buildings all carry significantly
+                    higher reinstatement costs due to specialist flooring, data infrastructure,
+                    compliance requirements, and business interruption scope. Commercial flood
+                    events in SEQ during Ex-TC Alfred regularly exceeded AU$500,000 per premises.
                   </li>
                 </ul>
               </>
@@ -240,8 +239,8 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Storm surge</strong> (coastal inundation driven by the cyclone&apos;s
-                    low pressure system pushing seawater inland) is typically treated as flood
-                    under standard policy definitions, and is similarly excluded without a flood
+                    low pressure system pushing seawater inland) is typically treated as flood under
+                    standard policy definitions, and is similarly excluded without a flood
                     extension.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
@@ -251,12 +250,12 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If your insurer has declined or reduced your Ex-TC Alfred claim on flood
-                  exclusion grounds, review your Product Disclosure Statement definitions carefully.
-                  If the water entered through a breach in the building envelope caused by the
-                  storm rather than ground inundation, the correct categorisation may be storm
-                  water damage rather than flood. AFCA has jurisdiction over disputes of this
-                  nature and can issue binding determinations.
+                  If your insurer has declined or reduced your Ex-TC Alfred claim on flood exclusion
+                  grounds, review your Product Disclosure Statement definitions carefully. If the
+                  water entered through a breach in the building envelope caused by the storm rather
+                  than ground inundation, the correct categorisation may be storm water damage
+                  rather than flood. AFCA has jurisdiction over disputes of this nature and can
+                  issue binding determinations.
                 </p>
               </>
             ),
@@ -269,8 +268,8 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                   The IICRC S500:2025 Standard for Professional Water Damage Restoration defines
                   three water categories that determine the restoration protocol required. Insurers
                   increasingly require correct IICRC S500:2025 water categorisation and
-                  psychrometric drying documentation before approving reinstatement costs or
-                  signing off on make-good payments.
+                  psychrometric drying documentation before approving reinstatement costs or signing
+                  off on make-good payments.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
@@ -293,18 +292,18 @@ export default function HowMuchFloodDamageRestorationCostPage() {
                     floodwater that has contacted sewage overflows (common when stormwater and
                     wastewater infrastructure is overwhelmed during major flood events) is
                     classified Category 3 regardless of visual appearance. This classification
-                    mandates full biohazard decontamination and removal of all porous materials
-                    that cannot be adequately decontaminated — it is not optional.
+                    mandates full biohazard decontamination and removal of all porous materials that
+                    cannot be adequately decontaminated — it is not optional.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>Psychrometric drying logs</strong> are daily records of temperature,
                   relative humidity, and moisture content readings taken throughout the drying
-                  period. IICRC S500:2025 requires these logs to demonstrate that drying has
-                  reached target moisture levels before reinstatement begins. Insurers, loss
-                  adjusters, and building certifiers increasingly require these logs as a
-                  condition of claim payment. All IICRC-certified contractors on the Disaster
-                  Recovery platform maintain S500:2025 compliant drying logs as standard.
+                  period. IICRC S500:2025 requires these logs to demonstrate that drying has reached
+                  target moisture levels before reinstatement begins. Insurers, loss adjusters, and
+                  building certifiers increasingly require these logs as a condition of claim
+                  payment. All IICRC-certified contractors on the Disaster Recovery platform
+                  maintain S500:2025 compliant drying logs as standard.
                 </p>
               </>
             ),
@@ -345,12 +344,14 @@ export default function HowMuchFloodDamageRestorationCostPage() {
           {
             title: 'Water Damage Restoration Cost',
             href: '/guides/cost-guides/how-much-water-damage-restoration-cost',
-            description: 'Comprehensive cost guide for water damage restoration — by damage class and water category.',
+            description:
+              'Comprehensive cost guide for water damage restoration — by damage class and water category.',
           },
           {
             title: 'Category 3 Water Damage Insurance',
             href: '/guides/insurance/category-3-water-damage-insurance',
-            description: 'How insurers assess Category 3 (black water) damage claims and what documentation you need.',
+            description:
+              'How insurers assess Category 3 (black water) damage claims and what documentation you need.',
           },
           {
             title: 'Flood Damage Brisbane',

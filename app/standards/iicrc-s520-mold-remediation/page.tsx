@@ -118,7 +118,7 @@ export default function IICRCS520Page() {
         lastReviewed="2026-04-14"
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Standards', href: '/standards' },
+          { label: 'Standards' },
           { label: 'IICRC S520 Mould Remediation' },
         ]}
         sections={[
@@ -127,18 +127,18 @@ export default function IICRCS520Page() {
             body: (
               <>
                 <p>
-                  The IICRC S520 Standard for Professional Mold Remediation is the benchmark document
-                  governing how certified restoration contractors must assess, contain, remediate, and
-                  verify the clearance of mould-affected property. The 2025 edition is the current
-                  published version.
+                  The IICRC S520 Standard for Professional Mold Remediation is the benchmark
+                  document governing how certified restoration contractors must assess, contain,
+                  remediate, and verify the clearance of mould-affected property. The 2025 edition
+                  is the current published version.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  S520 is the technical reference for mould remediation in Australia's insurance claims
-                  context. AFCA and the Insurance Council of Australia recognise S520 methodology as
-                  the industry standard for assessing whether a mould remediation scope is technically
-                  reasonable. An independent S520-compliant assessment from a certified contractor is
-                  the primary tool for challenging an inadequate insurer scope or a mould exclusion
-                  applied to a covered water damage event.
+                  S520 is the technical reference for mould remediation in Australia's insurance
+                  claims context. AFCA and the Insurance Council of Australia recognise S520
+                  methodology as the industry standard for assessing whether a mould remediation
+                  scope is technically reasonable. An independent S520-compliant assessment from a
+                  certified contractor is the primary tool for challenging an inadequate insurer
+                  scope or a mould exclusion applied to a covered water damage event.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>IICRC official information:</strong>{' '}
@@ -158,23 +158,25 @@ export default function IICRCS520Page() {
             body: (
               <>
                 <p>
-                  Mould insurance claims in Australia are disputed more frequently than most other damage
-                  types. The most common insurer positions and how S520 methodology addresses each:
+                  Mould insurance claims in Australia are disputed more frequently than most other
+                  damage types. The most common insurer positions and how S520 methodology addresses
+                  each:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>"Mould is a maintenance exclusion"</strong> — most policies exclude mould
-                    arising from gradual moisture, lack of ventilation, or failure to maintain. However,
-                    mould caused by a sudden covered event (burst pipe, storm water ingress, flood) is
-                    typically covered. S520 assessment documents the specific moisture pathway from the
-                    covered event to the mould colony, establishing sudden-event causation.
+                    <strong>"Mould is a maintenance exclusion"</strong> — most policies exclude
+                    mould arising from gradual moisture, lack of ventilation, or failure to
+                    maintain. However, mould caused by a sudden covered event (burst pipe, storm
+                    water ingress, flood) is typically covered. S520 assessment documents the
+                    specific moisture pathway from the covered event to the mould colony,
+                    establishing sudden-event causation.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>"The mould was pre-existing"</strong> — insurers may assert that mould
                     predated the event. S520-compliant assessment examines moisture patterns, mould
-                    colony maturity, and the physical pathway of water migration to establish timeline
-                    and causation. Date-stamped moisture readings from prior to and after the event
-                    are particularly important in this context.
+                    colony maturity, and the physical pathway of water migration to establish
+                    timeline and causation. Date-stamped moisture readings from prior to and after
+                    the event are particularly important in this context.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>"The water damage was repaired adequately"</strong> — if the insurer's
@@ -186,8 +188,8 @@ export default function IICRCS520Page() {
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>"The scope of mould is too large"</strong> — insurer-appointed assessors
                     frequently minimise the area of mould growth, particularly in concealed spaces.
-                    S520 methodology requires investigation of all areas where moisture was elevated,
-                    not just visible mould surfaces.
+                    S520 methodology requires investigation of all areas where moisture was
+                    elevated, not just visible mould surfaces.
                   </li>
                 </ul>
               </>
@@ -197,36 +199,42 @@ export default function IICRCS520Page() {
             heading: 'S520 Assessment — What a Certified Contractor Documents',
             body: (
               <>
-                <p>
-                  An S520-compliant mould assessment generates documentation that covers:
-                </p>
+                <p>An S520-compliant mould assessment generates documentation that covers:</p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Visual inspection findings</strong> — all visible mould colonies documented
-                    with photographs, measurements, and location within the building.
+                    <strong>Visual inspection findings</strong> — all visible mould colonies
+                    documented with photographs, measurements, and location within the building.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Moisture investigation</strong> — moisture readings of all affected and
-                    adjacent materials, identifying elevated moisture conditions that support ongoing
-                    mould growth or predict further development.
+                    adjacent materials, identifying elevated moisture conditions that support
+                    ongoing mould growth or predict further development.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Causation analysis</strong> — identification of the moisture source or
-                    pathway that generated the mould, establishing whether it is connected to a covered
-                    event or a maintenance issue.
+                    pathway that generated the mould, establishing whether it is connected to a
+                    covered event or a maintenance issue.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Affected material inventory</strong> — identification of all materials
-                    that must be removed or remediated, with technical justification for each decision.
+                    that must be removed or remediated, with technical justification for each
+                    decision.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Remediation protocol specification</strong> — the containment, removal,
                     treatment, and clearance testing requirements specific to the affected property.
                   </li>
                 </ul>
-                <p style={{ marginTop: '1rem', fontStyle: 'italic', fontSize: '0.875rem', color: '#555' }}>
-                  NRPG collects your contact and property details to coordinate contractor matching. See our{' '}
-                  <a href="/privacy">Privacy Policy</a>.
+                <p
+                  style={{
+                    marginTop: '1rem',
+                    fontStyle: 'italic',
+                    fontSize: '0.875rem',
+                    color: '#555',
+                  }}
+                >
+                  NRPG collects your contact and property details to coordinate contractor matching.
+                  See our <a href="/privacy">Privacy Policy</a>.
                 </p>
               </>
             ),
@@ -236,29 +244,31 @@ export default function IICRCS520Page() {
             body: (
               <>
                 <p>
-                  Clearance testing verifies that mould remediation is complete by confirming that airborne
-                  spore counts in the remediated area are at or below outdoor baseline levels. Under S520
-                  methodology, clearance testing must be conducted:
+                  Clearance testing verifies that mould remediation is complete by confirming that
+                  airborne spore counts in the remediated area are at or below outdoor baseline
+                  levels. Under S520 methodology, clearance testing must be conducted:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
                     After remediation is completed, before containment barriers are removed.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    By a qualified independent party who did not perform the remediation — self-clearance
-                    by the remediating contractor is not consistent with S520 principles.
+                    By a qualified independent party who did not perform the remediation —
+                    self-clearance by the remediating contractor is not consistent with S520
+                    principles.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    With results documented against outdoor baseline measurements taken at the same time
-                    and location.
+                    With results documented against outdoor baseline measurements taken at the same
+                    time and location.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Clearance testing matters for your claim because it establishes completion. If your
-                  insurer's contractor completed remediation without clearance testing, you have no
-                  documented basis for knowing whether remediation was effective. If mould recurs after
-                  a remediation that lacked clearance testing, the insurer cannot demonstrate that the
-                  remediation met S520 requirements — which supports a supplementary or repeat-scope claim.
+                  Clearance testing matters for your claim because it establishes completion. If
+                  your insurer's contractor completed remediation without clearance testing, you
+                  have no documented basis for knowing whether remediation was effective. If mould
+                  recurs after a remediation that lacked clearance testing, the insurer cannot
+                  demonstrate that the remediation met S520 requirements — which supports a
+                  supplementary or repeat-scope claim.
                 </p>
               </>
             ),
@@ -269,38 +279,36 @@ export default function IICRCS520Page() {
               <>
                 <p>
                   AFCA (Australian Financial Complaints Authority) is the free, independent dispute
-                  resolution service for insurance complaints. Mould claims are among the most frequently
-                  escalated claim types at AFCA because they involve causation disputes that are difficult
-                  to resolve at insurer level.
+                  resolution service for insurance complaints. Mould claims are among the most
+                  frequently escalated claim types at AFCA because they involve causation disputes
+                  that are difficult to resolve at insurer level.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  For a successful AFCA mould claim outcome, the following documentation is most useful:
+                  For a successful AFCA mould claim outcome, the following documentation is most
+                  useful:
                 </p>
                 <ul style={{ marginTop: '0.75rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Independent S520-compliant assessment</strong> documenting causation, affected
-                    area, and required scope.
+                    <strong>Independent S520-compliant assessment</strong> documenting causation,
+                    affected area, and required scope.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Evidence of the original covered event</strong> — photographs, insurer
                     correspondence, repair records, or BOM data for weather events.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Prior water damage restoration documentation</strong> — drying logs, moisture
-                    readings, or absence thereof — establishing whether prior restoration met S500 methodology.
+                    <strong>Prior water damage restoration documentation</strong> — drying logs,
+                    moisture readings, or absence thereof — establishing whether prior restoration
+                    met S500 methodology.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Timeline of discovery</strong> — documented evidence of when mould was first
-                    identified, supporting that it arose from the covered event.
+                    <strong>Timeline of discovery</strong> — documented evidence of when mould was
+                    first identified, supporting that it arose from the covered event.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
                   Lodge a mould claim AFCA dispute at{' '}
-                  <a
-                    href="https://www.afca.org.au/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">
                     afca.org.au
                   </a>
                   . No cost to lodge. NRPG does not control claim outcomes — AFCA and your insurer
@@ -351,12 +359,14 @@ export default function IICRCS520Page() {
           {
             title: 'NSW Hub',
             href: '/nsw',
-            description: 'NSW disaster recovery — April 2026 storms, Liverpool and Fairfield claims.',
+            description:
+              'NSW disaster recovery — April 2026 storms, Liverpool and Fairfield claims.',
           },
           {
             title: 'Underinsurance in Australia',
             href: '/guides/insurance/underinsurance-australia',
-            description: 'Understanding underinsurance and how to identify shortfalls in your policy.',
+            description:
+              'Understanding underinsurance and how to identify shortfalls in your policy.',
           },
         ]}
         cta={{ text: 'Request an S520-Compliant Mould Assessment', href: '/claim' }}

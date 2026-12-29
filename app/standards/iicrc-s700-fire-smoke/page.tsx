@@ -119,7 +119,7 @@ export default function IICRCS700Page() {
         lastReviewed="2026-04-14"
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Standards', href: '/standards' },
+          { label: 'Standards' },
           { label: 'IICRC S700 Fire & Smoke Damage' },
         ]}
         sections={[
@@ -128,23 +128,24 @@ export default function IICRCS700Page() {
             body: (
               <>
                 <p>
-                  The IICRC S700 Standard for Professional Fire and Smoke Damage Restoration is the first
-                  published standard specifically addressing fire and smoke damage restoration. Released in
-                  2025, S700 fills a long-standing gap — prior to S700, fire and smoke restoration in
-                  Australia operated under informal industry guidelines without a consolidated benchmark
-                  standard.
+                  The IICRC S700 Standard for Professional Fire and Smoke Damage Restoration is the
+                  first published standard specifically addressing fire and smoke damage
+                  restoration. Released in 2025, S700 fills a long-standing gap — prior to S700,
+                  fire and smoke restoration in Australia operated under informal industry
+                  guidelines without a consolidated benchmark standard.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  S700 establishes technical requirements for assessment, documentation, restoration, and
-                  clearance of fire and smoke-damaged property. As the first edition, S700 represents the
-                  current state of industry knowledge, including updated methodology for smoke odour
-                  documentation — the most common source of fire damage claim disputes in Australia.
+                  S700 establishes technical requirements for assessment, documentation,
+                  restoration, and clearance of fire and smoke-damaged property. As the first
+                  edition, S700 represents the current state of industry knowledge, including
+                  updated methodology for smoke odour documentation — the most common source of fire
+                  damage claim disputes in Australia.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  In the Australian insurance claims context, S700 provides certified contractors and
-                  policyholders with a technical framework for documenting smoke damage on an objective,
-                  measurable basis — replacing subjective assessments with documented contamination
-                  measurements.
+                  In the Australian insurance claims context, S700 provides certified contractors
+                  and policyholders with a technical framework for documenting smoke damage on an
+                  objective, measurable basis — replacing subjective assessments with documented
+                  contamination measurements.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>IICRC official information:</strong>{' '}
@@ -164,35 +165,35 @@ export default function IICRCS700Page() {
             body: (
               <>
                 <p>
-                  Smoke odour disputes are the most frequently contested element of fire and bushfire
-                  damage claims in Australia. Insurers dispute smoke odour claims using several recurring
-                  arguments:
+                  Smoke odour disputes are the most frequently contested element of fire and
+                  bushfire damage claims in Australia. Insurers dispute smoke odour claims using
+                  several recurring arguments:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>"Odour is subjective"</strong> — S700 methodology provides objective
                     documentation through air quality sampling and odour compound measurement. This
-                    replaces subjective assessments with documented contamination levels, making odour
-                    claims verifiable rather than arguable.
+                    replaces subjective assessments with documented contamination levels, making
+                    odour claims verifiable rather than arguable.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>"Standard cleaning is sufficient"</strong> — smoke odour compounds penetrate
-                    porous materials including timber framing, plasterboard, carpet underlay, and HVAC
-                    ductwork. S700 methodology assesses penetration depth and identifies when surface
-                    cleaning alone is insufficient to remove odour-causing compounds from affected
-                    materials.
+                    <strong>"Standard cleaning is sufficient"</strong> — smoke odour compounds
+                    penetrate porous materials including timber framing, plasterboard, carpet
+                    underlay, and HVAC ductwork. S700 methodology assesses penetration depth and
+                    identifies when surface cleaning alone is insufficient to remove odour-causing
+                    compounds from affected materials.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>"The HVAC system is not affected"</strong> — smoke travels through HVAC
-                    systems and distributes contamination throughout a building. S700 assessment includes
-                    HVAC system inspection and duct cleaning requirements as a standard element, not an
-                    optional add-on.
+                    systems and distributes contamination throughout a building. S700 assessment
+                    includes HVAC system inspection and duct cleaning requirements as a standard
+                    element, not an optional add-on.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>"Residual odour is acceptable"</strong> — S700 clearance testing establishes
-                    whether restoration has achieved acceptable contamination levels by measurement, not
-                    by contractor self-assessment. Residual odour above clearance levels documents
-                    incomplete remediation.
+                    <strong>"Residual odour is acceptable"</strong> — S700 clearance testing
+                    establishes whether restoration has achieved acceptable contamination levels by
+                    measurement, not by contractor self-assessment. Residual odour above clearance
+                    levels documents incomplete remediation.
                   </li>
                 </ul>
               </>
@@ -203,37 +204,46 @@ export default function IICRCS700Page() {
             body: (
               <>
                 <p>
-                  An S700-compliant fire and smoke damage assessment produces documentation covering:
+                  An S700-compliant fire and smoke damage assessment produces documentation
+                  covering:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Soot and char inventory</strong> — photographic and written documentation of
-                    all areas with soot deposition or char damage, including concealed spaces accessible
-                    by investigation.
+                    <strong>Soot and char inventory</strong> — photographic and written
+                    documentation of all areas with soot deposition or char damage, including
+                    concealed spaces accessible by investigation.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Smoke penetration assessment</strong> — identification of smoke penetration
-                    into building materials and cavities, distinguishing surface contamination from
-                    deep penetration requiring material replacement.
+                    <strong>Smoke penetration assessment</strong> — identification of smoke
+                    penetration into building materials and cavities, distinguishing surface
+                    contamination from deep penetration requiring material replacement.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>HVAC system assessment</strong> — inspection of all HVAC components including
-                    ductwork, filters, and mechanical units for smoke contamination requiring cleaning
-                    or replacement.
+                    <strong>HVAC system assessment</strong> — inspection of all HVAC components
+                    including ductwork, filters, and mechanical units for smoke contamination
+                    requiring cleaning or replacement.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Air quality baseline measurement</strong> — pre-restoration air quality
-                    measurement establishing contamination levels for comparison against post-restoration
-                    clearance testing.
+                    measurement establishing contamination levels for comparison against
+                    post-restoration clearance testing.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Scope of works</strong> — itemised materials requiring cleaning, treatment,
-                    or replacement, with technical justification for each decision based on S700 methodology.
+                    <strong>Scope of works</strong> — itemised materials requiring cleaning,
+                    treatment, or replacement, with technical justification for each decision based
+                    on S700 methodology.
                   </li>
                 </ul>
-                <p style={{ marginTop: '0.75rem', fontStyle: 'italic', fontSize: '0.875rem', color: '#555' }}>
-                  NRPG collects your contact and property details to coordinate contractor matching. See our{' '}
-                  <a href="/privacy">Privacy Policy</a>.
+                <p
+                  style={{
+                    marginTop: '0.75rem',
+                    fontStyle: 'italic',
+                    fontSize: '0.875rem',
+                    color: '#555',
+                  }}
+                >
+                  NRPG collects your contact and property details to coordinate contractor matching.
+                  See our <a href="/privacy">Privacy Policy</a>.
                 </p>
               </>
             ),
@@ -243,33 +253,35 @@ export default function IICRCS700Page() {
             body: (
               <>
                 <p>
-                  A significant number of bushfire insurance claims in Australia involve properties that
-                  were not directly in the fire path but suffered smoke and soot contamination from nearby
-                  or regional bushfire activity. S700 is particularly relevant for this scenario because:
+                  A significant number of bushfire insurance claims in Australia involve properties
+                  that were not directly in the fire path but suffered smoke and soot contamination
+                  from nearby or regional bushfire activity. S700 is particularly relevant for this
+                  scenario because:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>No structural fire damage does not mean no covered loss</strong> — smoke
-                    ingress from a covered bushfire peril is a covered loss regardless of whether the
-                    structure itself burned. S700 methodology documents smoke contamination independently
-                    of structural damage.
+                    ingress from a covered bushfire peril is a covered loss regardless of whether
+                    the structure itself burned. S700 methodology documents smoke contamination
+                    independently of structural damage.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>HVAC contamination distribution</strong> — in smoke-ingress events, HVAC
-                    systems draw smoke through the entire building, creating contamination across all
-                    zones even if smoke entered through only one area. Full HVAC assessment is essential.
+                    systems draw smoke through the entire building, creating contamination across
+                    all zones even if smoke entered through only one area. Full HVAC assessment is
+                    essential.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Duration of smoke exposure matters</strong> — extended smoke exposure during
-                    multi-day bushfire events deposits contamination that requires professional remediation
-                    rather than domestic cleaning. S700 methodology distinguishes cosmetic from structural
-                    contamination.
+                    <strong>Duration of smoke exposure matters</strong> — extended smoke exposure
+                    during multi-day bushfire events deposits contamination that requires
+                    professional remediation rather than domestic cleaning. S700 methodology
+                    distinguishes cosmetic from structural contamination.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Smoke-only bushfire claims are frequently under-scoped in initial insurer assessments.
-                  Independent S700 assessment establishes the full contamination extent, including HVAC
-                  systems and penetrated materials.
+                  Smoke-only bushfire claims are frequently under-scoped in initial insurer
+                  assessments. Independent S700 assessment establishes the full contamination
+                  extent, including HVAC systems and penetrated materials.
                 </p>
               </>
             ),
@@ -279,16 +291,17 @@ export default function IICRCS700Page() {
             body: (
               <>
                 <p>
-                  S700 clearance testing verifies that restoration has reduced smoke and soot contamination
-                  to acceptable levels by measurement. Clearance testing under S700 methodology:
+                  S700 clearance testing verifies that restoration has reduced smoke and soot
+                  contamination to acceptable levels by measurement. Clearance testing under S700
+                  methodology:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
                     Is conducted after restoration and before contractor demobilisation.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    Compares post-restoration air quality and surface readings against the pre-restoration
-                    baseline measurements.
+                    Compares post-restoration air quality and surface readings against the
+                    pre-restoration baseline measurements.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     Documents whether odour compounds and airborne particulates have been reduced to
@@ -296,19 +309,15 @@ export default function IICRCS700Page() {
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If your insurer's contractor completed fire or smoke restoration without clearance testing,
-                  you have no documented basis for knowing whether remediation met S700 requirements. If
-                  odour persists after restoration, the absence of clearance testing supports a
-                  supplementary scope claim — the contractor cannot demonstrate that the work met the
-                  applicable technical standard.
+                  If your insurer's contractor completed fire or smoke restoration without clearance
+                  testing, you have no documented basis for knowing whether remediation met S700
+                  requirements. If odour persists after restoration, the absence of clearance
+                  testing supports a supplementary scope claim — the contractor cannot demonstrate
+                  that the work met the applicable technical standard.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   AFCA handles disputed smoke damage claims at{' '}
-                  <a
-                    href="https://www.afca.org.au/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">
                     afca.org.au
                   </a>
                   . Lodgement is free. NRPG does not control claim outcomes — AFCA and your insurer
@@ -330,7 +339,8 @@ export default function IICRCS700Page() {
               'Smoke odour disputes are common because odour is not visually quantifiable. Insurers frequently argue that odour is subjective or that standard cleaning is sufficient. S700 methodology provides objective documentation tools \u2014 air quality measurement, surface contamination testing, and HVAC system assessment \u2014 that establish smoke contamination on a measurable rather than subjective basis.',
           },
           {
-            question: 'My property was not directly in a fire but smoke entered from a nearby bushfire. Is that covered?',
+            question:
+              'My property was not directly in a fire but smoke entered from a nearby bushfire. Is that covered?',
             answer:
               'Smoke ingress from a nearby fire or bushfire event is typically a covered loss under home insurance when caused by a covered peril. S700 methodology documents smoke contamination including soot deposition, odour-causing compound distribution in HVAC systems, and surface contamination levels, supporting the claim even without direct structural fire damage.',
           },
@@ -349,17 +359,20 @@ export default function IICRCS700Page() {
           {
             title: 'IICRC S520 Mould Remediation Standard',
             href: '/standards/iicrc-s520-mold-remediation',
-            description: 'IICRC S520:2025 mould remediation — what to expect from a certified contractor.',
+            description:
+              'IICRC S520:2025 mould remediation — what to expect from a certified contractor.',
           },
           {
             title: 'Victoria Bushfires 2026',
             href: '/events/victoria-bushfires-2026',
-            description: 'Victoria Bushfires 2026 — PERILS AU$786M, Parliamentary inquiry, claim support.',
+            description:
+              'Victoria Bushfires 2026 — PERILS AU$786M, Parliamentary inquiry, claim support.',
           },
           {
             title: 'Victoria Hub',
             href: '/vic',
-            description: 'Victoria disaster recovery hub — bushfire claims and certified contractor network.',
+            description:
+              'Victoria disaster recovery hub — bushfire claims and certified contractor network.',
           },
           {
             title: 'Underinsurance in Australia',

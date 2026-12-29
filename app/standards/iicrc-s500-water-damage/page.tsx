@@ -119,7 +119,7 @@ export default function IICRCS500Page() {
         lastReviewed="2026-04-14"
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Standards', href: '/standards' },
+          { label: 'Standards' },
           { label: 'IICRC S500 Water Damage' },
         ]}
         sections={[
@@ -129,20 +129,22 @@ export default function IICRCS500Page() {
               <>
                 <p>
                   The IICRC S500 Standard for Professional Water Damage Restoration is the benchmark
-                  document governing how certified restoration contractors must assess, document, and
-                  restore water-damaged property. The 2025 edition is the current published version.
+                  document governing how certified restoration contractors must assess, document,
+                  and restore water-damaged property. The 2025 edition is the current published
+                  version.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  S500 is not a regulatory requirement in Australia, but it is the industry reference
-                  standard. The Insurance Council of Australia and AFCA (Australian Financial Complaints
-                  Authority) treat S500-compliant methodology as the benchmark for assessing whether a
-                  restoration scope is technically reasonable.
+                  S500 is not a regulatory requirement in Australia, but it is the industry
+                  reference standard. The Insurance Council of Australia and AFCA (Australian
+                  Financial Complaints Authority) treat S500-compliant methodology as the benchmark
+                  for assessing whether a restoration scope is technically reasonable.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
-                  When a certified contractor performs an S500-compliant assessment of your water-damaged
-                  property, the output is a documented scope that reflects the technical standards your
-                  insurer's own assessors are expected to apply. An independent S500-compliant assessment
-                  is the primary tool for challenging an inadequate insurer scope.
+                  When a certified contractor performs an S500-compliant assessment of your
+                  water-damaged property, the output is a documented scope that reflects the
+                  technical standards your insurer's own assessors are expected to apply. An
+                  independent S500-compliant assessment is the primary tool for challenging an
+                  inadequate insurer scope.
                 </p>
                 <p style={{ marginTop: '1rem' }}>
                   <strong>IICRC official information:</strong>{' '}
@@ -163,38 +165,38 @@ export default function IICRCS500Page() {
               <>
                 <p>
                   Accurate moisture measurement is the foundation of any S500-compliant water damage
-                  assessment. A certified contractor will use a combination of techniques to identify and
-                  quantify moisture in affected materials:
+                  assessment. A certified contractor will use a combination of techniques to
+                  identify and quantify moisture in affected materials:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Penetrating moisture meters</strong> — measure moisture content in solid materials
-                    such as timber framing, plywood, particleboard, and concrete slabs. Readings are
-                    compared against published dry standard values for each material class. A reading
-                    above the dry standard for a given material indicates active moisture that requires
-                    drying.
+                    <strong>Penetrating moisture meters</strong> — measure moisture content in solid
+                    materials such as timber framing, plywood, particleboard, and concrete slabs.
+                    Readings are compared against published dry standard values for each material
+                    class. A reading above the dry standard for a given material indicates active
+                    moisture that requires drying.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Non-penetrating (radio frequency) meters</strong> — detect moisture behind
-                    surfaces without creating holes. Used to identify moisture in wall cavities and behind
-                    plasterboard before destructive investigation.
+                    <strong>Non-penetrating (radio frequency) meters</strong> — detect moisture
+                    behind surfaces without creating holes. Used to identify moisture in wall
+                    cavities and behind plasterboard before destructive investigation.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Thermal imaging (infrared)</strong> — identifies evaporative cooling patterns
-                    that indicate moisture in concealed spaces. Thermal imaging does not measure moisture
-                    directly but guides targeted probe measurements.
+                    <strong>Thermal imaging (infrared)</strong> — identifies evaporative cooling
+                    patterns that indicate moisture in concealed spaces. Thermal imaging does not
+                    measure moisture directly but guides targeted probe measurements.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Temperature and relative humidity logging</strong> — ambient conditions affect
-                    drying rates and must be recorded throughout the drying process to validate that
-                    equipment settings are achieving drying.
+                    <strong>Temperature and relative humidity logging</strong> — ambient conditions
+                    affect drying rates and must be recorded throughout the drying process to
+                    validate that equipment settings are achieving drying.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  Moisture readings must be taken at multiple points in each affected room, not just in
-                  visible damage areas. Water migrates laterally and vertically through building materials —
-                  a single room inspection will miss moisture that has travelled beyond the visible damage
-                  zone.
+                  Moisture readings must be taken at multiple points in each affected room, not just
+                  in visible damage areas. Water migrates laterally and vertically through building
+                  materials — a single room inspection will miss moisture that has travelled beyond
+                  the visible damage zone.
                 </p>
               </>
             ),
@@ -204,36 +206,38 @@ export default function IICRCS500Page() {
             body: (
               <>
                 <p>
-                  S500-compliant structural drying is a documented process, not simply placing dehumidifiers
-                  in a room. The contractor must:
+                  S500-compliant structural drying is a documented process, not simply placing
+                  dehumidifiers in a room. The contractor must:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Calculate equipment requirements</strong> based on the affected area, materials
-                    affected, ambient conditions, and moisture readings. Equipment sizing is determined by
-                    calculation, not estimation.
+                    <strong>Calculate equipment requirements</strong> based on the affected area,
+                    materials affected, ambient conditions, and moisture readings. Equipment sizing
+                    is determined by calculation, not estimation.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Create airflow conditions</strong> that maximise evaporation from affected
-                    materials. This involves positioning of air movers and dehumidifiers in specific
-                    patterns based on room geometry and material type.
+                    <strong>Create airflow conditions</strong> that maximise evaporation from
+                    affected materials. This involves positioning of air movers and dehumidifiers in
+                    specific patterns based on room geometry and material type.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Monitor daily</strong> — moisture readings must be recorded at each visit,
-                    logged with date and time, and compared to the previous reading to confirm that drying
-                    is progressing. If readings are not declining, equipment configuration must be adjusted.
+                    <strong>Monitor daily</strong> — moisture readings must be recorded at each
+                    visit, logged with date and time, and compared to the previous reading to
+                    confirm that drying is progressing. If readings are not declining, equipment
+                    configuration must be adjusted.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Document completion</strong> — drying is complete when all readings have
-                    returned to established dry standard values for each material. The final drying report
-                    must document the dry standard values reached.
+                    returned to established dry standard values for each material. The final drying
+                    report must document the dry standard values reached.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If your insurer's contractor placed equipment without documenting moisture readings,
-                  checking readings during the drying period, or providing a drying completion report with
-                  final readings, the drying process did not meet S500 methodology. Incomplete drying is
-                  the most common cause of post-claim mould development.
+                  If your insurer's contractor placed equipment without documenting moisture
+                  readings, checking readings during the drying period, or providing a drying
+                  completion report with final readings, the drying process did not meet S500
+                  methodology. Incomplete drying is the most common cause of post-claim mould
+                  development.
                 </p>
               </>
             ),
@@ -243,42 +247,50 @@ export default function IICRCS500Page() {
             body: (
               <>
                 <p>
-                  An S500-compliant water damage restoration generates a specific documentation set. After
-                  restoration, you are entitled to request this documentation from the contractor appointed
-                  by your insurer:
+                  An S500-compliant water damage restoration generates a specific documentation set.
+                  After restoration, you are entitled to request this documentation from the
+                  contractor appointed by your insurer:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Initial moisture readings</strong> — room-by-room readings at commencement,
-                    identifying each affected material and its measured moisture content.
+                    <strong>Initial moisture readings</strong> — room-by-room readings at
+                    commencement, identifying each affected material and its measured moisture
+                    content.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Daily drying logs</strong> — dated moisture readings at each monitoring visit,
-                    showing drying progress.
+                    <strong>Daily drying logs</strong> — dated moisture readings at each monitoring
+                    visit, showing drying progress.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
                     <strong>Equipment placement record</strong> — type, quantity, and placement of
                     dehumidifiers and air movers.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Drying completion report</strong> — final readings confirming all materials
-                    have reached dry standard values, with the dry standard values used for each material
-                    class documented.
+                    <strong>Drying completion report</strong> — final readings confirming all
+                    materials have reached dry standard values, with the dry standard values used
+                    for each material class documented.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Scope of works</strong> — itemised list of all materials removed, repaired,
-                    or replaced, with reasons for each decision documented.
+                    <strong>Scope of works</strong> — itemised list of all materials removed,
+                    repaired, or replaced, with reasons for each decision documented.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  If mould develops after a water damage event, the absence of these documents weakens
-                  the insurer's argument that proper drying was completed. NRPG provides independent
-                  assessment that documents what was not done, supporting supplementary claims and
-                  AFCA lodgements.
+                  If mould develops after a water damage event, the absence of these documents
+                  weakens the insurer's argument that proper drying was completed. NRPG provides
+                  independent assessment that documents what was not done, supporting supplementary
+                  claims and AFCA lodgements.
                 </p>
-                <p style={{ marginTop: '0.75rem', fontStyle: 'italic', fontSize: '0.875rem', color: '#555' }}>
-                  NRPG collects your contact and property details to coordinate contractor matching. See our{' '}
-                  <a href="/privacy">Privacy Policy</a>.
+                <p
+                  style={{
+                    marginTop: '0.75rem',
+                    fontStyle: 'italic',
+                    fontSize: '0.875rem',
+                    color: '#555',
+                  }}
+                >
+                  NRPG collects your contact and property details to coordinate contractor matching.
+                  See our <a href="/privacy">Privacy Policy</a>.
                 </p>
               </>
             ),
@@ -288,36 +300,38 @@ export default function IICRCS500Page() {
             body: (
               <>
                 <p>
-                  S500 methodology is relevant to your insurance claim in the following specific scenarios:
+                  S500 methodology is relevant to your insurance claim in the following specific
+                  scenarios:
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Initial claim scope is incomplete</strong> — if the insurer's contractor did
-                    not conduct full moisture mapping or documented dry standard values, the scope may
-                    understate the affected area. An independent S500-compliant assessment establishes the
-                    full affected zone.
+                    <strong>Initial claim scope is incomplete</strong> — if the insurer's contractor
+                    did not conduct full moisture mapping or documented dry standard values, the
+                    scope may understate the affected area. An independent S500-compliant assessment
+                    establishes the full affected zone.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Drying was declared complete prematurely</strong> — if equipment was removed
-                    before readings reached dry standard, residual moisture in structural materials will
-                    cause mould. S500 documentation establishes that drying was incomplete at the time
-                    of equipment removal.
+                    <strong>Drying was declared complete prematurely</strong> — if equipment was
+                    removed before readings reached dry standard, residual moisture in structural
+                    materials will cause mould. S500 documentation establishes that drying was
+                    incomplete at the time of equipment removal.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Mould appeared after water damage restoration</strong> — post-remediation mould
-                    arising from incomplete drying is a supplementary claim. S500-compliant assessment
-                    establishes the causal link between incomplete drying and mould development.
+                    <strong>Mould appeared after water damage restoration</strong> —
+                    post-remediation mould arising from incomplete drying is a supplementary claim.
+                    S500-compliant assessment establishes the causal link between incomplete drying
+                    and mould development.
                   </li>
                   <li style={{ marginBottom: '0.75rem' }}>
-                    <strong>Claim denied as pre-existing</strong> — moisture readings with date-stamped
-                    documentation establish when elevated moisture was first detected, countering pre-existing
-                    condition assertions.
+                    <strong>Claim denied as pre-existing</strong> — moisture readings with
+                    date-stamped documentation establish when elevated moisture was first detected,
+                    countering pre-existing condition assertions.
                   </li>
                 </ul>
                 <p style={{ marginTop: '1rem' }}>
-                  AFCA considers independent assessments when reviewing disputed decisions. An S500-compliant
-                  scope from a certified contractor is the primary tool for substantiating a disputed or
-                  supplementary water damage claim.
+                  AFCA considers independent assessments when reviewing disputed decisions. An
+                  S500-compliant scope from a certified contractor is the primary tool for
+                  substantiating a disputed or supplementary water damage claim.
                 </p>
               </>
             ),

@@ -111,7 +111,7 @@ export default function FireSmokeRestorationWhatToExpectPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Fire & Smoke', href: '/guides/fire-smoke' },
+          { label: 'Fire & Smoke', href: '/guides/fire-damage' },
           { label: 'Fire & Smoke Restoration — What to Expect' },
         ]}
         cta={{ text: 'Find a Certified Contractor', href: '/claim' }}

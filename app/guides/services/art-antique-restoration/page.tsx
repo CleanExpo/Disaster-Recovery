@@ -5,9 +5,13 @@ import { AgGuidePageTemplate } from '@/components/antigravity';
 
 export const metadata: Metadata = {
   title: 'Art and Antique Restoration After Disaster',
-  description: 'How specialist conservators restore fine art, antique furniture, ceramics, and collectibles after water, fire, and smoke damage. What insurance requires, why DIY attempts cause permanent loss, and when to engage a conservator.',
-  keywords: 'art restoration water damage, antique restoration flood, fine art conservation disaster, painting restoration fire, antique furniture water damage, ceramics restoration, collectibles insurance claim, art conservator Australia',
-  alternates: { canonical: 'https://disasterrecovery.com.au/guides/services/art-antique-restoration' },
+  description:
+    'How specialist conservators restore fine art, antique furniture, ceramics, and collectibles after water, fire, and smoke damage. What insurance requires, why DIY attempts cause permanent loss, and when to engage a conservator.',
+  keywords:
+    'art restoration water damage, antique restoration flood, fine art conservation disaster, painting restoration fire, antique furniture water damage, ceramics restoration, collectibles insurance claim, art conservator Australia',
+  alternates: {
+    canonical: 'https://disasterrecovery.com.au/guides/services/art-antique-restoration',
+  },
 };
 
 export default function ArtAntiqueRestorationPage() {
@@ -28,7 +32,7 @@ export default function ArtAntiqueRestorationPage() {
         name: 'What makes art and antique conservation different from standard restoration?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Standard building restoration — drying walls, cleaning floors, replacing flooring — uses industrial methods that would destroy fine art and antiques. A conservator uses materials and methods that are chemically reversible, meaning that future conservators can undo today\'s work if better methods become available. A conservator working on a painting might use a Japanese tissue paper facing to stabilise flaking paint before any other work begins — a technique that requires training and takes hours on a small painting. The same conservator will document every step with photographs and written records, which also satisfies the insurance requirement for provenance continuity on high-value objects.',
+          text: "Standard building restoration — drying walls, cleaning floors, replacing flooring — uses industrial methods that would destroy fine art and antiques. A conservator uses materials and methods that are chemically reversible, meaning that future conservators can undo today's work if better methods become available. A conservator working on a painting might use a Japanese tissue paper facing to stabilise flaking paint before any other work begins — a technique that requires training and takes hours on a small painting. The same conservator will document every step with photographs and written records, which also satisfies the insurance requirement for provenance continuity on high-value objects.",
         },
       },
       {
@@ -52,7 +56,7 @@ export default function ArtAntiqueRestorationPage() {
         name: 'Does home and contents insurance cover art and antique restoration?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Standard home and contents policies typically cover art and antiques for defined events (flood, fire, storm, escape of liquid) up to the policy\'s general contents limit per item — often $1,000–$5,000. High-value items require a specific scheduled listing on the policy at an agreed or replacement value to be fully covered. Without scheduling, a painting worth $50,000 may only receive the general contents cap. Conservation costs are claimable where the insurer approves restoration over replacement. Insurers require: a pre-loss valuation (ideally an appraisal less than 5 years old), a scope of work from a qualified conservator, and post-restoration condition report.',
+          text: "Standard home and contents policies typically cover art and antiques for defined events (flood, fire, storm, escape of liquid) up to the policy's general contents limit per item — often $1,000–$5,000. High-value items require a specific scheduled listing on the policy at an agreed or replacement value to be fully covered. Without scheduling, a painting worth $50,000 may only receive the general contents cap. Conservation costs are claimable where the insurer approves restoration over replacement. Insurers require: a pre-loss valuation (ideally an appraisal less than 5 years old), a scope of work from a qualified conservator, and post-restoration condition report.",
         },
       },
       {
@@ -81,7 +85,7 @@ export default function ArtAntiqueRestorationPage() {
         icon={<Palette className="w-8 h-8 text-white" />}
         breadcrumbs={[
           { label: 'Guides', href: '/guides' },
-          { label: 'Services', href: '/guides/services' },
+          { label: 'Services', href: '/services' },
           { label: 'Art and Antique Restoration' },
         ]}
         cta={{
@@ -171,40 +175,49 @@ The correct first actions are: photograph everything in place; move items away f
         faqs={[
           {
             question: 'Can artwork and antiques be restored after flood or fire damage?',
-            answer: 'Many artworks and antiques can be significantly restored by trained conservators, even after severe damage. The outcome depends heavily on whether any DIY cleaning or drying attempts were made before a conservator was engaged. Photograph everything and call a conservator before touching it.',
+            answer:
+              'Many artworks and antiques can be significantly restored by trained conservators, even after severe damage. The outcome depends heavily on whether any DIY cleaning or drying attempts were made before a conservator was engaged. Photograph everything and call a conservator before touching it.',
           },
           {
-            question: 'What makes art and antique conservation different from standard restoration?',
-            answer: 'Conservation uses chemically reversible materials and methods — future conservators can undo today\'s work if better methods become available. Every step is documented. Standard building restoration methods (industrial drying, cleaning agents) would destroy fine art and antiques.',
+            question:
+              'What makes art and antique conservation different from standard restoration?',
+            answer:
+              "Conservation uses chemically reversible materials and methods — future conservators can undo today's work if better methods become available. Every step is documented. Standard building restoration methods (industrial drying, cleaning agents) would destroy fine art and antiques.",
           },
           {
             question: 'How should waterlogged paintings be handled before a conservator arrives?',
-            answer: 'Do not lay face-down, do not blot the painted surface, do not use heat or fans directed at the surface. Support the stretcher bars from below when lifting. Store face-up in a cool, still environment. For watercolours: keep wet and horizontal — do not let them dry unsupported. Call a conservator within hours.',
+            answer:
+              'Do not lay face-down, do not blot the painted surface, do not use heat or fans directed at the surface. Support the stretcher bars from below when lifting. Store face-up in a cool, still environment. For watercolours: keep wet and horizontal — do not let them dry unsupported. Call a conservator within hours.',
           },
           {
             question: 'Does home and contents insurance cover art and antique restoration?',
-            answer: 'Standard policies cover art and antiques up to per-item limits (often $1,000–$5,000) for unscheduled contents. High-value items require separate scheduling at agreed or replacement value, supported by a current professional appraisal. Conservation costs are claimable where the insurer approves restoration over replacement.',
+            answer:
+              'Standard policies cover art and antiques up to per-item limits (often $1,000–$5,000) for unscheduled contents. High-value items require separate scheduling at agreed or replacement value, supported by a current professional appraisal. Conservation costs are claimable where the insurer approves restoration over replacement.',
           },
           {
             question: 'How do I find a qualified art conservator in Australia?',
-            answer: 'The Australian Institute for the Conservation of Cultural Material (AICCM) maintains a national directory of professional conservators at aiccm.org.au, organised by specialisation (paintings, works on paper, furniture, ceramics, textiles). AICCM professional members are accepted by insurers as qualified to provide conservation scopes and condition reports.',
+            answer:
+              'The Australian Institute for the Conservation of Cultural Material (AICCM) maintains a national directory of professional conservators at aiccm.org.au, organised by specialisation (paintings, works on paper, furniture, ceramics, textiles). AICCM professional members are accepted by insurers as qualified to provide conservation scopes and condition reports.',
           },
         ]}
         relatedGuides={[
           {
             title: 'Document Recovery After Water or Fire Damage',
             href: '/guides/services/document-recovery',
-            description: 'Freeze-drying, vacuum thermal drying, and the Munters process for wet and smoke-damaged documents.',
+            description:
+              'Freeze-drying, vacuum thermal drying, and the Munters process for wet and smoke-damaged documents.',
           },
           {
             title: 'Electronics Recovery After Water or Fire Damage',
             href: '/guides/services/electronics-recovery',
-            description: 'The 72-hour window, ultrasonic cleaning, and data recovery from damaged storage media.',
+            description:
+              'The 72-hour window, ultrasonic cleaning, and data recovery from damaged storage media.',
           },
           {
             title: 'Contents Pack-Out and Storage',
             href: '/guides/services/contents-pack-out-storage',
-            description: 'Full process from inventory to return, including specialist cleaning during storage.',
+            description:
+              'Full process from inventory to return, including specialist cleaning during storage.',
           },
         ]}
       />

@@ -737,10 +737,10 @@ function FireDamageGuidePageOriginal() {
                   <li>• Pet safety and care</li>
                 </ul>
                 <Link
-                  href="/property/residential/fire-damage"
+                  href="/property/residential"
                   className="mt-4 inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold"
                 >
-                  Residential Guide <ChevronRight className="w-4 h-4" />
+                  Residential Property Help <ChevronRight className="w-4 h-4" />
                 </Link>
               </m.div>
 
@@ -761,10 +761,10 @@ function FireDamageGuidePageOriginal() {
                   <li>• Inventory documentation</li>
                 </ul>
                 <Link
-                  href="/property/commercial/fire-damage"
+                  href="/property/commercial"
                   className="mt-4 inline-flex items-center text-green-600 hover:text-green-700 font-semibold"
                 >
-                  Commercial Guide <ChevronRight className="w-4 h-4" />
+                  Commercial Property Help <ChevronRight className="w-4 h-4" />
                 </Link>
               </m.div>
 
@@ -785,10 +785,10 @@ function FireDamageGuidePageOriginal() {
                   <li>• Regulatory compliance</li>
                 </ul>
                 <Link
-                  href="/property/industrial/fire-damage"
+                  href="/property/industrial"
                   className="mt-4 inline-flex items-center text-purple-600 hover:text-purple-700 font-semibold"
                 >
-                  Industrial Guide <ChevronRight className="w-4 h-4" />
+                  Industrial Property Help <ChevronRight className="w-4 h-4" />
                 </Link>
               </m.div>
             </div>

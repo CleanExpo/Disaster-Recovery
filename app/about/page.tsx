@@ -463,7 +463,7 @@ export default function AboutPage() {
         relatedPages={[
           {
             title: 'For Business',
-            href: '/for',
+            href: '/for-business',
             description:
               'Disaster recovery solutions for property managers, strata managers, and business owners.',
           },

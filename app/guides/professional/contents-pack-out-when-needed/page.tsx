@@ -112,7 +112,7 @@ export default function ContentsPackOutWhenNeededPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Professional Guides', href: '/guides/professional' },
+          { label: 'Professional Guides' },
           { label: 'Contents Pack-Out — When Is It Needed?' },
         ]}
         cta={{ text: 'Get Emergency Help', href: '/claim' }}

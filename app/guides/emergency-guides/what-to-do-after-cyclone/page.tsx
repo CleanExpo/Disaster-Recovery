@@ -130,7 +130,7 @@ export default function WhatToDoAfterCyclonePage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'Emergency Guides', href: '/guides/emergency-guides' },
+          { label: 'Emergency Guides', href: '/guides/emergency' },
           { label: 'What to Do After a Cyclone' },
         ]}
         sections={[
@@ -145,37 +145,39 @@ export default function WhatToDoAfterCyclonePage() {
                 </p>
                 <ol style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Confirm the official all-clear.</strong> Monitor ABC Emergency Radio, the
-                    BOM app, and your state emergency services social media channels. Do not act on
-                    neighbour reports or social media speculation — only on official agency announcements.
+                    <strong>Confirm the official all-clear.</strong> Monitor ABC Emergency Radio,
+                    the BOM app, and your state emergency services social media channels. Do not act
+                    on neighbour reports or social media speculation — only on official agency
+                    announcements.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Exterior safety check from the street.</strong> Before approaching your
-                    property, check for downed powerlines in the road or on your property. Do not touch
-                    or approach any downed powerline — treat all as live. Look for visible structural
-                    damage from the street before approaching.
+                    property, check for downed powerlines in the road or on your property. Do not
+                    touch or approach any downed powerline — treat all as live. Look for visible
+                    structural damage from the street before approaching.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Photograph everything before entering.</strong> Document all exterior damage
-                    from a safe distance. Roof damage, debris impacts, water ingress points, and fallen
-                    trees must be photographed before any cleanup or entry. Timestamped photos are your
-                    insurance evidence.
+                    <strong>Photograph everything before entering.</strong> Document all exterior
+                    damage from a safe distance. Roof damage, debris impacts, water ingress points,
+                    and fallen trees must be photographed before any cleanup or entry. Timestamped
+                    photos are your insurance evidence.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Check gas and electricity before entering.</strong> Smell for gas before
                     opening doors — if you detect gas, do not enter and call your gas provider
-                    immediately. Check the switchboard for visible damage. If the switchboard is wet or
-                    charred, call an electrician before entering.
+                    immediately. Check the switchboard for visible damage. If the switchboard is wet
+                    or charred, call an electrician before entering.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Call your insurer emergency line.</strong> Lodge your claim and obtain a
-                    reference number. Specify "cyclone damage" and separately note "water ingress" for
-                    ARPC pool properties. Ask for make-safe authorisation.
+                    reference number. Specify "cyclone damage" and separately note "water ingress"
+                    for ARPC pool properties. Ask for make-safe authorisation.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Lodge with NRPG for emergency dispatch.</strong> Submit your claim at
-                    disasterrecovery.com.au/claim to activate contractor dispatch. NRPG has contractors
-                    pre-staged in cyclone-prone regions for rapid post-clearance response.
+                    disasterrecovery.com.au/claim to activate contractor dispatch. NRPG has
+                    contractors pre-staged in cyclone-prone regions for rapid post-clearance
+                    response.
                   </li>
                 </ol>
               </>
@@ -191,33 +193,35 @@ export default function WhatToDoAfterCyclonePage() {
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Emergency roof tarping and board-up.</strong> Cyclone-damaged rooflines allow
-                    significant water ingress during post-cyclone rainfall. Temporary tarping of exposed
-                    roof areas and boarding of breached windows and doors is the single most effective
-                    action to limit secondary water damage.
+                    <strong>Emergency roof tarping and board-up.</strong> Cyclone-damaged rooflines
+                    allow significant water ingress during post-cyclone rainfall. Temporary tarping
+                    of exposed roof areas and boarding of breached windows and doors is the single
+                    most effective action to limit secondary water damage.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Water extraction.</strong> Standing water from storm surge, rain ingress, and
-                    structural breaches must be extracted immediately. Commercial pumps and wet vacuums
-                    are required — household equipment is insufficient for significant water volumes.
+                    <strong>Water extraction.</strong> Standing water from storm surge, rain
+                    ingress, and structural breaches must be extracted immediately. Commercial pumps
+                    and wet vacuums are required — household equipment is insufficient for
+                    significant water volumes.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Category 3 water assessment.</strong> Storm surge and cyclone-driven
                     floodwater is classified as Category 3 (black water) under IICRC S500:2025. This
-                    requires specific PPE, antimicrobial treatment, and often removal of porous materials
-                    including carpet, underlay, and insulation.
+                    requires specific PPE, antimicrobial treatment, and often removal of porous
+                    materials including carpet, underlay, and insulation.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Priority mould prevention.</strong> In tropical conditions, structural drying
-                    equipment (air movers and dehumidifiers) must be deployed within 24 hours to prevent
-                    mould establishment. This is particularly urgent in Cairns, Townsville, Darwin, and
-                    Broome where ambient temperatures accelerate mould growth.
+                    <strong>Priority mould prevention.</strong> In tropical conditions, structural
+                    drying equipment (air movers and dehumidifiers) must be deployed within 24 hours
+                    to prevent mould establishment. This is particularly urgent in Cairns,
+                    Townsville, Darwin, and Broome where ambient temperatures accelerate mould
+                    growth.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Temporary accommodation activation.</strong> For properties requiring
-                    extensive make-safe works, confirm temporary accommodation entitlements with your
-                    insurer. Most policies include accommodation provisions for uninhabitable properties.
-                    Keep all accommodation and meal receipts.
+                    extensive make-safe works, confirm temporary accommodation entitlements with
+                    your insurer. Most policies include accommodation provisions for uninhabitable
+                    properties. Keep all accommodation and meal receipts.
                   </li>
                 </ul>
               </>
@@ -228,23 +232,24 @@ export default function WhatToDoAfterCyclonePage() {
             body: (
               <>
                 <p>
-                  Cyclone insurance in parts of Australia operates differently from standard storm claims
-                  due to the ARPC Cyclone Pool. Understanding this affects how you lodge and manage
-                  your claim.
+                  Cyclone insurance in parts of Australia operates differently from standard storm
+                  claims due to the ARPC Cyclone Pool. Understanding this affects how you lodge and
+                  manage your claim.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>ARPC pool geography.</strong> The ARPC Cyclone Pool applies to residential
-                    and eligible small commercial properties in Queensland north of the Tropic of
-                    Capricorn, all of the Northern Territory, and Western Australia north of the Tropic
-                    of Capricorn. Properties in these areas have cyclone cover underwritten through the
-                    federal ARPC scheme regardless of which private insurer holds the policy.
+                    <strong>ARPC pool geography.</strong> The ARPC Cyclone Pool applies to
+                    residential and eligible small commercial properties in Queensland north of the
+                    Tropic of Capricorn, all of the Northern Territory, and Western Australia north
+                    of the Tropic of Capricorn. Properties in these areas have cyclone cover
+                    underwritten through the federal ARPC scheme regardless of which private insurer
+                    holds the policy.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>Claim lodgement language matters.</strong> When lodging, specify "cyclone
-                    damage" as the primary peril. Also note "water ingress" as a secondary item. This
-                    ensures correct allocation to the ARPC pool. Claims lodged only as "storm damage"
-                    may be processed under a different claim pathway.
+                    <strong>Claim lodgement language matters.</strong> When lodging, specify
+                    "cyclone damage" as the primary peril. Also note "water ingress" as a secondary
+                    item. This ensures correct allocation to the ARPC pool. Claims lodged only as
+                    "storm damage" may be processed under a different claim pathway.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>BOM event reference number.</strong> Obtain the Bureau of Meteorology
@@ -253,15 +258,15 @@ export default function WhatToDoAfterCyclonePage() {
                     ARPC pool claims.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>24-hour notification requirement.</strong> Most ARPC pool policies require
-                    notification within 24 hours of the all-clear. Do not delay — lodge your claim
-                    immediately after completing your safety checks.
+                    <strong>24-hour notification requirement.</strong> Most ARPC pool policies
+                    require notification within 24 hours of the all-clear. Do not delay — lodge your
+                    claim immediately after completing your safety checks.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>NRPG multi-peril scope.</strong> Cyclone events typically generate combined
-                    wind, rain, and water ingress damage. NRPG contractors are experienced in preparing
-                    multi-peril scopes that correctly attribute damage to each cause — critical for
-                    maximising ARPC pool entitlements.
+                    <strong>NRPG multi-peril scope.</strong> Cyclone events typically generate
+                    combined wind, rain, and water ingress damage. NRPG contractors are experienced
+                    in preparing multi-peril scopes that correctly attribute damage to each cause —
+                    critical for maximising ARPC pool entitlements.
                   </li>
                 </ul>
               </>
@@ -272,33 +277,33 @@ export default function WhatToDoAfterCyclonePage() {
             body: (
               <>
                 <p>
-                  Tropical Cyclone Maila made landfall in Far North Queensland in April 2026. If your
-                  property was affected, here is what you need to know about the NRPG response in
-                  this event.
+                  Tropical Cyclone Maila made landfall in Far North Queensland in April 2026. If
+                  your property was affected, here is what you need to know about the NRPG response
+                  in this event.
                 </p>
                 <ul style={{ marginTop: '1rem', paddingLeft: '1.5rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>NRPG was pre-staged in the FNQ region</strong> ahead of TC Maila's
-                    landfall. Contractors were positioned in Cairns, Innisfail, Tully, and Townsville
-                    for immediate post-clearance deployment.
+                    landfall. Contractors were positioned in Cairns, Innisfail, Tully, and
+                    Townsville for immediate post-clearance deployment.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Priority claim queue for TC Maila.</strong> Claims lodged through
                     disasterrecovery.com.au/claim referencing TC Maila or the BOM cyclone event
-                    reference number are placed in the priority dispatch queue for the fastest possible
-                    contractor match.
+                    reference number are placed in the priority dispatch queue for the fastest
+                    possible contractor match.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>priority post-clearance response target.</strong> For properties within
-                    30km of pre-staged NRPG contractor positions, the target response time from official
-                    all-clear to contractor on-site is 60 minutes.
+                    30km of pre-staged NRPG contractor positions, the target response time from
+                    official all-clear to contractor on-site is 60 minutes.
                   </li>
                   <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Weeks 1–8 recovery timeline.</strong> Emergency make-safe and water
                     extraction typically occur in week 1. Structural drying, mould assessment, and
                     contents pack-out occur in weeks 1 to 3. Structural repair and rebuild scope
-                    approval typically completes by week 4. Rebuild commences in weeks 4 to 8 subject
-                    to insurer scope approval and materials availability.
+                    approval typically completes by week 4. Rebuild commences in weeks 4 to 8
+                    subject to insurer scope approval and materials availability.
                   </li>
                 </ul>
               </>
@@ -341,7 +346,8 @@ export default function WhatToDoAfterCyclonePage() {
           {
             title: 'Cyclone Insurance Claim Process',
             href: '/guides/insurance/cyclone-insurance-claim-process',
-            description: 'Step-by-step guide to lodging and managing a cyclone insurance claim including ARPC.',
+            description:
+              'Step-by-step guide to lodging and managing a cyclone insurance claim including ARPC.',
           },
           {
             title: 'TC Maila FNQ Emergency',

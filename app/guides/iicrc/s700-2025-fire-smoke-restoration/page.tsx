@@ -92,7 +92,7 @@ export default function S7002025FireSmokeRestorationPage() {
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Guides', href: '/guides' },
-          { label: 'IICRC Certification', href: '/guides/iicrc' },
+          { label: 'IICRC Certification' },
           { label: 'Fire and Smoke Restoration' },
         ]}
         sections={[

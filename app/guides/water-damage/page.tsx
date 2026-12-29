@@ -155,19 +155,19 @@ function WaterDamageGuidePageOriginal() {
       type: 'Residential',
       icon: Home,
       specifics: ['Living areas', 'Bedrooms', 'Basements', 'Personal belongings'],
-      link: '/guides/water-damage/residential',
+      link: '/property/residential',
     },
     {
       type: 'Commercial',
       icon: Building,
       specifics: ['Office spaces', 'Inventory', 'Equipment', 'Documents'],
-      link: '/guides/water-damage/commercial',
+      link: '/property/commercial',
     },
     {
       type: 'Industrial',
       icon: Factory,
       specifics: ['Machinery', 'Production areas', 'Warehouses', 'Raw materials'],
-      link: '/guides/water-damage/industrial',
+      link: '/property/industrial',
     },
   ];
 
@@ -201,10 +201,10 @@ function WaterDamageGuidePageOriginal() {
                 Emergency? Who to Call First
               </Link>
               <Link
-                href="/is-it-covered/water-damage"
+                href="/guides/insurance/water-damage-insurance-claim-process"
                 className="bg-white text-blue-900 px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-gray-100 transition-all"
               >
-                Check Insurance Coverage
+                Water Damage Insurance Guide
               </Link>
             </div>
           </m.div>
@@ -375,7 +375,7 @@ function WaterDamageGuidePageOriginal() {
       <section className="py-16 px-4 bg-gradient-to-br from-blue-50 to-blue-100">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Property-Specific Water Damage Guides
+            Water Damage Help by Property Type
           </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -390,7 +390,7 @@ function WaterDamageGuidePageOriginal() {
                     <Icon className="w-12 h-12 text-blue-600 mb-4" />
                     <h3 className="text-2xl font-bold mb-3">{property.type} Properties</h3>
                     <p className="text-gray-700 mb-4">
-                      Specialised guidance for {property.type.toLowerCase()} water damage
+                      Help for {property.type.toLowerCase()} properties
                     </p>
                     <div className="space-y-2">
                       {property.specifics.map((specific, idx) => (
@@ -423,37 +423,39 @@ function WaterDamageGuidePageOriginal() {
             {[
               {
                 source: 'Burst Pipes',
-                link: '/guides/water-damage/burst-pipes',
+                link: '/guides/emergency/burst-pipe-emergency-steps',
                 icon: '🔧',
                 frequency: 'Most Common',
               },
               {
                 source: 'Roof Leaks',
-                link: '/guides/water-damage/roof-leaks',
+                link: '/guides/storm-damage/storm-damage-roof-leak-repair',
                 icon: '🏠',
                 frequency: 'Common',
               },
               {
                 source: 'Appliance Failure',
-                link: '/guides/water-damage/appliance-failure',
+                link: '/guides/emergency-guides/who-to-call-water-damage-emergency',
+                description: 'Who to call first in a water damage emergency',
                 icon: '🔌',
                 frequency: 'Common',
               },
               {
                 source: 'Sewage Backup',
-                link: '/guides/water-damage/sewage-backup',
+                link: '/guides/biohazard/sewage-backup-health-risks',
                 icon: '🚽',
                 frequency: 'Serious',
               },
               {
                 source: 'Storm Flooding',
-                link: '/guides/water-damage/storm-flooding',
+                link: '/guides/emergency-guides/what-to-do-after-flood-damage',
                 icon: '⛈️',
                 frequency: 'Seasonal',
               },
               {
                 source: 'Foundation Leaks',
-                link: '/guides/water-damage/foundation-leaks',
+                link: '/guides/water-damage/subfloor-drying-moisture-management',
+                description: 'How wet subfloors are dried and checked',
                 icon: '🏗️',
                 frequency: 'Hidden',
               },
@@ -471,7 +473,7 @@ function WaterDamageGuidePageOriginal() {
                 </div>
                 <h3 className="text-xl font-bold mb-2">{item.source}</h3>
                 <p className="text-gray-700 text-sm">
-                  Complete guide to {item.source.toLowerCase()} water damage
+                  {item.description ?? `Guide to ${item.source.toLowerCase()} and water damage`}
                 </p>
               </Link>
             ))}

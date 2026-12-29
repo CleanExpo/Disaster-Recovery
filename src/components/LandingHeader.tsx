@@ -3,14 +3,36 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  Menu, X, Home, Briefcase, FileText, 
-  ChevronDown, ArrowRight, Shield, Award,
-  Mail, Globe, Zap, Users, Building2,
-  AlertCircle, PlayCircle, ExternalLink,
-  Droplets, Flame, Bug, Wind, Building,
-  Wrench, Clock, MapPin, CheckCircle,
-  TrendingUp, DollarSign, BarChart3
+import {
+  Menu,
+  X,
+  Home,
+  Briefcase,
+  FileText,
+  ChevronDown,
+  ArrowRight,
+  Shield,
+  Award,
+  Mail,
+  Globe,
+  Zap,
+  Users,
+  Building2,
+  AlertCircle,
+  PlayCircle,
+  ExternalLink,
+  Droplets,
+  Flame,
+  Bug,
+  Wind,
+  Building,
+  Wrench,
+  Clock,
+  MapPin,
+  CheckCircle,
+  TrendingUp,
+  DollarSign,
+  BarChart3,
 } from 'lucide-react';
 
 interface LandingHeaderProps {
@@ -33,11 +55,23 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
 
   // Additional service items for complete navigation
   const services = [
-    { label: 'Water Damage', href: '/services/water-damage', icon: <Droplets className="h-4 w-4" /> },
+    {
+      label: 'Water Damage',
+      href: '/services/water-damage',
+      icon: <Droplets className="h-4 w-4" />,
+    },
     { label: 'Fire & Smoke', href: '/services/fire-damage', icon: <Flame className="h-4 w-4" /> },
-    { label: 'Mould Remediation', href: '/services/mould-remediation', icon: <Bug className="h-4 w-4" /> },
+    {
+      label: 'Mould Remediation',
+      href: '/services/mould-remediation',
+      icon: <Bug className="h-4 w-4" />,
+    },
     { label: 'Storm Damage', href: '/services/storm-damage', icon: <Wind className="h-4 w-4" /> },
-    { label: 'Biohazard Cleanup', href: '/services/biohazard-cleaning', icon: <AlertCircle className="h-4 w-4" /> },
+    {
+      label: 'Biohazard Cleanup',
+      href: '/services/biohazard-cleaning',
+      icon: <AlertCircle className="h-4 w-4" />,
+    },
     { label: 'Commercial', href: '/services/commercial', icon: <Building className="h-4 w-4" /> },
   ];
 
@@ -51,10 +85,13 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
       href: '/client',
       subItems: [
         { label: 'Emergency Help', href: '/claim', icon: <Mail className="h-4 w-4" /> },
-        { label: 'Insurance Claims', href: '/client/claims', icon: <Shield className="h-4 w-4" /> },
-        { label: 'Cost Estimator', href: '/tools/cost-estimator', icon: <Zap className="h-4 w-4" /> },
-        { label: 'Track Restoration', href: '/client/track', icon: <Globe className="h-4 w-4" /> },
-      ]
+        {
+          label: 'Cost Estimator',
+          href: '/tools/cost-estimator',
+          icon: <Zap className="h-4 w-4" />,
+        },
+        { label: 'Your Account', href: '/account', icon: <Globe className="h-4 w-4" /> },
+      ],
     },
     {
       id: 'contractor',
@@ -64,13 +101,28 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
       description: 'Join our restoration network',
       href: '/contractor',
       subItems: [
-        { label: 'Apply to Network', href: '/contractor/apply', icon: <Users className="h-4 w-4" /> },
-        { label: 'Partner Benefits', href: '/contractor/benefits', icon: <Award className="h-4 w-4" /> },
-        { label: 'Territory Map', href: '/contractor/territories', icon: <Globe className="h-4 w-4" /> },
-        { label: 'Contractor Portal', href: '/contractor/portal', icon: <Building2 className="h-4 w-4" /> },
-        { label: 'NRPG Network', href: 'https://nrpg.business', icon: <ExternalLink className="h-4 w-4" /> },
-        { label: 'Trade Hall', href: '/trade-hall', icon: <Building2 className="h-4 w-4" />, fullPageLoad: true },
-      ]
+        {
+          label: 'Apply to Network',
+          href: '/contractor/apply',
+          icon: <Users className="h-4 w-4" />,
+        },
+        {
+          label: 'Contractor Portal',
+          href: '/contractor/portal',
+          icon: <Building2 className="h-4 w-4" />,
+        },
+        {
+          label: 'NRPG Network',
+          href: 'https://nrpg.business',
+          icon: <ExternalLink className="h-4 w-4" />,
+        },
+        {
+          label: 'Trade Hall',
+          href: '/trade-hall',
+          icon: <Building2 className="h-4 w-4" />,
+          fullPageLoad: true,
+        },
+      ],
     },
     {
       id: 'pitch',
@@ -80,12 +132,24 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
       description: 'Investment opportunity',
       href: '/pitch',
       subItems: [
-        { label: 'Executive Summary', href: '/pitch#summary', icon: <FileText className="h-4 w-4" /> },
+        {
+          label: 'Executive Summary',
+          href: '/pitch#summary',
+          icon: <FileText className="h-4 w-4" />,
+        },
         { label: 'Market Analysis', href: '/pitch#market', icon: <Globe className="h-4 w-4" /> },
-        { label: 'Financial Projections', href: '/pitch#financials', icon: <Zap className="h-4 w-4" /> },
-        { label: 'Watch Presentation', href: '/pitch#video', icon: <PlayCircle className="h-4 w-4" /> },
-      ]
-    }
+        {
+          label: 'Financial Projections',
+          href: '/pitch#financials',
+          icon: <Zap className="h-4 w-4" />,
+        },
+        {
+          label: 'Watch Presentation',
+          href: '/pitch#video',
+          icon: <PlayCircle className="h-4 w-4" />,
+        },
+      ],
+    },
   ];
 
   return (
@@ -124,10 +188,10 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
       )}
 
       {/* Main Header */}
-      <header 
+      <header
         className={`fixed ${demoMode ? 'top-10' : 'top-0'} left-0 right-0 z-[900] transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-slate-900/95 backdrop-blur-xl shadow-2xl py-3' 
+          isScrolled
+            ? 'bg-slate-900/95 backdrop-blur-xl shadow-2xl py-3'
             : 'bg-gradient-to-b from-slate-900/80 to-transparent backdrop-blur-sm py-5'
         }`}
       >
@@ -145,7 +209,8 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
                   style={{
                     filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3))',
                     backgroundColor: 'transparent',
-                    objectFit: 'contain' }}
+                    objectFit: 'contain',
+                  }}
                 />
                 <div className="absolute inset-0 bg-blue-500 rounded-full blur-xl opacity-0 group-hover:opacity-30 transition-opacity" />
               </div>
@@ -164,24 +229,26 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
               >
                 <button
                   className={`flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-white transition-all duration-300 ${
-                    activeDropdown === 'services'
-                      ? 'bg-white/10 shadow-lg'
-                      : 'hover:bg-white/5'
+                    activeDropdown === 'services' ? 'bg-white/10 shadow-lg' : 'hover:bg-white/5'
                   }`}
                 >
                   <Wrench className="h-5 w-5" />
                   <span>Services</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${
-                    activeDropdown === 'services' ? 'rotate-180' : ''
-                  }`} />
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      activeDropdown === 'services' ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
 
                 {/* Services Dropdown */}
-                <div className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 ${
-                  activeDropdown === 'services'
-                    ? 'opacity-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 -translate-y-2 pointer-events-none'
-                }`}>
+                <div
+                  className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 ${
+                    activeDropdown === 'services'
+                      ? 'opacity-100 translate-y-0 pointer-events-auto'
+                      : 'opacity-0 -translate-y-2 pointer-events-none'
+                  }`}
+                >
                   <div className="p-4 border-b border-white/10 bg-gradient-to-r from-blue-500 to-purple-600 bg-opacity-10">
                     <h3 className="font-bold text-white mb-1">Our Services</h3>
                     <p className="text-sm text-blue-700">24/7 Online Emergency Response</p>
@@ -223,26 +290,30 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
                   <Link
                     href={option.href}
                     className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 ${
-                      activeDropdown === option.id
-                        ? 'bg-white/10 shadow-lg'
-                        : 'hover:bg-white/5'
+                      activeDropdown === option.id ? 'bg-white/10 shadow-lg' : 'hover:bg-white/5'
                     }`}
                   >
                     {option.icon}
                     <span>{option.label}</span>
-                    <ChevronDown className={`h-4 w-4 transition-transform ${
-                      activeDropdown === option.id ? 'rotate-180' : ''
-                    }`} />
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${
+                        activeDropdown === option.id ? 'rotate-180' : ''
+                      }`}
+                    />
                   </Link>
 
                   {/* Dropdown Menu */}
-                  <div className={`absolute top-full left-0 mt-2 w-72 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 ${
-                    activeDropdown === option.id
-                      ? 'opacity-100 translate-y-0 pointer-events-auto'
-                      : 'opacity-0 -translate-y-2 pointer-events-none'
-                  }`}>
+                  <div
+                    className={`absolute top-full left-0 mt-2 w-72 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 ${
+                      activeDropdown === option.id
+                        ? 'opacity-100 translate-y-0 pointer-events-auto'
+                        : 'opacity-0 -translate-y-2 pointer-events-none'
+                    }`}
+                  >
                     {/* Dropdown Header */}
-                    <div className={`p-4 border-b border-white/10 bg-gradient-to-r ${option.color} bg-opacity-10`}>
+                    <div
+                      className={`p-4 border-b border-white/10 bg-gradient-to-r ${option.color} bg-opacity-10`}
+                    >
                       <div className="flex items-center gap-2 mb-2">
                         {option.icon}
                         <h3 className="font-bold text-white">{option.label}</h3>
@@ -332,16 +403,20 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`lg:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-white/10 transition-all duration-300 ${
-          mobileMenuOpen
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-4 pointer-events-none'
-        }`}>
+        <div
+          className={`lg:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-white/10 transition-all duration-300 ${
+            mobileMenuOpen
+              ? 'opacity-100 translate-y-0 pointer-events-auto'
+              : 'opacity-0 -translate-y-4 pointer-events-none'
+          }`}
+        >
           <div className="container mx-auto px-6 py-6">
             <div className="space-y-4">
               {/* Services Section for Mobile */}
               <div>
-                <h3 className="text-xs uppercase tracking-wider text-blue-600 mb-2 px-4">Services</h3>
+                <h3 className="text-xs uppercase tracking-wider text-blue-600 mb-2 px-4">
+                  Services
+                </h3>
                 <div className="grid grid-cols-2 gap-2">
                   {services.map((service, idx) => (
                     <Link
@@ -358,9 +433,11 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
               </div>
 
               <div className="h-px bg-white/10" />
-              
+
               {/* Main Options for Mobile */}
-              <h3 className="text-xs uppercase tracking-wider text-blue-600 mb-2 px-4">Quick Access</h3>
+              <h3 className="text-xs uppercase tracking-wider text-blue-600 mb-2 px-4">
+                Quick Access
+              </h3>
               {navigationOptions.map((option) => (
                 <div key={option.id}>
                   <Link
@@ -377,7 +454,7 @@ export default function LandingHeader({ demoMode = false, onToggleDemo }: Landin
                   </Link>
                 </div>
               ))}
-              
+
               {/* Mobile Emergency Button */}
               <Link
                 href="/claim"

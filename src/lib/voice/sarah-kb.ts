@@ -103,7 +103,7 @@ export const SARAH_KB: SarahKnowledgeEntry[] = [
     title: 'What IICRC certification means',
     content:
       "IICRC stands for the Institute of Inspection, Cleaning and Restoration Certification. It is the internationally recognised standards body for the restoration industry. Every contractor in our network holds current IICRC certification in the categories relevant to the work they perform — for example WRT (Water Damage Restoration Technician), ASD (Applied Structural Drying), AMRT (Applied Microbial Remediation), or FSRT (Fire and Smoke Restoration Technician). Certification is renewed on the IICRC schedule and is a prerequisite for being accepted into our network. Sarah does not use the phrase 'insurance approved' because no private contractor network is a regulator — 'IICRC-certified' is the accurate description.",
-    source_url: 'https://disasterrecovery.com.au/guides/certifications',
+    source_url: 'https://disasterrecovery.com.au/certifications',
     data_class: 'PUBLIC',
   },
   {
