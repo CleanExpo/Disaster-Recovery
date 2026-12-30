@@ -63,7 +63,18 @@ export const SKIP_DIRS = new Set([
 ]);
 
 export type Kind =
-  'billing' | 'response' | 'fee' | 'photo' | 'splice' | 'policy' | 'finance' | 'contract' | 'price';
+  | 'billing'
+  | 'response'
+  | 'fee'
+  | 'photo'
+  | 'splice'
+  | 'policy'
+  | 'finance'
+  | 'contract'
+  | 'price'
+  | 'insurer'
+  | 'register'
+  | 'saving';
 
 export const PATTERNS: Record<Kind, RegExp[]> = {
   billing: [
@@ -121,6 +132,20 @@ export const PATTERNS: Record<Kind, RegExp[]> = {
   ],
   // No price source exists in the repo for these bands.
   price: [/\b(?:a few thousand dollars|tens of thousands)\b/i],
+  // No insurer has approved the network or agreed to accept its work
+  // (compliance.md section 1). Found on the national flood page, 30/12/2026.
+  insurer: [
+    /\b(?:all|every) (?:major )?(?:australian )?(?:insurers?|insurance compan(?:y|ies))(?: are| is)? (?:accepted|welcome)\b/i,
+    /\b(?:insurer|insurance)[- ]approved\b/i,
+    /\b(?:accepts?|works? with|approved by)\s+(?:all|every)\s+(?:\w+\s+){0,2}insurers?\b/i,
+    /\byour insurer will cover\b/i,
+    /\binsurer audit\b/i,
+    /\bmost costs are covered\b/i,
+  ],
+  // The EPA register of disinfectants is a United States one.
+  register: [/\bEPA[- ](?:registered|approved)\b/i],
+  // "Reduces damage by up to 87%": no source for any such figure in the repo.
+  saving: [/\bby up to \d{1,3}\s?(?:%|per ?cent\b)/i],
 };
 
 // One known-bad and one clean line per kind: a pattern that matches neither
@@ -162,6 +187,18 @@ export const CONTROLS: Record<Kind, { bad: string; good: string }> = {
     bad: 'Minor cleanup may start from a few thousand dollars and run to tens of thousands.',
     good: 'Your contractor quotes the full scope of works.',
   },
+  insurer: {
+    bad: 'IICRC-certified contractors, all insurance companies accepted.',
+    good: 'Cover depends on your policy, so check with your insurer.',
+  },
+  register: {
+    bad: 'Treated with EPA-registered antimicrobial agents.',
+    good: 'Hard surfaces are cleaned, then disinfected.',
+  },
+  saving: {
+    bad: 'Drying within 48 hours reduces secondary damage by up to 87%.',
+    good: 'Start drying as soon as it is safe.',
+  },
 };
 
 // Wordings a review planted that an earlier version of the patterns let through.
@@ -181,6 +218,15 @@ export const VARIANTS: Partial<Record<Kind, string[]>> = {
   ],
   fee: ['Disaster Recovery charges a $500 homeowner fee.'],
   photo: ['Upload pictures with your claim.'],
+  insurer: [
+    'Insurer Approved',
+    'Specialist technicians, all insurers accepted.',
+    'Scoping that meets insurer audit standards.',
+    'Most costs are covered by insurance.',
+    'We work with all major Australian insurers.',
+    'All Australian insurers accepted.',
+    'Your insurer will cover this.',
+  ],
 };
 
 // Sentences that state the business rule and must not count as a claim.

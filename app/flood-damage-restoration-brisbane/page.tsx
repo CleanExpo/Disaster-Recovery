@@ -12,6 +12,10 @@ import { NAP } from '@/lib/constants';
  * this page is about water from the river, creeks and overland flow.
  * Rewritten 29 December 2026: insurance advice, unsourced timeframes and a
  * wrong date for Ex-TC Alfred removed; flood history and safety steps cited.
+ * Extended 30 December 2026: who does the work, a keep-or-replace table,
+ * Queensland repair rules and the insurance meaning of flood, each cited. The
+ * local business schema was removed: Disaster Recovery is a contractor network,
+ * not a business with premises in Brisbane.
  */
 
 export const metadata: Metadata = {
@@ -38,29 +42,6 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${NAP.url}/flood-damage-restoration-brisbane/#localbusiness`,
-  name: `${NAP.name} Brisbane`,
-  url: `${NAP.url}/flood-damage-restoration-brisbane`,
-  description:
-    'Connects Brisbane property owners with independent IICRC-certified contractors for flood clean-up, decontamination and drying.',
-  image: NAP.ogImage,
-  areaServed: {
-    '@type': 'City',
-    name: 'Brisbane',
-    containedInPlace: { '@type': 'State', name: 'Queensland' },
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Brisbane',
-    addressRegion: 'QLD',
-    addressCountry: 'AU',
-  },
-  parentOrganization: { '@id': `${NAP.url}/#organization` },
-};
-
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -84,11 +65,6 @@ const faqs = [
       'Category 3 is the IICRC S500 term for grossly contaminated water. River, creek and overland floodwater often carries sewage and chemicals, so it is commonly treated that way. Rain that gets in through a roof or window is not automatically Category 3. The contractor decides after inspecting the property.',
   },
   {
-    question: 'What should I throw away after a flood?',
-    answer:
-      'Queensland Government advice is to throw out absorbent items that cannot be cleaned easily, such as mattresses, carpet and ceiling insulation, if they have been wet for more than two days. Food that touched floodwater should also go. Photograph everything and speak to your insurer first.',
-  },
-  {
     question: 'Can I stay in my home during flood restoration?',
     answer:
       'It depends on how contaminated the water was, whether power and plumbing are safe, and which rooms are affected. Ask the contractor after the inspection. Ask your insurer whether your policy includes temporary accommodation.',
@@ -103,20 +79,11 @@ const faqs = [
     answer:
       'Cover depends on your policy. Flood and storm can be treated separately, so check your product disclosure statement or ask your insurer. Your IICRC-certified contractor bills you directly.',
   },
-  {
-    question: 'What happens on the first visit?',
-    answer: CALLOUT_FEE_EXPLAINER,
-  },
 ];
 
 export default function FloodDamageRestorationBrisbanePage() {
   return (
     <>
-      <Script
-        id="fdbne-localbusiness"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
       <Script
         id="fdbne-service"
         type="application/ld+json"
@@ -128,7 +95,7 @@ export default function FloodDamageRestorationBrisbanePage() {
         subtitle="Help after river, creek and overland flooding across Greater Brisbane. Lodge a claim online and an IICRC-certified contractor confirms timing for your area."
         gradient="linear-gradient(135deg, #0F2942 0%, #01579B 100%)"
         icon={<Droplets className="h-10 w-10" />}
-        lastReviewed="2026-12-29"
+        lastReviewed="2026-12-30"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
@@ -136,6 +103,23 @@ export default function FloodDamageRestorationBrisbanePage() {
           { label: 'Brisbane' },
         ]}
         sections={[
+          {
+            heading: 'What flood damage restoration is, and who does it',
+            body: (
+              <>
+                <p>
+                  Flood damage restoration is the work between the water going down and the rebuild.
+                  Water and mud are removed, ruined materials are taken out, and what stays is
+                  cleaned, dried and measured until it is dry enough to repair.
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  Disaster Recovery does not do this work itself. We pass your claim to an
+                  independent IICRC-certified contractor in the NRPG network. They contact you,
+                  inspect the damage and bill you directly.
+                </p>
+              </>
+            ),
+          },
           {
             heading: 'What to do first after a flood',
             body: (
@@ -161,6 +145,16 @@ export default function FloodDamageRestorationBrisbanePage() {
                     <strong>Leave air conditioners off</strong> until a technician has checked any
                     unit that got wet.
                   </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Leave the power off.</strong> If water came inside, do not turn the
+                    electricity back on until an electrician has inspected it.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Built before 1990? Leave damaged sheeting alone.</strong> Queensland
+                    Health says most houses built before 1990 are likely to have asbestos in some
+                    materials. Do not break it, and do not use a high-pressure washer on it. If it
+                    is damaged or you are unsure, call a licensed asbestos removalist.
+                  </li>
                 </ol>
                 <p style={{ marginTop: '1rem' }}>
                   Sources: Queensland Government,{' '}
@@ -170,14 +164,154 @@ export default function FloodDamageRestorationBrisbanePage() {
                     rel="noopener noreferrer"
                   >
                     Returning to affected buildings
-                  </a>{' '}
-                  and{' '}
+                  </a>
+                  ,{' '}
+                  <a
+                    href="https://www.qld.gov.au/community/disasters-emergencies/disasters/phys-health-wellbeing/floodwater-contamination"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Floodwater contamination
+                  </a>
+                  ,{' '}
                   <a
                     href="https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-health-and-safety/mould-after-a-flood"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     Mould after a flood
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-prepare/flood-insurance"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Flood insurance
+                  </a>
+                  ; Queensland Health,{' '}
+                  <a
+                    href="https://www.health.qld.gov.au/public-health/disaster/public-health-advice/asbestos"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Asbestos after a disaster
+                  </a>
+                  .
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'What can stay and what usually goes',
+            body: (
+              <>
+                {/* The phone stylesheet stops table text wrapping, which hid the advice column. */}
+                <table>
+                  <thead style={{ whiteSpace: 'normal' }}>
+                    <tr>
+                      <th scope="col" style={{ width: '40%' }}>
+                        Item
+                      </th>
+                      <th scope="col">After floodwater</th>
+                    </tr>
+                  </thead>
+                  <tbody style={{ whiteSpace: 'normal' }}>
+                    <tr>
+                      <th scope="row">Food that touched floodwater</th>
+                      <td>Throw it out.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Mattresses, carpet, leather and ceiling insulation</th>
+                      <td>
+                        Expect to throw them out if floodwater soaked them, even on the first day.
+                        Government advice is that absorbent items that cannot be cleaned easily must
+                        go once they have been wet for more than two days.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Kitchen items made of wood, plastic or rubber, and anything cracked
+                      </th>
+                      <td>Throw them out if floodwater touched them.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Linen and soft toys</th>
+                      <td>Wash them. If in doubt, ask a professional cleaner or throw them out.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Glassware and other hard items that do not absorb water</th>
+                      <td>
+                        Wash in hot water with a bleach solution or a good disinfectant, then air
+                        dry. Do not mix cleaning products.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fridges and televisions</th>
+                      <td>Have a licensed electrician inspect them.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Kettles and other small electrical items</th>
+                      <td>Dispose of them.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Timber wall frames</th>
+                      <td>They must be dry before new plasterboard goes on.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Wet plasterboard</th>
+                      <td>
+                        Usually removed if contaminated water soaked it. Your contractor decides
+                        after inspecting.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p style={{ marginTop: '1rem' }}>
+                  Photograph and list each item, and speak to your insurer before you throw it out.
+                  If something is an immediate health hazard, such as spoiled food, photograph it
+                  and dispose of it straight away.
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  Sources: Queensland Government,{' '}
+                  <a
+                    href="https://www.qld.gov.au/community/disasters-emergencies/disasters/phys-health-wellbeing/mould"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mould
+                  </a>
+                  ,{' '}
+                  <a
+                    href="https://www.qld.gov.au/community/disasters-emergencies/disasters/rebuilding-cleaning/returning-home/return-to-buildings"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Returning to affected buildings
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-prepare/flood-insurance"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Flood insurance
+                  </a>
+                  ; Queensland Building and Construction Commission,{' '}
+                  <a
+                    href="https://www.qbcc.qld.gov.au/home-owner-hub/storms-natural-disasters/recover-natural-disasters"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Recover from natural disasters
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://www.qbcc.qld.gov.au/news/dont-risk-further-damage-unlicensed-building-work"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Do not risk further damage by unlicensed building work
                   </a>
                   .
                 </p>
@@ -217,6 +351,83 @@ export default function FloodDamageRestorationBrisbanePage() {
                 <p style={{ marginTop: '1rem' }}>
                   Sealing walls or floors that are still wet can trap moisture and lead to mould.
                   Ask to see the readings before repairs begin.
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'What to ask for at each stage',
+            body: (
+              <>
+                <ul className="list-disc" style={{ paddingLeft: '1.5rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>After the inspection:</strong> the water category, the reason for it,
+                    and a written scope of works.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>When materials come out:</strong> photos and a list of everything
+                    removed.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>While it dries:</strong> the moisture readings, with dates.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    <strong>Before repairs:</strong> the final readings that show it is dry.
+                  </li>
+                </ul>
+              </>
+            ),
+          },
+          {
+            heading: 'Queensland rules for flood repairs',
+            body: (
+              <>
+                <ul className="list-disc" style={{ paddingLeft: '1.5rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    Building work over $3,300 needs a QBCC-licensed contractor and a written
+                    contract.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    Electrical and plumbing work needs a licensed person at any price.
+                  </li>
+                  <li style={{ marginBottom: '0.5rem' }}>
+                    Talk to your insurer before repairs start.
+                  </li>
+                </ul>
+                <p style={{ marginTop: '1rem' }}>
+                  Source: Queensland Building and Construction Commission,{' '}
+                  <a
+                    href="https://www.qbcc.qld.gov.au/news/dont-risk-further-damage-unlicensed-building-work"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Do not risk further damage by unlicensed building work
+                  </a>
+                  .
+                </p>
+              </>
+            ),
+          },
+          {
+            heading: 'What insurers mean by “flood”',
+            body: (
+              <>
+                <p>
+                  Home policies use a standard definition. It covers normally dry land being covered
+                  by water that has escaped or been released from a lake, river, creek or other
+                  natural watercourse, or from a reservoir, canal or dam. Storm and rainwater cover
+                  may be separate, so ask your insurer which applies to you.
+                </p>
+                <p style={{ marginTop: '1rem' }}>
+                  Source: Queensland Government,{' '}
+                  <a
+                    href="https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-prepare/flood-insurance"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Flood insurance
+                  </a>
+                  .
                 </p>
               </>
             ),
@@ -292,6 +503,10 @@ export default function FloodDamageRestorationBrisbanePage() {
             ),
           },
           {
+            heading: 'What happens on the first visit',
+            body: <p>{CALLOUT_FEE_EXPLAINER}</p>,
+          },
+          {
             heading: 'What affects the cost',
             body: (
               <>
@@ -351,6 +566,7 @@ export default function FloodDamageRestorationBrisbanePage() {
             description: 'What to do about mould after a flood or leak.',
           },
         ]}
+        heroCta={{ text: 'Lodge a claim', href: '/claim' }}
         cta={{ text: 'Get Emergency Help Now', href: '/claim' }}
       />
     </>
