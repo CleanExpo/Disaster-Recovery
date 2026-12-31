@@ -369,7 +369,9 @@ export async function POST(request: NextRequest) {
     let insuranceClaimId: string | null = null;
 
     try {
-      const fallback = await writeEnquiryFromClaimBody(prisma, body, {
+      // The enquiry keeps the whole form, so the entry note goes in encrypted here too.
+      const stored = { ...body, accessInstructions: encryptedAccessInstructions ?? undefined };
+      const fallback = await writeEnquiryFromClaimBody(prisma, stored, {
         ipAddress: ip,
         userAgent: request.headers.get('user-agent') ?? undefined,
       });
